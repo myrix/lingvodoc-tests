@@ -1,0 +1,26 @@
+# -*- coding: utf-8 -*- 
+import json, os
+
+portal_locale = os.environ.get("PORTAL_LOCALE")
+if portal_locale != None:
+    locale = portal_locale
+else:
+    locale="en"
+
+portal_locale_path = os.environ.get("PORTAL_LOCALE_PATH")
+if portal_locale_path != None:
+    locale_path = portal_locale_path
+else:
+    locale_path = './config/'
+
+context_json = file(locale_path + locale + '.json').read().decode('utf-8-sig')
+locale_array = json.loads(context_json)
+
+#Additional variables
+if locale == "ru":
+    New_version_can_be_found = u'Новая версия системы находится по адресу '
+    Old_version_can_be_found = u'Старая версия системы доступна по адресу:'
+else:
+    New_version_can_be_found = u'Новая версия системы находится по адресу '
+    Old_version_can_be_found = u'Старая версия системы доступна по адресу:'
+    
