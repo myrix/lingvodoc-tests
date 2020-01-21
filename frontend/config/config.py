@@ -15,7 +15,7 @@ portal_server_url = os.environ.get("PORTAL_SERVER_URL")
 if portal_server_url != None:
     server_url = portal_server_url
 else:
-    server_url = "http://lingvodoc.ispras.ru/"
+    server_url = "http://83.149.198.62"
 
 locale_option = "--lang=" + locale
 if locale == 'en':

@@ -22,7 +22,7 @@ def test_help_general():
 
     config.driver.close()
     config.driver.switch_to_window(config.driver.window_handles[0])
-    time.sleep(5)
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/button[text() = 'Help']")))
 
 #TBD: add more tests for
 #check all links

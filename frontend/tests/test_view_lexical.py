@@ -30,14 +30,20 @@ def test_open_lexical_view():
 def test_lexical_header():
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Word')]")))
     #TBD: add more verification points
-
-def test_lexical_body():
+"""
+def test_lexical_body(): 
     text_to_verify = u'беи̇'
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr/td[2]/ul/li[text() = '" + text_to_verify + "']")))
     text_to_verify = u'дух'
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr/td[3]/ul/li[text() = '" + text_to_verify + "']")))
     #TBD: add more verification points
-
+"""
+def test_order_meaning():
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//th//li[contains(text(),'Meaning')]/span/i[1]"))).click()
+    text_to_verify = u'обча'
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[2]/td[2]/ul/li[text() = '" + text_to_verify + "']")))
+    text_to_verify = u'баран'
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[2]/td[3]/ul/li[text() = '" + text_to_verify + "']")))
 
 
 #TBD: add more tests 
