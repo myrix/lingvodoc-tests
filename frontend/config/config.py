@@ -61,3 +61,9 @@ def setup_module():
 def teardown_module():
     driver.quit()
 
+def maps_search(search_string):
+    search_element = WebDriverWait(driver, 8).until(EC.visibility_of_element_located((By.XPATH, "//input[@placeholder='Search String']")))
+    search_element.clear()
+    search_element.send_keys(search_string)
+    WebDriverWait(driver, 8).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Search']"))).click()
+    WebDriverWait(driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(),'Found ')]")))
