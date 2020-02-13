@@ -10,8 +10,10 @@ from nose.tools import *
 sys.path.append('./config')
 import config
 from config import *
-   
+
+#logout
 def test_view_paradigms():
+    logout()
     #verify list of dictionaries
     dict_to_verify = u'Materials of P. S. Pallas on dialects of the Ostyak (Ket) language: Yenisei district'
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dict_to_verify + "')]")))

@@ -26,6 +26,8 @@ else:
 platfrom = "windows"
 driver = None
 browser = os.environ.get("SELENIUM_BROWSER")
+username = "julianor"
+password = "G59TVXu2unvbtg"
 
 def setup_module():
     global driver
@@ -55,11 +57,43 @@ def setup_module():
     driver.maximize_window()
     driver.delete_all_cookies()
     driver.get(server_url)
-    WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "(//div[@id='root'])")))
-    
+    WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@id='root']")))
+    login()
 
 def teardown_module():
     driver.quit()
+
+def enter_credentials():
+    pw = WebDriverWait(driver, 8).until(EC.visibility_of_element_located((By.XPATH, "//input[@name = 'password']")))
+    pw.send_keys(password)
+    time.sleep(1) #do not remove
+    user = WebDriverWait(driver, 8).until(EC.visibility_of_element_located((By.XPATH, "//input[@name = 'login']")))
+    user.send_keys(username)
+    time.sleep(1) #do not remove    
+    WebDriverWait(driver, 5).until(EC.element_to_be_clickable((By.XPATH, "//button[text() = 'Submit']"))).click()
+
+def login():
+    #TBD: improve code
+    element = WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'User']")))
+    element.click()
+    WebDriverWait(driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[text() = 'Sign In']"))).click()
+    time.sleep(1) #do not remove
+    WebDriverWait(driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Please sign in']")))
+    enter_credentials()
+    user_name = u'Норманская Юлия Викторовна' 
+    WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'menu')]/div/div[text()='" + user_name +"']")))
+
+def logout():
+    element = WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'right menu']/div")))
+    element.click()
+    WebDriverWait(driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[text() = 'Sign out']"))).click()
+
+def open_lexical_view(dictionary):
+    WebDriverWait(driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dictionary + "')]")))
+    WebDriverWait(driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dictionary + "')]/..//div/div[text()='View (2)']")))
+    #click view ->Lexical Entries
+    WebDriverWait(driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dictionary + "')]/..//div/div[text()='View (2)']"))).click()
+    WebDriverWait(driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dictionary + "')]/..//div//div//a[text() = 'Lexical Entries']"))).click()
 
 def maps_search(search_string):
     search_element = WebDriverWait(driver, 8).until(EC.visibility_of_element_located((By.XPATH, "//input[@placeholder='Search String']")))
@@ -67,3 +101,6 @@ def maps_search(search_string):
     search_element.send_keys(search_string)
     WebDriverWait(driver, 8).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Search']"))).click()
     WebDriverWait(driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(),'Found ')]")))
+
+def scroll_to(element):
+    driver.execute_script("return arguments[0].scrollIntoView();", element)

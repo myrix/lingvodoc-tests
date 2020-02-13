@@ -10,7 +10,10 @@ sys.path.append('./config')
 import config
 from config import *
 
+
+#logout
 def test_open_maps_search():
+    logout()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div/div[text() = 'Maps']"))).click()
     #select Storage submenu
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[text() = 'Search']"))).click()

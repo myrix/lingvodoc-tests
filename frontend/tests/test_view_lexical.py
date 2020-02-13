@@ -10,10 +10,10 @@ from nose.tools import *
 sys.path.append('./config')
 import config
 from config import *
-   
-def test_open_lexical_view():
+
+def test_open_lexical():
     #verify list of dictionaries
-    dict_to_verify = u'Materials of P. S. Pallas on dialects of the Ostyak (Ket) language: Yenisei district'
+    dict_to_verify = u'Dictionary of Forest dialect of Enets language (1970)'
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dict_to_verify + "')]")))
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dict_to_verify + "')]/..//div/div[text()='View (2)']")))
     #click view ->Lexical Entries
@@ -24,28 +24,61 @@ def test_open_lexical_view():
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dict_to_verify + "')]/..//div//div//a[text() = 'Lexical Entries']"))).click()
     #TBD: add verification points
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/div[text() = 'Lexical Entries']")))
-    element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[@class = 'active item' and contains(text(),'View published')]")))
-    assert_equal('View published (278)', element.text)
+
+    element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[@class = 'active item' and contains(text(),'View published') and position() = 3]")))
+    assert_equal('View published (74)', element.text)
+    element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[@class = 'item' and contains(text(),'View contributions') and position() = 4]")))
+    assert_equal('View contributions (7)', element.text)
+    element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[@class = 'item' and contains(text(),'Merge suggestions') and position() = 5]")))
+    assert_equal('Merge suggestions', element.text)
 
 def test_lexical_header():
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Word')]")))
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Phonemic  transcription')]")))
     #TBD: add more verification points
-"""
+
 def test_lexical_body(): 
-    text_to_verify = u'беи̇'
+    text_to_verify = u'sɔʔaʃ, sɔs- AOR.3SG.PST sɔʔa-ʃ'
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr/td[1]/ul/li[text() = '" + text_to_verify + "']")))
+    text_to_verify = u'sɔs- AOR.3SG.PST sɔʔa-ʃ [sɔʔaʃ, sɔaʃ]'
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr/td[2]/ul/li[text() = '" + text_to_verify + "']")))
-    text_to_verify = u'дух'
+    text_to_verify = u'откочевать (откочевал)'
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr/td[3]/ul/li[text() = '" + text_to_verify + "']")))
     #TBD: add more verification points
-"""
-def test_order_meaning():
+
+def test_order_meaning_01():
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//th//li[contains(text(),'Meaning')]/span/i[1]"))).click()
-    text_to_verify = u'обча'
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[2]/td[2]/ul/li[text() = '" + text_to_verify + "']")))
-    text_to_verify = u'баран'
+    text_to_verify = u'бояться (он его боится)'
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[8]/td[3]/ul/li[text() = '" + text_to_verify + "']")))
+    text_to_verify = u'бояться (я боюсь)'
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[9]/td[3]/ul/li[text() = '" + text_to_verify + "']")))
+
+def test_order_meaning_02():
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//th//li[contains(text(),'Meaning')]/span/i[2]"))).click()
+    text_to_verify = u'шест на чуму бывает (0,43)'
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[1]/td[3]/ul/li[text() = '" + text_to_verify + "']")))
+    text_to_verify = u'чумовище (0,20 двойной)'
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[2]/td[3]/ul/li[text() = '" + text_to_verify + "']")))
 
+#logout   
+def test_unauth_open_lexical():
+    logout()
+    #verify that edit, published menus are not available if user is not logged in
+    element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[@class = 'active item' and contains(text(),'View published') and position() = 1]")))
+    assert_equal('View published (74)', element.text)
+    element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[@class = 'item' and contains(text(),'View contributions') and position() = 2]")))
+    assert_equal('View contributions (7)', element.text)
+    element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[@class = 'item' and contains(text(),'Merge suggestions') and position() = 3]")))
+    assert_equal('Merge suggestions', element.text)
 
+def test_unauth_lexical_header():
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Word')]")))
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Phonemic  transcription')]")))
+    #TBD: add more verification points
+    #create def test_unauth_lexical_body()
+    #verify that data is the same.
+
+#login and verify Edit, Publish menus
 #TBD: add more tests 
 #order
 #filter
@@ -55,4 +88,3 @@ def test_order_meaning():
 #Add lexical entry
 #Remove Lexical entry
 #Merge Lexical entries   
-
