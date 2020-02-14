@@ -22,9 +22,11 @@ if locale == "ru":
     Old_version_can_be_found = u'Старая версия системы доступна по адресу:'
     Cancel = u'Закрыть'
     Lexical_entries = u'Lexical Entries'
+    Cognate_suggestions = u'Cognate suggestions'
 else:
     New_version_can_be_found = u'Новая версия системы находится по адресу '
     Old_version_can_be_found = u'Старая версия системы доступна по адресу:'
     Cancel = u'Cancel'
     Lexical_entries = u'Lexical Entries'
+    Cognate_suggestions = u'Cognate suggestions'
     

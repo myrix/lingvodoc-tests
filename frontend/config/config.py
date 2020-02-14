@@ -104,3 +104,14 @@ def maps_search(search_string):
 
 def scroll_to(element):
     driver.execute_script("return arguments[0].scrollIntoView();", element)
+
+def open_initial_page():
+    #Go to initial page with languages list
+    WebDriverWait(driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//span[text() = 'Lingvodoc 3.0']"))).click()
+    WebDriverWait(driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(),'Select language')]")))
+
+def open_tools(command):
+    WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), 'Tools')]/../i"))).click()
+    time.sleep(1) #do not remove
+    WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), '"+ command +"')]"))).click()    
+    time.sleep(1) #do not remove 
