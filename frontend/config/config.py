@@ -55,6 +55,7 @@ def setup_module():
 
     driver.implicitly_wait(4)
     driver.maximize_window()
+    driver.set_window_size(1920, 1080)
     driver.delete_all_cookies()
     driver.get(server_url)
     WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@id='root']")))

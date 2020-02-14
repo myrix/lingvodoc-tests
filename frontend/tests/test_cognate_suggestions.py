@@ -69,7 +69,6 @@ def test_lex_cognate_sugg_connect_invalid():
 
 def test_lex_cognate_sugg_unselect_match():
     open_initial_page()
-
     dictionary = u'Dictionary of Livvik dialect in Finland'
     open_lexical_view(dictionary)
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Word')]")))
@@ -93,5 +92,20 @@ def test_lex_cognate_sugg_compute_nizyam():
     assert_equal('Analysis results (25 dictionaries, 1352 cognate groups and 4004 transcriptions analysed):', element.text)
     #close dialog by clicking on [x]
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class, 'close icon')]"))).click()
-    
+
+def test_lex_cognate_sugg_accept_all():
+    open_initial_page()
+    dictionary = u'Dictionary of Yukonda dialect of Mansi'
+    open_lexical_view(dictionary)
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Word')]")))
+    open_tools(Cognate_suggestions)    
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Compute']"))).click()
+    WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), '39')]")))
+    element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Connect all selected']")))
+    scroll_to(element)
+    element.click()
+    time.sleep(1)
+    element = WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), '31')]")))
+    #TBD: add more verification points
+
 
