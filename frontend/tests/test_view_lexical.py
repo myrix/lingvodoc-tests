@@ -24,7 +24,7 @@ def test_open_lexical():
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dict_to_verify + "')]/..//div//div//a[text() = 'Lexical Entries']"))).click()
     #TBD: add verification points
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/div[text() = 'Lexical Entries']")))
-
+    time.sleep(2) #do not remove
     element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[@class = 'active item' and contains(text(),'View published') and position() = 3]")))
     assert_equal('View published (74)', element.text)
     element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[@class = 'item' and contains(text(),'View contributions') and position() = 4]")))

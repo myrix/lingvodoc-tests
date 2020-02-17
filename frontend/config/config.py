@@ -9,7 +9,6 @@ from selenium.webdriver.common.action_chains import ActionChains
 from nose.tools import *
 import locale_config
 from locale_config import *
-from selenium.common.exceptions import TimeoutException
 
 portal_server_url = os.environ.get("PORTAL_SERVER_URL")
 if portal_server_url != None:
@@ -59,6 +58,7 @@ def setup_module():
     driver.delete_all_cookies()
     driver.get(server_url)
     WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@id='root']")))
+    time.sleep(3) #do not remove
     login()
 
 def teardown_module():
@@ -68,13 +68,14 @@ def enter_credentials(attempt = 0):
     if attempt > 4:
         print "lots of problems with log-in, exiting"
         return
-    pw = WebDriverWait(driver, 8).until(EC.visibility_of_element_located((By.XPATH, "//input[@name = 'password']")))
-    pw.clear()
-    pw.send_keys(password)
     time.sleep(1) #do not remove
     user = WebDriverWait(driver, 8).until(EC.visibility_of_element_located((By.XPATH, "//input[@name = 'login']")))
     user.clear()
     user.send_keys(username)
+    time.sleep(1) #do not remove
+    pw = WebDriverWait(driver, 8).until(EC.visibility_of_element_located((By.XPATH, "//input[@name = 'password']")))
+    pw.clear()
+    pw.send_keys(password)
     time.sleep(1) #do not remove
     field_login_value = WebDriverWait(driver, 8).until(EC.visibility_of_element_located((By.XPATH, "//input[@name = 'login']"))).get_attribute("value")
     field_pw_value = WebDriverWait(driver, 8).until(EC.visibility_of_element_located((By.XPATH, "//input[@name = 'password']"))).get_attribute("value")
@@ -86,7 +87,8 @@ def login():
     #TBD: improve code
     element = WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'User']")))
     element.click()
-    WebDriverWait(driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[text() = 'Sign In']"))).click()
+    si_button = WebDriverWait(driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[text() = 'Sign In']")))
+    si_button.click()
     time.sleep(1) #do not remove
     WebDriverWait(driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Please sign in']")))
     enter_credentials()
