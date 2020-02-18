@@ -110,7 +110,7 @@ def open_lexical_view(dictionary):
     WebDriverWait(driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dictionary + "')]/..//div//div//a[text() = 'Lexical Entries']"))).click()
 
 def maps_search(search_string):
-    search_element = WebDriverWait(driver, 8).until(EC.visibility_of_element_located((By.XPATH, "//input[@placeholder='Search String']")))
+    search_element = WebDriverWait(driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//input[@placeholder='Search String']")))
     search_element.clear()
     search_element.send_keys(search_string)
     WebDriverWait(driver, 8).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Search']"))).click()
