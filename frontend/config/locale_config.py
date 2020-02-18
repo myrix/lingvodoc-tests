@@ -23,10 +23,12 @@ if locale == "ru":
     Cancel = u'Закрыть'
     Lexical_entries = u'Lexical Entries'
     Cognate_suggestions = u'Cognate suggestions'
+    Cognate_multi_language_suggestions = u'Cognate multi-language suggestions'
 else:
     New_version_can_be_found = u'Новая версия системы находится по адресу '
     Old_version_can_be_found = u'Старая версия системы доступна по адресу:'
     Cancel = u'Cancel'
     Lexical_entries = u'Lexical Entries'
     Cognate_suggestions = u'Cognate suggestions'
+    Cognate_multi_language_suggestions = u'Cognate multi-language suggestions'
     

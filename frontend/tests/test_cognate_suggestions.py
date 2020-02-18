@@ -34,7 +34,7 @@ def test_lex_cognate_suggestions():
 def test_lex_cognate_sugg_compute_yukonda():
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Compute']"))).click()
     #verify Analysis results (13 dictionaries, 863 cognate groups and 2439 transcriptions analysed):
-    element = WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))
+    element = WebDriverWait(config.driver, 45).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))
     assert_equal('Analysis results (13 dictionaries, 863 cognate groups and 2439 transcriptions analysed):', element.text)
     element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), '39')]")))
     assert_equal('39 suggestions', element.text)
@@ -93,19 +93,6 @@ def test_lex_cognate_sugg_compute_nizyam():
     #close dialog by clicking on [x]
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class, 'close icon')]"))).click()
 
-def test_lex_cognate_sugg_accept_all():
-    open_initial_page()
-    dictionary = u'Dictionary of Yukonda dialect of Mansi'
-    open_lexical_view(dictionary)
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Word')]")))
-    open_tools(Cognate_suggestions)    
-    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Compute']"))).click()
-    WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), '39')]")))
-    element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Connect all selected']")))
-    scroll_to(element)
-    element.click()
-    time.sleep(1)
-    element = WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), '31')]")))
-    #TBD: add more verification points
+#TBD: add more tests
 
 

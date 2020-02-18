@@ -9,6 +9,7 @@ from selenium.webdriver.common.action_chains import ActionChains
 from nose.tools import *
 import locale_config
 from locale_config import *
+from selenium.common.exceptions import ElementClickInterceptedException
 
 portal_server_url = os.environ.get("PORTAL_SERVER_URL")
 if portal_server_url != None:
