@@ -18,7 +18,7 @@ def test_open_maps_storage():
     config.driver.switch_to_window(config.driver.window_handles[1])  
     #TBD: add more verification points
     maps_storage = u'Хранилище карт'
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/h1[text() = '" + maps_storage + "']")))
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div/h1[text() = '" + maps_storage + "']")))
 
 def test_storage_diftong_ei():
     maps_storage = u'Карта 2.3. Дифтонг ei'
