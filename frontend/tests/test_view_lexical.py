@@ -63,8 +63,10 @@ def test_order_meaning_02():
 #logout   
 def test_unauth_open_lexical():
     logout()
+    dictionary = u'Dictionary of Forest dialect of Enets language (1970)'
+    open_lexical_view(dictionary)
     #verify that edit, published menus are not available if user is not logged in
-    element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[@class = 'active item' and contains(text(),'View published') and position() = 1]")))
+    element = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div/a[@class = 'active item' and contains(text(),'View published') and position() = 1]")))
     assert_equal('View published (74)', element.text)
     element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[@class = 'item' and contains(text(),'View contributions') and position() = 2]")))
     assert_equal('View contributions (7)', element.text)

@@ -17,7 +17,7 @@ def test_lex_cognate_multisugg_acceptall():
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Word')]")))
     open_tools(Cognate_multi_language_suggestions)    
     WebDriverWait(config.driver, 25).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Compute']"))).click()
-    element = WebDriverWait(config.driver, 40).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), '34')]")))
+    element = WebDriverWait(config.driver, 40).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))
     scroll_to(element)
     element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Connect all selected']")))
     scroll_to(element)
