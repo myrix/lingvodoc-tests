@@ -13,7 +13,8 @@ from config import *
 def test_help():
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div/button[text() = 'Help']"))).click()
     #verify that page is opened
-    config.driver.switch_to_window(config.driver.window_handles[1])  
+    config.driver.switch_to_window(config.driver.window_handles[1])
+    time.sleep(1) #do not remove specific for chrome
     #TBD: add more verification points
 
 def test_help_general():
