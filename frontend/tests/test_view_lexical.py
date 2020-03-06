@@ -49,7 +49,7 @@ def test_lexical_body():
 def test_order_meaning_01():
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//th//li[contains(text(),'Meaning')]/span/i[1]"))).click()
     text_to_verify = u'бояться (он его боится)'
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[8]/td[3]/ul/li[text() = '" + text_to_verify + "']")))
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[8]/td[3]/ul/li[text() = '" + text_to_verify + "']")))
     text_to_verify = u'бояться (я боюсь)'
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[9]/td[3]/ul/li[text() = '" + text_to_verify + "']")))
 
