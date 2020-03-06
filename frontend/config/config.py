@@ -4,6 +4,7 @@ from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.chrome.options import Options
+from selenium.webdriver.firefox.options import Options
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.action_chains import ActionChains
 from nose.tools import *
@@ -41,12 +42,14 @@ def setup_module():
     chrome_options.add_argument(locale_option)
 
     if browser == "firefox":
+        options = Options()
+        options.headless = True
         capabilities = webdriver.DesiredCapabilities().FIREFOX
         capabilities['acceptInsecureCerts'] = True
         profile = webdriver.FirefoxProfile()
         profile.set_preference('intl.accept_languages', language_tag)
         profile.set_preference('dom.webnotifications.enabled', False)
-        driver = webdriver.Firefox(firefox_profile=profile, capabilities=capabilities)
+        driver = webdriver.Firefox(firefox_profile=profile, options=options, capabilities=capabilities)
 
     else:
         capabilities = webdriver.DesiredCapabilities().CHROME
