@@ -30,7 +30,15 @@ def test_maps_submenu():
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[text() = 'Map']")))
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[text() = 'Search']")))
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/div[text() = 'Storage']")))
+    #verify visibility
+    cl = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[text() = 'Map']/.."))).get_attribute("class")
+    assert_in("visible", cl)
 
+def test_maps_submenu_visibility():
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/div[text() = 'Info']"))).click()
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[text() = 'Authors']")))
+    #verify that submenu (Map) from previous menu (Maps) is not visible
+    assert_equal(len(config.driver.find_elements_by_xpath("//div[contains(@class, 'visible')]/a[text() = 'Map']")), 0, "submenu Map from Maps should be invisible")
 
 #TBD: add more tests for
 # info_submenu 
