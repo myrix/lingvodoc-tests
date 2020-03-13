@@ -1,0 +1,44 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+import sys, time
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+from nose.tools import *
+sys.path.append('./config')
+import config
+import os
+from config import *
+
+def test_open_my_files():
+    element = WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'right menu']/div")))
+    element.click()
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//a[text() = 'My files']"))).click()
+
+def test_browse():
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//table/thead/tr[1]/th/div[1]/input[@type = 'file']")))
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/thead/tr[1]/th/div[2]/div[text() = 'PDF file']")))
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/thead/tr[1]/th/button[text() = 'Upload']")))
+
+def test_header():
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/thead/tr[2]/th[1][text() = 'Name']")))
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/thead/tr[2]/th[2][text() = 'Type']")))
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/thead/tr[2]/th[3][text() = 'Created']")))
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/thead/tr[2]/th[4][text() = 'Actions']")))
+
+def test_add_file():
+    #verify that button Upload is disabled
+    cl = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/thead/tr[1]/th/button[text() = 'Upload']"))).get_attribute("class")
+    assert_in("disabled", cl)
+    file_upload = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/thead/tr[1]/th/div[1]/input[@type = 'file']")))
+    file_upload.send_keys(os.getcwd() + "/files/txt_file.txt")
+    #WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/thead/tr[1]/th/button[text() = 'Upload']"))).click()
+
+#TBD: verify content of the table, 
+# Ordering
+# Add file (pdf etc) + Upload
+# Remove
+
+
+
