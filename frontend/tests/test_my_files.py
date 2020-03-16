@@ -27,6 +27,15 @@ def test_header():
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/thead/tr[2]/th[3][text() = 'Created']")))
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/thead/tr[2]/th[4][text() = 'Actions']")))
 
+def test_search():
+    search_string = u'Социолингвистическая информация о нарымском диалекте селькупского языка.pdf'
+    search_input = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//input[@placeholder = '" + Search + "']")))
+    search_input.clear()
+    search_input.send_keys(search_string)
+    #verify 1 match
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/tbody/tr/td/a[text() = '" + search_string + "']")))
+    assert_equal(len(config.driver.find_elements_by_xpath("//table/tbody/tr")), 1, "we should have only 1 match in the table")
+
 def test_add_file():
     #verify that button Upload is disabled
     cl = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/thead/tr[1]/th/button[text() = 'Upload']"))).get_attribute("class")
@@ -39,6 +48,7 @@ def test_add_file():
 # Ordering
 # Add file (pdf etc) + Upload
 # Remove
+# open pdf and the other files
 
 
 
