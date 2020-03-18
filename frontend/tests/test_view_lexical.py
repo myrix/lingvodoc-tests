@@ -65,6 +65,15 @@ def test_unauth_open_lexical():
     logout()
     dictionary = u'Dictionary of Forest dialect of Enets language (1970)'
     open_lexical_view(dictionary)
+
+def test_unauth_lexical_header():
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Word')]")))
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Phonemic  transcription')]")))
+    #TBD: add more verification points
+    #create def test_unauth_lexical_body()
+    #verify that data is the same.
+
+def test_unauth_open_tabs():
     #verify that edit, published menus are not available if user is not logged in
     element = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div/a[@class = 'active item' and contains(text(),'View published') and position() = 1]")))
     assert_equal('View published (74)', element.text)
@@ -73,12 +82,14 @@ def test_unauth_open_lexical():
     element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[@class = 'item' and contains(text(),'Merge suggestions') and position() = 3]")))
     assert_equal('Merge suggestions', element.text)
 
-def test_unauth_lexical_header():
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Word')]")))
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Phonemic  transcription')]")))
-    #TBD: add more verification points
-    #create def test_unauth_lexical_body()
-    #verify that data is the same.
+def test_unauth_lexical_entries_cmds():
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//h2//div[contains(text(),'Lexical Entries')]"))).click()
+    time.sleep(1)
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//h2//div[contains(text(),'Lexical Entries')]")))
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//h2//div[contains(text(),'Lexical Entries')]/..//div[contains(@class,'menu transition visible')]")))
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//h2//div[contains(@class,'menu transition visible')]/a/span[contains(text(),'Paradigms')]")))
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//h2//div[contains(@class,'menu transition visible')]/div[2]/span[contains(text(),'statistics...')]")))
+    #TBD: add more verification points 
 
 #login and verify Edit, Publish menus
 #TBD: add more tests 
