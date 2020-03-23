@@ -14,7 +14,7 @@ from config import *
 #logout
 def test_open_maps_search():
     logout()
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div/div[text() = 'Maps']"))).click()
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'top_menu')]/div[1]/div[text() = 'Maps']"))).click()
     #select Storage submenu
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[text() = 'Search']"))).click()
     #TBD: add more verification points
@@ -48,7 +48,8 @@ def test_map_point():
 
 def test_open_pdf():
     pdf_name = u'Информация о д. Вылынгурт.pdf'
-    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[contains(text(),'" + pdf_name + "')]"))).click()
+    element = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'visible active') and contains(@class,'small')]//button[contains(text(),'" + pdf_name + "')]")))
+    element.click()
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class='header' and contains(text(),'" + pdf_name + "')]")))
     #TBD: verify pdf text (iframe)
 

@@ -105,6 +105,8 @@ def logout():
     element = WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'right menu']/div")))
     element.click()
     WebDriverWait(driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[text() = 'Sign out']"))).click()
+    anauth_user = 'User'
+    WebDriverWait(driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'menu')]/div/div[text()='" + anauth_user +"']")))
 
 def open_lexical_view(dictionary):
     WebDriverWait(driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dictionary + "')]")))
