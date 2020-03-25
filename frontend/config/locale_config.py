@@ -25,6 +25,8 @@ if locale == "ru":
     Cognate_suggestions = u'Cognate suggestions'
     Cognate_multi_language_suggestions = u'Cognate multi-language suggestions'
     Search = u'Поиск'
+    Browse = u'Обзор...'
+    Upload = u'Загрузить'
 else:
     New_version_can_be_found = u'Новая версия системы находится по адресу '
     Old_version_can_be_found = u'Старая версия системы доступна по адресу:'
@@ -33,4 +35,6 @@ else:
     Cognate_suggestions = u'Cognate suggestions'
     Cognate_multi_language_suggestions = u'Cognate multi-language suggestions'
     Search = u'Search'
+    Browse = u'Browse...'
+    Upload = u'Upload'
     
