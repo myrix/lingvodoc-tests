@@ -49,6 +49,7 @@ def test_add_file():
 # Add file (pdf etc) + Upload
 # Remove
 # open pdf and the other files
+# close dialog
 
 
 
