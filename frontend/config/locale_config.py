@@ -20,6 +20,7 @@ locale_array = json.loads(context_json)
 if locale == "ru":
     New_version_can_be_found = u'Новая версия системы находится по адресу '
     Old_version_can_be_found = u'Старая версия системы доступна по адресу:'
+    Start_typing_language_name = u'Start typing language name'
     Cancel = u'Закрыть'
     Lexical_entries = u'Lexical Entries'
     Cognate_suggestions = u'Cognate suggestions'
@@ -30,6 +31,7 @@ if locale == "ru":
 else:
     New_version_can_be_found = u'Новая версия системы находится по адресу '
     Old_version_can_be_found = u'Старая версия системы доступна по адресу:'
+    Start_typing_language_name = u'Начните вводить название языка'
     Cancel = u'Cancel'
     Lexical_entries = u'Lexical Entries'
     Cognate_suggestions = u'Cognate suggestions'

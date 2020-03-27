@@ -11,17 +11,24 @@ import config
 from config import *
 
 def test_to_rus():
+    #select Russian language
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div/div[text() = 'Languages(English)']"))).click()
     rus = u'Russian (Русский)'
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/div[@class = 'item' and text() = '"+ rus +"']"))).click()
+
     #verify  menu
     verify_rus_lang_menu = u'Languages(Russian (Русский))'
     WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//div/div[text() = '" + verify_rus_lang_menu + "']")))
     verify_rus_maps = u'Карты'
     WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//div/div[text() = '" + verify_rus_maps + "']")))
+
+    #verify Start typing language name
+    WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//input[@placeholder = '" + Start_typing_language_name + "']")))
+
     #verify list of languages
     verify_rus_lang = u'Финский [1 | 0]'
     WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//li/button[text() = '" + verify_rus_lang + "']")))
+
     #verify dictionaries
     verify_rus_dict = u'Словарь восточного диалекта финского языка (г. Йоэнсуу)'
     WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//span[@class = 'dict-name' and text() = '" + verify_rus_dict + "']")))
