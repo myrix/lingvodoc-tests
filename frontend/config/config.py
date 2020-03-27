@@ -27,6 +27,7 @@ else:
 platfrom = "windows"
 driver = None
 browser = os.environ.get("SELENIUM_BROWSER")
+admin = "modis"
 username = "julianor"
 password = "G59TVXu2unvbtg"
 
@@ -64,31 +65,31 @@ def setup_module():
     WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@id='root']")))
     time.sleep(3) #do not remove
     WebDriverWait(driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Languages(English)']")))
-    login()
+    login(username, password)
 
 def teardown_module():
     driver.quit()
 
-def enter_credentials(attempt = 0):
+def enter_credentials(user, pwd, attempt = 0):
     if attempt > 4:
         print "lots of problems with log-in, exiting"
         return
     time.sleep(1) #do not remove
-    user = WebDriverWait(driver, 8).until(EC.visibility_of_element_located((By.XPATH, "//input[@name = 'login']")))
-    user.clear()
-    user.send_keys(username)
+    user_input = WebDriverWait(driver, 8).until(EC.visibility_of_element_located((By.XPATH, "//input[@name = 'login']")))
+    user_input.clear()
+    user_input.send_keys(user)
     time.sleep(1) #do not remove
-    pw = WebDriverWait(driver, 8).until(EC.visibility_of_element_located((By.XPATH, "//input[@name = 'password']")))
-    pw.clear()
-    pw.send_keys(password)
+    pw_input = WebDriverWait(driver, 8).until(EC.visibility_of_element_located((By.XPATH, "//input[@name = 'password']")))
+    pw_input.clear()
+    pw_input.send_keys(pwd)
     time.sleep(1) #do not remove
     field_login_value = WebDriverWait(driver, 8).until(EC.visibility_of_element_located((By.XPATH, "//input[@name = 'login']"))).get_attribute("value")
     field_pw_value = WebDriverWait(driver, 8).until(EC.visibility_of_element_located((By.XPATH, "//input[@name = 'password']"))).get_attribute("value")
     #enter credentials again if they becomes empty
     if field_login_value == '' or field_pw_value == '':
-        enter_credentials(attempt + 1)
+        enter_credentials(user, pwd, attempt + 1)
 
-def login():
+def login(user, pwd):
     #TBD: improve code
     element = WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'User']")))
     element.click()
@@ -96,10 +97,13 @@ def login():
     si_button.click()
     time.sleep(1) #do not remove
     WebDriverWait(driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Please sign in']")))
-    enter_credentials()
+    enter_credentials(user, pwd)
     WebDriverWait(driver, 5).until(EC.element_to_be_clickable((By.XPATH, "//form//button[text() = 'Submit']"))).click()
-    user_name = u'Норманская Юлия Викторовна' 
-    WebDriverWait(driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'menu')]/div/div[text()='" + user_name +"']")))
+    if user == 'julianor':
+        user_name_to_verify = u'Норманская Юлия Викторовна' 
+    else:
+        user_name_to_verify = u'Администратор' 
+    WebDriverWait(driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'menu')]/div/div[text()='" + user_name_to_verify +"']")))
 
 def logout():
     element = WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'right menu']/div")))
