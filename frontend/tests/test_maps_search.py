@@ -24,7 +24,7 @@ def test_search_01():
     search_string = u'Категориальое ударение'
     maps_search(search_string)
     element = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(),'Found ')]")))
-    assert_equal('Found 1 resuls on map', element.text)
+    assert_equal('Found 1 results on map', element.text)
 
 def test_view_lexical_entry():
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//span[text() = 'Uralic']")))
