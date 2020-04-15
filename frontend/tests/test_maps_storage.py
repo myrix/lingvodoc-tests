@@ -14,6 +14,7 @@ def test_open_maps_storage():
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div/div[text() = 'Maps']"))).click()
     #select Storage submenu
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/div[text() = 'Storage']"))).click()
+    time.sleep(1) #do not remove
     #verify that page is opened
     config.driver.switch_to_window(config.driver.window_handles[1])  
     #TBD: add more verification points
