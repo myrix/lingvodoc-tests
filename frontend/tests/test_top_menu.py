@@ -40,6 +40,11 @@ def test_maps_submenu_visibility():
     #verify that submenu (Map) from previous menu (Maps) is not visible
     assert_equal(len(config.driver.find_elements_by_xpath("//div[contains(@class, 'visible')]/a[text() = 'Map']")), 0, "submenu Map from Maps should be invisible")
 
+def test_info_submenu_version():
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Version']"))).click()
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'visible version')]//p[text() = 'Backend:']")))
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'visible version')]//p[text() = 'Frontend:']")))
+
 #TBD: add more tests for
 # info_submenu 
 # user_submenu
