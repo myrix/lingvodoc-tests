@@ -49,12 +49,11 @@ def test_lex_cognate_sugg_connect():
     time.sleep(1) #do not remove
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class='ui segment' and position()=3]//button[text() = 'Connect']"))).click()
     time.sleep(1) #do not remove
-    element = WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), '31')]")))
-    assert_in('31 left', element.text)
-    element = WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), '31')]/../div[2]")))
-    assert_in('1 connected', element.text)
-    element = WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), '31')]/../div[3]")))
-    assert_in('2 invalidated', element.text)
+    element = WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'ui header']/../div[2]//div[1][@class = 'item']")))
+    assert_in('left', element.text)
+    element = WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'ui header']/../div[2]//div[2][@class = 'item']")))
+    assert_in('connecting', element.text)
+    #TBD: add more points for verification
 
 def test_lex_cognate_sugg_connect_closedialog():    
     #close dialog by clicking on [x]
