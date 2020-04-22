@@ -38,6 +38,7 @@ def setup_module():
 
     if browser == "firefox":
         firefox_options = FirefoxOptions()
+        firefox_options.headless = True
         capabilities = webdriver.DesiredCapabilities().FIREFOX
         capabilities['acceptInsecureCerts'] = True
         profile = webdriver.FirefoxProfile()
