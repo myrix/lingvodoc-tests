@@ -97,7 +97,7 @@ def test_unauth_lexical_entries_cmds():
 #filter
 #pages
 #Lexical Entries -> commands ('Lexical Entries' roles... etc)
-#Tests for Edit, Publish etc tabs
+#Tests for Edit etc tabs
 #Add lexical entry
 #Remove Lexical entry
 #Merge Lexical entries   
