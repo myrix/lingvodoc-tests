@@ -11,12 +11,8 @@ sys.path.append('./config')
 import config
 from config import *
 
-def test_old_version():
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div/b[contains(text(),'" + Old_version_can_be_found + "')]")))
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//b/a[text() = ' http://old.lingvodoc.at.ispras.ru']")))
-
 def test_display_mode():
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//form/div/label[text() = 'Display mode']")))
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//form/div/label[text() = 'Display mode']")))
     #Verify options
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//form//div[text() = 'By Languages']")))
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//form//div[text() = 'By Grants']")))
