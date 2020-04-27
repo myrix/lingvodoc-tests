@@ -19,5 +19,12 @@ def test_lex_publish_entities():
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div/button[contains(text(),'Publish Entities')]"))).click()
     #verify dialog appears
     WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'visible active')]/div[@class = 'header' and contains(text(), 'Publish Entities')]")))
+    #select user
+    user_name_to_select = u'Безенова М. П.'
+    WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'visible active')]//form//label[text() = '" + user_name_to_select + "']"))).click()
+    #click Publish
+    WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'visible active')]//td/button[text() = 'Publish']"))).click()
+    #verify "Updated 1 entry" message
+    WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'message') and  contains(text(),'Updated 1 entity.')]")))
 
-   #TBD: complete this operation
+
