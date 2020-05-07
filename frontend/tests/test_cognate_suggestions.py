@@ -44,7 +44,7 @@ def test_lex_cognate_sugg_compute_yukonda():
 
 def test_lex_cognate_sugg_connect():
     #unselect source perspective word
-    source_perspective_word = u'aol ʽодин (первый) вариант 2ʼ (Dictionary of Yukonda dialect of Mansi - Lexical Entries)'
+    source_perspective_word = u'один (первый) вариант 2ʼ (Dictionary of Yukonda dialect of Mansi - Lexical Entries)'
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//label[contains(text(), '" + source_perspective_word + "')]"))).click()
     time.sleep(1) #do not remove
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class='ui segment' and position()=3]//button[text() = 'Connect']"))).click()
@@ -52,7 +52,7 @@ def test_lex_cognate_sugg_connect():
     element = WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'ui header']/../div[2]//div[1][@class = 'item']")))
     assert_in('left', element.text)
     element = WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'ui header']/../div[2]//div[2][@class = 'item']")))
-    assert_in('connecting', element.text)
+    assert_in('connect', element.text) #connecting, then connected
     #TBD: add more points for verification
 
 def test_lex_cognate_sugg_connect_closedialog():    
