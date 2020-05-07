@@ -16,9 +16,12 @@ def test_lex_publish_entities():
     dictionary = u'Конкорданс Жития св. Феодора на вотском языке елабужского наречия (1913)'
     open_lexical_view(dictionary)
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[contains(text(),'Publish')]"))).click()
+    #modify any checkbox to make Publish Entires enabled
+    checkbox_to_modify = u'Галатия'
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = '" + checkbox_to_modify + "']/div[contains(@class,'checkbox')]"))).click()
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div/button[contains(text(),'Publish Entities')]"))).click()
     #verify dialog appears
-    WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'visible active')]/div[@class = 'header' and contains(text(), 'Publish Entities')]")))
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'visible active')]/div[@class = 'header' and contains(text(), 'Publish Entities')]")))
     #select user
     user_name_to_select = u'Безенова М. П.'
     WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'visible active')]//form//label[text() = '" + user_name_to_select + "']"))).click()
