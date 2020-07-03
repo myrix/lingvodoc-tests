@@ -11,9 +11,10 @@ sys.path.append('./config')
 import config
 from config import *
 
+
 def test_lexical_roles():
 
-    #https://github.com/ispras/lingvodoc-react/issues/249
+    # https://github.com/ispras/lingvodoc-react/issues/249
     dictionary = u'Dictionary of Forest dialect of Enets language (1970)'
     open_lexical_view(dictionary)
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(),'Lexical Entries')]"))).click()
