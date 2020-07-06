@@ -60,6 +60,23 @@ def test_order_meaning_02():
     text_to_verify = u'чумовище (0,20 двойной)'
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[2]/td[3]/ul/li[text() = '" + text_to_verify + "']")))
 
+
+def test_cognates_add_connection_default_search():
+    # https://github.com/ispras/lingvodoc-react/issues/248
+    open_initial_page()
+    dictionary = u"Словарь по памятнику письменности \"Закон божий: Книжка с картинками для маленьких детей. " \
+                 u"На вотском языке глазовского наречия. Часть I\", 1912"
+    open_lexical_view(dictionary)
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'ui tabular menu')]/a[contains(text(),'Edit')]"))).click()
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()=\"Cognates\"]"))).click()
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[text()='Grouping tag']")))
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[text()='Add connection']"))).click()
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class,'search icon')]"))).click()
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'rst__tree')]")))
+    # close window
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class,'close icon')]"))).click()
+
+
 #logout   
 def test_unauth_open_lexical():
     logout()
@@ -89,10 +106,10 @@ def test_unauth_lexical_entries_cmds():
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//h2//div[contains(text(),'Lexical Entries')]/..//div[contains(@class,'menu transition visible')]")))
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//h2//div[contains(@class,'menu transition visible')]/a/span[contains(text(),'Paradigms')]")))
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//h2//div[contains(@class,'menu transition visible')]/div[2]/span[contains(text(),'statistics...')]")))
-    #TBD: add more verification points 
+    #TBD: add more verification points
 
 #login and verify Edit, Publish menus
-#TBD: add more tests 
+#TBD: add more tests
 #order
 #filter
 #pages
@@ -100,4 +117,4 @@ def test_unauth_lexical_entries_cmds():
 #Tests for Edit etc tabs
 #Add lexical entry
 #Remove Lexical entry
-#Merge Lexical entries   
+#Merge Lexical entries
