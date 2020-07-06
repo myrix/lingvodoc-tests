@@ -64,7 +64,7 @@ def setup_module():
     driver.get(server_url)
     WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@id='root']")))
     time.sleep(3) #do not remove
-    WebDriverWait(driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Languages(English)']")))
+    WebDriverWait(driver, 60).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Languages(English)']")))
     login(username, password)
 
 def teardown_module():
