@@ -13,7 +13,7 @@ from config import *
 
 
 WORD_TIMEOUT = 15
-ANALYSIS_TIMEOUT = 80
+ANALYSIS_TIMEOUT = 250
 COMPUTE_TIMEOUT = 25
 
 
@@ -34,10 +34,9 @@ def test_lex_cognate_multisugg_acceptall():
 
 
 def test_lex_cognate_multisugg_udmurt_lang_orphans_off():
-
     # https://github.com/ispras/lingvodoc-react/issues/237
     open_initial_page()
-    dictionary = u'Materials of P. S. Pallas on dialects of the Ostyak (Ket) language: Yenisei district'
+    dictionary = u'Dictionary of Komi-Yazva language'
     open_lexical_view(dictionary)
     WebDriverWait(config.driver, WORD_TIMEOUT).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Word')]")))
     open_tools(Cognate_multi_language_suggestions)
