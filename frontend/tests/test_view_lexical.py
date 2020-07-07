@@ -10,6 +10,8 @@ from nose.tools import *
 sys.path.append('./config')
 import config
 from config import *
+import re
+
 
 def test_open_lexical():
     #verify list of dictionaries
@@ -72,7 +74,9 @@ def test_cognates_add_connection_default_search():
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[text()='Grouping tag']")))
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[text()='Add connection']"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class,'search icon')]"))).click()
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'rst__tree')]")))
+    element = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[starts-with(text(),'Paradigms')]")))
+    match = re.match('Paradigms: ((\d)+ result\(s\))?$', element.text)
+    assert_is_not_none(match)
     # close window
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class,'close icon')]"))).click()
 
