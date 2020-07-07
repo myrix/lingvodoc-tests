@@ -81,6 +81,23 @@ def test_cognates_add_connection_default_search():
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class,'close icon')]"))).click()
 
 
+def test_cognates_button():
+    # https://github.com/ispras/lingvodoc-react/issues/246
+    logout()
+    login(admin, password)
+    open_initial_page()
+    dictionary = 'Dictionary of middle Chepets dialect of the northern dialect of the Udmurt language ' \
+                 '(village Kabakovo Glazov district)'
+    open_lexical_view(dictionary)
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'ui tabular menu')]/a[contains(text(),'Edit')]"))).click()
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()=\"Cognates\"]"))).click()
+    element = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[starts-with(text(),'Lexical Entries')]")))
+    match = re.match('Lexical Entries: (\d)+ result\(s\)$', element.text)
+    assert_is_not_none(match, 'Can not find string like "Lexical Entries: 3 result(s)"')
+    # close window
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class,'close icon')]"))).click()
+
+
 #logout   
 def test_unauth_open_lexical():
     logout()
