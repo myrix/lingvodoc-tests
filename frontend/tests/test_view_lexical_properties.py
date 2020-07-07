@@ -12,15 +12,14 @@ import config
 from config import *
 
 
-def test_lexical_roles():
-
+def test_lexical_properties():
     # https://github.com/ispras/lingvodoc-react/issues/249
     logout()
     login(admin, password)
-    dictionary = u'Dictionary of Forest dialect of Enets language (1970)'
+    dictionary = u'Конкорданс Жития св. Феодора на вотском языке елабужского наречия (1913)'
     open_lexical_view(dictionary)
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(),'Lexical Entries')]"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//span[contains(text(),\"'Lexical Entries' properties...\")]"))).click()
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), \"Lexical Entries' prop\")]/../div[*]/"
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), \"Lexical Entries' properties\")]/../div[*]/"
                                                                                        "div[text()='Translations']/../"
                                                                                        "div[text()='Fields']")))
