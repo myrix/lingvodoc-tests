@@ -10,7 +10,6 @@ from nose.tools import *
 sys.path.append('./config')
 import config
 from config import *
-import re
 
 
 def test_open_lexical():
@@ -74,9 +73,10 @@ def test_cognates_add_connection_default_search():
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[text()='Grouping tag']")))
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[text()='Add connection']"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class,'search icon')]"))).click()
-    element = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[starts-with(text(),'Paradigms')]")))
-    match = re.match('Paradigms: ((\d)+ result\(s\))?$', element.text)
-    assert_is_not_none(match)
+    check_text_of_element(xpath="//a[starts-with(text(),'Paradigms')]",
+                          timeout=15,
+                          regex='Paradigms: ((\d)+ result\(s\))?$',
+                          assert_msg='Can not find string like "Paradigms: 5 result(s)"')
     # close window
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class,'close icon')]"))).click()
 
@@ -88,12 +88,6 @@ def test_cognates_button():
     regex = "Lexical Entries: (\d)+ result\(s\)$"
     assert_msg = 'Can not find string like "Lexical Entries: 3 result(s)"'
 
-    def check_elements_text(xpath, timeout, regex, assert_msg=""):
-        element = WebDriverWait(config.driver, timeout).until(
-            EC.visibility_of_element_located((By.XPATH, xpath)))
-        match = re.match(regex, element.text)
-        assert_is_not_none(match, assert_msg)
-
     logout()
     login(admin, password)
     open_initial_page()
@@ -102,24 +96,24 @@ def test_cognates_button():
     open_lexical_view(dictionary)
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'ui tabular menu')]/a[contains(text(),'Edit')]"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()=\"Cognates\"]"))).click()
-    check_elements_text(xpath=xpath,
-                        timeout=timeout,
-                        regex=regex,
-                        assert_msg=assert_msg)
+    check_text_of_element(xpath=xpath,
+                          timeout=timeout,
+                          regex=regex,
+                          assert_msg=assert_msg)
 
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()=\"Cancel\"]"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()=\"Cognates\"]"))).click()
-    check_elements_text(xpath=xpath,
-                        timeout=timeout,
-                        regex=regex,
-                        assert_msg=assert_msg)
+    check_text_of_element(xpath=xpath,
+                          timeout=timeout,
+                          regex=regex,
+                          assert_msg=assert_msg)
 
     WebDriverWait(config.driver, timeout).until(EC.visibility_of_element_located((By.XPATH, xpath))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//body[*]/div[3]/div[*]/div[*]/button[text()=\"Cancel\"]"))).click()
-    check_elements_text(xpath=xpath,
-                        timeout=timeout,
-                        regex=regex,
-                        assert_msg=assert_msg)
+    check_text_of_element(xpath=xpath,
+                          timeout=timeout,
+                          regex=regex,
+                          assert_msg=assert_msg)
     # close window
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class,'close icon')]"))).click()
 

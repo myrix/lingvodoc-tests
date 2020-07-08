@@ -11,6 +11,8 @@ from nose.tools import *
 import locale_config
 from locale_config import *
 from selenium.common.exceptions import ElementClickInterceptedException
+import re
+
 
 portal_server_url = os.environ.get("PORTAL_SERVER_URL")
 if portal_server_url != None:
@@ -140,4 +142,10 @@ def open_tools(command):
     WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), 'Tools')]/../i"))).click()
     time.sleep(1) #do not remove
     WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), '"+ command +"')]"))).click()    
-    time.sleep(1) #do not remove 
+    time.sleep(1) #do not remove
+
+
+def check_text_of_element(xpath, timeout, regex, assert_msg=""):
+    element = WebDriverWait(driver, timeout).until(EC.visibility_of_element_located((By.XPATH, xpath)))
+    match = re.match(regex, element.text)
+    assert_is_not_none(match, assert_msg)
