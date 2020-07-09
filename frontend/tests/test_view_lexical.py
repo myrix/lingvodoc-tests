@@ -6,6 +6,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.action_chains import ActionChains
+from selenium.webdriver.common.keys import Keys
 from nose.tools import *
 sys.path.append('./config')
 import config
@@ -117,6 +118,7 @@ def test_cognates_button():
     # close window
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class,'close icon')]"))).click()
 
+
 def test_search_and_cognates_button():
     # https://github.com/ispras/lingvodoc-react/issues/247
     logout()
@@ -128,16 +130,26 @@ def test_search_and_cognates_button():
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'ui tabular menu')]/a[contains(text(),'Edit')]"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()=\"Cognates\"]")))
     element = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//input[contains(@class,'white')]")))
-    element.send_keys("perV")
-    # time.sleep(timeout)
+    input_text = "perV"
+    element.send_keys(input_text)
     WebDriverWait(config.driver, 50).until(EC.visibility_of_element_located((By.XPATH, "//button[contains(@type,'submit')]"))).click()
-    # time.sleep(timeout)
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()=\"Cognates\"]"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[text()='Add connection']"))).click()
+    element = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//input[@placeholder='Type to search']")))
+    element.send_keys(Keys.CONTROL + 'a')
+    element.send_keys(input_text)
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class,'search icon')]"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[starts-with(text(),'Lexical Entries')]"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//tbody[*]/tr[1]/td[*]/button[text() = 'Connect']"))).click()
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//table[@class='ui celled padded table')]")))
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//table[contains(@class,'ui celled padded table')]")))
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH,  "//body[*]/div[3]/div[*]/div[*]/button[text()=\"Cancel\"]"))).click()
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()=\"Cancel\"]"))).click()
+
+    # clear search
+    element = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//input[contains(@class,'white')]")))
+    element.send_keys(Keys.CONTROL + 'a')
+    element.send_keys(Keys.DELETE)
+    element.send_keys(Keys.ENTER)
 
 
 #logout   
