@@ -152,6 +152,26 @@ def test_search_and_cognates_button():
     element.send_keys(Keys.ENTER)
 
 
+def test_cognates_add_connection_search_performance():
+    # https://github.com/ispras/lingvodoc-react/issues/245
+    timeout = 10
+    logout()
+    login(admin, password)
+    open_initial_page()
+    dictionary = 'Dictionary of middle Chepets dialect of the northern dialect of the Udmurt language ' \
+                 '(village Kabakovo Glazov district)'
+    open_lexical_view(dictionary)
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'ui tabular menu')]/a[contains(text(),'Edit')]"))).click()
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()=\"Cognates\"]"))).click()
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[text()='Add connection']"))).click()
+    element = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//input[@placeholder = \"Type to search\"]")))
+    element.send_keys(Keys.CONTROL + 'a')
+    element.send_keys("per")
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//input[@placeholder = \"Type to search\"]/../button[*]"))).click()
+    WebDriverWait(config.driver, timeout).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'rst__tree')]")))
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()=\"Cancel\"]"))).click()
+
+
 #logout   
 def test_unauth_open_lexical():
     logout()
