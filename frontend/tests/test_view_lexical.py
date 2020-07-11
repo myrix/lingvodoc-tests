@@ -141,10 +141,17 @@ def test_search_and_cognates_button():
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class,'search icon')]"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[starts-with(text(),'Lexical Entries')]"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//tbody[*]/tr[1]/td[*]/button[text() = 'Connect']"))).click()
+    WebDriverWait(config.driver, 15).until(    EC.visibility_of_element_located((By.XPATH, "//div[text()='Connected']")))
+    WebDriverWait(config.driver, 15).until_not(EC.visibility_of_element_located((By.XPATH, "//div[text()='Connected']")))
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//table[contains(@class,'ui celled padded table')]")))
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH,  "//body[*]/div[3]/div[*]/div[*]/button[text()=\"Cancel\"]"))).click()
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()=\"Cancel\"]"))).click()
 
+    # return to the original state
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH,  "//body[*]/div[3]/div[*]/div[*]/button[text()=\"Cancel\"]"))).click()
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH,  "//a[text()='View']"))).click()
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()='Disconnect']"))).click()
+    WebDriverWait(config.driver, 15).until(    EC.visibility_of_element_located((By.XPATH, "//div[text()='Disconnected']")))
+    WebDriverWait(config.driver, 15).until_not(EC.visibility_of_element_located((By.XPATH, "//div[text()='Disconnected']")))
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()=\"Cancel\"]"))).click()
     # clear search
     element = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//input[contains(@class,'white')]")))
     element.send_keys(Keys.CONTROL + 'a')
