@@ -10,7 +10,7 @@ from nose.tools import *
 sys.path.append('./config')
 import config
 from config import *
- 
+
 def test_lexical_roles():
     logout()
     login(admin, password)
@@ -52,6 +52,32 @@ def test_add_user():
 def test_lexical_close_roles():
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'visible active')]//div[contains(@class,'actions')]/button[text() = 'Close']"))).click()
 
+
+def test_lexical_roles_user_not_logged_in():
+    # https://github.com/ispras/lingvodoc-react/issues/151
+    logout()
+    dictionary = 'Говор д. Алькино (Носитель – Ишбулдина Алия Ишмуратовна, 1958 г.р. Салаватский район, Башкортостан)'
+    open_lexical_view(dictionary)
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(),'Lexical Entries')]"))).click()
+    # if user not signed in
+    # then "'Lexical Entries' roles..." menu should be not available
+    WebDriverWait(config.driver, 10).until_not(EC.visibility_of_element_located((By.XPATH, "//span[text()=\"'Lexical Entries' roles...\"]")))
+
+
+def test_lexical_roles_user_logged_as_non_admin():
+    # https://github.com/ispras/lingvodoc-react/issues/151
+    login(username, password)
+    open_initial_page()
+    dictionary = 'Говор д. Алькино (Носитель – Ишбулдина Алия Ишмуратовна, 1958 г.р. Салаватский район, Башкортостан)'
+    open_lexical_view(dictionary)
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(),'Lexical Entries')]"))).click()
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//span[text()=\"'Lexical Entries' roles...\"]"))).click()
+    # message like "GraphQL error: Client 3069 doesn't have 'view' permissions for 'perspective_role' [2774, 35]."
+    # should appear
+    check_text_of_element(xpath="//div[starts-with(@class,'ui red message')]",
+                          timeout=10,
+                          regex=".*doesn't.*have.*permissions.*role",
+                          assert_msg='a pop-up message should appear')
 
 #TBD:
 #modify options
