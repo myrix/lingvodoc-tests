@@ -149,3 +149,13 @@ def check_text_of_element(xpath, timeout, regex, assert_msg=""):
     element = WebDriverWait(driver, timeout).until(EC.visibility_of_element_located((By.XPATH, xpath)))
     match = re.match(regex, element.text)
     assert_is_not_none(match, assert_msg)
+
+
+def assert_xpath_found(xpath, timeout, assert_msg=""):
+    # asserts if element found
+    found = True
+    try:
+        WebDriverWait(driver, timeout).until(EC.presence_of_element_located((By.XPATH, xpath)))
+    except:
+        found = False
+    assert not found, assert_msg
