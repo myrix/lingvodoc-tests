@@ -52,7 +52,29 @@ def test_open_pdf():
     element = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'visible active') and contains(@class,'small')]//button[contains(text(),'" + pdf_name + "')]")))
     element.click()
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class='header' and contains(text(),'" + pdf_name + "')]")))
+    # close window
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = '" + pdf_name + "']/../i"))).click()
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = '" + pdf_name + "']/../../../../i"))).click()
     #TBD: verify pdf text (iframe)
+
+
+def test_export_to_xlsx_01():
+    #  https://github.com/ispras/lingvodoc-react/issues/224
+    login(admin, password)
+    open_initial_page()
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Maps']"))).click()
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[text() = 'Search']"))).click()
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Select languages']"))).click()
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Uncheck all']"))).click()
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'search-language-tree__items']/div[1]//button[@class='search-language-tree__button search-language-tree__button_collapse']"))).click()
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Khanty']/../div[1]"))).click()
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Close']"))).click()
+    elt = WebDriverWait(config.driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//input[@placeholder='Search String']")))
+    elt.clear()
+    elt.send_keys(u"кожа")
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//label[text() =  'Export to XLSX']"))).click()
+    assert_xpath_found("//div[starts-with(@class,'ui red message')]", timeout=10)
+
 
 #TBD:
 #add more verification points
