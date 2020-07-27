@@ -64,6 +64,18 @@ def test_export_to_xlsx_01():
     open_initial_page()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Maps']"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[text() = 'Search']"))).click()
+    elt = WebDriverWait(config.driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//input[@placeholder='Search String']")))
+    elt.clear()
+    elt.send_keys(u"кожа")
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//label[text() =  'Export to XLSX']"))).click()
+    assert_xpath_found("//div[starts-with(@class,'ui red message')]", timeout=10)
+
+
+def test_export_to_xlsx_02():
+    #  https://github.com/ispras/lingvodoc-react/issues/224
+    open_initial_page()
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Maps']"))).click()
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[text() = 'Search']"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Select languages']"))).click()
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Uncheck all']"))).click()
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'search-language-tree__items']/div[1]//button[@class='search-language-tree__button search-language-tree__button_collapse']"))).click()
