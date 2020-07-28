@@ -39,7 +39,7 @@ def test_lexical_header():
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Phonemic  transcription')]")))
     #TBD: add more verification points
 
-def test_lexical_body(): 
+def test_lexical_body():
     text_to_verify = u'sɔʔaʃ, sɔs- AOR.3SG.PST sɔʔa-ʃ'
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr/td[1]/ul/li[text() = '" + text_to_verify + "']")))
     text_to_verify = u'sɔs- AOR.3SG.PST sɔʔa-ʃ [sɔʔaʃ, sɔaʃ]'
@@ -82,6 +82,39 @@ def test_cognates_add_connection_default_search():
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class,'close icon')]"))).click()
 
 
+#logout
+def test_unauth_open_lexical():
+    logout()
+    dictionary = u'Dictionary of Forest dialect of Enets language (1970)'
+    open_lexical_view(dictionary)
+
+def test_unauth_lexical_header():
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Word')]")))
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Phonemic  transcription')]")))
+    #TBD: add more verification points
+    #create def test_unauth_lexical_body()
+    #verify that data is the same.
+
+def test_unauth_open_tabs():
+    #verify that edit, published menus are not available if user is not logged in
+    element = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div/a[@class = 'active item' and contains(text(),'View published') and position() = 1]")))
+    assert_equal('View published (74)', element.text)
+    element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[@class = 'item' and contains(text(),'View contributions') and position() = 2]")))
+    assert_equal('View contributions (7)', element.text)
+    element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[@class = 'item' and contains(text(),'Merge suggestions') and position() = 3]")))
+    assert_equal('Merge suggestions', element.text)
+
+def test_unauth_lexical_entries_cmds():
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//h2//div[contains(text(),'Lexical Entries')]"))).click()
+    time.sleep(1)
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//h2//div[contains(text(),'Lexical Entries')]")))
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//h2//div[contains(text(),'Lexical Entries')]/..//div[contains(@class,'menu transition visible')]")))
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//h2//div[contains(@class,'menu transition visible')]/a/span[contains(text(),'Paradigms')]")))
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//h2//div[contains(@class,'menu transition visible')]/div[2]/span[contains(text(),'statistics...')]")))
+    #TBD: add more verification points
+
+
+# logged in as administrator
 def test_cognates_button():
     # https://github.com/ispras/lingvodoc-react/issues/246
     xpath = "//a[starts-with(text(),'Lexical Entries')]"
@@ -122,8 +155,6 @@ def test_cognates_button():
 
 def test_search_and_cognates_button():
     # https://github.com/ispras/lingvodoc-react/issues/247
-    logout()
-    login(admin, password)
     open_initial_page()
     dictionary = 'Dictionary of middle Chepets dialect of the northern dialect of the Udmurt language ' \
                  '(village Kabakovo Glazov district)'
@@ -163,8 +194,6 @@ def test_search_and_cognates_button():
 def test_cognates_add_connection_search_performance():
     # https://github.com/ispras/lingvodoc-react/issues/245
     timeout = 10
-    logout()
-    login(admin, password)
     open_initial_page()
     dictionary = 'Dictionary of middle Chepets dialect of the northern dialect of the Udmurt language ' \
                  '(village Kabakovo Glazov district)'
@@ -178,38 +207,6 @@ def test_cognates_add_connection_search_performance():
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//input[@placeholder = \"Type to search\"]/../button[*]"))).click()
     WebDriverWait(config.driver, timeout).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'rst__tree')]")))
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()=\"Cancel\"]"))).click()
-
-
-#logout   
-def test_unauth_open_lexical():
-    logout()
-    dictionary = u'Dictionary of Forest dialect of Enets language (1970)'
-    open_lexical_view(dictionary)
-
-def test_unauth_lexical_header():
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Word')]")))
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Phonemic  transcription')]")))
-    #TBD: add more verification points
-    #create def test_unauth_lexical_body()
-    #verify that data is the same.
-
-def test_unauth_open_tabs():
-    #verify that edit, published menus are not available if user is not logged in
-    element = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div/a[@class = 'active item' and contains(text(),'View published') and position() = 1]")))
-    assert_equal('View published (74)', element.text)
-    element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[@class = 'item' and contains(text(),'View contributions') and position() = 2]")))
-    assert_equal('View contributions (7)', element.text)
-    element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[@class = 'item' and contains(text(),'Merge suggestions') and position() = 3]")))
-    assert_equal('Merge suggestions', element.text)
-
-def test_unauth_lexical_entries_cmds():
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//h2//div[contains(text(),'Lexical Entries')]"))).click()
-    time.sleep(1)
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//h2//div[contains(text(),'Lexical Entries')]")))
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//h2//div[contains(text(),'Lexical Entries')]/..//div[contains(@class,'menu transition visible')]")))
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//h2//div[contains(@class,'menu transition visible')]/a/span[contains(text(),'Paradigms')]")))
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//h2//div[contains(@class,'menu transition visible')]/div[2]/span[contains(text(),'statistics...')]")))
-    #TBD: add more verification points
 
 #login and verify Edit, Publish menus
 #TBD: add more tests
