@@ -54,3 +54,6 @@ def test_remove_dictionary():
     config.driver.find_element_by_xpath("//div[@class='ui pointing dropdown link item']/div[text() = '" + new_dictionary + "']").click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = '" + new_dictionary + "']/..//span[text() = 'Remove dictionary']"))).click()
     wait_until_element_disappear("//div[@class='ui pointing dropdown link item']/div[text() = '" + new_dictionary + "']", 5)
+    # check that there is no error
+    assert_xpath_found("//div[starts-with(@class,'ui red message')]", timeout=5)
+
