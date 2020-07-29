@@ -1,5 +1,9 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 import time, os
+
+# for selenium.common.exceptions
+import selenium
+
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
@@ -159,3 +163,13 @@ def assert_xpath_found(xpath, timeout, assert_msg=""):
     except:
         found = False
     assert not found, assert_msg
+
+
+def wait_until_element_disappear(xpath, timeout):
+    start = time.time()
+    while time.time() - start < timeout:
+        try:
+            WebDriverWait(driver, 1).until(EC.visibility_of_element_located((By.XPATH, xpath)))
+        except:
+            return
+    raise selenium.common.exceptions.TimeoutException
