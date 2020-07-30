@@ -41,13 +41,31 @@ def test_convert_to_dictionary():
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Close']"))).click()
     # check tasks
     WebDriverWait(config.driver, 15).until(EC.presence_of_element_located((By.XPATH, "//div[text() = '" + new_dictionary + "']")))
+    # waiting while the dictionary is being converted from previous test - test_convert_to_dictionary()
+    WebDriverWait(config.driver, 180).until(EC.presence_of_element_located((By.XPATH, "//div[text() = '" + new_dictionary + "']/..//div[@class = 'progress' and text() = '100%']")))
+
+
+def test_not_empty_word_and_transcription():
+    # https://github.com/ispras/lingvodoc-react/issues/258
+    # this test must be after adding a new dictionary: test_convert_to_dictionary()
+    open_initial_page()
+
+    # Now there is a bug in lingvo-doc - page needs updating; After this is fixed you need to remove these line
+    config.driver.refresh()
+
+    open_lexical_view(new_dictionary)
+    WebDriverWait(config.driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//table[contains(@class, 'table')]/thead/tr/th[contains(@class, 'entityHeader')]")))
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[starts-with(., 'Edit (')]"))).click()
+    # Waiting for the page to load
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[*]")))
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[1]/td[2]/ul/li[*]")),
+                                          "The first row of the table contains an empty <Word> field!")
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[1]/td[3]/ul/li[*]")),
+                                          "The first row of the table contains an empty <Phonemic transcription> field!")
 
 
 def test_remove_dictionary():
     # https://github.com/ispras/lingvodoc-react/issues/217
-
-    # waiting while the dictionary is being converted from previous test - test_convert_to_dictionary()
-    WebDriverWait(config.driver, 180).until(EC.presence_of_element_located((By.XPATH, "//div[text() = '" + new_dictionary + "']/..//div[@class = 'progress' and text() = '100%']")))
 
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Dashboard']"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[text() = 'Dictionaries']"))).click()
@@ -56,4 +74,3 @@ def test_remove_dictionary():
     wait_until_element_disappear("//div[@class='ui pointing dropdown link item']/div[text() = '" + new_dictionary + "']", 5)
     # check that there is no error
     assert_xpath_found("//div[starts-with(@class,'ui red message')]", timeout=5)
-
