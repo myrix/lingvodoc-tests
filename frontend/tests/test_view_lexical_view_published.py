@@ -41,7 +41,7 @@ def test_convert_to_dictionary():
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Close']"))).click()
     # check tasks
     WebDriverWait(config.driver, 15).until(EC.presence_of_element_located((By.XPATH, "//div[text() = '" + new_dictionary + "']")))
-    # waiting while the dictionary is being converted from previous test - test_convert_to_dictionary()
+    # waiting while the dictionary is being converted
     WebDriverWait(config.driver, 180).until(EC.presence_of_element_located((By.XPATH, "//div[text() = '" + new_dictionary + "']/..//div[@class = 'progress' and text() = '100%']")))
 
 
