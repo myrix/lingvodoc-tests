@@ -63,7 +63,7 @@ def test_order_meaning_02():
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[2]/td[3]/ul/li[text() = '" + text_to_verify + "']")))
 
 
-def test_cognates_add_connection_default_search():
+def test_cognates_add_connection_default_search_01():
     # https://github.com/ispras/lingvodoc-react/issues/248
     open_initial_page()
     dictionary = u"Словарь по памятнику письменности \"Закон божий: Книжка с картинками для маленьких детей. " \
@@ -122,7 +122,6 @@ def test_cognates_button():
     regex = "Lexical Entries: (\d)+ result\(s\)$"
     assert_msg = 'Can not find string like "Lexical Entries: 3 result(s)"'
 
-    logout()
     login(admin, password)
     open_initial_page()
     dictionary = 'Dictionary of middle Chepets dialect of the northern dialect of the Udmurt language ' \
@@ -188,6 +187,30 @@ def test_search_and_cognates_button():
     element = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//input[contains(@class,'white')]")))
     element.send_keys(Keys.CONTROL + 'a')
     element.send_keys(Keys.DELETE)
+    element.send_keys(Keys.ENTER)
+
+
+def test_cognates_add_connection_default_search_02():
+    # https://github.com/ispras/lingvodoc-react/issues/250
+    open_initial_page()
+    dictionary = 'Dictionary of middle Chepets dialect of the northern dialect of the Udmurt language ' \
+                 '(village Kabakovo Glazov district)'
+    open_lexical_view(dictionary)
+    config.driver.find_element_by_xpath("//a[starts-with(., 'Edit (')]").click()
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()='Cognates']")))
+    element = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//input[contains(@class,'white')]")))
+    element.send_keys("perV")
+    WebDriverWait(config.driver, 50).until(EC.visibility_of_element_located((By.XPATH, "//button[contains(@type,'submit')]"))).click()
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()='Cognates']"))).click()
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[text()='Add connection']"))).click()
+    element = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//input[@placeholder='Type to search']")))
+    assert_equal(element.get_attribute('value'), "*perV")
+
+    # close window
+    config.driver.find_element_by_xpath("//button[text()='Cancel']").click()
+    # clear search
+    element = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//input[contains(@class,'white')]")))
+    element.clear()
     element.send_keys(Keys.ENTER)
 
 
