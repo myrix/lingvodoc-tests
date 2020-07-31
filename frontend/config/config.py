@@ -157,6 +157,7 @@ def check_text_of_element(xpath, timeout, regex, assert_msg=""):
 
 def assert_xpath_found(xpath, timeout, assert_msg=""):
     # asserts if element found
+    # please note that presence_of_element_located() is used here instead of visibility_of_element_located()
     found = True
     try:
         WebDriverWait(driver, timeout).until(EC.presence_of_element_located((By.XPATH, xpath)))
