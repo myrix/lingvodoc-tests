@@ -118,14 +118,36 @@ def logout():
     anauth_user = 'User'
     WebDriverWait(driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'menu')]/div/div[text()='" + anauth_user +"']")))
 
-def open_lexical_view(dictionary):
+def open_lexical_view(dictionary, table_is_empty=False):
     WebDriverWait(driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dictionary + "')]")))
     WebDriverWait(driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dictionary + "')]/..//div/div[starts-with(text(), 'View (')]")))
     #click view ->Lexical Entries
     WebDriverWait(driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dictionary + "')]/..//div/div[starts-with(text(), 'View (')]"))).click()
     WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dictionary + "')]/..//div//div//a[text() = 'Lexical Entries']"))).click()
+    WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//a[starts-with(text(), 'View published')]")))
     #wait for a table appearance
-    WebDriverWait(driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//table[contains(@class, 'table')]/thead/tr/th[contains(@class, 'entityHeader')]")))
+    if not table_is_empty:
+        WebDriverWait(driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//table[contains(@class, 'table')]/thead/tr/th[contains(@class, 'entityHeader')]")))
+
+
+def open_lexical_properties(dictionary, table_is_empty=False):
+    open_lexical_view(dictionary, table_is_empty)
+    timeout = 20
+    # wait to click on lexical view
+    start = time.time()
+    click_successful = False
+    while time.time() - start < timeout:
+        try:
+            WebDriverWait(driver, 10).until(EC.element_to_be_clickable((By.XPATH, "//div[contains(text(),'Lexical Entries')]"))).click()
+        except:
+            pass
+        else:
+            click_successful = True
+            break
+    if not click_successful:
+        raise selenium.common.exceptions.TimeoutException
+    WebDriverWait(driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//span[contains(text(),\"'Lexical Entries' properties...\")]"))).click()
+
 
 def maps_search(search_string):
     search_element = WebDriverWait(driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//input[@placeholder='Search String']")))
