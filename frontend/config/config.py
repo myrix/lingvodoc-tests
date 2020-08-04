@@ -120,9 +120,9 @@ def logout():
 
 def open_lexical_view(dictionary):
     WebDriverWait(driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dictionary + "')]")))
-    WebDriverWait(driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dictionary + "')]/..//div/div[text()='View (2)']")))
+    WebDriverWait(driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dictionary + "')]/..//div/div[starts-with(text(), 'View (')]")))
     #click view ->Lexical Entries
-    WebDriverWait(driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dictionary + "')]/..//div/div[text()='View (2)']"))).click()
+    WebDriverWait(driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dictionary + "')]/..//div/div[starts-with(text(), 'View (')]"))).click()
     WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dictionary + "')]/..//div//div//a[text() = 'Lexical Entries']"))).click()
     #wait for a table appearance
     WebDriverWait(driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//table[contains(@class, 'table')]/thead/tr/th[contains(@class, 'entityHeader')]")))
