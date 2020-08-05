@@ -142,8 +142,7 @@ def test_cognates_button():
                           assert_msg=assert_msg)
 
     WebDriverWait(config.driver, timeout).until(EC.visibility_of_element_located((By.XPATH, xpath))).click()
-    time.sleep(1)  # do not delete: need for Firefox
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//body[*]/div[3]/div[*]/div[*]/button[text()=\"Cancel\"]"))).click()
+    wait_for_successful_click("//body[*]/div[3]/div[*]/div[*]/button[text() = 'Cancel']", 15)
     check_text_of_element(xpath=xpath,
                           timeout=timeout,
                           regex=regex,
