@@ -157,7 +157,7 @@ def test_search_and_cognates_button():
     dictionary = 'Dictionary of middle Chepets dialect of the northern dialect of the Udmurt language ' \
                  '(village Kabakovo Glazov district)'
     open_lexical_view(dictionary)
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'ui tabular menu')]/a[contains(text(),'Edit')]"))).click()
+    wait_for_successful_click("//div[contains(@class,'ui tabular menu')]/a[contains(text(), 'Edit')]", 15)
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()=\"Cognates\"]")))
     element = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//input[contains(@class,'white')]")))
     input_text = "perV"
