@@ -156,11 +156,8 @@ def maps_search(search_string):
     WebDriverWait(driver, 8).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Search']"))).click()
     WebDriverWait(driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(),'Found ')]")))
 
-def scroll_to(element, to_center=True):
-    if to_center:
-        driver.execute_script('return arguments[0].scrollIntoView({block: "center"});', element)
-    else:
-        driver.execute_script("return arguments[0].scrollIntoView();", element)
+def scroll_to(element):
+    driver.execute_script('return arguments[0].scrollIntoView({block: "center"});', element)
 
 
 def open_initial_page():
