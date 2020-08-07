@@ -132,20 +132,7 @@ def open_lexical_view(dictionary, table_is_empty=False):
 
 def open_lexical_properties(dictionary, table_is_empty=False):
     open_lexical_view(dictionary, table_is_empty)
-    timeout = 20
-    # wait to click on lexical view
-    start = time.time()
-    click_successful = False
-    while time.time() - start < timeout:
-        try:
-            WebDriverWait(driver, 10).until(EC.element_to_be_clickable((By.XPATH, "//div[contains(text(),'Lexical Entries')]"))).click()
-        except:
-            pass
-        else:
-            click_successful = True
-            break
-    if not click_successful:
-        raise selenium.common.exceptions.TimeoutException
+    wait_for_successful_click("//div[contains(text(),'Lexical Entries')]", 20, scroll=False)
     WebDriverWait(driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//span[contains(text(),\"'Lexical Entries' properties...\")]"))).click()
 
 
