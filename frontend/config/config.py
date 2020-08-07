@@ -109,7 +109,7 @@ def login(user, pwd):
         user_name_to_verify = u'Норманская Юлия Викторовна' 
     else:
         user_name_to_verify = u'Администратор' 
-    WebDriverWait(driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'menu')]/div/div[text()='" + user_name_to_verify +"']")))
+    WebDriverWait(driver, 100).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'menu')]/div/div[text()='" + user_name_to_verify +"']")))
 
 def logout():
     element = WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'right menu']/div")))
