@@ -156,11 +156,15 @@ def maps_search(search_string):
     WebDriverWait(driver, 8).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Search']"))).click()
     WebDriverWait(driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(),'Found ')]")))
 
-def scroll_to(element):
-    driver.execute_script("return arguments[0].scrollIntoView();", element)
+def scroll_to(element, to_center=True):
+    if to_center:
+        driver.execute_script('return arguments[0].scrollIntoView({block: "center"});', element)
+    else:
+        driver.execute_script("return arguments[0].scrollIntoView();", element)
+
 
 def open_initial_page():
-    #Go to initial page with languages list
+    # Go to initial page with languages list
     WebDriverWait(driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//span[text() = 'Lingvodoc 3.0']"))).click()
     WebDriverWait(driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(),'Select language')]")))
 
@@ -198,16 +202,19 @@ def wait_until_element_disappear(xpath, timeout):
     raise selenium.common.exceptions.TimeoutException
 
 
-def wait_for_successful_click(xpath, timeout):
+def wait_for_successful_click(xpath, timeout, scroll=True):
     start = time.time()
     while time.time() - start < timeout:
         try:
-            WebDriverWait(driver, 1).until(EC.visibility_of_element_located((By.XPATH, xpath))).click()
-        except:
+            elt = WebDriverWait(driver, 1).until(EC.visibility_of_element_located((By.XPATH, xpath)))
+            if scroll:
+                scroll_to(elt)
+            elt.click()
+        except Exception as exc:
             pass
         else:
             return
-    raise selenium.common.exceptions.TimeoutException
+    raise exc
 
 
 def get_xpath_from_element(element):
