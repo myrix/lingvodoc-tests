@@ -48,6 +48,7 @@ def test_lexical_properties():
 
 
 def test_perspective_properties_has_linked_field_error():
+    raise SkipTest
     # https://github.com/ispras/lingvodoc-react/issues/254
     dictionary = 'A 110-Swadesh list for the Nurlat variety of Chuvash (Anatri dialect)'
     open_initial_page()

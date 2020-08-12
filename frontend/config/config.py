@@ -12,6 +12,7 @@ from selenium.webdriver.chrome.options import Options as ChromeOptions
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.action_chains import ActionChains
 from nose.tools import *
+from nose import SkipTest
 import locale_config
 from locale_config import *
 from selenium.common.exceptions import ElementClickInterceptedException
