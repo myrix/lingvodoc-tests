@@ -136,6 +136,14 @@ def open_lexical_properties(dictionary, table_is_empty=False):
     WebDriverWait(driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//span[contains(text(),\"'Lexical Entries' properties...\")]"))).click()
 
 
+def open_paradigms(dictionary):
+    WebDriverWait(driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dictionary + "')]")))
+    #click view ->
+    WebDriverWait(driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dictionary + "')]/..//div/div[starts-with(text(), 'View (')]"))).click()
+    WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH,"//li/span[contains(text(),'" + dictionary + "')]/..//a[text() = 'Paradigms']"))).click()
+    WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//table[@class = 'ui celled padded table content']/thead/tr/th/ul/li[text() = 'Paradigmatic forms and contexts']")))
+
+
 def maps_search(search_string):
     search_element = WebDriverWait(driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//input[@placeholder='Search String']")))
     search_element.clear()
