@@ -197,6 +197,7 @@ def test_cognates_add_connection_default_search_02():
     config.driver.find_element_by_xpath("//a[starts-with(., 'Edit (')]").click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()='Cognates']")))
     element = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//input[contains(@class,'white')]")))
+    element.clear()
     element.send_keys("perV")
     WebDriverWait(config.driver, 50).until(EC.visibility_of_element_located((By.XPATH, "//button[contains(@type,'submit')]"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()='Cognates']"))).click()
