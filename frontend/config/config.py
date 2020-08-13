@@ -185,16 +185,6 @@ def assert_xpath_found(xpath, timeout, assert_msg=""):
     assert not found, assert_msg
 
 
-def wait_until_element_disappear(xpath, timeout):
-    start = time.time()
-    while time.time() - start < timeout:
-        try:
-            WebDriverWait(driver, 1).until(EC.visibility_of_element_located((By.XPATH, xpath)))
-        except:
-            return
-    raise selenium.common.exceptions.TimeoutException
-
-
 def wait_for_successful_click(xpath, timeout, scroll=True):
     start = time.time()
     while time.time() - start < timeout:
