@@ -10,6 +10,7 @@ sys.path.append('./config')
 import config
 from config import *
 
+
 def test_lex_publish_entities():
     logout()
     login(admin, password)
@@ -19,7 +20,7 @@ def test_lex_publish_entities():
     #modify any checkbox to make Publish Entires enabled
     checkbox_to_modify = u'Галатия'
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = '" + checkbox_to_modify + "']/div[contains(@class,'checkbox')]"))).click()
-    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div/button[contains(text(),'Publish Entities')]"))).click()
+    wait_for_successful_click("//div/button[contains(text(),'Publish Entities')]", 10)
     #verify dialog appears
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'visible active')]/div[@class = 'header' and contains(text(), 'Publish Entities')]")))
     #select user
@@ -29,5 +30,3 @@ def test_lex_publish_entities():
     WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'visible active')]//td/button[text() = 'Publish']"))).click()
     #verify "Updated 1 entry" message
     WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'message') and  contains(text(),'Updated 1 entity.')]")))
-
-
