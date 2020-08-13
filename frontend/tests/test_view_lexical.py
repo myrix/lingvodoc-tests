@@ -128,14 +128,14 @@ def test_cognates_button():
                  '(village Kabakovo Glazov district)'
     open_lexical_view(dictionary)
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'ui tabular menu')]/a[contains(text(),'Edit')]"))).click()
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()=\"Cognates\"]"))).click()
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()='Cognates']"))).click()
     check_text_of_element(xpath=xpath,
                           timeout=timeout,
                           regex=regex,
                           assert_msg=assert_msg)
 
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()=\"Cancel\"]"))).click()
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()=\"Cognates\"]"))).click()
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()='Cancel']"))).click()
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()='Cognates']"))).click()
     check_text_of_element(xpath=xpath,
                           timeout=timeout,
                           regex=regex,
@@ -221,14 +221,14 @@ def test_cognates_add_connection_search_performance():
                  '(village Kabakovo Glazov district)'
     open_lexical_view(dictionary)
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'ui tabular menu')]/a[contains(text(),'Edit')]"))).click()
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()=\"Cognates\"]"))).click()
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()='Cognates']"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[text()='Add connection']"))).click()
-    element = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//input[@placeholder = \"Type to search\"]")))
+    element = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//input[@placeholder = 'Type to search']")))
     element.send_keys(Keys.CONTROL + 'a')
     element.send_keys("per")
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//input[@placeholder = \"Type to search\"]/../button[*]"))).click()
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//input[@placeholder = 'Type to search']/../button[*]"))).click()
     WebDriverWait(config.driver, timeout).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'rst__tree')]")))
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()=\"Cancel\"]"))).click()
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()='Cancel']"))).click()
 
 #login and verify Edit, Publish menus
 #TBD: add more tests
