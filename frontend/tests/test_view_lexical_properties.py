@@ -43,7 +43,6 @@ def test_lexical_properties():
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), \"Lexical Entries' properties\")]/../div[*]/"
                                                                                        "div[text()='Translations']/../"
                                                                                        "div[text()='Fields']")))
-    time.sleep(5) # do not delete; needed for Close button
     config.driver.find_element_by_xpath("//button[text() = 'Close']").click()
 
 
