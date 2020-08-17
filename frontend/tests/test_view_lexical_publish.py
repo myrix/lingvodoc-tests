@@ -12,6 +12,7 @@ from config import *
 
 
 def test_lex_publish_entities():
+    # https://github.com/ispras/lingvodoc-react/issues/228
     logout()
     login(admin, password)
     dictionary = u'Конкорданс Жития св. Феодора на вотском языке елабужского наречия (1913)'
