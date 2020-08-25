@@ -17,6 +17,9 @@ import locale_config
 from locale_config import *
 from selenium.common.exceptions import ElementClickInterceptedException
 import re
+import subprocess
+import platform
+import uuid
 
 
 portal_server_url = os.environ.get("PORTAL_SERVER_URL")
@@ -168,6 +171,13 @@ def open_tools(command):
     time.sleep(1) #do not remove
 
 
+def open_dictionaries():
+    WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Dashboard']"))).click()
+    WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//a[text() = 'Dictionaries']"))).click()
+    # waiting for the page to load
+    WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'ui bottom attached segment active tab']/div/div/div[@role = 'list' and count(./div[@role = 'listitem']) > 0]")))
+
+
 def check_text_of_element(xpath, timeout, regex, assert_msg=""):
     element = WebDriverWait(driver, timeout).until(EC.visibility_of_element_located((By.XPATH, xpath)))
     match = re.match(regex, element.text)
@@ -202,3 +212,52 @@ def wait_for_successful_click(xpath, timeout, scroll=True):
 
 def get_xpath_from_element(element):
     return driver.execute_script("gPt=function(c){if(c.id!==''){return'id(\"'+c.id+'\")'}if(c===document.body){return c.tagName}var a=0;var e=c.parentNode.childNodes;for(var b=0;b<e.length;b++){var d=e[b];if(d===c){return gPt(c.parentNode)+'/'+c.tagName.toLowerCase()+'['+(a+1)+']'}if(d.nodeType===1&&d.tagName===c.tagName){a++}}};return gPt(arguments[0]);", element)
+
+
+def generate_unique_name(len=6):
+    return uuid.uuid4().hex[:len]
+
+
+def change_quotas(s):
+    # change quotas for Windows
+    #     <"> -> <\">
+    #     <'> -> <">
+    uniq_str = generate_unique_name()
+    s = re.sub('"', uniq_str, s)
+    s = re.sub("'", '"', s)
+    s = re.sub(uniq_str, '\\"', s)
+    return s
+
+
+def get_client_id_and_auth_tkt(login, password):
+    tmp_file_name = generate_unique_name()
+    tmp_file_name = os.path.join(os.getcwd(), tmp_file_name)
+    cmd = ['curl',
+           server_url + '/api/signin',
+           '-H', "'content-type: application/json'",
+           '--data-raw', '\'{{"login":"{login}","password":"{password}"}}\''.format(login=login, password=password),
+           '-c', "'" + tmp_file_name + "'"]
+    cmd = ' '.join(cmd)
+    if platform.system() == 'Windows':
+        cmd = change_quotas(cmd)
+    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    stdout, stderr = p.communicate()
+    if not os.path.exists(tmp_file_name):
+        print ("\nError: get_client_id_and_auth_tkt(): cannot get auth_tkt cookies!")
+        return '', ''
+    with open(tmp_file_name) as f:
+        lines = f.readlines()
+    os.remove(tmp_file_name)
+    auth_tkt = ''
+    for line in lines:
+        if 'auth_tkt' not in line:
+            continue
+        auth_tkt = line.split('\t')[-1]
+    auth_tkt = auth_tkt.strip()
+    re_match = re.match('^{"client_id":(\d+)}$', stdout)
+    client_id = ''
+    if re_match:
+        client_id = re_match.group(1)
+    else:
+        print ("\nError: get_client_id_and_auth_tkt(): cannot get client_id!")
+    return client_id, auth_tkt
