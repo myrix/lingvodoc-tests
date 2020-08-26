@@ -12,7 +12,7 @@ from config import *
 
 
 # unique new dictionary name
-new_dictionary = str(time.time())
+new_dictionary = generate_unique_name()
 
 
 def test_convert_to_dictionary():
