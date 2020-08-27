@@ -15,7 +15,7 @@ def get_dictionary_ids(url):
     # get url like http://83.149.198.62/dictionary/2998/3361/perspective/2998/3362/view
     # return tuple [2998, 3361, 3362]
     # 3361 - looks like dictionary id
-    # 3362 - looks like perspective, ie 'Lexical Entries' or 'Paradigms', id
+    # 3362 - looks like perspective id, ie id of 'Lexical Entries' or 'Paradigms'
     re_match = re.match('.*\/(\d+)\/[^\d]*\/(\d+)\/(\d+)[^\d]*$', url)
     if not re_match:
         return None

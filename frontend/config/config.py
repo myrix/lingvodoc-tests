@@ -241,7 +241,7 @@ def get_client_id_and_auth_tkt(login, password):
     if platform.system() == 'Windows':
         cmd = change_quotas(cmd)
     p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, shell=True)
-    p.communicate()
+    stdout, stderr = p.communicate()
     if not os.path.exists(tmp_file_name):
         print ("\nError: get_client_id_and_auth_tkt(): cannot get auth_tkt cookies!")
         return '', ''
