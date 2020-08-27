@@ -214,37 +214,46 @@ def get_xpath_from_element(element):
     return driver.execute_script("gPt=function(c){if(c.id!==''){return'id(\"'+c.id+'\")'}if(c===document.body){return c.tagName}var a=0;var e=c.parentNode.childNodes;for(var b=0;b<e.length;b++){var d=e[b];if(d===c){return gPt(c.parentNode)+'/'+c.tagName.toLowerCase()+'['+(a+1)+']'}if(d.nodeType===1&&d.tagName===c.tagName){a++}}};return gPt(arguments[0]);", element)
 
 
-def generate_unique_name(len=6):
+def generate_unique_name(len=7):
     return uuid.uuid4().hex[:len]
 
 
-def change_quotas(s):
-    # change quotas for Windows
-    #     <"> -> <\">
-    #     <'> -> <">
-    uniq_str = generate_unique_name()
-    s = re.sub('"', uniq_str, s)
-    s = re.sub("'", '"', s)
-    s = re.sub(uniq_str, '\\"', s)
-    return s
+def run_command(cmd):
+    # type(cmd): list
 
-
-def get_client_id_and_auth_tkt(login, password):
-    tmp_file_name = generate_unique_name()
-    tmp_file_name = os.path.join(os.getcwd(), tmp_file_name)
-    cmd = ['curl',
-           server_url + '/api/signin',
-           '-H', "'content-type: application/json'",
-           '--data', '\'{{"login":"{login}","password":"{password}"}}\''.format(login=login, password=password),
-           '-c', "'" + tmp_file_name + "'"]
+    # in Linux quotes should be like this curl --data-raw '{"variables":{"id":[2998,3362]}}'
+    # in Windows :                       curl --data-raw "{\"variables\":{\"id\":[2998,3362]}}"
+    # change quotas according to OS, i.e.
+    # if cmd == <curl --data-raw '{"variables":{"id":[2998,3362]}}'> and OS == Windows then
+    #    cmd changes to <curl --data-raw "{\"variables\":{\"id\":[2998,3362]}}">
+    # and if cmd == <curl --data-raw "{\"variables\":{\"id\":[2998,3362]}}"> and OS != Windows then
+    #    cmd changes to <curl --data-raw '{"variables":{"id":[2998,3362]}}'>
+    for i, item in enumerate(cmd):
+        if len(item) < 2:
+            continue
+        if platform.system() == 'Windows':
+            item = item[0] + re.sub(r'([^\\])"', r'\g<1>\\"', item[1:-1]) + item[-1]
+            cmd[i] = re.sub("^'(.*)'$", '"\g<1>"', item)
+        else:
+            item = item[0] + re.sub('\\\\"', '"', item[1:-1]) + item[-1]
+            cmd[i] = re.sub('^"(.*)"$', "'\g<1>'", item)
+    # to preserve the enclosing quotes in the command arguments, glue the list into a string
     cmd = ' '.join(cmd)
-    if platform.system() == 'Windows':
-        cmd = change_quotas(cmd)
     p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, shell=True)
     stdout, stderr = p.communicate()
-    if not os.path.exists(tmp_file_name):
-        print ("\nError: get_client_id_and_auth_tkt(): cannot get auth_tkt cookies!")
-        return '', ''
+    return stdout, stderr
+
+
+def get_client_id_and_auth_token(login, password):
+    tmp_file_name = generate_unique_name()
+    tmp_file_name = os.path.join(os.getcwd(), tmp_file_name)
+    stdout, stderr = run_command(
+        ['curl',
+         server_url + '/api/signin',
+         '-H', "'content-type: application/json'",
+         '--data', '\'{{"login":"{login}","password":"{password}"}}\''.format(login=login, password=password),
+         '-c', "'" + tmp_file_name + "'"]
+    )
     with open(tmp_file_name) as f:
         lines = f.readlines()
     os.remove(tmp_file_name)

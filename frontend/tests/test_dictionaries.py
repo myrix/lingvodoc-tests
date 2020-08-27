@@ -1,7 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-import sys, time
-from selenium import webdriver
+import sys
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
@@ -30,8 +29,10 @@ def test_undo_remove_perspective():
     dictionary = "Dictionary of Central Krasnoslobodskoy dialect of the Moksha language (vil. New Sindorovo recorded from V. I. Grishun'a)"
     # for the curl command we need dictionary IDs. They can be taken from the 'Lexical Entries' url
     xpath = "//div[text() = \"" + dictionary + "\"]/../../..//div[text() = 'Lexical Entries']"
+    # find URL of 'Lexical View' for this dictionary
     elt = config.driver.find_element_by_xpath(xpath + "/../following-sibling::a[1]")
-    id1, unused, id2 = get_dictionary_ids(elt.get_attribute('href'))
+    url = elt.get_attribute('href')
+    id1, _, id2 = get_dictionary_ids(url)
     # removing Lexical Entry
     elt = config.driver.find_element_by_xpath(xpath)
     elt.click()
@@ -39,21 +40,16 @@ def test_undo_remove_perspective():
     # wait until Lexical Entry disappear
     WebDriverWait(config.driver, 10).until(EC.invisibility_of_element(elt))
     # for the curl command we need cookies for authentication. Getting these cookies and client_id
-    client_id, auth_tkt = get_client_id_and_auth_tkt(admin, password)
-    cmd = ['curl',
-           server_url + '/api/graphql',
-           '-H', "'content-type: application/json'",
-           '-H', "'Cookie: locale_id=2; auth_tkt={auth_tkt}; client_id={client_id}'".format(auth_tkt=auth_tkt, client_id=client_id),
-           '--data', "'" + '{"variables":{"id":[' + id1 + "," + id2  + ']},"query":"mutation undelete($id: LingvodocID!) { undelete_perspective(id: $id) { triumph }}"}' + "'"
-           ]
-    # to save the framing by quotes, we glue the list into a line
-    cmd = ' '.join(cmd)
-    # in Linux quotes should be like this --data-raw '{"variables":{"id":[2998,3362]}}'
-    # in Windows :                       --data-raw "{\"variables\":{\"id\":[2998,3362]}}"
-    if platform.system() == 'Windows':
-        cmd = change_quotas(cmd)
-    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, shell=True)
-    p.communicate()
+    client_id, auth_tkt = get_client_id_and_auth_token(admin, password)
+    # run the command to restore the Lexical Entry
+    run_command(
+        ['curl',
+         server_url + '/api/graphql',
+         '-H', "'content-type: application/json'",
+         '-H', "'Cookie: locale_id=2; auth_tkt={auth_tkt}; client_id={client_id}'".format(auth_tkt=auth_tkt, client_id=client_id),
+         '--data', "'" + '{"variables":{"id":[' + id1 + "," + id2  + ']},"query":"mutation undelete($id: LingvodocID!) { undelete_perspective(id: $id) { triumph }}"}' + "'"
+         ]
+    )
     config.driver.refresh()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = \"" + dictionary + "\"]")))
     elts = config.driver.find_elements_by_xpath(xpath)
@@ -67,8 +63,10 @@ def test_undo_remove_dictionary():
     dictionary = "Dictionary of Central Krasnoslobodskoy dialect of the Moksha language (vil. New Sindorovo recorded from V. I. Grishun'a)"
     # for the curl command we need dictionary IDs. They can be taken from the 'Lexical Entries' url
     xpath_dict = "//div[text() = \"" + dictionary + "\"]"
-    elt = config.driver.find_element_by_xpath(xpath_dict + "/../../..//div[text() = 'Lexical Entries']/../following-sibling::a[1]")
-    id1, id2, unused = get_dictionary_ids(elt.get_attribute('href'))
+    # find URL of 'Lexical View' for this dictionary
+    elt = config.driver.find_element_by_xpath(xpath_dict + "/../../../div[2]/div[1]//a[text()='View']")
+    url = elt.get_attribute('href')
+    id1, id2, _ = get_dictionary_ids(url)
     # removing Dictionary
     elt = config.driver.find_element_by_xpath(xpath_dict)
     elt.click()
@@ -76,21 +74,16 @@ def test_undo_remove_dictionary():
     # wait until Dictionary disappear
     WebDriverWait(config.driver, 10).until(EC.invisibility_of_element(elt))
     # for the curl command we need cookies for authentication. Getting these cookies and client_id
-    client_id, auth_tkt = get_client_id_and_auth_tkt(admin, password)
-    cmd = ['curl',
-           server_url + '/api/graphql',
-           '-H', "'content-type: application/json'",
-           '-H', "'Cookie: locale_id=2; auth_tkt={auth_tkt}; client_id={client_id}'".format(auth_tkt=auth_tkt, client_id=client_id),
-           '--data', "'" + '{"variables":{"id":[' + id1 + "," + id2  + ']},"query":"mutation undelete($id: LingvodocID!) { undelete_dictionary(id: $id) { triumph }}"}' + "'"
-           ]
-    # to save the framing by quotes, we glue the list into a line
-    cmd = ' '.join(cmd)
-    # in Linux quotes should be like this --data-raw '{"variables":{"id":[2998,3362]}}'
-    # in Windows :                       --data-raw "{\"variables\":{\"id\":[2998,3362]}}"
-    if platform.system() == 'Windows':
-        cmd = change_quotas(cmd)
-    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, shell=True)
-    p.communicate()
+    client_id, auth_tkt = get_client_id_and_auth_token(admin, password)
+    # run the command to restore the dictionary
+    run_command(
+        ['curl',
+         server_url + '/api/graphql',
+         '-H', "'content-type: application/json'",
+         '-H', "'Cookie: locale_id=2; auth_tkt={auth_tkt}; client_id={client_id}'".format(auth_tkt=auth_tkt, client_id=client_id),
+         '--data', "'" + '{"variables":{"id":[' + id1 + "," + id2  + ']},"query":"mutation undelete($id: LingvodocID!) { undelete_dictionary(id: $id) { triumph }}"}' + "'"
+         ]
+    )
     config.driver.refresh()
     # check that deleted dictionary have appeared
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, xpath_dict)), 'The deleted dictionary did not appear')
