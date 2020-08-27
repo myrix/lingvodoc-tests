@@ -235,13 +235,13 @@ def get_client_id_and_auth_tkt(login, password):
     cmd = ['curl',
            server_url + '/api/signin',
            '-H', "'content-type: application/json'",
-           '--data-raw', '\'{{"login":"{login}","password":"{password}"}}\''.format(login=login, password=password),
+           '--data', '\'{{"login":"{login}","password":"{password}"}}\''.format(login=login, password=password),
            '-c', "'" + tmp_file_name + "'"]
     cmd = ' '.join(cmd)
     if platform.system() == 'Windows':
         cmd = change_quotas(cmd)
-    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    stdout, stderr = p.communicate()
+    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, shell=True)
+    p.communicate()
     if not os.path.exists(tmp_file_name):
         print ("\nError: get_client_id_and_auth_tkt(): cannot get auth_tkt cookies!")
         return '', ''

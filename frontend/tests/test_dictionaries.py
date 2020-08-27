@@ -44,7 +44,7 @@ def test_undo_remove_perspective():
            server_url + '/api/graphql',
            '-H', "'content-type: application/json'",
            '-H', "'Cookie: locale_id=2; auth_tkt={auth_tkt}; client_id={client_id}'".format(auth_tkt=auth_tkt, client_id=client_id),
-           '--data-raw', "'" + '{"variables":{"id":[' + id1 + "," + id2  + ']},"query":"mutation undelete($id: LingvodocID!) { undelete_perspective(id: $id) { triumph }}"}' + "'"
+           '--data', "'" + '{"variables":{"id":[' + id1 + "," + id2  + ']},"query":"mutation undelete($id: LingvodocID!) { undelete_perspective(id: $id) { triumph }}"}' + "'"
            ]
     # to save the framing by quotes, we glue the list into a line
     cmd = ' '.join(cmd)
@@ -52,7 +52,7 @@ def test_undo_remove_perspective():
     # in Windows :                       --data-raw "{\"variables\":{\"id\":[2998,3362]}}"
     if platform.system() == 'Windows':
         cmd = change_quotas(cmd)
-    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, shell=True)
     p.communicate()
     config.driver.refresh()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = \"" + dictionary + "\"]")))
@@ -81,7 +81,7 @@ def test_undo_remove_dictionary():
            server_url + '/api/graphql',
            '-H', "'content-type: application/json'",
            '-H', "'Cookie: locale_id=2; auth_tkt={auth_tkt}; client_id={client_id}'".format(auth_tkt=auth_tkt, client_id=client_id),
-           '--data-raw', "'" + '{"variables":{"id":[' + id1 + "," + id2  + ']},"query":"mutation undelete($id: LingvodocID!) { undelete_dictionary(id: $id) { triumph }}"}' + "'"
+           '--data', "'" + '{"variables":{"id":[' + id1 + "," + id2  + ']},"query":"mutation undelete($id: LingvodocID!) { undelete_dictionary(id: $id) { triumph }}"}' + "'"
            ]
     # to save the framing by quotes, we glue the list into a line
     cmd = ' '.join(cmd)
@@ -89,7 +89,7 @@ def test_undo_remove_dictionary():
     # in Windows :                       --data-raw "{\"variables\":{\"id\":[2998,3362]}}"
     if platform.system() == 'Windows':
         cmd = change_quotas(cmd)
-    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, shell=True)
     p.communicate()
     config.driver.refresh()
     # check that deleted dictionary have appeared
