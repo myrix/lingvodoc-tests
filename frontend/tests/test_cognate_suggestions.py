@@ -47,7 +47,9 @@ def test_lex_cognate_sugg_connect():
     source_perspective_word = u'один (первый) вариант 2ʼ (Dictionary of Yukonda dialect of Mansi - Lexical Entries)'
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//label[contains(text(), '" + source_perspective_word + "')]"))).click()
     time.sleep(1) #do not remove
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class='ui segment' and position()=3]//button[text() = 'Connect']"))).click()
+    element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class='ui segment' and position()=2]//button[text() = 'Connect']")))
+    scroll_to(element)
+    element.click()
     time.sleep(1) #do not remove
     element = WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'ui header']/../div[2]//div[1][@class = 'item']")))
     assert_in('left', element.text)
@@ -68,7 +70,7 @@ def test_lex_cognate_sugg_unselect_match():
     #deselect Match transtlations
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//label[contains(text(), 'Match translations')]"))).click()
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Compute']"))).click()
-    element = WebDriverWait(config.driver, 60).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))
+    WebDriverWait(config.driver, 60).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))
     #TBD: verify numbers 
     #close dialog by clicking on [x]
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class, 'close icon')]"))).click()
@@ -80,7 +82,7 @@ def test_lex_cognate_sugg_compute_nizyam():
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Word')]")))
     open_tools(Cognate_suggestions)    
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Compute']"))).click()
-    element = WebDriverWait(config.driver, 120).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))
+    WebDriverWait(config.driver, 120).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))
     #TBD verify number of languages etc
     #close dialog by clicking on [x]
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class, 'close icon')]"))).click()
