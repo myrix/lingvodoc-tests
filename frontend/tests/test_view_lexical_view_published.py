@@ -38,6 +38,7 @@ def test_convert_to_dictionary():
     elt.send_keys(new_dictionary)
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Select']"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Convert']"))).click()
+    time.sleep(1) #do not remove
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Close']"))).click()
     # check tasks
     WebDriverWait(config.driver, 15).until(EC.presence_of_element_located((By.XPATH, "//div[text() = '" + new_dictionary + "']")))
