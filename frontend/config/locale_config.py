@@ -23,6 +23,7 @@ if locale == "ru":
     Lexical_entries = u'Lexical Entries'
     Cognate_analysis = u'Cognate analysis'
     Cognate_suggestions = u'Cognate suggestions'
+    Cognate_multi_lang_analysis = u'Cognate multi-language analysis'
     Cognate_multi_language_suggestions = u'Cognate multi-language suggestions'
     Cognate_multi_lang_reconstruction = u'Cognate multi-language reconstruction'
     Phonemic_analysis = u'Phonemic analysis'
