@@ -36,3 +36,12 @@ def test_cognate_multisugg_compute():
     #click Compute button
     WebDriverWait(config.driver, COMPUTE_TIMEOUT). until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Compute']"))).click()
     WebDriverWait(config.driver, ANALYSIS_TIMEOUT).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))
+
+def test_remove_lang_disabled():
+    #click [x] to remove language
+    WebDriverWait(config.driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//h3[@class = 'ui header']//div[text() = 'Udmurt']/../../span/i[@class = 'delete icon']"))).click()
+    time.sleep(1) #do not remove
+    #verify Compute button is disable
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[contains(@class, 'disabled')  and text() = 'Compute']")))
+    #verify message
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'header' and text() = 'Multiple languages required']")))
