@@ -15,7 +15,7 @@ WORD_TIMEOUT = 15
 ANALYSIS_TIMEOUT = 150
 COMPUTE_TIMEOUT = 25
 
-def test_cognate_multi_analysis_compute():
+def test_cognate_reconst_compute():
     logout()
     login(admin,password)
     dictionary = u'Dictionary of ABC for Moksha language (1892)'
