@@ -75,7 +75,7 @@ def test_lex_cognate_sugg_unselect_match():
     #close dialog by clicking on [x]
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class, 'close icon')]"))).click()
 
-def test_lex_cognate_sugg_compute_nizyam():
+def test_compute_nizyam_pagination():
     open_initial_page()
     dictionary = u'Dictionary of Nizyam dialect of the Khanty language'
     open_lexical_view(dictionary)
@@ -83,7 +83,22 @@ def test_lex_cognate_sugg_compute_nizyam():
     open_tools(Cognate_suggestions)    
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Compute']"))).click()
     WebDriverWait(config.driver, 120).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))
-    #TBD verify number of languages etc
+    #verify pagination
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'ui pagination menu')]")))
+    attribute_value = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'ui pagination menu')]/a[1]"))).get_attribute("aria-label")
+    assert_in("First item", attribute_value)
+    attribute_value = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'ui pagination menu')]/a[3][@class = 'active item']"))).get_attribute("value")
+    assert_in("1", attribute_value)
+    #verify perspective word on the first page
+    source_perspective_word = u'радоваться|радость|радоватьсяʼ (Dictionary of Nizyam dialect of the Khanty language - Lexical Entries)'
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//label[contains(text(), '" + source_perspective_word + "')]")))
+    assert_equal(len(config.driver.find_elements_by_xpath("//label[contains(text(), '" + source_perspective_word + "')]")), 1, "perspective word should be found")
+    #click 4 page
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'ui pagination menu')]/a[6]"))).click()
+    attribute_value = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'ui pagination menu')]/a[6][@class = 'active item']"))).get_attribute("value")
+    assert_in("4", attribute_value)
+    assert_equal(len(config.driver.find_elements_by_xpath("//label[contains(text(), '" + source_perspective_word + "')]")), 0, "perspective word should not be found")
+    assert_equal(len(config.driver.find_elements_by_xpath("//div[contains(@class, 'ui pagination menu')]")), 2, "There should be 2 pagination menus")
     #close dialog by clicking on [x]
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class, 'close icon')]"))).click()
 
