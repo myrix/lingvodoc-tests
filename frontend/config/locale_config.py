@@ -24,6 +24,7 @@ if locale == "ru":
     Cognate_analysis = u'Cognate analysis'
     Cognate_suggestions = u'Cognate suggestions'
     Cognate_multi_language_suggestions = u'Cognate multi-language suggestions'
+    Cognate_multi_lang_reconstruction = u'Cognate multi-language reconstruction'
     Phonemic_analysis = u'Phonemic analysis'
     Search = u'Поиск'
     Browse = u'Обзор...'
