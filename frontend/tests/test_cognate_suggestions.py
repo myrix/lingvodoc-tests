@@ -102,6 +102,19 @@ def test_compute_nizyam_pagination():
     #close dialog by clicking on [x]
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class, 'close icon')]"))).click()
 
+def test_cognate_sugg_unauth_user():
+    config.driver.get("http://lingvodoc.ispras.ru/dictionary/3151/24308/perspective/3151/24309/view")
+    time.sleep(5) #do not remove
+    WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Word')]")))
+    open_tools(Cognate_suggestions)
+    #verify message
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'header' and text() = 'Unauthorized user']")))
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Compute']"))).click()
+    #verify too long message #270
+    #WebDriverWait(config.driver, 1000).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]/../div/pre[contains(text(), 'Skipping text output, too long.')]")))
+    #close dialog by clicking on [x]
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class, 'close icon')]"))).click()
+
 #TBD: add more tests
 #Find a dictionary and verify text: 'Perspective does not have any grouping fields, cognate analysis is impossible.'
 #only 2 checkboxes available, deselect one word Verify that Connect is disabled. 

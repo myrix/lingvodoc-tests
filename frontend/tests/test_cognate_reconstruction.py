@@ -26,5 +26,8 @@ def test_cognate_reconst_compute():
     #click Compute button
     WebDriverWait(config.driver, COMPUTE_TIMEOUT). until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Compute']"))).click()
     WebDriverWait(config.driver, ANALYSIS_TIMEOUT).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))
+    #verify РЕКОНСТРУКЦИЯ ПРАФОРМ
+    text_to_verify = u'РЕКОНСТРУКЦИЯ ПРАФОРМ'
+    WebDriverWait(config.driver, 180).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]/../div/pre[contains(text(), '" + text_to_verify + "')]")))
 
 
