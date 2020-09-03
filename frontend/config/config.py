@@ -20,6 +20,7 @@ import re
 import subprocess
 import platform
 import uuid
+import webtest
 
 
 portal_server_url = os.environ.get("PORTAL_SERVER_URL")
@@ -41,9 +42,13 @@ admin = "modis"
 username = "julianor"
 password = "G59TVXu2unvbtg"
 
+# required for curl commands
+app = None
+
 def setup_module():
     global driver
     global browser
+    global app
     browser = os.environ.get("SELENIUM_BROWSER")
 
     if browser == "firefox":
@@ -76,6 +81,9 @@ def setup_module():
     time.sleep(3) #do not remove
     WebDriverWait(driver, 60).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Languages(English)']")))
     login(username, password)
+
+    app = webtest.TestApp(server_url)
+
 
 def teardown_module():
     driver.quit()
@@ -218,55 +226,18 @@ def generate_unique_name(len=7):
     return uuid.uuid4().hex[:len]
 
 
-def run_command(cmd):
-    # type(cmd): list
-
-    # in Linux quotes should be like this curl --data-raw '{"variables":{"id":[2998,3362]}}'
-    # in Windows :                       curl --data-raw "{\"variables\":{\"id\":[2998,3362]}}"
-    # change quotas according to OS, i.e.
-    # if cmd == <curl --data-raw '{"variables":{"id":[2998,3362]}}'> and OS == Windows then
-    #    cmd changes to <curl --data-raw "{\"variables\":{\"id\":[2998,3362]}}">
-    # and if cmd == <curl --data-raw "{\"variables\":{\"id\":[2998,3362]}}"> and OS != Windows then
-    #    cmd changes to <curl --data-raw '{"variables":{"id":[2998,3362]}}'>
-    for i, item in enumerate(cmd):
-        if len(item) < 2:
-            continue
-        if platform.system() == 'Windows':
-            item = item[0] + re.sub(r'([^\\])"', r'\g<1>\\"', item[1:-1]) + item[-1]
-            cmd[i] = re.sub("^'(.*)'$", '"\g<1>"', item)
-        else:
-            item = item[0] + re.sub('\\\\"', '"', item[1:-1]) + item[-1]
-            cmd[i] = re.sub('^"(.*)"$', "'\g<1>'", item)
-    # to preserve the enclosing quotes in the command arguments, glue the list into a string
-    cmd = ' '.join(cmd)
-    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, shell=True)
-    stdout, stderr = p.communicate()
-    return stdout, stderr
+def get_auth_header(login, password):
+    res = app.post('/api/signin',
+                   params='{"login":"%s","password":"%s"}' % (login, password),
+                   content_type='application/json')
+    headers = str(res.headers)
+    auth_tkt  = re.match('.*(auth_tkt[^;]*).*', headers).group(1)
+    client_id = re.match('.*(client_id=\d+).*', headers).group(1)
+    locale_id = re.match('.*(locale_id=\d+).*', headers).group(1)
+    return '{locale_id}; {auth_tkt}; {client_id}'.format(locale_id=locale_id,
+                                                         auth_tkt=auth_tkt,
+                                                         client_id=client_id)
 
 
-def get_client_id_and_auth_token(login, password):
-    tmp_file_name = generate_unique_name()
-    tmp_file_name = os.path.join(os.getcwd(), tmp_file_name)
-    stdout, stderr = run_command(
-        ['curl',
-         server_url + '/api/signin',
-         '-H', "'content-type: application/json'",
-         '--data', '\'{{"login":"{login}","password":"{password}"}}\''.format(login=login, password=password),
-         '-c', "'" + tmp_file_name + "'"]
-    )
-    with open(tmp_file_name) as f:
-        lines = f.readlines()
-    os.remove(tmp_file_name)
-    auth_tkt = ''
-    for line in lines:
-        if 'auth_tkt' not in line:
-            continue
-        auth_tkt = line.split('\t')[-1]
-    auth_tkt = auth_tkt.strip()
-    re_match = re.match('^{"client_id":(\d+)}$', stdout)
-    client_id = ''
-    if re_match:
-        client_id = re_match.group(1)
-    else:
-        print ("\nError: get_client_id_and_auth_tkt(): cannot get client_id!")
-    return client_id, auth_tkt
+def get_admin_header():
+    return get_auth_header(admin, password)

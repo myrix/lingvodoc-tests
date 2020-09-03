@@ -14,7 +14,7 @@ def get_dictionary_ids(url):
     # get url like http://83.149.198.62/dictionary/2998/3361/perspective/2998/3362/view
     # return tuple [2998, 3361, 3362]
     # 3361 - looks like dictionary id
-    # 3362 - looks like perspective id, ie id of 'Lexical Entries' or 'Paradigms'
+    # 3362 - looks like perspective id
     re_match = re.match('.*\/(\d+)\/[^\d]*\/(\d+)\/(\d+)[^\d]*$', url)
     if not re_match:
         return None
@@ -39,17 +39,12 @@ def test_undo_remove_perspective():
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'menu transition visible']//span[text() = 'Remove perspective']"))).click()
     # wait until Lexical Entry disappear
     WebDriverWait(config.driver, 10).until(EC.invisibility_of_element(elt))
-    # for the curl command we need cookies for authentication. Getting these cookies and client_id
-    client_id, auth_tkt = get_client_id_and_auth_token(admin, password)
-    # run the command to restore the Lexical Entry
-    run_command(
-        ['curl',
-         server_url + '/api/graphql',
-         '-H', "'content-type: application/json'",
-         '-H', "'Cookie: locale_id=2; auth_tkt={auth_tkt}; client_id={client_id}'".format(auth_tkt=auth_tkt, client_id=client_id),
-         '--data', "'" + '{"variables":{"id":[' + id1 + "," + id2  + ']},"query":"mutation undelete($id: LingvodocID!) { undelete_perspective(id: $id) { triumph }}"}' + "'"
-         ]
-    )
+    # run curl command
+    params = '{"variables":{"id":[%s,%s]},"query":"mutation undelete($id: LingvodocID!) { undelete_perspective(id: $id) { triumph }}"}' % (id1, id2)
+    config.app.post('/api/graphql',
+                    params=params,
+                    content_type='application/json',
+                    headers={'Cookie': get_admin_header()})
     config.driver.refresh()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = \"" + dictionary + "\"]")))
     elts = config.driver.find_elements_by_xpath(xpath)
@@ -59,6 +54,7 @@ def test_undo_remove_perspective():
 
 def test_undo_remove_dictionary():
     # https://github.com/ispras/lingvodoc-react/issues/240
+    time.sleep(1)
     open_dictionaries()
     dictionary = "Dictionary of Central Krasnoslobodskoy dialect of the Moksha language (vil. New Sindorovo recorded from V. I. Grishun'a)"
     # for the curl command we need dictionary IDs. They can be taken from the 'Lexical Entries' url
@@ -73,17 +69,12 @@ def test_undo_remove_dictionary():
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'ui active visible pointing dropdown link item']/..//span[text() = 'Remove dictionary']"))).click()
     # wait until Dictionary disappear
     WebDriverWait(config.driver, 10).until(EC.invisibility_of_element(elt))
-    # for the curl command we need cookies for authentication. Getting these cookies and client_id
-    client_id, auth_tkt = get_client_id_and_auth_token(admin, password)
-    # run the command to restore the dictionary
-    run_command(
-        ['curl',
-         server_url + '/api/graphql',
-         '-H', "'content-type: application/json'",
-         '-H', "'Cookie: locale_id=2; auth_tkt={auth_tkt}; client_id={client_id}'".format(auth_tkt=auth_tkt, client_id=client_id),
-         '--data', "'" + '{"variables":{"id":[' + id1 + "," + id2  + ']},"query":"mutation undelete($id: LingvodocID!) { undelete_dictionary(id: $id) { triumph }}"}' + "'"
-         ]
-    )
+    # run curl command
+    params = '{"variables":{"id":[%s,%s]},"query":"mutation undelete($id: LingvodocID!) { undelete_dictionary(id: $id) { triumph }}"}' % (id1, id2)
+    config.app.post('/api/graphql',
+                    params=params,
+                    content_type='application/json',
+                    headers={'Cookie': get_admin_header()})
     config.driver.refresh()
     # check that deleted dictionary have appeared
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, xpath_dict)), 'The deleted dictionary did not appear')
