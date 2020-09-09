@@ -29,19 +29,46 @@ def test_lex_cognate_multisugg_acceptall():
     scroll_to(element)
     element.click()
     time.sleep(1)
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class, 'close icon')]"))).click()
+    #verify results
+    text_to_verify = u'АВТОСООТВЕТСТВИЯ'
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//pre[contains(text(), '" + text_to_verify + "')]")))
     #TBD: add more verification points found entries
 
-
-def test_lex_cognate_multisugg_udmurt_lang_orphans_off():
-    # https://github.com/ispras/lingvodoc-react/issues/237
+def test_lex_cognate_multisugg_udmurt_lang_orphans_on():
+    #close previous dialog
+    close_dialog()
     open_initial_page()
+    logout()
+    login(admin,password)
     dictionary = u'Dictionary of Komi-Yazva language'
     open_lexical_view(dictionary)
     WebDriverWait(config.driver, WORD_TIMEOUT).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Word')]")))
     open_tools(Cognate_multi_language_suggestions)
     WebDriverWait(config.driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), 'Add language')]"))).click()
     WebDriverWait(config.driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//span[contains(text(), 'Udmurt')]"))).click()
+    WebDriverWait(config.driver, COMPUTE_TIMEOUT). until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Compute']"))).click()
+    WebDriverWait(config.driver, ANALYSIS_TIMEOUT).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))
+    #verify results
+    text_to_verify = u'АВТОСООТВЕТСТВИЯ'
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//pre[contains(text(), '" + text_to_verify + "')]")))
+
+
+def test_lex_cognate_multisugg_udmurt_lang_orphans_off():
+    # https://github.com/ispras/lingvodoc-react/issues/237
+    #close previous dialog
+    close_dialog()
+    open_initial_page()
+    dictionary = u'Dictionary of Komi-Yazva language'
+    open_lexical_view(dictionary)
+    WebDriverWait(config.driver, WORD_TIMEOUT).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Word')]")))
+    #element = WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), 'Tools')]/../i")))
+    #scroll_to(element)
+    open_tools(Cognate_multi_language_suggestions)
+    WebDriverWait(config.driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), 'Add language')]"))).click()
+    WebDriverWait(config.driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//span[contains(text(), 'Udmurt')]"))).click()
     WebDriverWait(config.driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//label[contains(text(), 'orphans')]"))).click()
     WebDriverWait(config.driver, COMPUTE_TIMEOUT). until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Compute']"))).click()
     WebDriverWait(config.driver, ANALYSIS_TIMEOUT).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))
+    #verify results
+    text_to_verify = u'Skipping text output, too long.'
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//pre[contains(text(), '" + text_to_verify + "')]")))

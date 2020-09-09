@@ -173,11 +173,16 @@ def open_initial_page():
     WebDriverWait(driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(),'Select language')]")))
 
 def open_tools(command):
+    element = WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), 'Tools')]/../i")))
+    scroll_to(element)
     WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), 'Tools')]/../i"))).click()
     time.sleep(1) #do not remove
     WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), '"+ command +"')]"))).click()    
     time.sleep(1) #do not remove
 
+def close_dialog():
+    WebDriverWait(driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class, 'close icon')]"))).click()
+    time.sleep(1)
 
 def open_dictionaries():
     WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Dashboard']"))).click()
