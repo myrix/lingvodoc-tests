@@ -66,7 +66,7 @@ def test_undo_remove_dictionary():
     # removing Dictionary
     elt = config.driver.find_element_by_xpath(xpath_dict)
     elt.click()
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'ui active visible pointing dropdown link item']/..//span[text() = 'Remove dictionary']"))).click()
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'menu transition visible')]//span[text() = 'Remove dictionary']"))).click()
     # wait until Dictionary disappear
     WebDriverWait(config.driver, 10).until(EC.invisibility_of_element(elt))
     # run curl command
