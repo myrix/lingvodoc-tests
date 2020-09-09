@@ -12,7 +12,7 @@ import config
 from config import *
 
 WORD_TIMEOUT = 15
-ANALYSIS_TIMEOUT = 150
+ANALYSIS_TIMEOUT = 250
 COMPUTE_TIMEOUT = 25
 
 def test_cognate_multi_analysis_compute():
@@ -43,8 +43,9 @@ def test_cognate_multi_udmurt_lang():
     open_tools(Cognate_multi_lang_analysis)
     WebDriverWait(config.driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), 'Add language')]"))).click()
     WebDriverWait(config.driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//span[contains(text(), 'Udmurt')]"))).click()
+    time.sleep(1) #do not remove 
     WebDriverWait(config.driver, COMPUTE_TIMEOUT). until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Compute']"))).click()
-    WebDriverWait(config.driver, ANALYSIS_TIMEOUT).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))
+    WebDriverWait(config.driver, 250).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))
     text_to_verify = 'XLSX-exported analysis results'
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//a[contains(text(), '" + text_to_verify + "')]")))
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), 'Etymological distance tree:')]")))
