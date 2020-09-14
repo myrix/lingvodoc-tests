@@ -246,3 +246,11 @@ def get_auth_header(login, password):
 
 def get_admin_header():
     return get_auth_header(admin, password)
+
+
+def my_file_search(search_string):
+    search_input = WebDriverWait(driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//input[@placeholder = '" + Search + "']")))
+    search_input.clear()
+    search_input.send_keys(search_string)
+    WebDriverWait(driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/tbody/tr/td/a[text() = '" + search_string + "']")))
+    time.sleep(1)

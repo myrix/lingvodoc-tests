@@ -30,6 +30,7 @@ if locale == "ru":
     Search = u'Поиск'
     Browse = u'Обзор...'
     Upload = u'Загрузить'
+    Saving_dictionary = 'Saving dictionary task is launched. Please check out tasks for details.'
 else:
     Start_typing_language_name = u'Начните вводить название языка'
     Cancel = u'Cancel'
@@ -43,4 +44,5 @@ else:
     Search = u'Search'
     Browse = u'Browse...'
     Upload = u'Upload'
+    Saving_dictionary = 'Saving dictionary task is launched. Please check out tasks for details.'
     
