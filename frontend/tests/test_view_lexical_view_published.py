@@ -49,11 +49,7 @@ def test_convert_to_dictionary():
 def test_not_empty_word_and_transcription():
     # https://github.com/ispras/lingvodoc-react/issues/258
     # this test must be after adding a new dictionary: test_convert_to_dictionary()
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//span[text() = 'Lingvodoc 3.0']"))).click()
-    time.sleep(1)
-
-    # Now there is a bug in lingvo-doc - page needs updating; After this is fixed you need to remove these line
-    config.driver.refresh()
+    open_initial_page()
 
     open_lexical_view(new_dictionary)
     WebDriverWait(config.driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//table[contains(@class, 'table')]/thead/tr/th[contains(@class, 'entityHeader')]")))
