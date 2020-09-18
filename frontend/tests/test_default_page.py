@@ -11,7 +11,11 @@ sys.path.append('./config')
 import config
 from config import *
 
-def test_display_mode():
+#TBD: add verification points for new images-menus
+
+def test_dictionaries_display_mode():
+    #open dictionaries page
+    open_lang_db_dictionaries()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//form/div/label[text() = 'Display mode']")))
     #Verify options
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//form//div[text() = 'By Languages']")))

@@ -131,6 +131,9 @@ def logout():
     WebDriverWait(driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'menu')]/div/div[text()='" + anauth_user +"']")))
 
 def open_lexical_view(dictionary, table_is_empty=False):
+    #open Languages databases
+    open_lang_db_dictionaries()
+
     WebDriverWait(driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dictionary + "')]")))
     WebDriverWait(driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dictionary + "')]/..//div/div[starts-with(text(), 'View (')]")))
     #click view ->Lexical Entries
@@ -141,6 +144,9 @@ def open_lexical_view(dictionary, table_is_empty=False):
     if not table_is_empty:
         WebDriverWait(driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//table[contains(@class, 'table')]/thead/tr/th[contains(@class, 'entityHeader')]")))
 
+def open_lang_db_dictionaries():
+    WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div/label[contains(text(),'" + Languages_databases +"')]/../a"))).click()
+    WebDriverWait(driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//a[@href = '/dashboard/dictionaries_all']"))).click()
 
 def open_lexical_properties(dictionary, table_is_empty=False):
     open_lexical_view(dictionary, table_is_empty)
@@ -169,8 +175,8 @@ def scroll_to(element):
 
 def open_initial_page():
     # Go to initial page with languages list
-    WebDriverWait(driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//span[text() = 'Lingvodoc 3.0']"))).click()
-    WebDriverWait(driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(),'Select language')]")))
+    WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//span[text() = 'Lingvodoc 3.0']"))).click()
+    WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div/label[contains(text(),'Languages databases')]")))
 
 def open_tools(command):
     element = WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), 'Tools')]/../i")))

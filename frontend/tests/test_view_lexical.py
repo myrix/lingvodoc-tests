@@ -14,6 +14,7 @@ from config import *
 
 
 def test_open_lexical():
+    open_lang_db_dictionaries()
     #verify list of dictionaries
     dict_to_verify = u'Dictionary of Forest dialect of Enets language (1970)'
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dict_to_verify + "')]")))
@@ -66,6 +67,7 @@ def test_order_meaning_02():
 def test_cognates_add_connection_default_search_01():
     # https://github.com/ispras/lingvodoc-react/issues/248
     open_initial_page()
+    open_lang_db_dictionaries()
     dictionary = u"Словарь по памятнику письменности \"Закон божий: Книжка с картинками для маленьких детей. " \
                  u"На вотском языке глазовского наречия. Часть I\", 1912"
     open_lexical_view(dictionary)
