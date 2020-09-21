@@ -24,7 +24,7 @@ def test_cognate_multi_reconstr_disabled():
     Cognate_multi_lang_reconstruction = u'Cognate multi-language reconstruction'
     open_tools(Cognate_multi_lang_reconstruction)
     #verify Compute button is disable
-    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[contains(@class, 'disabled')  and text() = 'Compute']")))
+    WebDriverWait(config.driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//button[contains(@class, 'disabled')  and text() = 'Compute']")))
     #verify message
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'header' and text() = 'Multiple languages required']")))
 

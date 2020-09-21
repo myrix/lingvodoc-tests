@@ -32,7 +32,7 @@ def test_view_lexical_entry():
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/button[@aria-label='Expand'][1]"))).click()
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//span[text() = 'Udmurt']")))
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/button[@aria-label='Expand'][1]"))).click()
-    dict_name = 'Dictionary of middle dialect of the Udmurt language (village Vylyngurt Syumsinsky District)'
+    dict_name = 'Dictionary of the Middle Subdialect of the Udmurt Language (Village Vylyngurt, Syumsinsky District)'
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//span[text() = '" + dict_name + "']")))
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/button[@aria-label='Expand'][1]"))).click()
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//a[contains(text(),'" + Lexical_entries + "')]"))).click()
