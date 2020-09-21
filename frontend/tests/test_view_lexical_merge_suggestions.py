@@ -53,7 +53,7 @@ def test_merge_on_several_pages():
     # This test changes the state of the database. After about 10 launches it stops passing
     logout()
     login(admin, password)
-    dictionary = u'Конкорданс Жития св. Феодора на вотском языке елабужского наречия (1913)'
+    dictionary = u'Dictionary of the Written Record “The Life of St. Theodore: In the Votyak Language of the Elabuga Dialect”  (1913)'
     open_lexical_view(dictionary)
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[text()='Merge suggestions']"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//label[contains(text(), 'With field selection')]"))).click()
