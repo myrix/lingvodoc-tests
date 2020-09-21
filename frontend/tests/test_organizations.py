@@ -10,13 +10,13 @@ sys.path.append('./config')
 import config
 from config import *
 
+dictionary = u'Dictionaryof Sary-Yughur language (Draft)'
 def test_dictionaries_organizations():
     logout()
     login(admin, password)
 
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'top_menu')]/div[text() = 'Dashboard']"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'top_menu')]//a[text() = 'Dictionaries']"))).click()
-    dictionary = u'Russian-Karelian dictionary, 1908, compiled by teacher Svyatoozer school of M. D. Georgievskiy'
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'active tab')]//div[text() = '" + dictionary + "']"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'active tab')]//div[contains(@class, 'menu transition visible')]//span[text() = 'Organizations...']"))).click()
     #verify dialog opens
@@ -47,7 +47,6 @@ def test_requests_reject_request():
 def test_requests_accept_request():
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'top_menu')]/div[text() = 'Dashboard']"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'top_menu')]//a[text() = 'Dictionaries']"))).click()
-    dictionary = u'Russian-Karelian dictionary, 1908, compiled by teacher Svyatoozer school of M. D. Georgievskiy'
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'active tab')]//div[text() = '" + dictionary + "']"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'active tab')]//div[contains(@class, 'menu transition visible')]//span[text() = 'Organizations...']"))).click()
     #verify dialog opens
@@ -76,5 +75,5 @@ def test_requests_accept_request():
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'active tab')]//div[contains(@class, 'menu transition visible')]//span[text() = 'Organizations...']"))).click()
     #verify dialog opens
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'visible active')]/div/div[contains(@class,'header') and contains(text(), 'Organizations')]")))
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'visible active')]//span[contains(text(), 'Organizations available to link to: none.')]")))
+    #WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'visible active')]//span[contains(text(), 'Organizations available to link to: none.')]")))
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'visible active')]//span[contains(text(), 'Linked organizations:')]/../div[1]//span[text() = 'The V. V. Vinogradov Russian Language Institute of the Russian Academy of Sciences']")))
