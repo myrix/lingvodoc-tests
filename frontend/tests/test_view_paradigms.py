@@ -25,6 +25,7 @@ def add_paradigm_lexical_entry(transcription):
 #logout
 def test_view_paradigms():
     logout()
+    open_lang_db_dictionaries()
     #verify list of dictionaries
     dict_to_verify = u'Materials of P. S. Pallas on dialects of the Ostyak (Ket) language: Yenisei district'
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dict_to_verify + "')]")))
@@ -42,6 +43,7 @@ def test_paradigms_view_order():
     # checks that paradigms view of a given lexical entry are displayed in the order they were created in the paradigms perspective
     open_initial_page()
     login(admin, password)
+    open_lang_db_dictionaries()
     dictionary = 'Dictionary of Yukonda dialect of Mansi'
     open_paradigms(dictionary)
 
