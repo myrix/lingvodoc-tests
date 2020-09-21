@@ -67,9 +67,7 @@ def test_order_meaning_02():
 def test_cognates_add_connection_default_search_01():
     # https://github.com/ispras/lingvodoc-react/issues/248
     open_initial_page()
-    open_lang_db_dictionaries()
-    dictionary = u"Словарь по памятнику письменности \"Закон божий: Книжка с картинками для маленьких детей. " \
-                 u"На вотском языке глазовского наречия. Часть I\", 1912"
+    dictionary = u'Dictionary of the Written Record “God’s Law: Picture Book for Young Children. In the Votyak Language of the Glazov Dialect”, (1912)'
     open_lexical_view(dictionary)
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'ui tabular menu')]/a[contains(text(),'Edit')]"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()=\"Cognates\"]"))).click()
@@ -126,8 +124,7 @@ def test_cognates_button():
 
     login(admin, password)
     open_initial_page()
-    dictionary = 'Dictionary of middle Chepets dialect of the northern dialect of the Udmurt language ' \
-                 '(village Kabakovo Glazov district)'
+    dictionary = 'Dictionary of the Middle-Cheptsa Dialect of the Northern Dialect of the Udmurt Language (Village Kabakovo, Glazov District)'
     open_lexical_view(dictionary)
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'ui tabular menu')]/a[contains(text(),'Edit')]"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()='Cognates']"))).click()
@@ -156,8 +153,7 @@ def test_cognates_button():
 def test_search_and_cognates_button():
     # https://github.com/ispras/lingvodoc-react/issues/247
     open_initial_page()
-    dictionary = 'Dictionary of middle Chepets dialect of the northern dialect of the Udmurt language ' \
-                 '(village Kabakovo Glazov district)'
+    dictionary = 'Dictionary of the Middle-Cheptsa Dialect of the Northern Dialect of the Udmurt Language (Village Kabakovo, Glazov District)'
     open_lexical_view(dictionary)
     wait_for_successful_click("//div[contains(@class,'ui tabular menu')]/a[contains(text(), 'Edit')]", 15)
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Cognates']")))
@@ -193,8 +189,7 @@ def test_search_and_cognates_button():
 def test_cognates_add_connection_default_search_02():
     # https://github.com/ispras/lingvodoc-react/issues/250
     open_initial_page()
-    dictionary = 'Dictionary of middle Chepets dialect of the northern dialect of the Udmurt language ' \
-                 '(village Kabakovo Glazov district)'
+    dictionary = 'Dictionary of the Middle-Cheptsa Dialect of the Northern Dialect of the Udmurt Language (Village Kabakovo, Glazov District)'
     open_lexical_view(dictionary)
     config.driver.find_element_by_xpath("//a[starts-with(., 'Edit (')]").click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()='Cognates']")))
@@ -219,8 +214,7 @@ def test_cognates_add_connection_search_performance():
     # https://github.com/ispras/lingvodoc-react/issues/245
     timeout = 10
     open_initial_page()
-    dictionary = 'Dictionary of middle Chepets dialect of the northern dialect of the Udmurt language ' \
-                 '(village Kabakovo Glazov district)'
+    dictionary = 'Dictionary of the Middle-Cheptsa Dialect of the Northern Dialect of the Udmurt Language (Village Kabakovo, Glazov District)'
     open_lexical_view(dictionary)
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'ui tabular menu')]/a[contains(text(),'Edit')]"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()='Cognates']"))).click()
