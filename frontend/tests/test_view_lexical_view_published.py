@@ -19,13 +19,11 @@ def test_convert_to_dictionary():
     # https://github.com/ispras/lingvodoc-react/issues/214
     logout()
     login(admin, password)
-    dictionary = u'Святой Феодорлэн улэмез = Житие св. Феодора. На вотском языке елабужского наречия (1913)'
-
-    WebDriverWait(config.driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//span[contains(text(),'" + dictionary + "')]/..//div[text()='View (1)']"))).click()
-    WebDriverWait(config.driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//span[contains(text(),'" + dictionary + u"')]/..//a[text()='Глоссированный текст']"))).click()
+    config.driver.get(server_url + "/dictionary/2866/5/perspective/2866/9/view")
+    time.sleep(2)
     # wait for a table appearance
     WebDriverWait(config.driver, 50).until(EC.visibility_of_element_located((By.XPATH, "//th[contains(@class, 'entityHeader')]")))
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[contains(text(),'View published')]"))).click()
+    WebDriverWait(config.driver, 50).until(EC.visibility_of_element_located((By.XPATH, "//div/a[contains(text(),'View published')]"))).click()
 
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//i[@class = 'table icon']"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'literary translation']")))
