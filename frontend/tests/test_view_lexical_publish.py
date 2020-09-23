@@ -18,9 +18,10 @@ def test_lex_publish_entities():
     dictionary = u'Dictionary of the Written Record “The Life of St. Theodore: In the Votyak Language of the Elabuga Dialect”  (1913)'
     open_lexical_view(dictionary)
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[contains(text(),'Publish')]"))).click()
+    time.sleep(1) # do not remove
     #modify any checkbox to make Publish Entires enabled
     checkbox_to_modify = u'Галатия'
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = '" + checkbox_to_modify + "']/div[contains(@class,'checkbox')]"))).click()
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = '" + checkbox_to_modify + "']/div[contains(@class,'checkbox')]"))).click()
     wait_for_successful_click("//div/button[contains(text(),'Publish Entities')]", 10)
     #verify dialog appears
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'visible active')]/div[@class = 'header' and contains(text(), 'Publish Entities')]")))
