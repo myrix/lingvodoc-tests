@@ -50,8 +50,7 @@ def test_filter_language():
     time.sleep(1) #do not remove
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//form/div/div/input/..//div[1][text() = 'Hor Udege']")))
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//form/div/div/input/..//div[2][text() = 'Southern Udege']")))
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//form/div/div/input/..//div[3][text() = 'Sаmargа Udege']")))
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//form/div/div/input/..//div[4][text() = 'Udeghe']")))
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//form/div/div/input/..//div[3][text() = 'Udeghe']")))
     #select it from the list
     element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//form/div/div/input/..//div[text() = 'Udeghe']")))
     ActionChains(config.driver).move_to_element(element).click().perform()
