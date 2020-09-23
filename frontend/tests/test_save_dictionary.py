@@ -56,7 +56,7 @@ def test_saving_task_xlsx():
 
 def test_saving_task_zip():
     #verify zip file with sounds is generated
-    WebDriverWait(config.driver, 550).until(EC.visibility_of_element_located((By.XPATH, "//div[@class='pushable']//a[contains(text(), '.zip')]")))
+    WebDriverWait(config.driver, 650).until(EC.visibility_of_element_located((By.XPATH, "//div[@class='pushable']//a[contains(text(), '.zip')]")))
 
 def test_delete_saving_tasks():
     #delete the 1st task
