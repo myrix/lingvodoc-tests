@@ -15,7 +15,7 @@ def test_lex_publish_entities():
     # https://github.com/ispras/lingvodoc-react/issues/228
     logout()
     login(admin, password)
-    dictionary = u'Конкорданс Жития св. Феодора на вотском языке елабужского наречия (1913)'
+    dictionary = u'Dictionary of the Written Record “The Life of St. Theodore: In the Votyak Language of the Elabuga Dialect”  (1913)'
     open_lexical_view(dictionary)
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[contains(text(),'Publish')]"))).click()
     #modify any checkbox to make Publish Entires enabled
