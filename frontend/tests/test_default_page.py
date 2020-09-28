@@ -24,8 +24,8 @@ def test_dictionaries_display_mode():
 def test_languages_list():
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/h3[text() = 'Select language']")))
     #TBD: Verify 'Start typing language name
-    #Verify list of languages (e.g.): Dolgan [3 | 0]
-    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//li/button[text() = 'Dolgan [3 | 0]']")))
+    #Verify list of languages (e.g.): Dolgan [3]
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//li/button[text() = 'Dolgan [3]']")))
     
 def test_dictionaries_list():
     #verify list of dictionaries
@@ -34,7 +34,7 @@ def test_dictionaries_list():
 
 def test_navigation_to_dictionary():
     #click any language in the list, verify navigation
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//li/button[text() = 'Dolgan [3 | 0]']"))).click()
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//li/button[text() = 'Dolgan [3]']"))).click()
     #verify that dictionary is highlighted
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//li[contains(@class, 'highlighted')]/span[text() = 'Dolgan']")))
     #navigation - Up
