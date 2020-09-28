@@ -11,7 +11,8 @@ import config
 from config import *
 
 def test_help():
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div/button[text() = 'Help']"))).click()
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/label[text() = '" + Support +"']/../a"))).click()
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//a[@href = 'https://github.com/ispras/lingvodoc-react/wiki']"))).click()
     #verify that page is opened
     config.driver.switch_to_window(config.driver.window_handles[1])
     time.sleep(1) #do not remove specific for chrome
@@ -20,10 +21,11 @@ def test_help():
 def test_help_general():
     registration = u'Регистрация в системе'
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//li/a[text() = '" + registration + "']"))).click()
-
     config.driver.close()
     config.driver.switch_to_window(config.driver.window_handles[0])
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/button[text() = 'Help']")))
+    #verify that Help is still is available 
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/p[text() = 'Help']")))
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//a[@href = 'https://github.com/ispras/lingvodoc-react/wiki']")))
 
 #TBD: add more tests for
 #check all links

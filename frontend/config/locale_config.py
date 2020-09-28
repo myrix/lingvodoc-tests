@@ -33,6 +33,7 @@ if locale == "ru":
     Saving_dictionary = 'Saving dictionary task is launched. Please check out tasks for details.'
     Dictionaries = u'Словари'
     Languages_databases = u'Languages databases'
+    Support = u'Support'
 else:
     Start_typing_language_name = u'Начните вводить название языка'
     Cancel = u'Cancel'
@@ -49,4 +50,5 @@ else:
     Saving_dictionary = 'Saving dictionary task is launched. Please check out tasks for details.'
     Dictionaries = u'Dictionaries'
     Languages_databases = u'Languages databases'
+    Support = u'Support'
     
