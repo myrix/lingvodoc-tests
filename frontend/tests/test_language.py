@@ -27,7 +27,7 @@ def test_to_rus():
     WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//input[@placeholder = '" + Start_typing_language_name + "']")))
 
     #verify list of languages
-    verify_rus_lang = u'Финский [1 | 0]'
+    verify_rus_lang = u'Финский [1]'
     WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//li/button[text() = '" + verify_rus_lang + "']")))
 
     #verify dictionaries
