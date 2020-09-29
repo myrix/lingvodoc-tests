@@ -11,53 +11,62 @@ sys.path.append('./config')
 import config
 from config import *
 
-#TBD: add verification points for new images-menus
+def click_menu(menu_name):
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'top-section-selector_icon']/div/label[text() = '" + menu_name + "']/../a"))).click()
 
-def test_dictionaries_display_mode():
-    #open dictionaries page
-    open_lang_db_dictionaries()
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//form/div/label[text() = 'Display mode']")))
-    #Verify options
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//form//div[text() = 'By Languages']")))
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//form//div[text() = 'By Grants']")))
 
-def test_languages_list():
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/h3[text() = 'Select language']")))
-    #TBD: Verify 'Start typing language name
-    #Verify list of languages (e.g.): Dolgan [3]
-    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//li/button[text() = 'Dolgan [3]']")))
-    
-def test_dictionaries_list():
-    #verify list of dictionaries
-    dict_to_verify = u'Škotowo dialect of Primorije Korø-mar language  - speaker: Witalij W. Lee, né 1947. recorded in 2017 by Paulina Lee in Habarowsk'
-    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dict_to_verify + "')]")))
+def test_initial_page():
+    #verify available menues
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'top-section-selector_icon']/div/label[text() = 'Languages databases']")))
+    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'top-section-selector_icon']/div/label[text() = 'Tools']")))
+    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'top-section-selector_icon']/div/label[text() = 'Dashboard']")))
+    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'top-section-selector_icon']/div/label[text() = 'Authors']")))
+    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'top-section-selector_icon']/div/label[text() = 'Support']")))
 
-def test_navigation_to_dictionary():
-    #click any language in the list, verify navigation
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//li/button[text() = 'Dolgan [3]']"))).click()
-    #verify that dictionary is highlighted
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//li[contains(@class, 'highlighted')]/span[text() = 'Dolgan']")))
-    #navigation - Up
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/button[text() = 'Up']"))).click()
-    #TBD: verify that Up is not visible(@class does not contain 'back-top-button_show')
+def test_submenu_langauage_db():
+    click_menu('Languages databases')
+    #verify submenus
+    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Dictionaries']")))
+    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Language corpora']")))
 
-def test_filter_language():
-    #type language
-    lang = u'De'
-    lang_field = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//form/div/div/input")))
-    lang_field.clear()
-    lang_field.send_keys(lang)
-    time.sleep(1) #do not remove
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//form/div/div/input/..//div[1][text() = 'Hor Udege']")))
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//form/div/div/input/..//div[2][text() = 'Southern Udege']")))
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//form/div/div/input/..//div[3][text() = 'Udeghe']")))
-    #select it from the list
-    element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//form/div/div/input/..//div[text() = 'Udeghe']")))
-    ActionChains(config.driver).move_to_element(element).click().perform()
-    #verify navigation
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//li[contains(@class, 'highlighted')]/span[text() = 'Udeghe']")))
+def test_submenu_tools():
+    config.driver.back()
+    time.sleep(1)
+    click_menu('Tools')
+    #verify submenus
+    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Maps']")))
+    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Search']")))
+    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Storage']")))
+    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Distance map']")))    
+    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Languages']")))
 
-#TBD: add more tests 
-# click Lingvodoc 3.0  
-#logout and test filter_language
+def test_submenu_dashboard():
+    config.driver.back()
+    time.sleep(1)
+    click_menu('Dashboard')
+    #verify submenus
+    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Dictionaries']")))
+    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Create dictionary']")))
+    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Create corpus']")))
+    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Corpora']")))
+    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Import Dialeqt dictionary']")))
+    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Import Starling dictionaries']")))
+
+def test_submenu_authors():
+    config.driver.back()
+    time.sleep(1)
+    click_menu('Authors')
+    #verify submenus
+    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'block img-block']//p[text() = 'Grants and organizations']")))
+    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'block off-grant img-block']//p[text() = 'Off-grant projects']")))
+
+def test_submenu_support():
+    config.driver.back()
+    time.sleep(1)
+    click_menu('Support')
+    #verify submenus
+    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Help']")))
+    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Desktop']")))
+
+#TBD: logout, verify no Dashboard
 

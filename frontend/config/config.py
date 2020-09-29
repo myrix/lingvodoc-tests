@@ -148,6 +148,10 @@ def open_lang_db_dictionaries():
     WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div/label[contains(text(),'" + Languages_databases +"')]/../a"))).click()
     WebDriverWait(driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//a[@href = '/dashboard/dictionaries_all']"))).click()
 
+def open_lang_db_corpora_all():
+    WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div/label[contains(text(),'" + Languages_databases +"')]/../a"))).click()
+    WebDriverWait(driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//a[@href = '/corpora_all']"))).click()
+
 def open_lexical_properties(dictionary, table_is_empty=False):
     open_lexical_view(dictionary, table_is_empty)
     wait_for_successful_click("//div[contains(text(),'Lexical Entries')]", 20, scroll=False)

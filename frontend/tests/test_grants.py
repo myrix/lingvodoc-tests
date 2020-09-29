@@ -11,7 +11,7 @@ import config
 from config import *
 
 
-def test_grants_date():
+def test_user_topmenu_grants_date():
     element = WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'right menu']/div")))
     element.click()
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//a[text() = 'Grants']"))).click()
