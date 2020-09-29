@@ -12,12 +12,11 @@ from config import *
 
 
 #logout
-def test_open_maps_search():
+def test_open_tools_search():
     logout()
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'top_menu')]/div[1]/div[text() = 'Maps']"))).click()
-    #select Storage submenu
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[text() = 'Search']"))).click()
-    #TBD: add more verification points
+    click_menu('Tools')
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Search']/../a"))).click()
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//h3[text() = 'Search']")))
 
 def test_search_01():
     #search for: Категориальое ударение
@@ -58,12 +57,12 @@ def test_open_pdf():
     #TBD: verify pdf text (iframe)
 
 
-def test_export_to_xlsx_01():
+def test_tools_search_export_to_xlsx_01():
     #  https://github.com/ispras/lingvodoc-react/issues/224
     login(admin, password)
     open_initial_page()
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Maps']"))).click()
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[text() = 'Search']"))).click()
+    click_menu('Tools')
+    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Search']/../a"))).click()
     elt = WebDriverWait(config.driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//input[@placeholder='Search String']")))
     elt.clear()
     elt.send_keys(u"кожа")
@@ -74,8 +73,8 @@ def test_export_to_xlsx_01():
 def test_export_to_xlsx_02():
     #  https://github.com/ispras/lingvodoc-react/issues/224
     open_initial_page()
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Maps']"))).click()
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[text() = 'Search']"))).click()
+    click_menu('Tools')
+    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Search']/../a"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Select languages']"))).click()
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Uncheck all']"))).click()
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'search-language-tree__items']/div[1]//button[@class='search-language-tree__button search-language-tree__button_collapse']"))).click()

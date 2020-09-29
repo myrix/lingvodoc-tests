@@ -11,9 +11,6 @@ sys.path.append('./config')
 import config
 from config import *
 
-def click_menu(menu_name):
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'top-section-selector_icon']/div/label[text() = '" + menu_name + "']/../a"))).click()
-
 
 def test_initial_page():
     #verify available menues
