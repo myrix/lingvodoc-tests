@@ -31,6 +31,6 @@ def test_lex_publish_entities():
     #click Publish
     WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'visible active')]//td/button[text() = 'Publish']"))).click()
     time.sleep(1)
-    #verify "Updated 1 entry" message
-    msg_text = WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'message') and contains(text(),'Updated')]"))).text
-    assert_in('Updated 1 entry', msg_text)
+    #verify "Updated 2 entities" message
+    msg_text = WebDriverWait(config.driver, 10).until(EC.presence_of_element_located((By.XPATH, "//div[contains(@class,'message') and contains(text(), 'Updated')]"))).text
+    assert_in('Updated 2 entities.', msg_text)
