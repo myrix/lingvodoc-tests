@@ -213,6 +213,23 @@ def delete_dictionary(dictionary_name):
     WebDriverWait(driver, 10).until_not(EC.visibility_of_element_located((By.XPATH, "//div[text() = '" + dictionary_name + "']")))
     assert_equal(len(driver.find_elements_by_xpath("//div[text() = '" + dictionary_name + "']")), 0, "there should be no dictionary in the list")
 
+def open_corpora():
+    WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Dashboard']"))).click()
+    WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//a[text() = 'Corpora']"))).click()
+    # waiting for the page to load
+    WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'ui bottom attached segment active tab']/div/div/div[@role = 'list' and count(./div[@role = 'listitem']) > 0]")))
+
+def delete_corpus(corpus_name):
+    open_initial_page()
+    open_corpora()
+    #in My corpora tab
+    WebDriverWait(driver, 35).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = '" + corpus_name + "']"))).click()
+    time.sleep(1) #do not remove
+    WebDriverWait(driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//span[text() = 'Remove dictionary']"))).click()
+    #verify corpora has been deleted
+    WebDriverWait(driver, 30).until_not(EC.visibility_of_element_located((By.XPATH, "//div[text() = '" + corpus_name + "']")))
+    assert_equal(len(driver.find_elements_by_xpath("//div[text() = '" + corpus_name + "']")), 0, "there should be no corpora in the list")
+
 def check_text_of_element(xpath, timeout, regex, assert_msg=""):
     element = WebDriverWait(driver, timeout).until(EC.visibility_of_element_located((By.XPATH, xpath)))
     match = re.match(regex, element.text)
