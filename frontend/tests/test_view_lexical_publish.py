@@ -21,16 +21,16 @@ def test_lex_publish_entities():
     time.sleep(1) # do not remove
     #modify any checkbox to make Publish Entires enabled
     checkbox_to_modify = u'Галатия'
-    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = '" + checkbox_to_modify + "']/div[contains(@class,'checkbox')]"))).click()
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//tbody//tr/td[1]//div[text() = '" + checkbox_to_modify + "']/div[contains(@class,'checkbox')]"))).click()
     wait_for_successful_click("//div/button[contains(text(),'Publish Entities')]", 10)
     #verify dialog appears
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'visible active')]/div[@class = 'header' and contains(text(), 'Publish Entities')]")))
     #select user
     user_name_to_select = u'Безенова М. П.'
     WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'visible active')]//form//label[text() = '" + user_name_to_select + "']"))).click()
-    #click Publish
-    WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'visible active')]//td/button[text() = 'Publish']"))).click()
+    #click Publish for Word
+    WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'visible active')]//td[text() = 'Word']/../td[3]/button[text() = 'Publish']"))).click()
     time.sleep(1)
-    #verify "Updated 2 entities" message
+    #verify "Updated 1 entity" message
     msg_text = WebDriverWait(config.driver, 10).until(EC.presence_of_element_located((By.XPATH, "//div[contains(@class,'message') and contains(text(), 'Updated')]"))).text
-    assert_in('Updated 2 entities.', msg_text)
+    assert_in('Updated 1 entity.', msg_text)
