@@ -203,6 +203,15 @@ def open_dictionaries():
     # waiting for the page to load
     WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'ui bottom attached segment active tab']/div/div/div[@role = 'list' and count(./div[@role = 'listitem']) > 0]")))
 
+def delete_dictionary(dictionary_name):
+    open_initial_page()
+    open_dictionaries()
+    #in My dictionaries tab
+    WebDriverWait(driver, 35).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = '" + dictionary_name + "']"))).click()
+    WebDriverWait(driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//span[text() = 'Remove dictionary']"))).click()
+    #verify dictionary has been deleted
+    WebDriverWait(driver, 10).until_not(EC.visibility_of_element_located((By.XPATH, "//div[text() = '" + dictionary_name + "']")))
+    assert_equal(len(driver.find_elements_by_xpath("//div[text() = '" + dictionary_name + "']")), 0, "there should be no dictionary in the list")
 
 def check_text_of_element(xpath, timeout, regex, assert_msg=""):
     element = WebDriverWait(driver, timeout).until(EC.visibility_of_element_located((By.XPATH, xpath)))
