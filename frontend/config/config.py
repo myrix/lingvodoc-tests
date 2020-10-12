@@ -214,8 +214,8 @@ def delete_dictionary(dictionary_name):
     assert_equal(len(driver.find_elements_by_xpath("//div[text() = '" + dictionary_name + "']")), 0, "there should be no dictionary in the list")
 
 def open_corpora():
-    WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Dashboard']"))).click()
-    WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//a[text() = 'Corpora']"))).click()
+    click_menu('Dashboard')
+    WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Corpora']/../a"))).click()
     # waiting for the page to load
     WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'ui bottom attached segment active tab']/div/div/div[@role = 'list' and count(./div[@role = 'listitem']) > 0]")))
 

@@ -15,7 +15,7 @@ def test_dashboard_create_corpus_open():
     click_menu('Dashboard')
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Create corpus']/../a"))).click()
     time.sleep(1) #do not remove
-    WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'ui header' and text() = 'Please, select the parent language']")))
+    WebDriverWait(config.driver, 40).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'ui header' and text() = 'Please, select the parent language']")))
 
 def test_select_parent_language():
     #verify languages loaded
