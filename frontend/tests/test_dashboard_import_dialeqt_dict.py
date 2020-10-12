@@ -11,8 +11,8 @@ import config
 from config import *
 
 def test_import_dialeqt_dict():
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'top_menu')]/div[text() = 'Dashboard']"))).click()
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'top_menu')]//a[text() = 'Import Dialeqt dictionary']"))).click()
+    click_menu('Dashboard')
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Import Dialeqt dictionary']/../a"))).click()
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//label[text() = 'Create dictionary']")))
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//label[text() = 'Update dictionary']")))
 #TBD: add more verification points
