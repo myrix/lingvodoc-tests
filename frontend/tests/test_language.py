@@ -22,6 +22,10 @@ def test_to_rus():
     verify_rus_maps = u'Карты'
     WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//div/div[text() = '" + verify_rus_maps + "']")))
 
+    #verify dashboard icon-menu
+    verify_rus_dashboard = u'Панель управления'
+    WebDriverWait(config.driver, 8).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'top-section-selector_icon']/div/label[text() = '" + verify_rus_dashboard + "']")))
+
     #verify Start typing language name
     open_lang_db_dictionaries()
     WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//input[@placeholder = '" + Start_typing_language_name + "']")))
