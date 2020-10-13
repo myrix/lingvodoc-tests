@@ -62,9 +62,9 @@ def test_not_empty_word_and_transcription():
 
 def test_remove_dictionary():
     # https://github.com/ispras/lingvodoc-react/issues/217
-
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Dashboard']"))).click()
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[text() = 'Dictionaries']"))).click()
+    open_initial_page()
+    click_menu('Dashboard')
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Dictionaries']/../a"))).click()
     config.driver.find_element_by_xpath("//div[@class='ui pointing dropdown link item']/div[text() = '" + new_dictionary + "']").click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = '" + new_dictionary + "']/..//span[text() = 'Remove dictionary']"))).click()
     WebDriverWait(config.driver, 5).until(EC.invisibility_of_element_located((By.XPATH, "//div[@class='ui pointing dropdown link item']/div[text() = '" + new_dictionary + "']")))

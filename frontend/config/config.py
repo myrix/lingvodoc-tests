@@ -198,8 +198,8 @@ def close_dialog():
     time.sleep(1)
 
 def open_dictionaries():
-    WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Dashboard']"))).click()
-    WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//a[text() = 'Dictionaries']"))).click()
+    click_menu('Dashboard')
+    WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Dictionaries']/../a"))).click()
     # waiting for the page to load
     WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'ui bottom attached segment active tab']/div/div/div[@role = 'list' and count(./div[@role = 'listitem']) > 0]")))
 
