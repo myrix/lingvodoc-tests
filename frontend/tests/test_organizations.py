@@ -44,8 +44,9 @@ def test_requests_reject_request():
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(),'Request rejected successfully')]")))
 
 def test_requests_accept_request():
+    open_initial_page()
     click_menu('Dashboard')
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Dictionaries']/../a"))).click()
+    WebDriverWait(config.driver, 8).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Dictionaries']/../a"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'active tab')]//div[text() = '" + dictionary + "']"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'active tab')]//div[contains(@class, 'menu transition visible')]//span[text() = 'Organizations...']"))).click()
     #verify dialog opens

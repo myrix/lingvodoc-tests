@@ -55,6 +55,7 @@ def test_undo_remove_perspective():
 def test_undo_remove_dictionary():
     # https://github.com/ispras/lingvodoc-react/issues/240
     time.sleep(1)
+    open_initial_page()
     open_dictionaries()
     dictionary = "Dictionary of Central Krasnoslobodskoy dialect of the Moksha language (vil. New Sindorovo recorded from V. I. Grishun'a)"
     # for the curl command we need dictionary IDs. They can be taken from the 'Lexical Entries' url

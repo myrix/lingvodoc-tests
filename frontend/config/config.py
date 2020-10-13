@@ -131,7 +131,7 @@ def logout():
     WebDriverWait(driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'menu')]/div/div[text()='" + anauth_user +"']")))
 
 def click_menu(menu_name):
-    WebDriverWait(driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'top-section-selector_icon']/div/label[text() = '" + menu_name + "']/../a"))).click()
+    WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'top-section-selector_icon']/div/label[text() = '" + menu_name + "']/../a"))).click()
 
 def open_lexical_view(dictionary, table_is_empty=False):
     #open Languages databases
