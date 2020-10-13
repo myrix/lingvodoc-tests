@@ -33,7 +33,7 @@ def test_lex_cognate_multisugg_acceptall():
     text_to_verify = u'АВТОСООТВЕТСТВИЯ'
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//pre[contains(text(), '" + text_to_verify + "')]")))
     #TBD: add more verification points found entries
-    WebDriverWait(config.driver, 450).until(EC.invisibility_of_element_located((By.XPATH, "//button[contains(text(),'Connecting...')]")))
+    WebDriverWait(config.driver, 500).until(EC.invisibility_of_element_located((By.XPATH, "//button[contains(text(),'Connecting...')]")))
 
 def test_lex_cognate_multisugg_udmurt_lang_orphans_on():
     #close previous dialog
