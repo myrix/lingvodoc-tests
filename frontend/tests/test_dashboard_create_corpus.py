@@ -116,7 +116,7 @@ def test_corpus_perspective_add():
 def test_corpus_open_created():
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//a[text() = 'here']"))).click()
     #verify that page with Edit, Add lexical entry button opens
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Add lexical entry']")))
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Add lexical entry']")))
     #TBD: add more verification points (names etc) Uralic - Test_translation - Test_perspective translation
 
 def test_delete_created_corpus():
