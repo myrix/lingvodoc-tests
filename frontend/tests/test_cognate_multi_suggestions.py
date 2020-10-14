@@ -33,7 +33,7 @@ def test_lex_cognate_multisugg_acceptall():
     text_to_verify = u'АВТОСООТВЕТСТВИЯ'
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//pre[contains(text(), '" + text_to_verify + "')]")))
     #TBD: add more verification points found entries
-    WebDriverWait(config.driver, 500).until(EC.invisibility_of_element_located((By.XPATH, "//button[contains(text(),'Connecting...')]")))
+    WebDriverWait(config.driver, 550).until(EC.invisibility_of_element_located((By.XPATH, "//button[contains(text(),'Connecting...')]")))
 
 def test_lex_cognate_multisugg_udmurt_lang_orphans_on():
     #close previous dialog
@@ -46,7 +46,7 @@ def test_lex_cognate_multisugg_udmurt_lang_orphans_on():
     open_lexical_view(dictionary)
     WebDriverWait(config.driver, WORD_TIMEOUT).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Word')]")))
     open_tools(Cognate_multi_language_suggestions)
-    WebDriverWait(config.driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), 'Add language')]"))).click()
+    WebDriverWait(config.driver, 25).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), 'Add language')]"))).click()
     WebDriverWait(config.driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//span[contains(text(), 'Udmurt')]"))).click()
     time.sleep(1)
     WebDriverWait(config.driver, COMPUTE_TIMEOUT). until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Compute']"))).click()
