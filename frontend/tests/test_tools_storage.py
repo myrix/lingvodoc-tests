@@ -28,6 +28,6 @@ def test_storage_diftong_ei():
 def test_close_storage_page():
     config.driver.close()
     config.driver.switch_to_window(config.driver.window_handles[0])
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/div[text() = 'Maps']")))
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Storage']")))
 
 

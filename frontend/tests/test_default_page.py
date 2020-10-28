@@ -16,8 +16,9 @@ def test_initial_page():
     #verify available menues
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'top-section-selector_icon']/div/label[text() = 'Languages databases']")))
     WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'top-section-selector_icon']/div/label[text() = 'Tools']")))
-    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'top-section-selector_icon']/div/label[text() = 'Dashboard']")))
-    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'top-section-selector_icon']/div/label[text() = 'Authors']")))
+    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'top-section-selector_icon']/div/label[text() = 'Dashboard']")))    
+    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'top-section-selector_icon']/div/label[text() = 'Grants']")))
+    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'top-section-selector_icon']/div/label[text() = 'Lingvodoc creators']")))
     WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'top-section-selector_icon']/div/label[text() = 'Support']")))
 
 def test_submenu_langauage_db():
@@ -49,13 +50,18 @@ def test_submenu_dashboard():
     WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Import Dialeqt dictionary']")))
     WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Import Starling dictionaries']")))
 
+def test_submenu_grants():
+    config.driver.back()
+    time.sleep(1)
+    click_menu('Grants')
+    #verify submenus
+    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Grants and grantss']")))
+    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = ' img-block']//p[text() = 'Off-grant projects']"))) #extra space in class
+
 def test_submenu_authors():
     config.driver.back()
     time.sleep(1)
-    click_menu('Authors')
-    #verify submenus
-    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'block img-block']//p[text() = 'Grants and organizations']")))
-    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'block off-grant img-block']//p[text() = 'Off-grant projects']")))
+    click_menu('Lingvodoc creators')
 
 def test_submenu_support():
     config.driver.back()
@@ -64,6 +70,7 @@ def test_submenu_support():
     #verify submenus
     WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Help']")))
     WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Desktop']")))
+    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Version']")))
 
 #TBD: logout, verify no Dashboard
 

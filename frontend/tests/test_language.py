@@ -19,8 +19,14 @@ def test_to_rus():
     #verify  menu
     verify_rus_lang_menu = u'Languages(Russian (Русский))'
     WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//div/div[text() = '" + verify_rus_lang_menu + "']")))
-    verify_rus_maps = u'Карты'
-    WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//div/div[text() = '" + verify_rus_maps + "']")))
+
+    #verify Tools icon-menu
+    verify_rus_tools = u'Инструменты'
+    WebDriverWait(config.driver, 8).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'top-section-selector_icon']/div/label[text() = '" + verify_rus_tools + "']")))
+    
+    #verify Grants icon-menu
+    verify_rus_grants = u'Гранты'
+    WebDriverWait(config.driver, 8).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'top-section-selector_icon']/div/label[text() = '" + verify_rus_grants + "']")))
 
     #verify dashboard icon-menu
     verify_rus_dashboard = u'Панель управления'
