@@ -11,8 +11,9 @@ import config
 from config import *
 
 def test_help():
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/label[text() = '" + Support +"']/../a"))).click()
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//a[@href = 'https://github.com/ispras/lingvodoc-react/wiki']"))).click()
+    click_menu('Support')
+    time.sleep(1) #do not remove
+    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Help']/../a"))).click()
     #verify that page is opened
     config.driver.switch_to_window(config.driver.window_handles[1])
     time.sleep(1) #do not remove specific for chrome
