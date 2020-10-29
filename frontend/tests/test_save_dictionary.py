@@ -51,7 +51,7 @@ def test_saving_task_xlsx():
     #verify 
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class='pushable']//div[contains(text(),'Saving dictionary')]")))
     #verify
-    WebDriverWait(config.driver, 200).until(EC.visibility_of_element_located((By.XPATH, "//div[@class='pushable']//div[text() = '(4/4) Finished']")))
+    WebDriverWait(config.driver, 250).until(EC.visibility_of_element_located((By.XPATH, "//div[@class='pushable']//div[text() = '(4/4) Finished']")))
     WebDriverWait(config.driver, 100).until(EC.visibility_of_element_located((By.XPATH, "//div[@class='pushable']//a[contains(text(), '.xlsx')]")))
 
 def test_saving_task_zip():
