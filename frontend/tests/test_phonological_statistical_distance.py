@@ -22,7 +22,7 @@ def test_phonological_statistical_distance_create():
     config.driver.find_element_by_xpath("//div[text() = 'Tools']").click()
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Phonological statistical distance']"))).click()
     # Waiting for the page to load
-    WebDriverWait(config.driver, 25).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Add perspective']")))
+    WebDriverWait(config.driver, 35).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Add perspective']")))
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Create']"))).click()
     # Check that there was a message about the successful completion of the operation
     WebDriverWait(config.driver, 15).until(EC.presence_of_element_located((By.XPATH, "//div[text() = 'Phonological statistical distance computation']/..//div[text() = '(1/1) Finished']")))
