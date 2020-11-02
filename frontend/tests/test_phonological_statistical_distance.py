@@ -25,8 +25,16 @@ def test_phonological_statistical_distance_create():
     WebDriverWait(config.driver, 35).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Add perspective']")))
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Create']"))).click()
     # Check that there was a message about the successful completion of the operation
-    WebDriverWait(config.driver, 15).until(EC.presence_of_element_located((By.XPATH, "//div[text() = 'Phonological statistical distance computation']/..//div[text() = '(1/1) Finished']")))
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Phonological statistical distance comparison is being computed. Please check out tasks for details.']")))
+
+def test_phonological_delete_task():
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[text() = 'Tasks']"))).click()
+    time.sleep(1) #do not remove
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Phonological statistical distance computation']/..//div[text() = '(1/1) Finished']")))
     # Check that there was no error message in the operation
     assert_xpath_found("//div[text() = 'Phonological statistical distance computation']/..//div[contains(text(), '(1/1) Finished (ERROR)')]",
                        timeout=5,
                        assert_msg="Error message <(1/1) Finished (ERROR)> found!")
+    #delete task
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Phonological statistical distance computation']/..//button[contains(@class, 'delete-task-button')]"))).click()
+    time.sleep(1)
