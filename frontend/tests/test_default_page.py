@@ -55,7 +55,7 @@ def test_submenu_grants():
     time.sleep(1)
     click_menu('Grants')
     #verify submenus
-    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Grants and grants']")))
+    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Grants']")))
     WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Off-grant projects']"))) #extra space in class
 
 def test_submenu_authors():
