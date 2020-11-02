@@ -15,8 +15,8 @@ def test_grants_open():
     click_menu('Grants')
     text_to_verify = u'Project funded by grants'
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//h3[text() = '" + text_to_verify + "']")))
-    WebDriverWait(config.driver, 2).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Grants and grantss']")))
-    WebDriverWait(config.driver, 2).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = ' img-block']//p[text() = 'Off-grant projects']")))
+    WebDriverWait(config.driver, 2).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Grants and grants']")))
+    WebDriverWait(config.driver, 2).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Off-grant projects']")))
 
 def test_authors_grants():    
     assert_in(RFH_15_04_00361, WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//li[1]"))).text)
@@ -27,7 +27,7 @@ def test_authors_grants():
     assert_in(RF_MD_7005_2015_6, WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//li[6]"))).text)
 
 def test_grants_submenu_open():
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Grants and grantss']/../a"))).click()
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Grants and grants']/../a"))).click()
     time.sleep(1)
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/tbody/tr[1]/td[position() = 6 and text() = '2015.01.01']")))
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/tbody/tr[1]/td[position() = 7 and text() = '2017.01.31']")))
@@ -36,7 +36,7 @@ def test_off_grants_submenu_open():
     open_initial_page()
     click_menu('Grants')
     #invoke Off-grant projects submenu
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = ' img-block']//p[text() = 'Off-grant projects']/../a"))).click()
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Off-grant projects']/../a"))).click()
     text_to_verify = u'Dictionaries created out of grant'
     WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = '" + text_to_verify + "']")))
 
