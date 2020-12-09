@@ -41,12 +41,12 @@ def test_lexical_header():
     #TBD: add more verification points
 
 def test_lexical_body():
-    text_to_verify = u'sɔʔaʃ, sɔs- AOR.3SG.PST sɔʔa-ʃ'
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr/td[1]/ul/li[text() = '" + text_to_verify + "']")))
-    text_to_verify = u'sɔs- AOR.3SG.PST sɔʔa-ʃ [sɔʔaʃ, sɔaʃ]'
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr/td[2]/ul/li[text() = '" + text_to_verify + "']")))
-    text_to_verify = u'откочевать (откочевал)'
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr/td[3]/ul/li[text() = '" + text_to_verify + "']")))
+    text_to_verify = u'piiʔɛza, piis- AOR.3SG.SOsg piiʔɛ-za'
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[8]/td[1]/ul/li[text() = '" + text_to_verify + "']")))
+    text_to_verify = u'maxa [maxa]'
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[3]/td[2]/ul/li[text() = '" + text_to_verify + "']")))
+    text_to_verify = u'бояться (он его боится)'
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[8]/td[3]/ul/li[text() = '" + text_to_verify + "']")))
     #TBD: add more verification points
 
 def test_order_meaning_01():

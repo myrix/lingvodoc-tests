@@ -92,8 +92,10 @@ def test_paradigms_view_order():
 
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Paradigms']/following-sibling::div[2]//button[text() = 'Cancel']"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Cancel']"))).click()
-
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Lexical Entries']"))).click()
+    element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'section']//div[text() = 'Lexical Entries']")))
+    scroll_to(element)
+    config.driver.execute_script("window.scrollTo(0, 0)")
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'section']//div[text() = 'Lexical Entries']"))).click()
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//span[text() = 'Paradigms']"))).click()
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//li[text() = 'Paradigmatic forms and contexts']")))
 
