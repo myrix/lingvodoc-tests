@@ -35,39 +35,44 @@ def test_search():
     #verify 1 match
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/tbody/tr/td/a[text() = '" + search_string + "']")))
     assert_equal(len(config.driver.find_elements_by_xpath("//table/tbody/tr")), 1, "we should have only 1 match in the table")
-"""
-def test_add_file():
+
+def test_add_csv_file():
     #verify that button Upload is disabled
     cl = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/thead/tr[1]/th/button[text() = 'Upload']"))).get_attribute("class")
     assert_in("disabled", cl)
-    time.sleep(3)
-    file_upload = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/thead/tr[1]/th/button[text() = 'Browse...']")))
-    file_upload.send_keys(os.getcwd() + '\\files\\txt_file.txt')
-    file_upload.send_keys(os.getcwd() + "D:\\ispras\\modis\\lingvodoc\\frontend\\files")
-    time.sleep(5)
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/thead/tr[1]/th/button[text() = 'Upload']"))).click()
-    #verify file is uploaded
-    file_to_search = 'txt_file.txt'
-    #my_file_search(file_to_search)
+    #verify Browse button
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/thead/tr[1]/th/button[text() = 'Browse...']")))
+    
+    file_to_upload = u'ненецкий 1.csv'
+    text_to_enter = '/files/' + file_to_upload
+    input_element = config.driver.find_element_by_xpath("//input[@id='file-select']") 
+    config.driver.execute_script("arguments[0];", input_element)
+    input_element.send_keys(os.getcwd() + text_to_enter)
+    #select Starling option
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table//div[contains(@class, 'basic button dropdown')]"))).click()
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table//div[contains(@class, 'visible menu transition')]//span[text() = 'Starling']"))).click()
+    #click Upload
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//table/thead/tr[1]/th/button[text() = 'Upload']"))).click()
+    #verify that file is uploaded
+    my_file_search(file_to_upload)
+    time.sleep(2)
     #verify 1 match
     assert_equal(len(config.driver.find_elements_by_xpath("//table/tbody/tr")), 1, "we should have only 1 match in the table")
 
-
 def test_remove_uploaded_file():
     #click remove button
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/tbody/tr[1]//button[text() = 'Remove']")))
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/tbody/tr[1]//button[text() = 'Remove']"))).click()
     time.sleep(1) #do not remove
     #verify 0 
     assert_equal(len(config.driver.find_elements_by_xpath("//table/tbody/tr")), 0, "we should have nothing in the table")
-"""
+
 
 
 #TBD: verify content of the table, 
 # Ordering
-# Add file (pdf etc) + Upload
-# Remove
-# open pdf and the other files
+# open Import starlink 
 # close dialog
+# 381 -  import of Excel-exported CSVs in 'Import Starling dictionaries'
 
 
 
