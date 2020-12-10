@@ -55,10 +55,9 @@ def test_lex_cognate_multisugg_udmurt_lang_orphans_off():
 
 
 def test_lex_cognate_multisugg_acceptall():
-    raise SkipTest #TBD: we need to investigate (another dictionary should be used)
-    open_initial_page()
+    open_initial_page() #327
     time.sleep(2) #do not remove
-    dictionary = u'Dictionary of Yukonda dialect of Mansi'
+    dictionary = u'Dictionary Upper Pelym dialect of Mansi language, author priest K.Slovcov,  1905' #u'Dictionary of Yukonda dialect of Mansi'
     open_lexical_view(dictionary)
     WebDriverWait(config.driver, WORD_TIMEOUT).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Word')]")))
     open_tools(Cognate_multi_language_suggestions)    
@@ -73,4 +72,4 @@ def test_lex_cognate_multisugg_acceptall():
     text_to_verify = u'АВТОСООТВЕТСТВИЯ'
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//pre[contains(text(), '" + text_to_verify + "')]")))
     #TBD: add more verification points found entries
-    WebDriverWait(config.driver, 600).until(EC.invisibility_of_element_located((By.XPATH, "//button[contains(text(),'Connecting...')]")))
+    WebDriverWait(config.driver, 500).until(EC.invisibility_of_element_located((By.XPATH, "//div[@class = 'item' and contains(text(), '25')]"))) #25 connected
