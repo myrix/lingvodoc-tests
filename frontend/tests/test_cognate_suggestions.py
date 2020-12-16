@@ -12,6 +12,8 @@ import config
 from config import *
 
 def test_lex_cognate_sugg_no_compute():
+    logout()
+    login(admin, password) #login as admin to see all Tools commands #387
     dictionary = u'Materials of P. S. Pallas on dialects of the Ostyak (Ket) language: Yenisei district'
     open_lexical_view(dictionary)
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Word')]")))
@@ -106,14 +108,13 @@ def test_cognate_sugg_unauth_user():
     config.driver.get("http://lingvodoc.ispras.ru/dictionary/3151/24308/perspective/3151/24309/view")
     time.sleep(5) #do not remove
     WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Word')]")))
-    open_tools(Cognate_suggestions)
-    #verify message
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'header' and text() = 'Unauthorized user']")))
-    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Compute']"))).click()
-    #verify too long message #270
-    #WebDriverWait(config.driver, 1000).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]/../div/pre[contains(text(), 'Skipping text output, too long.')]")))
-    #close dialog by clicking on [x]
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class, 'close icon')]"))).click()
+    #verify that there is no Cognate suggestions in Tools menu for unauth user #387
+    element = WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), 'Tools')]/../i")))
+    scroll_to(element)
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), 'Tools')]/../i"))).click()
+    time.sleep(1) #do not remove
+    assert_equal(len(config.driver.find_elements_by_xpath("//div[contains(text(), '"+ Cognate_suggestions +"')]")), 0, "Cognate suggestions command should not be available")
+
 
 #TBD: add more tests
 #Find a dictionary and verify text: 'Perspective does not have any grouping fields, cognate analysis is impossible.'
