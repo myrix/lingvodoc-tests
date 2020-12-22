@@ -226,6 +226,25 @@ def test_cognates_add_connection_search_performance():
     WebDriverWait(config.driver, timeout).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'rst__tree')]")))
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()='Cancel']"))).click()
 
+def test_hidden_perspective_access():
+    #https://github.com/ispras/lingvodoc-react/issues/389
+    config.driver.get("http://83.149.198.62/dictionary/1574/274855/perspective/1574/274858/view")
+    time.sleep(5) #do not remove
+    #verify that admin has access to the perspective
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(),'Tools')]")))
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//a[contains(text(),'View published')]")))
+
+def test_hidden_perspective_no_access():
+    #https://github.com/ispras/lingvodoc-react/issues/389
+    logout()
+    login(username, password)
+    config.driver.get("http://83.149.198.62/dictionary/1574/274855/perspective/1574/274858/view")
+    time.sleep(5) #do not remove
+    #verify that julianor does not have access to the perspective 
+    text_to_verify_01 = 'Perspective is hidden and you'
+    text_to_verify_02 = 't have permissions to access it.'
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(),'" + text_to_verify_01 + "')]")))
+    WebDriverWait(config.driver, 2).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(),'" + text_to_verify_02 + "')]")))
 #login and verify Edit, Publish menus
 #TBD: add more tests
 #order
