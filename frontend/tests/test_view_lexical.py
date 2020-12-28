@@ -50,6 +50,15 @@ def test_lexical_body():
     #TBD: add more verification points
 
 def test_order_meaning_01():
+    #390
+    #initial sorted by meaning column asc
+    text_to_verify = u'бояться (он его боится)'
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[8]/td[3]/ul/li[text() = '" + text_to_verify + "']")))
+    #click on direction asc button to turn off sorting - unsorted
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//th//li[contains(text(),'Meaning')]/span/i[1]"))).click()
+    text_to_verify = u'мы двое'
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[8]/td[3]/ul/li[text() = '" + text_to_verify + "']")))
+    #click on direction asc button to turn on sorting
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//th//li[contains(text(),'Meaning')]/span/i[1]"))).click()
     text_to_verify = u'бояться (он его боится)'
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[8]/td[3]/ul/li[text() = '" + text_to_verify + "']")))
@@ -57,11 +66,17 @@ def test_order_meaning_01():
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[9]/td[3]/ul/li[text() = '" + text_to_verify + "']")))
 
 def test_order_meaning_02():
+    #390 
+    #click on desc direction icon in Meaning column header to turn sorting on
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//th//li[contains(text(),'Meaning')]/span/i[2]"))).click()
     text_to_verify = u'шест на чуму бывает (0,43)'
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[1]/td[3]/ul/li[text() = '" + text_to_verify + "']")))
     text_to_verify = u'чумовище (0,20 двойной)'
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[2]/td[3]/ul/li[text() = '" + text_to_verify + "']")))
+    #click on desc direction icon in Meaning column header to turn sorting off - Meaning is unsorted
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//th//li[contains(text(),'Meaning')]/span/i[2]"))).click()
+    text_to_verify = u'мы двое'
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[8]/td[3]/ul/li[text() = '" + text_to_verify + "']")))
 
 
 def test_cognates_add_connection_default_search_01():
