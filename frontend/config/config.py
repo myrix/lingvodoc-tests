@@ -128,7 +128,7 @@ def logout():
     element.click()
     WebDriverWait(driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[text() = 'Sign out']"))).click()
     anauth_user = 'User'
-    WebDriverWait(driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'menu')]/div/div[text()='" + anauth_user +"']")))
+    WebDriverWait(driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'menu')]/div/span[text()='" + anauth_user +"']")))
 
 def click_menu(menu_name):
     WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'top-section-selector_icon']/div/label[text() = '" + menu_name + "']/../a"))).click()
