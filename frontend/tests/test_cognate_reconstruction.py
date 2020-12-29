@@ -11,7 +11,6 @@ sys.path.append('./config')
 import config
 from config import *
 
-WORD_TIMEOUT = 15
 ANALYSIS_TIMEOUT = 150
 COMPUTE_TIMEOUT = 25
 
@@ -20,7 +19,7 @@ def test_cognate_reconst_compute():
     login(admin,password)
     dictionary = u'Dictionary of ABC for Moksha language (1892)'
     open_lexical_view(dictionary)
-    WebDriverWait(config.driver, WORD_TIMEOUT).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Word')]")))
+    waiting_for_table_to_appear()
     Cognate_reconstruction = u'Cognate reconstruction'
     open_tools(Cognate_reconstruction)
     #click Compute button

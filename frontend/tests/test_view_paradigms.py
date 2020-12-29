@@ -97,7 +97,7 @@ def test_paradigms_view_order():
     config.driver.execute_script("window.scrollTo(0, 0)")
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'section']//div[text() = 'Lexical Entries']"))).click()
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//span[text() = 'Paradigms']"))).click()
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//li[text() = 'Paradigmatic forms and contexts']")))
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//li/label[text() = 'Paradigmatic forms and contexts']")))
 
     search = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//input[@class = 'white']")))
     # somehow search.clear() does not work

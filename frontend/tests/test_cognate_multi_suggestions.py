@@ -12,7 +12,6 @@ import config
 from config import *
 
 
-WORD_TIMEOUT = 15
 ANALYSIS_TIMEOUT = 250
 COMPUTE_TIMEOUT = 25
 
@@ -22,7 +21,7 @@ def test_lex_cognate_multisugg_udmurt_lang_orphans_on():
     login(admin,password)
     dictionary = u'Dictionary of Komi-Yazva language'
     open_lexical_view(dictionary)
-    WebDriverWait(config.driver, WORD_TIMEOUT).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Word')]")))
+    waiting_for_table_to_appear()
     open_tools(Cognate_multi_language_suggestions)
     WebDriverWait(config.driver, 25).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), 'Add language')]"))).click()
     WebDriverWait(config.driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//span[contains(text(), 'Udmurt')]"))).click()
@@ -40,7 +39,7 @@ def test_lex_cognate_multisugg_udmurt_lang_orphans_off():
     open_initial_page()
     dictionary = u'Dictionary of Komi-Yazva language'
     open_lexical_view(dictionary)
-    WebDriverWait(config.driver, WORD_TIMEOUT).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Word')]")))
+    waiting_for_table_to_appear()
     open_tools(Cognate_multi_language_suggestions)
     WebDriverWait(config.driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), 'Add language')]"))).click()
     WebDriverWait(config.driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//span[contains(text(), 'Udmurt')]"))).click()
@@ -59,7 +58,7 @@ def test_lex_cognate_multisugg_acceptall():
     time.sleep(2) #do not remove
     dictionary = u'Dictionary Upper Pelym dialect of Mansi language, author priest K.Slovcov,  1905' #u'Dictionary of Yukonda dialect of Mansi'
     open_lexical_view(dictionary)
-    WebDriverWait(config.driver, WORD_TIMEOUT).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Word')]")))
+    waiting_for_table_to_appear()
     open_tools(Cognate_multi_language_suggestions)    
     WebDriverWait(config.driver, COMPUTE_TIMEOUT).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Compute']"))).click()
     element = WebDriverWait(config.driver, ANALYSIS_TIMEOUT).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]"))) #183

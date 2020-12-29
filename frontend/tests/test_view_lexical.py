@@ -36,8 +36,8 @@ def test_open_lexical():
     assert_equal('Merge suggestions', element.text)
 
 def test_lexical_header():
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Word')]")))
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Phonemic  transcription')]")))
+    waiting_for_table_to_appear()
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li/label[contains(text(),'Phonemic  transcription')]")))
     #TBD: add more verification points
 
 def test_lexical_body():
@@ -49,35 +49,27 @@ def test_lexical_body():
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[8]/td[3]/ul/li[text() = '" + text_to_verify + "']")))
     #TBD: add more verification points
 
-def test_order_meaning_01():
+def test_order_meaning():
     #390
     #initial sorted by meaning column asc
     text_to_verify = u'бояться (он его боится)'
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[8]/td[3]/ul/li[text() = '" + text_to_verify + "']")))
-    #click on direction asc button to turn off sorting - unsorted
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//th//li[contains(text(),'Meaning')]/span/i[1]"))).click()
-    text_to_verify = u'мы двое'
-    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[8]/td[3]/ul/li[text() = '" + text_to_verify + "']")))
-    #click on direction asc button to turn on sorting
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//th//li[contains(text(),'Meaning')]/span/i[1]"))).click()
-    text_to_verify = u'бояться (он его боится)'
-    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[8]/td[3]/ul/li[text() = '" + text_to_verify + "']")))
-    text_to_verify = u'бояться (я боюсь)'
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[9]/td[3]/ul/li[text() = '" + text_to_verify + "']")))
-
-def test_order_meaning_02():
-    #390 
-    #click on desc direction icon in Meaning column header to turn sorting on
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//th//li[contains(text(),'Meaning')]/span/i[2]"))).click()
+    #click on the header column -desc
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//th//li/label[contains(text(),'Meaning')]/../../.."))).click()
     text_to_verify = u'шест на чуму бывает (0,43)'
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[1]/td[3]/ul/li[text() = '" + text_to_verify + "']")))
     text_to_verify = u'чумовище (0,20 двойной)'
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[2]/td[3]/ul/li[text() = '" + text_to_verify + "']")))
-    #click on desc direction icon in Meaning column header to turn sorting off - Meaning is unsorted
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//th//li[contains(text(),'Meaning')]/span/i[2]"))).click()
+    #click on the header column - no sorting
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//th//li/label[contains(text(),'Meaning')]/../../.."))).click()
     text_to_verify = u'мы двое'
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[8]/td[3]/ul/li[text() = '" + text_to_verify + "']")))
-
+    #click on the column header - asc
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//th//li/label[contains(text(),'Meaning')]/../../.."))).click()
+    text_to_verify = u'бояться (он его боится)'
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[8]/td[3]/ul/li[text() = '" + text_to_verify + "']")))
+    text_to_verify = u'бояться (я боюсь)'
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[9]/td[3]/ul/li[text() = '" + text_to_verify + "']")))
 
 def test_cognates_add_connection_default_search_01():
     # https://github.com/ispras/lingvodoc-react/issues/248
@@ -104,8 +96,8 @@ def test_unauth_open_lexical():
     open_lexical_view(dictionary)
 
 def test_unauth_lexical_header():
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Word')]")))
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Phonemic  transcription')]")))
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li/label[contains(text(),'Word')]")))
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li/label[contains(text(),'Phonemic  transcription')]")))
     #TBD: add more verification points
     #create def test_unauth_lexical_body()
     #verify that data is the same.

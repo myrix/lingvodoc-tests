@@ -35,7 +35,7 @@ def test_submenu_tools():
     WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Maps']")))
     WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Search']")))
     WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Storage']")))
-    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Distance map']")))    
+    assert_equal(len(config.driver.find_elements_by_xpath("//div[@class = 'img-block']//p[text() = 'Distance map']")), 0, "Distance map should not be available for non-admin user") #388 
     WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Languages']")))
 
 def test_submenu_dashboard():

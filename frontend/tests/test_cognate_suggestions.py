@@ -16,7 +16,7 @@ def test_lex_cognate_sugg_no_compute():
     login(admin, password) #login as admin to see all Tools commands #387
     dictionary = u'Materials of P. S. Pallas on dialects of the Ostyak (Ket) language: Yenisei district'
     open_lexical_view(dictionary)
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Word')]")))
+    waiting_for_table_to_appear()
     open_tools(Cognate_suggestions)
     text_to_verify1 = 'Selected dictionary group doesn'
     text_to_verify2 = 't have multiple dictionaries with selected cognate grouping field present, cognate analysis is impossible.'
@@ -31,7 +31,7 @@ def test_lex_cognate_suggestions():
     open_initial_page()
     dictionary = u'Dictionary of Yukonda dialect of Mansi'
     open_lexical_view(dictionary)
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Word')]")))
+    waiting_for_table_to_appear()
     open_tools(Cognate_suggestions)    
     #add more verification points
 
@@ -67,7 +67,7 @@ def test_lex_cognate_sugg_unselect_match():
     open_initial_page()
     dictionary = u'Dictionary of Livvik dialect in Finland'
     open_lexical_view(dictionary)
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Word')]")))
+    waiting_for_table_to_appear()
     open_tools(Cognate_suggestions)    
     #deselect Match transtlations
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//label[contains(text(), 'Match translations')]"))).click()
@@ -81,7 +81,7 @@ def test_compute_nizyam_pagination():
     open_initial_page()
     dictionary = u'Dictionary of Nizyam dialect of the Khanty language'
     open_lexical_view(dictionary)
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Word')]")))
+    waiting_for_table_to_appear()
     open_tools(Cognate_suggestions)    
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Compute']"))).click()
     WebDriverWait(config.driver, 120).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))

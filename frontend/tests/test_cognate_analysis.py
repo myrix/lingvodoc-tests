@@ -10,11 +10,10 @@ sys.path.append('./config')
 import config
 from config import *
 
-
 def test_no_compute_for_nonadmin():
     dictionary = u'Dictionary of Izhma dialect of Komi-Zyrian language'
     open_lexical_view(dictionary)
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(), 'Word')]")))
+    waiting_for_table_to_appear()
     #open Tools menu
     element = WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), 'Tools')]/../i")))
     scroll_to(element)
@@ -29,7 +28,7 @@ def test_lex_cognate_analysis():
     login(admin, password)
     dictionary = u'Dictionary of Izhma dialect of Komi-Zyrian language'
     open_lexical_view(dictionary)
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(), 'Word')]")))
+    waiting_for_table_to_appear()
     open_tools(Cognate_analysis)    
     WebDriverWait(config.driver, 25).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Compute']"))).click()
     WebDriverWait(config.driver, 120).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))

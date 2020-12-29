@@ -166,7 +166,7 @@ def open_paradigms(dictionary):
     #click view ->
     WebDriverWait(driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dictionary + "')]/..//div/div[starts-with(text(), 'View (')]"))).click()
     WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH,"//li/span[contains(text(),'" + dictionary + "')]/..//a[text() = 'Paradigms']"))).click()
-    WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//table[@class = 'ui celled padded table content']/thead/tr/th/ul/li[text() = 'Paradigmatic forms and contexts']")))
+    WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//table[@class = 'ui celled padded table content']/thead/tr/th/ul/li/label[text() = 'Paradigmatic forms and contexts']")))
 
 
 def maps_search(search_string):
@@ -293,3 +293,7 @@ def my_file_search(search_string):
     search_input.send_keys(search_string)
     WebDriverWait(driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/tbody/tr/td/a[text() = '" + search_string + "']")))
     time.sleep(1)
+
+
+def waiting_for_table_to_appear():
+    WebDriverWait(driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li/label[contains(text(), 'Word')]")))

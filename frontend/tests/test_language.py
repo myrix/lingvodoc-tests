@@ -12,12 +12,12 @@ from config import *
 
 def test_to_rus():
     #select Russian language
-    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div/div[text() = 'Languages(English)']"))).click()
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div/div[text() = 'Languages (English)']"))).click()
     rus = u'Russian (Русский)'
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/div[@class = 'item' and text() = '"+ rus +"']"))).click()
 
     #verify  menu
-    verify_rus_lang_menu = u'Languages(Russian (Русский))'
+    verify_rus_lang_menu = u'Languages (Russian (Русский))'
     WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//div/div[text() = '" + verify_rus_lang_menu + "']")))
 
     #verify Tools icon-menu
