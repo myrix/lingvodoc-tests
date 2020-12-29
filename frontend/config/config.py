@@ -79,7 +79,7 @@ def setup_module():
     driver.get(server_url)
     WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@id='root']")))
     time.sleep(3) #do not remove
-    WebDriverWait(driver, 60).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Languages(English)']")))
+    WebDriverWait(driver, 60).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Languages (English)']")))
     login(username, password)
 
     app = webtest.TestApp(server_url)
@@ -109,7 +109,7 @@ def enter_credentials(user, pwd, attempt = 0):
 
 def login(user, pwd):
     #TBD: improve code
-    element = WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'User']")))
+    element = WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//span[text() = 'User']")))
     element.click()
     si_button = WebDriverWait(driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[text() = 'Sign In']")))
     si_button.click()
