@@ -107,7 +107,7 @@ def test_compute_nizyam_pagination():
 def test_cognate_sugg_unauth_user():
     config.driver.get("http://lingvodoc.ispras.ru/dictionary/3151/24308/perspective/3151/24309/view")
     time.sleep(5) #do not remove
-    WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li[contains(text(),'Word')]")))
+    WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li/label[contains(text(),'Word')]")))
     #verify that there is no Cognate suggestions in Tools menu for unauth user #387
     element = WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), 'Tools')]/../i")))
     scroll_to(element)
