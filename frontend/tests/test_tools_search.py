@@ -24,6 +24,7 @@ def test_search_01():
     maps_search(search_string)
     element = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(),'Found ')]")))
     assert_equal('Found 1 results on map', element.text)
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//button[contains(text(),'Only registered users can create new search links')]"))) #393
 
 def test_view_lexical_entry():
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//span[text() = 'Uralic']")))
@@ -56,7 +57,6 @@ def test_open_pdf():
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = '" + pdf_name + "']/../../../../i"))).click()
     #TBD: verify pdf text (iframe)
 
-
 def test_tools_search_export_to_xlsx_01():
     #  https://github.com/ispras/lingvodoc-react/issues/224
     login(admin, password)
@@ -68,7 +68,6 @@ def test_tools_search_export_to_xlsx_01():
     elt.send_keys(u"кожа")
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//label[text() =  'Export to XLSX']"))).click()
     assert_xpath_found("//div[starts-with(@class,'ui red message')]", timeout=10)
-
 
 def test_export_to_xlsx_02():
     #  https://github.com/ispras/lingvodoc-react/issues/224
@@ -85,6 +84,27 @@ def test_export_to_xlsx_02():
     elt.send_keys(u"кожа")
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//label[text() =  'Export to XLSX']"))).click()
     assert_xpath_found("//div[starts-with(@class,'ui red message')]", timeout=10)
+
+def test_get_link_to_search_results():
+    ##393
+    open_initial_page()
+    click_menu('Tools')
+    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Search']/../a"))).click()
+    elt = WebDriverWait(config.driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//input[@placeholder='Search String']")))
+    elt.clear()
+    elt.send_keys(u"something_that_cannot_be_found")
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[text() =  'Search']"))).click()
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[contains(text(),'Nothing in search results, can')]")))
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//button[contains(text(),'t create search link')]"))) 
+    elt = WebDriverWait(config.driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//input[@placeholder='Search String']")))
+    elt.clear()
+    elt.send_keys(u"кожа")
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[text() =  'Search']"))).click()
+    link = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[contains(text(),'Get link to search results')]")))
+    link.click()
+    #TBD: verify that link is created
+    #WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(),'Link to search results:')]")))
+
 
 
 #TBD:
