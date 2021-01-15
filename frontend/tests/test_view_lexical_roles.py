@@ -56,7 +56,7 @@ def test_lexical_close_roles():
 def test_lexical_roles_user_not_logged_in():
     # https://github.com/ispras/lingvodoc-react/issues/151
     logout()
-    dictionary = 'Говор д. Алькино (Носитель – Ишбулдина Алия Ишмуратовна, 1958 г.р. Салаватский район, Башкортостан)'
+    dictionary = 'Dictionary of the dialect of vil. Alkino (Ishbuldina Aliya ishmuratovna, born in 1958) Salavatsky district, Bashkortostan'
     open_lexical_view(dictionary)
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(),'Lexical Entries')]"))).click()
     # if user not signed in
@@ -68,9 +68,12 @@ def test_lexical_roles_user_logged_as_non_admin():
     # https://github.com/ispras/lingvodoc-react/issues/151
     login(username, password)
     open_initial_page()
-    dictionary = 'Говор д. Алькино (Носитель – Ишбулдина Алия Ишмуратовна, 1958 г.р. Салаватский район, Башкортостан)'
+    dictionary = 'Dictionary of the dialect of vil. Alkino (Ishbuldina Aliya ishmuratovna, born in 1958) Salavatsky district, Bashkortostan'
     open_lexical_view(dictionary)
-    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(),'Lexical Entries')]"))).click()
+    element = WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'dropdown')]//div[text() = 'Lexical Entries']")))
+    scroll_to(element)
+    time.sleep(1) # do not remove
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'dropdown')]//div[text() = 'Lexical Entries']"))).click()
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//span[text()=\"'Lexical Entries' roles...\"]"))).click()
     # message like "GraphQL error: Client 3069 doesn't have 'view' permissions for 'perspective_role' [2774, 35]."
     # should appear

@@ -31,7 +31,7 @@ def test_open_lexical():
     element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[@class = 'active item' and contains(text(),'View published') and position() = 3]")))
     assert_equal('View published (74)', element.text)
     element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[@class = 'item' and contains(text(),'View contributions') and position() = 4]")))
-    assert_equal('View contributions (7)', element.text)
+    assert_equal('View contributions (5)', element.text)
     element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[@class = 'item' and contains(text(),'Merge suggestions') and position() = 5]")))
     assert_equal('Merge suggestions', element.text)
 
@@ -107,7 +107,7 @@ def test_unauth_open_tabs():
     element = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div/a[@class = 'active item' and contains(text(),'View published') and position() = 1]")))
     assert_equal('View published (74)', element.text)
     element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[@class = 'item' and contains(text(),'View contributions') and position() = 2]")))
-    assert_equal('View contributions (7)', element.text)
+    assert_equal('View contributions (5)', element.text)
     element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[@class = 'item' and contains(text(),'Merge suggestions') and position() = 3]")))
     assert_equal('Merge suggestions', element.text)
 
