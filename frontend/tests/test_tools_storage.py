@@ -20,10 +20,16 @@ def test_open_tools_storage():
     maps_storage = u'Хранилище карт'
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div/h1[text() = '" + maps_storage + "']")))
 
+maps_storage = u'Карта 3.3 Дифтонг ei'
 def test_storage_diftong_ei():
-    maps_storage = u'Карта 2.3. Дифтонг ei'
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//p/strong[text() = '" + maps_storage + "']")))
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//p/strong[text() = '" + maps_storage + "']/..//img[contains(@data-canonical-src,'ei.png')]")))
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[@id = 'wiki-wrapper']//ul//li/p/strong/a[text() = '" + maps_storage + "']")))
+
+def test_open_search_results_for_map():
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//p/strong/a[text() = '" + maps_storage + "']"))).click()
+    #verify
+    element = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(),'Found ')]")))
+    assert_equal('Found 47 results on map', element.text)
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(),'Link to search results:')]")))
 
 def test_close_storage_page():
     config.driver.close()
