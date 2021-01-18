@@ -86,7 +86,7 @@ def test_export_to_xlsx_02():
     assert_xpath_found("//div[starts-with(@class,'ui red message')]", timeout=10)
 
 def test_get_link_to_search_results():
-    ##393
+    #393
     open_initial_page()
     click_menu('Tools')
     WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Search']/../a"))).click()
@@ -94,19 +94,22 @@ def test_get_link_to_search_results():
     elt.clear()
     elt.send_keys(u"something_that_cannot_be_found")
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[text() =  'Search']"))).click()
-    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[contains(text(),'Nothing in search results, can')]")))
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//button[contains(text(),'t create search link')]"))) 
-    elt = WebDriverWait(config.driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//input[@placeholder='Search String']")))
-    elt.clear()
-    elt.send_keys(u"кожа")
-    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[text() =  'Search']"))).click()
-    link = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[contains(text(),'Get link to search results')]")))
-    link.click()
-    #TBD: verify that link is created
-    #WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(),'Link to search results:')]")))
-
-
+    element = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(),'Found ')]")))
+    assert_equal('Found 0 results on map', element.text)
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[contains(text(),'Get link to search results')]"))).click()
+    #verify that link is created
+    time.sleep(1) #do not remove
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(),'Link to search results:')]")))
+    link_text = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(),'Link to search results:')]/a"))).text
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(),'Link to search results:')]/a"))).click()
+    time.sleep(1) #do not remove
+    element = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(),'Found ')]")))
+    assert_equal('Found 0 results on map', element.text)
+    #verify that url is changed after clicking on the link
+    new_url = config.driver.current_url
+    assert_equal(link_text, new_url)   
 
 #TBD:
 #add more verification points
 #click point on the map - no files
+#Search1, Search2 (colors + Both results on the same map)
