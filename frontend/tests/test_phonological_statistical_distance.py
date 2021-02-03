@@ -30,7 +30,7 @@ def test_phonological_statistical_distance_create():
 def test_phonological_delete_task():
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[text() = 'Tasks']"))).click()
     time.sleep(1) #do not remove
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Phonological statistical distance computation']/..//div[text() = '(1/1) Finished']")))
+    WebDriverWait(config.driver, 25).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Phonological statistical distance computation']/..//div[text() = '(1/1) Finished']")))
     # Check that there was no error message in the operation
     assert_xpath_found("//div[text() = 'Phonological statistical distance computation']/..//div[contains(text(), '(1/1) Finished (ERROR)')]",
                        timeout=5,
