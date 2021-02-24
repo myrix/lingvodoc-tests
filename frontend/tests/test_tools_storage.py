@@ -28,7 +28,8 @@ def test_open_search_results_for_map():
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//p/strong/a[text() = '" + maps_storage + "']"))).click()
     #verify
     element = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(),'Found ')]")))
-    assert_equal('Found 47 results on map', element.text)
+    assert_in('Found', element.text)
+    assert_in('results on map', element.text)
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(),'Link to search results:')]")))
 
 def test_close_storage_page():
