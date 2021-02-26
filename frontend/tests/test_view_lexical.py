@@ -80,14 +80,16 @@ def test_cognates_add_connection_default_search_01():
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()=\"Cognates\"]"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[text()='Grouping tag']")))
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[text()='Add connection']"))).click()
+    
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class,'search icon')]"))).click()
     check_text_of_element(xpath="//a[starts-with(text(),'Paradigms')]",
                           timeout=15,
                           regex='Paradigms: ((\d)+ result\(s\))?$',
                           assert_msg='Can not find string like "Paradigms: 5 result(s)"')
+
+def test_cognates_add_conn_default_search_01_close():
     # close window
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class,'close icon')]"))).click()
-
 
 #logout
 def test_unauth_open_lexical():
