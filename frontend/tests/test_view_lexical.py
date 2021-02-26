@@ -77,6 +77,8 @@ def test_cognates_add_connection_default_search_01():
     dictionary = u'Dictionary of the Written Record “God’s Law: Picture Book for Young Children. In the Votyak Language of the Glazov Dialect”, (1912)'
     open_lexical_view(dictionary)
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'ui tabular menu')]/a[contains(text(),'Edit')]"))).click()
+    #reorder decs to see январь
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//th//li/label[contains(text(),'Meaning')]/../../.."))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()=\"Cognates\"]"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[text()='Grouping tag']")))
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[text()='Add connection']"))).click()
