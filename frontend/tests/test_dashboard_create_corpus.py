@@ -19,7 +19,7 @@ def test_dashboard_create_corpus_open():
 
 def test_select_parent_language():
     #verify languages loaded
-    WebDriverWait(config.driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//span[text() = 'Uralic']/../..//button[text() = 'Select']"))).click()
+    WebDriverWait(config.driver, 25).until(EC.visibility_of_element_located((By.XPATH, "//span[text() = 'Uralic']/../..//button[text() = 'Select']"))).click()
     #verify Next Step appeared
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//button[@class = 'ui blue fluid button' and text() = 'Next Step']"))).click()
     #verify that corpus name abd metadata is opened
