@@ -16,6 +16,7 @@ from nose import SkipTest
 import locale_config
 from locale_config import *
 from selenium.common.exceptions import ElementClickInterceptedException
+from selenium.common.exceptions import TimeoutException
 import re
 import subprocess
 import platform
@@ -78,7 +79,7 @@ def setup_module():
     driver.delete_all_cookies()
     driver.get(server_url)
     WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@id='root']")))
-    time.sleep(3) #do not remove
+    time.sleep(5) #do not remove
     WebDriverWait(driver, 60).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Languages (English)']")))
     login(username, password)
 
@@ -297,3 +298,22 @@ def my_file_search(search_string):
 
 def waiting_for_table_to_appear():
     WebDriverWait(driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li/label[contains(text(), 'Word')]")))
+
+def try_catch(test_function):
+    try:
+        test_function()
+    except TimeoutException as err:
+        create_screenshot(3)
+        raise
+    except AssertionError as err:
+        create_screenshot(3)
+        raise
+
+def create_screenshot(levFunction=2):
+    function_name =  traceback.extract_stack(None, levFunction)[0][2]
+    date_stamp = str(datetime.datetime.now())
+    date_stamp = date_stamp.replace(" ", "_").replace(":", "_").replace("-", "_")
+    screenshot_name_to_save = "Screenshots_" + date_stamp + "_" + function_name +  ".png"
+    print("Screenshot is taken: " + screenshot_name_to_save)
+    driver.save_screenshot(screenshot_name_to_save)
+
