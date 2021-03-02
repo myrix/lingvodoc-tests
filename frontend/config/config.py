@@ -83,7 +83,7 @@ def setup_module():
     time.sleep(1) #do not remove
     language_xpath = "//div[text() = 'Languages (English)']"
     language_timeout = 60 # waiting 60*2 seconds
-    while len(get_elements(language_xpath))==0 or language_timeout > 0:
+    while len(get_elements(language_xpath))==0 and language_timeout > 0:
         time.sleep(2) #do not remove
         language_timeout = language_timeout -1
     WebDriverWait(driver, 60).until(EC.visibility_of_element_located((By.XPATH, language_xpath)))
