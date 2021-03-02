@@ -1,5 +1,6 @@
 ﻿# -*- coding: utf-8 -*-
-import time, os
+import time, os, datetime, traceback
+
 
 # for selenium.common.exceptions
 import selenium
@@ -80,6 +81,7 @@ def setup_module():
     driver.get(server_url)
     WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@id='root']")))
     time.sleep(5) #do not remove
+    create_screenshot()
     WebDriverWait(driver, 60).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Languages (English)']")))
     login(username, password)
 
