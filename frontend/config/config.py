@@ -80,16 +80,31 @@ def setup_module():
     driver.delete_all_cookies()
     driver.get(server_url)
     WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@id='root']")))
-    time.sleep(1) #do not remove
+    time.sleep(2) #do not remove
+    wait_for_languages()    
+    """
     language_xpath = "//div[text() = 'Languages (English)']"
     language_timeout = 60 # waiting 60*2 seconds
     while len(get_elements(language_xpath))==0 and language_timeout > 0:
         time.sleep(2) #do not remove
         language_timeout = language_timeout -1
     WebDriverWait(driver, 60).until(EC.visibility_of_element_located((By.XPATH, language_xpath)))
+    """
     login(username, password)
-
     app = webtest.TestApp(server_url)
+
+def wait_for_languages(attempt = 0):
+    if attempt > 5:
+        print "lots of problems with getting languages"
+        return
+    try:
+        WebDriverWait(driver, 40).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Languages (English)']")))
+    except TimeoutException as ex:
+        driver.get(server_url)
+        WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "(//div[@id='root'])")))
+        time.sleep(2) #do not remove
+        wait_for_languages(attempt + 1)
+
 
 def get_elements(xpath):
     return driver.find_elements_by_xpath(xpath)
