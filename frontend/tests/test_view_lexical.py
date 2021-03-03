@@ -17,7 +17,7 @@ def test_open_lexical():
     open_lang_db_dictionaries()
     #verify list of dictionaries
     dict_to_verify = u'Dictionary of Forest dialect of Enets language (1970)'
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dict_to_verify + "')]")))
+    WebDriverWait(config.driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dict_to_verify + "')]")))
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dict_to_verify + "')]/..//div/div[text()='View (2)']")))
     #click view ->Lexical Entries
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//li/span[contains(text(),'" + dict_to_verify + "')]/..//div/div[text()='View (2)']"))).click()
@@ -78,7 +78,7 @@ def test_cognates_add_connection_default_search_01():
     open_lexical_view(dictionary)
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'ui tabular menu')]/a[contains(text(),'Edit')]"))).click()
     #reorder decs to see январь
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//th//li/label[contains(text(),'Meaning')]/../../.."))).click()
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//th//li/label[contains(text(),'Meaning')]/../../.."))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()=\"Cognates\"]"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[text()='Grouping tag']")))
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[text()='Add connection']"))).click()
