@@ -64,6 +64,7 @@ def test_lex_cognate_sugg_connect_closedialog():
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class, 'close icon')]"))).click()  
 
 def test_lex_cognate_sugg_unselect_match():
+    raise SkipTest #440
     open_initial_page()
     dictionary = u'Dictionary of Livvik dialect in Finland'
     open_lexical_view(dictionary)
@@ -74,10 +75,10 @@ def test_lex_cognate_sugg_unselect_match():
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Compute']"))).click()
     WebDriverWait(config.driver, 80).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))
     #TBD: verify numbers
-
-def test_compute_nizyam_pagination():
     #close dialog by clicking on [x]
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class, 'close icon')]"))).click()
+
+def test_compute_nizyam_pagination():
     open_initial_page()
     dictionary = u'Dictionary of Nizyam dialect of the Khanty language'
     open_lexical_view(dictionary)
