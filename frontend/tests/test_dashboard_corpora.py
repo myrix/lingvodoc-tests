@@ -21,7 +21,7 @@ def test_dashboard_corpora_open():
 
 def test_available_corpora():
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//a[@class = 'item' and text() = 'Available corpora']"))).click()
-    WebDriverWait(config.driver, 35).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Glossed materials of the Vakh dialect (vil. Korliki, Larjak, Chehlomei 2017-2019)']")))
+    WebDriverWait(config.driver, 35).until(EC.presence_of_element_located((By.XPATH, "//div[contains(text(), 'Glossed field materials on the Vakh dialect of Eastern Khanty (vil. Korliki, Larjak, Chehlomei 2017-2019)')]")))
 
 #TBD: add more verification points
 
