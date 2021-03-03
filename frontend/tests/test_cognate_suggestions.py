@@ -72,12 +72,12 @@ def test_lex_cognate_sugg_unselect_match():
     #deselect Match transtlations
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//label[contains(text(), 'Match translations')]"))).click()
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Compute']"))).click()
-    WebDriverWait(config.driver, 70).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))
-    #TBD: verify numbers 
-    #close dialog by clicking on [x]
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class, 'close icon')]"))).click()
+    WebDriverWait(config.driver, 80).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))
+    #TBD: verify numbers
 
 def test_compute_nizyam_pagination():
+    #close dialog by clicking on [x]
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class, 'close icon')]"))).click()
     open_initial_page()
     dictionary = u'Dictionary of Nizyam dialect of the Khanty language'
     open_lexical_view(dictionary)
