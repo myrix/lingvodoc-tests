@@ -37,7 +37,7 @@ def test_lex_publish_entities():
     #verify dialog appears
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'visible active')]/div[@class = 'header' and contains(text(), 'Publish Entities')]")))
     #select user
-    user_name_to_select = u'Безенова М. П.'
+    user_name_to_select = u'Безенова Мария Петровна'
     WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'visible active')]//form//label[text() = '" + user_name_to_select + "']"))).click()
     #click Publish for Word
     WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'visible active')]//td[text() = 'Word']/../td[3]/button[text() = 'Publish']"))).click()

@@ -38,7 +38,7 @@ def test_lex_cognate_suggestions():
 def test_lex_cognate_sugg_compute_yukonda():
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Compute']"))).click()
     #verify Analysis results (13 dictionaries, 863 cognate groups and 2439 transcriptions analysed):
-    element = WebDriverWait(config.driver, 45).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))
+    element = WebDriverWait(config.driver, 70).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))
     assert_in('dictionaries', element.text)
     assert_in('cognate groups and', element.text)
     assert_in('transcriptions analysed):', element.text)
@@ -64,9 +64,7 @@ def test_lex_cognate_sugg_connect_closedialog():
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class, 'close icon')]"))).click()  
 
 def test_lex_cognate_sugg_unselect_match():
-    try_catch(try_lex_cognate_sugg_unselect_match)
-    
-def try_lex_cognate_sugg_unselect_match():
+    raise SkipTest #440
     open_initial_page()
     dictionary = u'Dictionary of Livvik dialect in Finland'
     open_lexical_view(dictionary)
@@ -75,8 +73,8 @@ def try_lex_cognate_sugg_unselect_match():
     #deselect Match transtlations
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//label[contains(text(), 'Match translations')]"))).click()
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Compute']"))).click()
-    WebDriverWait(config.driver, 60).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))
-    #TBD: verify numbers 
+    WebDriverWait(config.driver, 80).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))
+    #TBD: verify numbers
     #close dialog by clicking on [x]
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class, 'close icon')]"))).click()
 
