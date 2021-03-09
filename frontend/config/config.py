@@ -74,21 +74,23 @@ def setup_module():
         capabilities['acceptSslCerts'] = True
         driver = webdriver.Chrome(desired_capabilities=capabilities, chrome_options=chrome_options)
 
-    driver.implicitly_wait(4)
-    driver.maximize_window()
-    driver.set_window_size(1920, 1080)
-    driver.delete_all_cookies()
-    driver.get(server_url)
-    WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@id='root']")))
-    time.sleep(1) #do not remove
-    language_xpath = "//div[text() = 'Languages (English)']"
-    language_timeout = 60 # waiting 60*2 seconds
-    while len(get_elements(language_xpath))==0 and language_timeout > 0:
-        time.sleep(2) #do not remove
-        language_timeout = language_timeout -1
-    WebDriverWait(driver, 60).until(EC.visibility_of_element_located((By.XPATH, language_xpath)))
-    login(username, password)
-
+    try:
+        driver.implicitly_wait(4)
+        driver.maximize_window()
+        driver.set_window_size(1920, 1080)
+        driver.delete_all_cookies()
+        driver.get(server_url)
+        WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@id='root']")))
+        time.sleep(1) #do not remove
+        language_xpath = "//div[text() = 'Languages (English)']"
+        language_timeout = 10 # waiting 60*2 seconds
+        while len(get_elements(language_xpath))==0 and language_timeout > 0:
+            time.sleep(2) #do not remove
+            language_timeout = language_timeout -1
+        WebDriverWait(driver, 60).until(EC.visibility_of_element_located((By.XPATH, language_xpath)))
+        login(username, password)
+    except:
+        teardown_module()
     app = webtest.TestApp(server_url)
 
 def get_elements(xpath):
