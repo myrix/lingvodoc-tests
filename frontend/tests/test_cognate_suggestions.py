@@ -64,7 +64,6 @@ def test_lex_cognate_sugg_connect_closedialog():
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class, 'close icon')]"))).click()  
 
 def test_lex_cognate_sugg_unselect_match():
-    raise SkipTest #440
     open_initial_page()
     dictionary = u'Dictionary of Livvik dialect in Finland'
     open_lexical_view(dictionary)
