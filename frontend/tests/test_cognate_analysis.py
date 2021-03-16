@@ -10,7 +10,8 @@ sys.path.append('./config')
 import config
 from config import *
 
-def test_no_compute_for_nonadmin():
+def test_no_compute_for_nonauthor():
+    logout()
     dictionary = u'Dictionary of Izhma dialect of Komi-Zyrian language'
     open_lexical_view(dictionary)
     waiting_for_table_to_appear()
@@ -19,12 +20,11 @@ def test_no_compute_for_nonadmin():
     scroll_to(element)
     WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), 'Tools')]/../i"))).click()
     time.sleep(1) #do not remove
-    #verify that for nonadmn user commands Cognate are not available #387
+    #Verify that for nonauthors Cognate commands are not accessible #445
     assert_equal(len(config.driver.find_elements_by_xpath("//div[contains(text(), '"+ Cognate_analysis +"')]")), 0, "Cognate command should not be found")
 
 def test_lex_cognate_analysis():
     open_initial_page()
-    logout()
     login(admin, password)
     dictionary = u'Dictionary of Izhma dialect of Komi-Zyrian language'
     open_lexical_view(dictionary)
