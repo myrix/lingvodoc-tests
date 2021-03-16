@@ -46,7 +46,7 @@ def test_lex_cognate_sugg_compute_yukonda():
 
 def test_lex_cognate_sugg_connect():
     #unselect source perspective word
-    source_perspective_word = u'один (первый) вариант 2ʼ (Dictionary of Yukonda dialect of Mansi - Lexical Entries)'
+    source_perspective_word = u'один (первый) вариант 1ʼ (Dictionary of Yukonda dialect of Mansi - Lexical Entries)'
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//label[contains(text(), '" + source_perspective_word + "')]"))).click()
     time.sleep(1) #do not remove
     element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class='ui segment' and position()=2]//button[text() = 'Connect']")))
@@ -92,7 +92,7 @@ def test_compute_nizyam_pagination():
     attribute_value = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'ui pagination menu')]/a[3][@class = 'active item']"))).get_attribute("value")
     assert_in("1", attribute_value)
     #verify perspective word on the first page
-    source_perspective_word = u'радоваться|радость|радоватьсяʼ (Dictionary of Nizyam dialect of the Khanty language - Lexical Entries)'
+    source_perspective_word = u'радоваться|радостьʼ (Dictionary of Nizyam dialect of the Khanty language - Lexical Entries)'
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//label[contains(text(), '" + source_perspective_word + "')]")))
     assert_equal(len(config.driver.find_elements_by_xpath("//label[contains(text(), '" + source_perspective_word + "')]")), 1, "perspective word should be found")
     #click 4 page
