@@ -162,7 +162,7 @@ def test_cognates_button():
 
 
 def test_search_and_cognates_button():
-    # https://github.com/ispras/lingvodoc-react/issues/247
+    #https://github.com/ispras/lingvodoc-react/issues/247
     open_initial_page()
     dictionary = 'Dictionary of the Middle-Cheptsa Dialect of the Northern Dialect of the Udmurt Language (Village Kabakovo, Glazov District)'
     open_lexical_view(dictionary)
@@ -178,9 +178,9 @@ def test_search_and_cognates_button():
     element.clear()
     element.send_keys(input_text)
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class, 'search icon')]"))).click()
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[starts-with(text(), 'Lexical Entries')]"))).click()
+    WebDriverWait(config.driver, 15).until(EC.element_to_be_clickable((By.XPATH, "//a[contains(@class, 'sc-kgoBCf kRHZvY')]"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//tbody[*]/tr[1]/td[*]/button[text() = 'Connect']"))).click()
-    WebDriverWait(config.driver, 15).until(    EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Connected']")))
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Connected']")))
     WebDriverWait(config.driver, 15).until_not(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Connected']")))
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//table[contains(@class, 'ui celled padded table')]")))
 
@@ -188,7 +188,7 @@ def test_search_and_cognates_button():
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH,  "//body[*]/div[3]/div[*]/div[*]/button[text() = 'Cancel']"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH,  "//a[text() = 'View']"))).click()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Disconnect']"))).click()
-    WebDriverWait(config.driver, 15).until(    EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Disconnected']")))
+    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Disconnected']")))
     WebDriverWait(config.driver, 15).until_not(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Disconnected']")))
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Cancel']"))).click()
     # clear search
