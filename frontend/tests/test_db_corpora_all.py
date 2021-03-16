@@ -21,7 +21,7 @@ def test_corpora_languages_list():
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/h3[text() = 'Select language']")))
     #TBD: Verify 'Start typing language name
     #Verify list of languages (e.g.): Yakut [1]
-    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//li/button[text() = 'Yakut [1]']")))
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//li/button[contains(text(), 'Yakut [')]")))
     
 def test_corpora_list():
     corpora_to_verify = u'Библия. Книга премудрости Иисуса, сына Сирахова (на якутском языке)  (корпус)'
@@ -29,7 +29,7 @@ def test_corpora_list():
 
 def test_navigation_to_corpora():
     #click any language in the list, verify navigation
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//li/button[text() = 'Yakut [1]']"))).click()
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//li/button[contains(text(), 'Yakut [')]"))).click()
     #verify that corpora is highlighted
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//li[contains(@class, 'highlighted')]/span[text() = 'Yakut']")))
     #navigation - Up
