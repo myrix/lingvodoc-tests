@@ -10,7 +10,21 @@ sys.path.append('./config')
 import config
 from config import *
 
+
+def test_lex_cognate_analysis_for_perspective_authors():
+    dictionary = u'Dictionary of Izhma dialect of Komi-Zyrian language'
+    open_lexical_view(dictionary)
+    waiting_for_table_to_appear()
+    #open Tools menu
+    element = WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), 'Tools')]/../i")))
+    scroll_to(element)
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), 'Tools')]/../i"))).click()
+    time.sleep(1) #do not remove
+    assert_equal(len(config.driver.find_elements_by_xpath("//div[contains(text(), '"+ Cognate_analysis +"')]")), 1)
+
+
 def test_no_compute_for_nonauthor():
+    open_initial_page()
     logout()
     dictionary = u'Dictionary of Izhma dialect of Komi-Zyrian language'
     open_lexical_view(dictionary)
@@ -22,6 +36,7 @@ def test_no_compute_for_nonauthor():
     time.sleep(1) #do not remove
     #Verify that for nonauthors Cognate commands are not accessible #445
     assert_equal(len(config.driver.find_elements_by_xpath("//div[contains(text(), '"+ Cognate_analysis +"')]")), 0, "Cognate command should not be found")
+
 
 def test_lex_cognate_analysis():
     open_initial_page()
@@ -37,6 +52,3 @@ def test_lex_cognate_analysis():
     text_to_verify = u'ЭТИМОЛОГИЧЕСКИЙ АНАЛИЗ'
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//pre[contains(text(), '" + text_to_verify + "')]")))
     #TBD: add more verification points
-
-
-
