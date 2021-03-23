@@ -19,6 +19,17 @@ def test_dictionaries_display_mode():
     #Verify options
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//form//div[text() = 'By Languages']")))
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//form//div[text() = 'By Grants']")))
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//form//div[text() = 'By Organizations']")))
+
+def test_dictionaries_sorting():
+    #Sort by Organizations #441
+    #Opening Dictionaries page
+    open_lang_db_dictionaries()
+    #Selecting by Organizations
+    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//form//div[text() = 'By Organizations']"))).click()
+    #Verifying Display mode By Organization
+    organization_to_verify = u'Институт языка, литературы и истории КарНЦ РАН'
+    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(),'" + organization_to_verify + "')]")))
 
 def test_languages_list():
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/h3[text() = 'Select language']")))
