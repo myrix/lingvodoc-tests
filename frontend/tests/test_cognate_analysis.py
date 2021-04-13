@@ -46,7 +46,7 @@ def test_lex_cognate_analysis():
     waiting_for_table_to_appear()
     open_tools(Cognate_analysis)    
     WebDriverWait(config.driver, 25).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Compute']"))).click()
-    WebDriverWait(config.driver, 240).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))
+    WebDriverWait(config.driver, 240).until(EC.presence_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))
     text_to_verify = 'XLSX-exported analysis results'
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//a[contains(text(), '" + text_to_verify + "')]")))
     text_to_verify = u'ЭТИМОЛОГИЧЕСКИЙ АНАЛИЗ'
