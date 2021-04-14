@@ -23,14 +23,14 @@ def test_lex_cognate_multisugg_udmurt_lang_orphans_on():
     open_lexical_view(dictionary)
     waiting_for_table_to_appear()
     open_tools(Cognate_multi_language_suggestions)
-    WebDriverWait(config.driver, 25).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), 'Add language')]"))).click()
-    WebDriverWait(config.driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//span[contains(text(), 'Udmurt')]"))).click()
+    waitForXpath("//div[contains(text(), 'Add language')]", 25).click()
+    waitForXpath("//span[contains(text(), 'Udmurt')]", 20).click()
     time.sleep(1)
-    WebDriverWait(config.driver, COMPUTE_TIMEOUT). until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Compute']"))).click()
-    WebDriverWait(config.driver, ANALYSIS_TIMEOUT).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))
+    waitForXpath("//button[text() = 'Compute']", COMPUTE_TIMEOUT).click()
+    waitForXpath("//h3[contains(text(), 'Analysis results')]", ANALYSIS_TIMEOUT)
     #verify results
     text_to_verify = u'АВТОСООТВЕТСТВИЯ'
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//pre[contains(text(), '" + text_to_verify + "')]")))
+    waitForXpath("//pre[contains(text(), '" + text_to_verify + "')]")
 
 def test_lex_cognate_multisugg_udmurt_lang_orphans_off():
     # https://github.com/ispras/lingvodoc-react/issues/237
@@ -41,14 +41,14 @@ def test_lex_cognate_multisugg_udmurt_lang_orphans_off():
     open_lexical_view(dictionary)
     waiting_for_table_to_appear()
     open_tools(Cognate_multi_language_suggestions)
-    WebDriverWait(config.driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), 'Add language')]"))).click()
-    WebDriverWait(config.driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//span[contains(text(), 'Udmurt')]"))).click()
-    WebDriverWait(config.driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//label[contains(text(), 'orphans')]"))).click()
-    WebDriverWait(config.driver, COMPUTE_TIMEOUT). until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Compute']"))).click()
-    WebDriverWait(config.driver, ANALYSIS_TIMEOUT).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))
+    waitForXpath("//div[contains(text(), 'Add language')]", 20).click()
+    waitForXpath("//span[contains(text(), 'Udmurt')]", 20).click()
+    waitForXpath("//label[contains(text(), 'orphans')]", 20).click()
+    waitForXpath("//button[text() = 'Compute']", COMPUTE_TIMEOUT).click()
+    waitForXpath("//h3[contains(text(), 'Analysis results')]", ANALYSIS_TIMEOUT)
     #verify results
     text_to_verify = u'Skipping text output, too long.'
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//pre[contains(text(), '" + text_to_verify + "')]")))
+    waitForXpath("//pre[contains(text(), '" + text_to_verify + "')]")
     #close previous dialog
     close_dialog()
 
@@ -60,15 +60,15 @@ def test_lex_cognate_multisugg_acceptall():
     open_lexical_view(dictionary)
     waiting_for_table_to_appear()
     open_tools(Cognate_multi_language_suggestions)    
-    WebDriverWait(config.driver, COMPUTE_TIMEOUT).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Compute']"))).click()
-    element = WebDriverWait(config.driver, ANALYSIS_TIMEOUT).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]"))) #183
+    waitForXpath("//button[text() = 'Compute']", COMPUTE_TIMEOUT).click()
+    element = waitForXpath("//h3[contains(text(), 'Analysis results')]", ANALYSIS_TIMEOUT) #183
     scroll_to(element)
-    element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Connect all selected']")))
+    element = waitForXpath("//button[text() = 'Connect all selected']")
     scroll_to(element)
     element.click()
     time.sleep(1)
     #verify results
     text_to_verify = u'АВТОСООТВЕТСТВИЯ'
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//pre[contains(text(), '" + text_to_verify + "')]")))
+    waitForXpath("//pre[contains(text(), '" + text_to_verify + "')]")
     #TBD: add more verification points found entries
     WebDriverWait(config.driver, 500).until(EC.invisibility_of_element_located((By.XPATH, "//div[@class = 'item' and contains(text(), '25')]"))) #25 connected

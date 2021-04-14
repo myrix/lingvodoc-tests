@@ -20,21 +20,21 @@ def test_phonological_statistical_distance_create():
     dictionary = 'Dictionary of Mansi language (collected by P.S.Pallas XVIII cent. from archive of M.A.Sjögren)'
     open_lexical_view(dictionary)
     config.driver.find_element_by_xpath("//div[text() = 'Tools']").click()
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Phonological statistical distance']"))).click()
+    waitForXpath("//div[text() = 'Phonological statistical distance']").click()
     # Waiting for the page to load
-    WebDriverWait(config.driver, 35).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Add perspective']")))
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Create']"))).click()
+    waitForXpath("//div[text() = 'Add perspective']", 35)
+    waitForXpath("//button[text() = 'Create']", 15).click()
     # Check that there was a message about the successful completion of the operation
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Phonological statistical distance comparison is being computed. Please check out tasks for details.']")))
+    waitForXpath("//div[text() = 'Phonological statistical distance comparison is being computed. Please check out tasks for details.']", 15)
 
 def test_phonological_delete_task():
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[text() = 'Tasks']"))).click()
+    waitForXpath("//div/a[text() = 'Tasks']").click()
     time.sleep(1) #do not remove
-    WebDriverWait(config.driver, 25).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Phonological statistical distance computation']/..//div[text() = '(1/1) Finished']")))
+    waitForXpath("//div[text() = 'Phonological statistical distance computation']/..//div[text() = '(1/1) Finished']", 25)
     # Check that there was no error message in the operation
     assert_xpath_found("//div[text() = 'Phonological statistical distance computation']/..//div[contains(text(), '(1/1) Finished (ERROR)')]",
                        timeout=5,
                        assert_msg="Error message <(1/1) Finished (ERROR)> found!")
     #delete task
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Phonological statistical distance computation']/..//button[contains(@class, 'delete-task-button')]"))).click()
+    waitForXpath("//div[text() = 'Phonological statistical distance computation']/..//button[contains(@class, 'delete-task-button')]", 15).click()
     time.sleep(1)

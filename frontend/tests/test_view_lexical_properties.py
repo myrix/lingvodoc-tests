@@ -13,19 +13,19 @@ from config import *
 
 
 def add_lexical_property_column(column_name):
-    num_of_columns = len(config.driver.find_elements_by_xpath("//div[text() = 'Fields']/../div[5]/div/div[*]"))
+    num_of_columns = len(get_elements("//div[text() = 'Fields']/../div[5]/div/div[*]"))
     time.sleep(5)  # do not delete
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Add new column']"))).click()
+    waitForXpath("//button[text() = 'Add new column']").click()
     # waiting for a new column to appear
-    WebDriverWait(config.driver, 20).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'ui divided relaxed list' and count(.//button[@class = 'ui icon negative button']) = " + str(num_of_columns + 1) + "]")))
+    waitForXpath("//div[@class = 'ui divided relaxed list' and count(.//button[@class = 'ui icon negative button']) = " + str(num_of_columns + 1) + "]", 20)
     # click on last field name
     # @class may be 'ui selection dropdown' or 'ui selection upward dropdown'
-    config.driver.find_elements_by_xpath("//div[starts-with(@class, 'ui selection ') and contains(@class, 'dropdown')]")[-1].click()
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'visible menu transition']//span[text() = '" + column_name + "']"))).click()
+    get_elements("//div[starts-with(@class, 'ui selection ') and contains(@class, 'dropdown')]")[-1].click()
+    waitForXpath("//div[@class = 'visible menu transition']//span[text() = '" + column_name + "']").click()
 
 
 def delete_last_lexical_property_column():
-    elements = config.driver.find_elements_by_xpath("//button[@class = 'ui icon negative button']")
+    elements = get_elements("//button[@class = 'ui icon negative button']")
     if not elements:
         return
     elt = elements[-1]
@@ -55,27 +55,27 @@ def test_perspective_properties_has_linked_field_error():
     # it is need to do the same twice, so there is a loop
     for i in range(2):
         wait_for_successful_click("//div[text() = 'Lexical Entries']", 5, scroll=False)
-        WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//span[text() = \"'Lexical Entries' properties...\"]"))).click()
-        WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = \"'Lexical Entries' properties\"]")))
+        waitForXpath("//span[text() = \"'Lexical Entries' properties...\"]").click()
+        waitForXpath("//div[text() = \"'Lexical Entries' properties\"]")
         add_lexical_property_column('Sound')
         add_lexical_property_column('Markup')
         # enable 'has linked field' if it is not pressed
-        if not config.driver.find_elements_by_xpath("//div[@class = 'ui checked checkbox']"):
-            WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Sound']/../..//label[text() = 'has linked field']"))).click()
-        WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Sound']/../../div[3]"))).click()
+        if not get_elements("//div[@class = 'ui checked checkbox']"):
+            waitForXpath("//div[text() = 'Sound']/../..//label[text() = 'has linked field']").click()
+        waitForXpath("//div[text() = 'Sound']/../../div[3]").click()
         time.sleep(5) # don't delete it because items in the drop down list take a long time to load
         # class may be 'ui active visible selection dropdown' or 'ui active visible selection upward dropdown'
-        elements = config.driver.find_elements_by_xpath("//div[starts-with(@class, 'ui active visible selection ')]//span[text() = 'Markup']")
-        WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Sound']/../../div[3]"))).click()
+        elements = get_elements("//div[starts-with(@class, 'ui active visible selection ')]//span[text() = 'Markup']")
+        waitForXpath("//div[text() = 'Sound']/../../div[3]").click()
         # At the moment, the drop-down list for some reason may contain elements with the same names,
         # so we iterate over all the menu items named 'Markup'
         for element in elements:
-            WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = 'Sound']/../../div[3]"))).click()
-            WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[starts-with(@class, 'ui active visible selection ')]")))
+            waitForXpath("//div[text() = 'Sound']/../../div[3]").click()
+            waitForXpath("//div[starts-with(@class, 'ui active visible selection ')]")
             element.click()
             # check that no errors appear
             assert_xpath_found("//div[starts-with(@class,'ui red message')]", timeout=5, assert_msg="Error message found!")
         # Restore to the original state
         delete_last_lexical_property_column()
         delete_last_lexical_property_column()
-        WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Close']"))).click()
+        waitForXpath("//button[text() = 'Close']").click()

@@ -13,16 +13,16 @@ from config import *
 def test_version_open():
     click_menu('Support')
     time.sleep(1) #do not remove
-    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Version']/../a"))).click()
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'version-block']//h1[text() = 'Version']")))
+    waitForXpath("//div[@class = 'img-block']//p[text() = 'Version']/../a", 3).click()
+    waitForXpath("//div[@class = 'version-block']//h1[text() = 'Version']")
 
 def test_backend_version():    
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//span[text() = 'Backend:']")))
-    element_text = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//span[text() = 'Backend:']/./following-sibling::span"))).text
+    waitForXpath("//span[text() = 'Backend:']")
+    element_text = waitForXpath("//span[text() = 'Backend:']/./following-sibling::span").text
     assert_true(element_text)
 
 def test_frontend_version():
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//span[text() = 'Frontend:']")))
-    element_text = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//span[text() = 'Frontend:']/./following-sibling::span"))).text
+    waitForXpath("//span[text() = 'Frontend:']")
+    element_text = waitForXpath("//span[text() = 'Frontend:']/./following-sibling::span").text
     assert_true(element_text)
 

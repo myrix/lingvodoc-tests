@@ -12,12 +12,12 @@ from config import *
 
 def test_open_tools_maps():
     click_menu('Tools')
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Maps']/../a"))).click()
+    waitForXpath("//div[@class = 'img-block']//p[text() = 'Maps']/../a").click()
     time.sleep(1) #do not remove
     #verify zoom in 
-    WebDriverWait(config.driver, 3).until(EC.visibility_of_element_located((By.XPATH, "//a[@title = 'Zoom in' and text() = '+']")))
+    waitForXpath("//a[@title = 'Zoom in' and text() = '+']", 3)
     #verify marker
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'leaflet-marker-icon marker-cluster marker-cluster-small leaflet-zoom-animated leaflet-interactive']")))
+    waitForXpath("//div[@class = 'leaflet-marker-icon marker-cluster marker-cluster-small leaflet-zoom-animated leaflet-interactive']")
 
 #TBD: add more scenario 
 # hover over the marker

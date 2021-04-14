@@ -11,17 +11,17 @@ import config
 from config import *
 
 def test_signed_top_menu():
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//span[text() = 'Lingvodoc 3.0']")))
+    waitForXpath("//span[text() = 'Lingvodoc 3.0']", 15)
     #verify dashboard is not in top menu
-    assert_equal(len(config.driver.find_elements_by_xpath("//div[contains(@class, 'top_menu')]/div[text() = 'Dashboard']")), 0, "menu Dashboard should not be found")
+    assert_equal(len(get_elements("//div[contains(@class, 'top_menu')]/div[text() = 'Dashboard']")), 0, "menu Dashboard should not be found")
 
 #logout
 def test_top_menu():
     logout()
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//span[text() = 'Lingvodoc 3.0']")))
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/span[text() = 'User']")))
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/a[text() = 'Tasks']")))
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/div[text() = 'Languages (English)']")))
+    waitForXpath("//span[text() = 'Lingvodoc 3.0']", 15)
+    waitForXpath("//div/span[text() = 'User']")
+    waitForXpath("//div/a[text() = 'Tasks']")
+    waitForXpath("//div/div[text() = 'Languages (English)']")
     #TBD: add more verification points and position, verify that we do not have Dashboard
 
 #TBD: add more tests for

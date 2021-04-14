@@ -36,7 +36,7 @@ def merge_first_unmerged_group():
     MAX_CLICKS_ON_CHECKBOX = 100
     # MAX_CLICKS_ON_CHECKBOX is the maximum number of clicks to select all items from this group
     xpath = "//div[@class='ui segment']/div[" + str(i) +"]//thead/tr/th[1]/div"
-    elt = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, xpath)))
+    elt = waitForXpath(xpath, 15)
     # click on the checkbox until all items are selected
     for click_num in range(MAX_CLICKS_ON_CHECKBOX):
         wait_for_successful_click(xpath, 10)
@@ -55,29 +55,29 @@ def test_merge_on_several_pages():
     login(admin, password)
     dictionary = u'Dictionary of the Written Record “The Life of St. Theodore: In the Votyak Language of the Elabuga Dialect”  (1913)'
     open_lexical_view(dictionary)
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//a[text()='Merge suggestions']"))).click()
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//label[contains(text(), 'With field selection')]"))).click()
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text()= 'Add field']"))).click()
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), 'Levenshtein')]/../../../div[1]/div[*]"))).click()
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//span[text() = 'Word']"))).click()
-    elt = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'ui labeled input']/input")))
+    waitForXpath("//a[text()='Merge suggestions']", 15).click()
+    waitForXpath("//label[contains(text(), 'With field selection')]", 15).click()
+    waitForXpath("//button[text()= 'Add field']", 15).click()
+    waitForXpath("//div[contains(text(), 'Levenshtein')]/../../../div[1]/div[*]", 15).click()
+    waitForXpath("//span[text() = 'Word']", 15).click()
+    elt = waitForXpath("//div[@class = 'ui labeled input']/input", 15)
     elt.clear()
     elt.send_keys("1.0")
 
     time.sleep(5) # do not delete
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'View suggestions']"))).click()
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[starts-with(text(), 'Group #0, confidence: ')]")))
+    waitForXpath("//button[text() = 'View suggestions']", 15).click()
+    waitForXpath("//div[starts-with(text(), 'Group #0, confidence: ')]", 15)
     merge_first_unmerged_group()
     assert_xpath_found("//div[starts-with(@class,'ui red message')]", timeout=10)
     merge_first_unmerged_group()
     assert_xpath_found("//div[starts-with(@class,'ui red message')]", timeout=10)
     xpath = "//a[text() = '2']"
-    elt = WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, xpath)))
+    elt = waitForXpath(xpath, 15)
     action = ActionChains(config.driver)
     action.move_to_element(elt)
     wait_for_successful_click(xpath, 10, scroll=False)
     # check that we have successfully switched to the second page
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[starts-with(text(), 'Group #10')]")))
+    waitForXpath("//div[starts-with(text(), 'Group #10')]", 15)
     merge_first_unmerged_group()
     assert_xpath_found("//div[starts-with(@class,'ui red message')]", timeout=10)
     merge_first_unmerged_group()

@@ -14,16 +14,16 @@ def test_phonemic_open_dialog():
     dictionary = u'Dictionary of Forest dialect of Enets language (1970)'
     open_lexical_view(dictionary)
     open_tools(Phonemic_analysis)
-    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div//div[contains(@class,'visible active')]/div[@class = 'header' and text() = '" + Phonemic_analysis + "']")))
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div/div[text() = 'Phonemic  transcription']")))
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Close']")))
+    waitForXpath("//div//div[contains(@class,'visible active')]/div[@class = 'header' and text() = '" + Phonemic_analysis + "']", 10)
+    waitForXpath("//div/div[text() = 'Phonemic  transcription']")
+    waitForXpath("//button[text() = 'Close']")
     #TBD: add more verification points
 
 def test_phonemic_compute():
-    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Compute']"))).click()
-    element = WebDriverWait(config.driver, 45).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))
+    waitForXpath("//button[text() = 'Compute']", 10).click()
+    element = waitForXpath("//h3[contains(text(), 'Analysis results')]", 45)
     assert_in('text entities analysed):', element.text)
-    element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]/../div/pre")))
+    element = waitForXpath("//h3[contains(text(), 'Analysis results')]/../div/pre")
     text_to_verify = u'ФОНЕТИЧЕСКИЙ АНАЛИЗ'
     assert_in(text_to_verify, element.text)
     text_to_verify = u'Распределение гласных:'
@@ -36,7 +36,7 @@ def test_phonemic_compute():
 
 def test_phonemic_close_dialog():    
     #close dialog by clicking on [x]
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class, 'close icon')]"))).click()  
+    waitForXpath("//i[contains(@class, 'close icon')]").click()  
 
 #TBD: add more verification points
 

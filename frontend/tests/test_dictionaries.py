@@ -36,7 +36,7 @@ def test_undo_remove_perspective():
     # removing Lexical Entry
     elt = config.driver.find_element_by_xpath(xpath)
     elt.click()
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'menu transition visible']//span[text() = 'Remove perspective']"))).click()
+    waitForXpath("//div[@class = 'menu transition visible']//span[text() = 'Remove perspective']").click()
     # wait until Lexical Entry disappear
     WebDriverWait(config.driver, 10).until(EC.invisibility_of_element(elt))
     # run curl command
@@ -46,8 +46,8 @@ def test_undo_remove_perspective():
                     content_type='application/json',
                     headers={'Cookie': get_admin_header()})
     config.driver.refresh()
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[text() = \"" + dictionary + "\"]")))
-    elts = config.driver.find_elements_by_xpath(xpath)
+    waitForXpath("//div[text() = \"" + dictionary + "\"]", 15)
+    elts = get_elements(xpath)
     # check that deleted Lexical Entries have appeared
     assert_equal(len(elts), 1, 'The deleted perspective did not appear')
 
@@ -67,7 +67,7 @@ def test_undo_remove_dictionary():
     # removing Dictionary
     elt = config.driver.find_element_by_xpath(xpath_dict)
     elt.click()
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'menu transition visible')]//span[text() = 'Remove dictionary']"))).click()
+    waitForXpath("//div[contains(@class, 'menu transition visible')]//span[text() = 'Remove dictionary']").click()
     # wait until Dictionary disappear
     WebDriverWait(config.driver, 10).until(EC.invisibility_of_element(elt))
     # run curl command

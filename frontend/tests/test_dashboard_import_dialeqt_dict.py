@@ -12,7 +12,7 @@ from config import *
 
 def test_import_dialeqt_dict():
     click_menu('Dashboard')
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'img-block']//p[text() = 'Import Dialeqt dictionary']/../a"))).click()
-    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//label[text() = 'Create dictionary']")))
-    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//label[text() = 'Update dictionary']")))
+    waitForXpath("//div[@class = 'img-block']//p[text() = 'Import Dialeqt dictionary']/../a").click()
+    waitForXpath("//label[text() = 'Create dictionary']", 10)
+    waitForXpath("//label[text() = 'Update dictionary']", 10)
 #TBD: add more verification points

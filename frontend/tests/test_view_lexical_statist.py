@@ -14,18 +14,18 @@ from config import *
 def test_lexical_open_statistics():
     dictionary = u'Dictionary of Forest dialect of Enets language (1970)'
     open_lexical_view(dictionary)
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//h2//div[contains(text(),'Lexical Entries')]"))).click()
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//h2//div[contains(text(),'Lexical Entries')]/..//div[contains(@class,'menu transition visible')]")))
-    element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//h2//div[contains(@class,'menu transition visible')]/div[4]/span[contains(text(),'statistics...')]")))
+    waitForXpath("//h2//div[contains(text(),'Lexical Entries')]", 15).click()
+    waitForXpath("//h2//div[contains(text(),'Lexical Entries')]/..//div[contains(@class,'menu transition visible')]")
+    element = waitForXpath("//h2//div[contains(@class,'menu transition visible')]/div[4]/span[contains(text(),'statistics...')]")
     element.click()
     header_text = u'\'Lexical Entries\' statistics'
-    text_value = WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'visible active')]/div/div[contains(@class,'header') and contains(text(), 'statistics')]"))).text
+    text_value = waitForXpath("//div[contains(@class,'visible active')]/div/div[contains(@class,'header') and contains(text(), 'statistics')]", 10).text
     assert_equal(header_text, text_value)
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'visible active')]//div/button[text() = 'Show statistics']")))
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'visible active')]/div/i[contains(@class,'close icon')]")))
+    waitForXpath("//div[contains(@class,'visible active')]//div/button[text() = 'Show statistics']")
+    waitForXpath("//div[contains(@class,'visible active')]/div/i[contains(@class,'close icon')]")
 
 def test_lexical_close_statistics():
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class,'visible active')]//div[contains(@class,'actions')]/button[text() = 'Close']"))).click()
+    waitForXpath("//div[contains(@class,'visible active')]//div[contains(@class,'actions')]/button[text() = 'Close']").click()
 
 
 #TBD: click show statistic

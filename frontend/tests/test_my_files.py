@@ -12,36 +12,36 @@ import os
 from config import *
 
 def test_open_my_files():
-    element = WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'right menu']/div")))
+    element = waitForXpath("//div[@class = 'right menu']/div", 10)
     element.click()
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//a[text() = 'My files']"))).click()
+    waitForXpath("//a[text() = 'My files']").click()
 
 def test_browse():
-    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//table/thead/tr[1]/th/button[text() = '" + Browse + "']")))
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/thead/tr[1]/th/div[2]/div[text() = 'PDF file']")))
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/thead/tr[1]/th/button[text() = '" + Upload +"']")))
+    waitForXpath("//table/thead/tr[1]/th/button[text() = '" + Browse + "']", 10)
+    waitForXpath("//table/thead/tr[1]/th/div[2]/div[text() = 'PDF file']")
+    waitForXpath("//table/thead/tr[1]/th/button[text() = '" + Upload +"']")
 
 def test_header():
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/thead/tr[2]/th[1][text() = 'Name']")))
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/thead/tr[2]/th[2][text() = 'Type']")))
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/thead/tr[2]/th[3][text() = 'Created']")))
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/thead/tr[2]/th[4][text() = 'Actions']")))
+    waitForXpath("//table/thead/tr[2]/th[1][text() = 'Name']")
+    waitForXpath("//table/thead/tr[2]/th[2][text() = 'Type']")
+    waitForXpath("//table/thead/tr[2]/th[3][text() = 'Created']")
+    waitForXpath("//table/thead/tr[2]/th[4][text() = 'Actions']")
 
 def test_search():
     search_string = u'Социолингвистическая информация о нарымском диалекте селькупского языка.pdf'
-    search_input = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//input[@placeholder = '" + Search + "']")))
+    search_input = waitForXpath("//input[@placeholder = '" + Search + "']")
     search_input.clear()
     search_input.send_keys(search_string)
     #verify 1 match
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/tbody/tr/td/a[text() = '" + search_string + "']")))
-    assert_equal(len(config.driver.find_elements_by_xpath("//table/tbody/tr")), 1, "we should have only 1 match in the table")
+    waitForXpath("//table/tbody/tr/td/a[text() = '" + search_string + "']")
+    assert_equal(len(get_elements("//table/tbody/tr")), 1, "we should have only 1 match in the table")
 
 def test_add_csv_file():
     #verify that button Upload is disabled
-    cl = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/thead/tr[1]/th/button[text() = 'Upload']"))).get_attribute("class")
+    cl = waitForXpath("//table/thead/tr[1]/th/button[text() = 'Upload']").get_attribute("class")
     assert_in("disabled", cl)
     #verify Browse button
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/thead/tr[1]/th/button[text() = 'Browse...']")))
+    waitForXpath("//table/thead/tr[1]/th/button[text() = 'Browse...']")
     
     file_to_upload = u'ненецкий 1.csv'
     text_to_enter = '/files/' + file_to_upload
@@ -49,22 +49,22 @@ def test_add_csv_file():
     config.driver.execute_script("arguments[0];", input_element)
     input_element.send_keys(os.getcwd() + text_to_enter)
     #select Starling option
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table//div[contains(@class, 'basic button dropdown')]"))).click()
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table//div[contains(@class, 'visible menu transition')]//span[text() = 'Starling']"))).click()
+    waitForXpath("//table//div[contains(@class, 'basic button dropdown')]").click()
+    waitForXpath("//table//div[contains(@class, 'visible menu transition')]//span[text() = 'Starling']").click()
     #click Upload
-    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//table/thead/tr[1]/th/button[text() = 'Upload']"))).click()
+    waitForXpath("//table/thead/tr[1]/th/button[text() = 'Upload']", 10).click()
     #verify that file is uploaded
     my_file_search(file_to_upload)
     time.sleep(2)
     #verify 1 match
-    assert_equal(len(config.driver.find_elements_by_xpath("//table/tbody/tr")), 1, "we should have only 1 match in the table")
+    assert_equal(len(get_elements("//table/tbody/tr")), 1, "we should have only 1 match in the table")
 
 def test_remove_uploaded_file():
     #click remove button
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//table/tbody/tr[1]//button[text() = 'Remove']"))).click()
+    waitForXpath("//table/tbody/tr[1]//button[text() = 'Remove']").click()
     time.sleep(1) #do not remove
     #verify 0 
-    assert_equal(len(config.driver.find_elements_by_xpath("//table/tbody/tr")), 0, "we should have nothing in the table")
+    assert_equal(len(get_elements("//table/tbody/tr")), 0, "we should have nothing in the table")
 
 
 

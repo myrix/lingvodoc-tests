@@ -23,10 +23,10 @@ def test_cognate_reconst_compute():
     Cognate_reconstruction = u'Cognate reconstruction'
     open_tools(Cognate_reconstruction)
     #click Compute button
-    WebDriverWait(config.driver, COMPUTE_TIMEOUT). until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Compute']"))).click()
-    WebDriverWait(config.driver, ANALYSIS_TIMEOUT).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))
+    waitForXpath("//button[text() = 'Compute']", COMPUTE_TIMEOUT).click()
+    waitForXpath("//h3[contains(text(), 'Analysis results')]", ANALYSIS_TIMEOUT)
     #verify РЕКОНСТРУКЦИЯ ПРАФОРМ
     text_to_verify = u'РЕКОНСТРУКЦИЯ ПРАФОРМ'
-    WebDriverWait(config.driver, 180).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]/../div/pre[contains(text(), '" + text_to_verify + "')]")))
+    waitForXpath("//h3[contains(text(), 'Analysis results')]/../div/pre[contains(text(), '" + text_to_verify + "')]", 180)
 
 

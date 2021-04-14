@@ -20,9 +20,9 @@ def test_lex_cognate_sugg_no_compute():
     open_tools(Cognate_suggestions)
     text_to_verify1 = 'Selected dictionary group doesn'
     text_to_verify2 = 't have multiple dictionaries with selected cognate grouping field present, cognate analysis is impossible.'
-    WebDriverWait(config.driver, 40).until(EC.visibility_of_element_located((By.XPATH, "//span[contains(text(),'" + text_to_verify1 +"')]")))
-    WebDriverWait(config.driver, 40).until(EC.visibility_of_element_located((By.XPATH, "//span[contains(text(),'" + text_to_verify2 +"')]")))
-    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Close']"))).click()
+    waitForXpath("//span[contains(text(),'" + text_to_verify1 +"')]", 40)
+    waitForXpath("//span[contains(text(),'" + text_to_verify2 +"')]", 40)
+    waitForXpath("//button[text() = 'Close']", 10).click()
     #TBD: verify that Compute is disabled
     # -Cognate analysis, Cognate multi-language reconstruction, Cognate multi-language suggesions, Cognate reconstruction, Cognate suggestions
 
@@ -36,9 +36,9 @@ def test_lex_cognate_suggestions():
     #add more verification points
 
 def test_lex_cognate_sugg_compute_yukonda():
-    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Compute']"))).click()
+    waitForXpath("//button[text() = 'Compute']", 10).click()
     #verify Analysis results (13 dictionaries, 863 cognate groups and 2439 transcriptions analysed):
-    element = WebDriverWait(config.driver, 70).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))
+    element = waitForXpath("//h3[contains(text(), 'Analysis results')]", 70)
     assert_in('dictionaries', element.text)
     assert_in('cognate groups and', element.text)
     assert_in('transcriptions analysed):', element.text)
@@ -47,21 +47,21 @@ def test_lex_cognate_sugg_compute_yukonda():
 def test_lex_cognate_sugg_connect():
     #unselect source perspective word
     source_perspective_word = u'один (первый) вариант 1ʼ (Dictionary of Yukonda dialect of Mansi - Lexical Entries)'
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//label[contains(text(), '" + source_perspective_word + "')]"))).click()
+    waitForXpath("//label[contains(text(), '" + source_perspective_word + "')]").click()
     time.sleep(1) #do not remove
-    element = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[@class='ui segment' and position()=2]//button[text() = 'Connect']")))
+    element = waitForXpath("//div[@class='ui segment' and position()=2]//button[text() = 'Connect']")
     scroll_to(element)
     element.click()
     time.sleep(1) #do not remove
-    element = WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'ui header']/../div[2]//div[1][@class = 'item']")))
+    element = waitForXpath("//div[@class = 'ui header']/../div[2]//div[1][@class = 'item']", 10)
     assert_in('left', element.text)
-    element = WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[@class = 'ui header']/../div[2]//div[2][@class = 'item']")))
+    element = waitForXpath("//div[@class = 'ui header']/../div[2]//div[2][@class = 'item']", 10)
     assert_in('connect', element.text) #connecting, then connected
     #TBD: add more points for verification
 
 def test_lex_cognate_sugg_connect_closedialog():    
     #close dialog by clicking on [x]
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class, 'close icon')]"))).click()  
+    waitForXpath("//i[contains(@class, 'close icon')]").click()  
 
 def test_lex_cognate_sugg_unselect_match():
     open_initial_page()
@@ -70,12 +70,12 @@ def test_lex_cognate_sugg_unselect_match():
     waiting_for_table_to_appear()
     open_tools(Cognate_suggestions)    
     #deselect Match transtlations
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//label[contains(text(), 'Match translations')]"))).click()
-    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Compute']"))).click()
-    WebDriverWait(config.driver, 80).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))
+    waitForXpath("//label[contains(text(), 'Match translations')]").click()
+    waitForXpath("//button[text() = 'Compute']", 10).click()
+    waitForXpath("//h3[contains(text(), 'Analysis results')]", 80)
     #TBD: verify numbers
     #close dialog by clicking on [x]
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class, 'close icon')]"))).click()
+    waitForXpath("//i[contains(@class, 'close icon')]").click()
 
 def test_compute_nizyam_pagination():
     open_initial_page()
@@ -83,37 +83,37 @@ def test_compute_nizyam_pagination():
     open_lexical_view(dictionary)
     waiting_for_table_to_appear()
     open_tools(Cognate_suggestions)    
-    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//button[text() = 'Compute']"))).click()
-    WebDriverWait(config.driver, 120).until(EC.visibility_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))
+    waitForXpath("//button[text() = 'Compute']", 10).click()
+    waitForXpath("//h3[contains(text(), 'Analysis results')]", 120)
     #verify pagination
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'ui pagination menu')]")))
-    attribute_value = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'ui pagination menu')]/a[1]"))).get_attribute("aria-label")
+    waitForXpath("//div[contains(@class, 'ui pagination menu')]")
+    attribute_value = waitForXpath("//div[contains(@class, 'ui pagination menu')]/a[1]").get_attribute("aria-label")
     assert_in("First item", attribute_value)
-    attribute_value = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'ui pagination menu')]/a[3][@class = 'active item']"))).get_attribute("value")
+    attribute_value = waitForXpath("//div[contains(@class, 'ui pagination menu')]/a[3][@class = 'active item']").get_attribute("value")
     assert_in("1", attribute_value)
     #verify perspective word on the first page
     source_perspective_word = u'радоваться|радостьʼ (Dictionary of Nizyam dialect of the Khanty language - Lexical Entries)'
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//label[contains(text(), '" + source_perspective_word + "')]")))
-    assert_equal(len(config.driver.find_elements_by_xpath("//label[contains(text(), '" + source_perspective_word + "')]")), 1, "perspective word should be found")
+    waitForXpath("//label[contains(text(), '" + source_perspective_word + "')]")
+    assert_equal(len(get_elements("//label[contains(text(), '" + source_perspective_word + "')]")), 1, "perspective word should be found")
     #click 4 page
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'ui pagination menu')]/a[6]"))).click()
-    attribute_value = WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(@class, 'ui pagination menu')]/a[6][@class = 'active item']"))).get_attribute("value")
+    waitForXpath("//div[contains(@class, 'ui pagination menu')]/a[6]").click()
+    attribute_value = waitForXpath("//div[contains(@class, 'ui pagination menu')]/a[6][@class = 'active item']").get_attribute("value")
     assert_in("4", attribute_value)
-    assert_equal(len(config.driver.find_elements_by_xpath("//label[contains(text(), '" + source_perspective_word + "')]")), 0, "perspective word should not be found")
-    assert_equal(len(config.driver.find_elements_by_xpath("//div[contains(@class, 'ui pagination menu')]")), 2, "There should be 2 pagination menus")
+    assert_equal(len(get_elements("//label[contains(text(), '" + source_perspective_word + "')]")), 0, "perspective word should not be found")
+    assert_equal(len(get_elements("//div[contains(@class, 'ui pagination menu')]")), 2, "There should be 2 pagination menus")
     #close dialog by clicking on [x]
-    WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//i[contains(@class, 'close icon')]"))).click()
+    waitForXpath("//i[contains(@class, 'close icon')]").click()
 
 def test_cognate_sugg_unauth_user():
     config.driver.get("http://lingvodoc.ispras.ru/dictionary/3151/24308/perspective/3151/24309/view")
     time.sleep(5) #do not remove
-    WebDriverWait(config.driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//th/ul/li/label[contains(text(),'Word')]")))
+    waitForXpath("//th/ul/li/label[contains(text(),'Word')]", 30)
     #verify that there is no Cognate suggestions in Tools menu for unauth user #387
-    element = WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), 'Tools')]/../i")))
+    element = waitForXpath("//div[contains(text(), 'Tools')]/../i", 10)
     scroll_to(element)
-    WebDriverWait(config.driver, 10).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), 'Tools')]/../i"))).click()
+    waitForXpath("//div[contains(text(), 'Tools')]/../i", 10).click()
     time.sleep(1) #do not remove
-    assert_equal(len(config.driver.find_elements_by_xpath("//div[contains(text(), '"+ Cognate_suggestions +"')]")), 0, "Cognate suggestions command should not be available")
+    assert_equal(len(get_elements("//div[contains(text(), '"+ Cognate_suggestions +"')]")), 0, "Cognate suggestions command should not be available")
 
 
 #TBD: add more tests
