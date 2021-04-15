@@ -36,8 +36,9 @@ def test_no_compute_for_nonauthor():
     #Verify that for nonauthors Cognate commands are not accessible #445
     assert_equal(len(get_elements("//div[contains(text(), '"+ Cognate_analysis +"')]")), 0, "Cognate command should not be found")
 
-
 def test_lex_cognate_analysis():
+    try_catch(try_lex_cognate_analysis)
+def try_lex_cognate_analysis():
     open_initial_page()
     login(admin, password)
     dictionary = u'Dictionary of Izhma dialect of Komi-Zyrian language'

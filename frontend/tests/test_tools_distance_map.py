@@ -21,7 +21,7 @@ def distance_map_select_dictionary(dictionary):
     waitForXpath("//h1[text() = '" + dictionary + "']", 20)
 
 def expand_node_in_dictionary_tree(node_to_expand):
-    scroll_to(waitForXpath("//div[@class = 'search-language-tree']//div[text() = '" + node_to_expand + "']"), 3)
+    scroll_to(waitForXpath("//div[@class = 'search-language-tree']//div[text() = '" + node_to_expand + "']", 3))
     waitForXpath("//div[@class = 'search-language-tree']//div[text() = '" + node_to_expand + "']/..//button", 3).click()
     time.sleep(1)
 
