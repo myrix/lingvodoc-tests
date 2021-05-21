@@ -167,13 +167,15 @@ def test_search_and_cognates_button():
     input_text = "perV"
     element.send_keys(input_text)
     waitForXpath("//button[contains(@type, 'submit')]", 50).click()
+    time.sleep(1) #do not remove
     waitForXpath("//button[text() = 'Cognates']", 15).click()
     waitForXpath("//a[text() = 'Add connection']", 15).click()
     element = waitForXpath("//input[@placeholder = 'Type to search']", 15)
     element.clear()
     element.send_keys(input_text)
     waitForXpath("//i[contains(@class, 'search icon')]", 15).click()
-    waitForClickableXpath("//a[contains(@class, 'sc-kgoBCf kRHZvY')]", 15).click()
+    time.sleep(2)
+    waitForClickableXpath("//a[starts-with(text(), 'Lexical Entries')]", 15).click()
     waitForXpath("//tbody[*]/tr[1]/td[*]/button[text() = 'Connect']", 15).click()
     waitForXpath("//div[text() = 'Connected']", 15)
     waitForXpathDisappear("//div[text() = 'Connected']", 15)
