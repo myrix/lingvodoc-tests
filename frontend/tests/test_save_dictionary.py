@@ -17,7 +17,7 @@ def test_lexical_save_dictionary_dialog():
     waitForXpath("//h2//div[contains(text(),'" + dictionary + "')]", 15).click()
     waitForXpath("//h2//div[contains(text(),'" + dictionary + "')]/..//div[contains(@class,'menu transition visible')]")
     #open save dictionary dialog
-    element = waitForXpath("//h2//div[contains(@class,'menu transition visible')]/div[5]/span[contains(text(),'Save dictionary')]")
+    element = waitForXpath("//h2//div[contains(@class,'menu transition visible')]/div[6]/span[contains(text(),'Save dictionary')]")
     element.click()
     header_text = u'Save \'Dictionary of Livvik dialect in Finland\'?'
     text_value = waitForXpath("//div[contains(@class,'visible active')]/div/div[contains(@class,'header') and contains(text(), 'Save')]", 10).text
