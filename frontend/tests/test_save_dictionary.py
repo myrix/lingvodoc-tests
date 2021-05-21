@@ -77,7 +77,7 @@ def test_unlogged_save_remove_task():
     waitForXpath("//h2//div[contains(text(),'" + dictionary + "')]", 15).click()
     waitForXpath("//h2//div[contains(text(),'" + dictionary + "')]/..//div[contains(@class,'menu transition visible')]")
     #open save dictionary dialog
-    element = waitForXpath("//h2//div[contains(@class,'menu transition visible')]/div[2]/span[contains(text(),'Save dictionary')]")
+    element = waitForXpath("//h2//div[contains(@class,'menu transition visible')]/div[3]/span[contains(text(),'Save dictionary')]")
     element.click()
     #save only published, option is OFF
     waitForXpath("//div[contains(@class,'visible active')]//div/button[text() = 'Save only published']").click()
