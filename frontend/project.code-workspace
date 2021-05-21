@@ -8,6 +8,9 @@
 		"python.autoComplete.extraPaths": [
 			"./config"
 		],
-		"python.linting.enabled": true
+		"python.linting.enabled": true,
+		"python.analysis.extraPaths": [
+			"./config"
+		]
 	}
 }
