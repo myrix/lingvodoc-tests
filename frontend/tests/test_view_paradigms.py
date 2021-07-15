@@ -25,7 +25,7 @@ def test_view_paradigms():
     logout()
     open_lang_db_dictionaries()
     #verify list of dictionaries
-    dict_to_verify = u'Materials of P. S. Pallas on dialects of the Ostyak (Ket) language: Yenisei district'
+    dict_to_verify = 'Materials of P. S. Pallas on dialects of the Ostyak (Ket) language: Yenisei district'
     waitForXpath("//li/span[contains(text(),'" + dict_to_verify + "')]", 15)
     waitForXpath("//li/span[contains(text(),'" + dict_to_verify + "')]/..//div/div[text()='View (2)']", 15)
     #click view ->Paradigms
@@ -57,7 +57,7 @@ def test_paradigms_view_order():
     waitForXpath("//div[text() = 'Paradigms']").click()
     waitForXpath("//span[text() = 'Lexical Entries']").click()
 
-    word = u'армия'
+    word = 'армия'
     waitForXpath("//input[@class = 'white']").send_keys(word, Keys.ENTER)
     waitForXpath("//div[text() = '" + word + "']/../../../..//button[starts-with(text(), 'Paradigm and contexts  (')]").click()
     waitForXpath("//a[text() = 'Add link']", 15).click()

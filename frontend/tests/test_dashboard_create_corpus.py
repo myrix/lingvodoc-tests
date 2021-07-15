@@ -120,7 +120,7 @@ def test_corpus_open_created():
     #TBD: add more verification points (names etc) Uralic - Test_translation - Test_perspective translation
 
 def test_delete_created_corpus():
-    corpus_name = u'Test_corpus_translation'
+    corpus_name = 'Test_corpus_translation'
     delete_corpus(corpus_name)
 
 

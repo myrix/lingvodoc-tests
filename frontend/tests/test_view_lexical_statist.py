@@ -12,13 +12,13 @@ import config
 from config import *
  
 def test_lexical_open_statistics():
-    dictionary = u'Dictionary of Forest dialect of Enets language (1970)'
+    dictionary = 'Dictionary of Forest dialect of Enets language (1970)'
     open_lexical_view(dictionary)
     waitForXpath("//h2//div[contains(text(),'Lexical Entries')]", 15).click()
     waitForXpath("//h2//div[contains(text(),'Lexical Entries')]/..//div[contains(@class,'menu transition visible')]")
     element = waitForXpath("//h2//div[contains(@class,'menu transition visible')]/div[4]/span[contains(text(),'statistics...')]")
     element.click()
-    header_text = u'\'Lexical Entries\' statistics'
+    header_text = '\'Lexical Entries\' statistics'
     text_value = waitForXpath("//div[contains(@class,'visible active')]/div/div[contains(@class,'header') and contains(text(), 'statistics')]", 10).text
     assert_equal(header_text, text_value)
     waitForXpath("//div[contains(@class,'visible active')]//div/button[text() = 'Show statistics']")

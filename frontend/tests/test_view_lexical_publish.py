@@ -24,20 +24,20 @@ def test_lex_publish_entities():
     # https://github.com/ispras/lingvodoc-react/issues/228
     logout()
     login(admin, password)
-    dictionary = u'Dictionary of the Written Record “The Life of St. Theodore: In the Votyak Language of the Elabuga Dialect”  (1913)'
+    dictionary = 'Dictionary of the Written Record “The Life of St. Theodore: In the Votyak Language of the Elabuga Dialect”  (1913)'
     open_lexical_view(dictionary)
     waitForXpath("//div/a[contains(text(),'Publish')]").click()
     time.sleep(1) # do not remove
     #modify any checkbox to make Publish Entires enabled
     
-    checkbox_to_modify = u'Галатия'
+    checkbox_to_modify = 'Галатия'
     search_for(checkbox_to_modify)
     waitForXpath("//tbody//tr/td[1]//div[text() = '" + checkbox_to_modify + "']/div[contains(@class,'checkbox')]", 10).click()
     wait_for_successful_click("//div/button[contains(text(),'Publish Entities')]", 10)
     #verify dialog appears
     waitForXpath("//div[contains(@class,'visible active')]/div[@class = 'header' and contains(text(), 'Publish Entities')]", 10)
     #select user
-    user_name_to_select = u'Безенова Мария Петровна'
+    user_name_to_select = 'Безенова Мария Петровна'
     waitForXpath("//div[contains(@class,'visible active')]//form//label[text() = '" + user_name_to_select + "']", 30).click()
     #click Publish for Word
     waitForXpath("//div[contains(@class,'visible active')]//td[text() = 'Word']/../td[3]/button[text() = 'Publish']", 30).click()

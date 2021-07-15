@@ -10,13 +10,13 @@ from config import *
 def test_lexical_roles():
     logout()
     login(admin, password)
-    dictionary = u'Dictionary of Forest dialect of Enets language (1970)'
+    dictionary = 'Dictionary of Forest dialect of Enets language (1970)'
     open_lexical_view(dictionary)
     waitForXpath("//h2//div[contains(text(),'Lexical Entries')]", 15).click()
     waitForXpath("//h2//div[contains(text(),'Lexical Entries')]/..//div[contains(@class,'menu transition visible')]")
     element = waitForXpath("//h2//div[contains(@class,'menu transition visible')]/div[2]/span[contains(text(),'roles...')]")
     element.click()
-    header_text = u'\'Lexical Entries\' roles'
+    header_text = '\'Lexical Entries\' roles'
     text_value = waitForXpath("//div[contains(@class,'visible active')]/div/div[contains(@class,'header') and contains(text(), 'roles')]", 10).text
     assert_equal(header_text, text_value)
     waitForXpath("//div[contains(@class,'visible active')]//div/table//th[text() = 'Role']", 10)
@@ -28,7 +28,7 @@ def test_lexical_roles():
 
 def test_remove_user():
     #verify that the user is in the table 
-    user = u'Норманская Юлия Викторовна'
+    user = 'Норманская Юлия Викторовна'
     waitForXpath("//div[contains(@class,'visible active')]//div/table//th[2][text() = '" + user + "']", 10)
     waitForXpath("//div[contains(@class,'visible active')]//button[@title = 'Remove user']").click()
     time.sleep(3) #do not remove
@@ -36,7 +36,7 @@ def test_remove_user():
     assert_equal(len(get_elements("//div[contains(@class,'visible active')]//div/table//th[2][text() = '" + user + "']")), 0, "This column should not be in the table")
 
 def test_add_user():
-    user_to_add = u'Норманская Юлия Викторовна'
+    user_to_add = 'Норманская Юлия Викторовна'
     element = waitForXpath("//div[contains(@class,'visible active')]//input[contains(@class,'search')]")
     element.clear()
     element.send_keys(user_to_add)

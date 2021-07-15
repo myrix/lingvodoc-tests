@@ -10,7 +10,7 @@ sys.path.append('./config')
 import config
 from config import *
 
-dictionary = u'Dictionaryof Sary-Yughur language (Draft)'
+dictionary = 'Dictionaryof Sary-Yughur language (Draft)'
 def test_dictionaries_organizations():
     logout()
     login(admin, password)
@@ -34,7 +34,7 @@ def test_organizations_close():
 
 def test_requests_reject_request():
     #Administrator->Requests
-    admin_name = u'Администратор'
+    admin_name = 'Администратор'
     waitForXpath("//div[contains(@class, 'right menu')]/div[contains(@class, 'top_menu')]/div[text() = '" + admin_name + "']").click()    
     waitForXpath("//div[contains(@class, 'top_menu')]//a[text() = 'Requests']", 10).click()
     waitForXpath("//div[contains(@class, 'active tab')]//tbody//td[text() = 'System Administrator']")
@@ -60,7 +60,7 @@ def test_requests_accept_request():
     #close dialog
     waitForXpath("//div[contains(@class,'visible active')]//div[contains(@class,'actions')]/button[text() = 'Close']").click()
     #Administrator->Requests
-    admin_name = u'Администратор'
+    admin_name = 'Администратор'
     waitForXpath("//div[contains(@class, 'right menu')]/div[contains(@class, 'top_menu')]/div[text() = '" + admin_name + "']").click()    
     waitForXpath("//div[contains(@class, 'top_menu')]//a[text() = 'Requests']", 10).click()
     waitForXpath("//div[contains(@class, 'active tab')]//tbody//td[text() = 'System Administrator']")

@@ -28,7 +28,7 @@ def test_header():
     waitForXpath("//table/thead/tr[2]/th[4][text() = 'Actions']")
 
 def test_search():
-    search_string = u'Социолингвистическая информация о нарымском диалекте селькупского языка.pdf'
+    search_string = 'Социолингвистическая информация о нарымском диалекте селькупского языка.pdf'
     search_input = waitForXpath("//input[@placeholder = '" + Search + "']")
     search_input.clear()
     search_input.send_keys(search_string)
@@ -43,7 +43,7 @@ def test_add_csv_file():
     #verify Browse button
     waitForXpath("//table/thead/tr[1]/th/button[text() = 'Browse...']")
     
-    file_to_upload = u'ненецкий 1.csv'
+    file_to_upload = 'ненецкий 1.csv'
     text_to_enter = '/files/' + file_to_upload
     input_element = config.driver.find_element_by_xpath("//input[@id='file-select']") 
     config.driver.execute_script("arguments[0];", input_element)

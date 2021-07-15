@@ -11,7 +11,7 @@ from config import *
 def test_open_lexical():
     open_lang_db_dictionaries()
     #verify list of dictionaries
-    dict_to_verify = u'Dictionary of Forest dialect of Enets language (1970)'
+    dict_to_verify = 'Dictionary of Forest dialect of Enets language (1970)'
     waitForXpath("//li/span[contains(text(),'" + dict_to_verify + "')]", 20)
     waitForXpath("//li/span[contains(text(),'" + dict_to_verify + "')]/..//div/div[text()='View (2)']")
     #click view ->Lexical Entries
@@ -36,40 +36,40 @@ def test_lexical_header():
     #TBD: add more verification points
 
 def test_lexical_body():
-    text_to_verify = u'piiʔɛza, piis- AOR.3SG.SOsg piiʔɛ-za'
+    text_to_verify = 'piiʔɛza, piis- AOR.3SG.SOsg piiʔɛ-za'
     waitForXpath("//tbody/tr[8]/td[1]/ul/li[text() = '" + text_to_verify + "']")
-    text_to_verify = u'maxa [maxa]'
+    text_to_verify = 'maxa [maxa]'
     waitForXpath("//tbody/tr[3]/td[2]/ul/li[text() = '" + text_to_verify + "']")
-    text_to_verify = u'бояться (он его боится)'
+    text_to_verify = 'бояться (он его боится)'
     waitForXpath("//tbody/tr[8]/td[3]/ul/li[text() = '" + text_to_verify + "']")
     #TBD: add more verification points
 
 def test_order_meaning():
     #390
     #initial sorted by meaning column asc
-    text_to_verify = u'бояться (он его боится)'
+    text_to_verify = 'бояться (он его боится)'
     waitForXpath("//tbody/tr[8]/td[3]/ul/li[text() = '" + text_to_verify + "']", 10)
     #click on the header column -desc
     waitForXpath("//th//li/label[contains(text(),'Meaning')]/../../..").click()
-    text_to_verify = u'шест на чуму бывает (0,43)'
+    text_to_verify = 'шест на чуму бывает (0,43)'
     waitForXpath("//tbody/tr[1]/td[3]/ul/li[text() = '" + text_to_verify + "']")
-    text_to_verify = u'чумовище (0,20 двойной)'
+    text_to_verify = 'чумовище (0,20 двойной)'
     waitForXpath("//tbody/tr[2]/td[3]/ul/li[text() = '" + text_to_verify + "']")
     #click on the header column - no sorting
     waitForXpath("//th//li/label[contains(text(),'Meaning')]/../../..").click()
-    text_to_verify = u'мы двое'
+    text_to_verify = 'мы двое'
     waitForXpath("//tbody/tr[8]/td[3]/ul/li[text() = '" + text_to_verify + "']", 10)
     #click on the column header - asc
     waitForXpath("//th//li/label[contains(text(),'Meaning')]/../../..").click()
-    text_to_verify = u'бояться (он его боится)'
+    text_to_verify = 'бояться (он его боится)'
     waitForXpath("//tbody/tr[8]/td[3]/ul/li[text() = '" + text_to_verify + "']", 10)
-    text_to_verify = u'бояться (я боюсь)'
+    text_to_verify = 'бояться (я боюсь)'
     waitForXpath("//tbody/tr[9]/td[3]/ul/li[text() = '" + text_to_verify + "']")
 
 def test_cognates_add_connection_default_search_01():
     # https://github.com/ispras/lingvodoc-react/issues/248
     open_initial_page()
-    dictionary = u'Dictionary of the Written Record “God’s Law: Picture Book for Young Children. In the Votyak Language of the Glazov Dialect”, (1912)'
+    dictionary = 'Dictionary of the Written Record “God’s Law: Picture Book for Young Children. In the Votyak Language of the Glazov Dialect”, (1912)'
     open_lexical_view(dictionary)
     waitForXpath("//div[contains(@class,'ui tabular menu')]/a[contains(text(),'Edit')]", 15).click()
     #reorder decs to see январь
@@ -91,7 +91,7 @@ def test_cognates_add_conn_default_search_01_close():
 #logout
 def test_unauth_open_lexical():
     logout()
-    dictionary = u'Dictionary of Forest dialect of Enets language (1970)'
+    dictionary = 'Dictionary of Forest dialect of Enets language (1970)'
     open_lexical_view(dictionary)
 
 def test_unauth_lexical_header():

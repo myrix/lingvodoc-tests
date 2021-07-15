@@ -20,7 +20,7 @@ def test_open_tools_search():
 
 def test_search_01():
     #search for: Категориальое ударение
-    search_string = u'Категориальое ударение'
+    search_string = 'Категориальое ударение'
     maps_search(search_string)
     element = waitForXpath("//div[contains(text(),'Found ')]", 15)
     assert_equal('Found 1 results on map', element.text)
@@ -49,7 +49,7 @@ def test_map_point():
     #TBD: add more verification points
 
 def test_open_pdf():
-    pdf_name = u'Информация о д. Вылынгурт.pdf'
+    pdf_name = 'Информация о д. Вылынгурт.pdf'
     element = waitForXpath("//div[contains(@class,'visible active') and contains(@class,'small')]//button[contains(text(),'" + pdf_name + "')]", 15)
     element.click()
     waitForXpath("//div[@class='header' and contains(text(),'" + pdf_name + "')]")
@@ -66,7 +66,7 @@ def test_tools_search_export_to_xlsx_01():
     waitForXpath("//div[@class = 'img-block']//p[text() = 'Search']/../a", 3).click()
     elt = waitForXpath("//input[@placeholder='Search String']", 20)
     elt.clear()
-    elt.send_keys(u"кожа")
+    elt.send_keys("кожа")
     waitForXpath("//label[text() =  'Export to XLSX']", 10).click()
     assert_xpath_found("//div[starts-with(@class,'ui red message')]", timeout=10)
 
@@ -82,7 +82,7 @@ def test_export_to_xlsx_02():
     waitForXpath("//button[text() = 'Close']", 10).click()
     elt = waitForXpath("//input[@placeholder='Search String']", 20)
     elt.clear()
-    elt.send_keys(u"кожа")
+    elt.send_keys("кожа")
     waitForXpath("//label[text() =  'Export to XLSX']", 10).click()
     assert_xpath_found("//div[starts-with(@class,'ui red message')]", timeout=10)
 
@@ -93,7 +93,7 @@ def test_get_link_to_search_results():
     waitForXpath("//div[@class = 'img-block']//p[text() = 'Search']/../a", 3).click()
     elt = waitForXpath("//input[@placeholder='Search String']", 20)
     elt.clear()
-    elt.send_keys(u"something_that_cannot_be_found")
+    elt.send_keys("something_that_cannot_be_found")
     waitForXpath("//button[text() =  'Search']", 10).click()
     element = waitForXpath("//div[contains(text(),'Found ')]", 15)
     assert_equal('Found 0 results on map', element.text)

@@ -15,10 +15,10 @@ COMPUTE_TIMEOUT = 25
 def test_cognate_multi_reconstr_disabled():
     logout()
     login(admin,password)
-    dictionary = u'Dictionary of ABC for Moksha language (1892)'
+    dictionary = 'Dictionary of ABC for Moksha language (1892)'
     open_lexical_view(dictionary)
     waiting_for_table_to_appear()
-    Cognate_multi_lang_reconstruction = u'Cognate multi-language reconstruction'
+    Cognate_multi_lang_reconstruction = 'Cognate multi-language reconstruction'
     open_tools(Cognate_multi_lang_reconstruction)
     #verify Compute button is disable
     waitForXpath("//button[contains(@class, 'disabled')  and text() = 'Compute']", 20)
@@ -34,7 +34,7 @@ def test_cognate_multisugg_compute():
     waitForXpath("//button[text() = 'Compute']", COMPUTE_TIMEOUT).click()
     waitForXpath("//h3[contains(text(), 'Analysis results')]", ANALYSIS_TIMEOUT)
     #verify РЕКОНСТРУКЦИЯ ПРАПРАФОРМ
-    text_to_verify = u'РЕКОНСТРУКЦИЯ ПРАПРАФОРМ'
+    text_to_verify = 'РЕКОНСТРУКЦИЯ ПРАПРАФОРМ'
     waitForXpath("//h3[contains(text(), 'Analysis results')]/../div/pre[contains(text(), '" + text_to_verify + "')]", 180)
 
 def test_remove_lang_disabled():

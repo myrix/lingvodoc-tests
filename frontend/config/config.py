@@ -90,7 +90,7 @@ def setup_module():
 
 def wait_for_languages(attempt = 0):
     if attempt > 5:
-        print "lots of problems with getting languages"
+        print("lots of problems with getting languages")
         return
     try:
         waitForXpath("//div[text() = 'Languages (English)']", 40)
@@ -113,7 +113,7 @@ def teardown_module():
 
 def enter_credentials(user, pwd, attempt = 0):
     if attempt > 4:
-        print "lots of problems with log-in, exiting"
+        print("lots of problems with log-in, exiting")
         return
     time.sleep(1) #do not remove
     user_input = waitForXpath("//input[@name = 'login']", 8)
@@ -141,9 +141,9 @@ def login(user, pwd):
     enter_credentials(user, pwd)
     waitForClickableXpath("//form//button[text() = 'Submit']", 5).click()
     if user == 'julianor':
-        user_name_to_verify = u'Норманская Юлия Викторовна' 
+        user_name_to_verify = 'Норманская Юлия Викторовна' 
     else:
-        user_name_to_verify = u'Администратор' 
+        user_name_to_verify = 'Администратор' 
     waitForXpath("//div[contains(@class, 'menu')]/div/div[text()='" + user_name_to_verify +"']", 100)
 
 def logout():

@@ -17,10 +17,10 @@ def test_open_tools_storage():
     #verify that page is opened
     config.driver.switch_to_window(config.driver.window_handles[1])  
     #TBD: add more verification points
-    maps_storage = u'Хранилище карт'
+    maps_storage = 'Хранилище карт'
     waitForXpath("//div/h1[text() = '" + maps_storage + "']", 15)
 
-maps_storage = u'Карта 3.3 Дифтонг ei'
+maps_storage = 'Карта 3.3 Дифтонг ei'
 def test_storage_diftong_ei():
     waitForXpath("//div[@id = 'wiki-wrapper']//ul//li/p/strong/a[text() = '" + maps_storage + "']", 15)
 

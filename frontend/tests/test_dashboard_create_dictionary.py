@@ -123,7 +123,7 @@ def test_dictionary_open_created():
     #TBD: add more verification points (names etc) Uralic - Test_translation - Test_perspective translation
 
 def test_delete_created_dictionary():
-    dictionary_name = u'Test_translation'
+    dictionary_name = 'Test_translation'
     delete_dictionary(dictionary_name)
 
 

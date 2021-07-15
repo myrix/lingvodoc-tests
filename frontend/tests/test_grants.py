@@ -13,7 +13,7 @@ from config import *
 
 def test_grants_open():
     click_menu('Grants')
-    text_to_verify = u'Project funded by grants'
+    text_to_verify = 'Project funded by grants'
     waitForXpath("//h3[text() = '" + text_to_verify + "']", 15)
     waitForXpath("//div[@class = 'img-block']//p[text() = 'Grants']", 2)
     waitForXpath("//div[@class = 'img-block']//p[text() = 'Off-grant projects']", 2)
@@ -39,7 +39,7 @@ def test_off_grants_submenu_open():
     click_menu('Grants')
     #invoke Off-grant projects submenu
     waitForXpath("//div[@class = 'img-block']//p[text() = 'Off-grant projects']/../a").click()
-    text_to_verify = u'Dictionaries created out of grant'
+    text_to_verify = 'Dictionaries created out of grant'
     waitForXpath("//div[text() = '" + text_to_verify + "']", 30)
 
 #TBD: 

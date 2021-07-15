@@ -11,7 +11,7 @@ from config import *
 
 
 def test_lex_cognate_analysis_for_perspective_authors():
-    dictionary = u'Dictionary of Izhma dialect of Komi-Zyrian language'
+    dictionary = 'Dictionary of Izhma dialect of Komi-Zyrian language'
     open_lexical_view(dictionary)
     waiting_for_table_to_appear()
     #open Tools menu
@@ -25,7 +25,7 @@ def test_lex_cognate_analysis_for_perspective_authors():
 def test_no_compute_for_nonauthor():
     open_initial_page()
     logout()
-    dictionary = u'Dictionary of Izhma dialect of Komi-Zyrian language'
+    dictionary = 'Dictionary of Izhma dialect of Komi-Zyrian language'
     open_lexical_view(dictionary)
     waiting_for_table_to_appear()
     #open Tools menu
@@ -41,7 +41,7 @@ def test_lex_cognate_analysis():
 def try_lex_cognate_analysis():
     open_initial_page()
     login(admin, password)
-    dictionary = u'Dictionary of Komi-Zyrian language of P.S.Pallas, XVIII cent. form A. J. Sjögren' #u'Dictionary of Izhma dialect of Komi-Zyrian language'
+    dictionary = 'Dictionary of Komi-Zyrian language of P.S.Pallas, XVIII cent. form A. J. Sjögren' #u'Dictionary of Izhma dialect of Komi-Zyrian language'
     open_lexical_view(dictionary)
     waiting_for_table_to_appear()
     open_tools(Cognate_analysis)    
@@ -49,6 +49,6 @@ def try_lex_cognate_analysis():
     WebDriverWait(config.driver, 200).until(EC.presence_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))
     text_to_verify = 'XLSX-exported analysis results'
     waitForXpath("//a[contains(text(), '" + text_to_verify + "')]")
-    text_to_verify = u'ЭТИМОЛОГИЧЕСКИЙ АНАЛИЗ'
+    text_to_verify = 'ЭТИМОЛОГИЧЕСКИЙ АНАЛИЗ'
     waitForXpath("//pre[contains(text(), '" + text_to_verify + "')]")
     #TBD: add more verification points

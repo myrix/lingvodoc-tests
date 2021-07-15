@@ -26,7 +26,7 @@ def test_dictionaries_sorting():
     #Selecting by Organizations
     waitForXpath("//form//div[text() = 'By Organizations']").click()
     #Verifying Display mode By Organization
-    organization_to_verify = u'Институт языка, литературы и истории КарНЦ РАН'
+    organization_to_verify = 'Институт языка, литературы и истории КарНЦ РАН'
     waitForXpath("//div[contains(text(),'" + organization_to_verify + "')]", 10)
     #Selecting by Languages to run following tests
     waitForXpath("//form//div[text() = 'By Languages']").click()
@@ -40,7 +40,7 @@ def test_languages_list():
     
 def test_dictionaries_list():
     #verify list of dictionaries
-    dict_to_verify = u'Škotowo dialect of Primorije Korø-mar language  - speaker: Witalij W. Lee, né 1947. recorded in 2017 by Paulina Lee in Habarowsk'
+    dict_to_verify = 'Škotowo dialect of Primorije Korø-mar language  - speaker: Witalij W. Lee, né 1947. recorded in 2017 by Paulina Lee in Habarowsk'
     waitForXpath("//li/span[contains(text(),'" + dict_to_verify + "')]", 10)
 
 def test_navigation_to_dictionary():
@@ -54,7 +54,7 @@ def test_navigation_to_dictionary():
 
 def test_filter_language():
     #type language
-    lang = u'De'
+    lang = 'De'
     lang_field = waitForXpath("//form/div/div/input")
     lang_field.clear()
     lang_field.send_keys(lang)

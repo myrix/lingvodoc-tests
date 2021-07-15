@@ -11,7 +11,7 @@ import config
 from config import *
 
 def test_phonemic_open_dialog():
-    dictionary = u'Dictionary of Forest dialect of Enets language (1970)'
+    dictionary = 'Dictionary of Forest dialect of Enets language (1970)'
     open_lexical_view(dictionary)
     open_tools(Phonemic_analysis)
     waitForXpath("//div//div[contains(@class,'visible active')]/div[@class = 'header' and text() = '" + Phonemic_analysis + "']", 10)
@@ -24,13 +24,13 @@ def test_phonemic_compute():
     element = waitForXpath("//h3[contains(text(), 'Analysis results')]", 45)
     assert_in('text entities analysed):', element.text)
     element = waitForXpath("//h3[contains(text(), 'Analysis results')]/../div/pre")
-    text_to_verify = u'ФОНЕТИЧЕСКИЙ АНАЛИЗ'
+    text_to_verify = 'ФОНЕТИЧЕСКИЙ АНАЛИЗ'
     assert_in(text_to_verify, element.text)
-    text_to_verify = u'Распределение гласных:'
+    text_to_verify = 'Распределение гласных:'
     assert_in(text_to_verify, element.text)
     text_to_verify = '#____:  + +   + + + + +   + + +  + + +'
     assert_in(text_to_verify, element.text)
-    text_to_verify = u'Распределение согласных:'
+    text_to_verify = 'Распределение согласных:'
     assert_in(text_to_verify, element.text)
     text_to_verify = '#____:  + + + +   + + + + +    + +   +   + +          +'
 

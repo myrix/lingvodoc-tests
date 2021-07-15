@@ -20,7 +20,7 @@ def test_help():
     #TBD: add more verification points
 
 def test_help_general():
-    registration = u'Регистрация в системе'
+    registration = 'Регистрация в системе'
     waitForXpath("//li/a[text() = '" + registration + "']", 15).click()
     config.driver.close()
     config.driver.switch_to_window(config.driver.window_handles[0])

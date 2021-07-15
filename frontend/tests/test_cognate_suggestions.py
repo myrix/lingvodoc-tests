@@ -14,7 +14,7 @@ from config import *
 def test_lex_cognate_sugg_no_compute():
     logout()
     login(admin, password) #login as admin to see all Tools commands #387
-    dictionary = u'Materials of P. S. Pallas on dialects of the Ostyak (Ket) language: Yenisei district'
+    dictionary = 'Materials of P. S. Pallas on dialects of the Ostyak (Ket) language: Yenisei district'
     open_lexical_view(dictionary)
     waiting_for_table_to_appear()
     open_tools(Cognate_suggestions)
@@ -29,7 +29,7 @@ def test_lex_cognate_sugg_no_compute():
 def test_lex_cognate_suggestions():
     #Go to initial page with languages
     open_initial_page()
-    dictionary = u'Dictionary of Yukonda dialect of Mansi'
+    dictionary = 'Dictionary of Yukonda dialect of Mansi'
     open_lexical_view(dictionary)
     waiting_for_table_to_appear()
     open_tools(Cognate_suggestions)    
@@ -46,7 +46,7 @@ def test_lex_cognate_sugg_compute_yukonda():
 
 def test_lex_cognate_sugg_connect():
     #unselect source perspective word
-    source_perspective_word = u'один (первый) вариант 1ʼ (Dictionary of Yukonda dialect of Mansi - Lexical Entries)'
+    source_perspective_word = 'один (первый) вариант 1ʼ (Dictionary of Yukonda dialect of Mansi - Lexical Entries)'
     waitForXpath("//label[contains(text(), '" + source_perspective_word + "')]").click()
     time.sleep(1) #do not remove
     element = waitForXpath("//div[@class='ui segment' and position()=2]//button[text() = 'Connect']")
@@ -65,7 +65,7 @@ def test_lex_cognate_sugg_connect_closedialog():
 
 def test_lex_cognate_sugg_unselect_match():
     open_initial_page()
-    dictionary = u'Dictionary of Livvik dialect in Finland'
+    dictionary = 'Dictionary of Livvik dialect in Finland'
     open_lexical_view(dictionary)
     waiting_for_table_to_appear()
     open_tools(Cognate_suggestions)    
@@ -79,7 +79,7 @@ def test_lex_cognate_sugg_unselect_match():
 
 def test_compute_nizyam_pagination():
     open_initial_page()
-    dictionary = u'Dictionary of Nizyam dialect of the Khanty language'
+    dictionary = 'Dictionary of Nizyam dialect of the Khanty language'
     open_lexical_view(dictionary)
     waiting_for_table_to_appear()
     open_tools(Cognate_suggestions)    
@@ -92,7 +92,7 @@ def test_compute_nizyam_pagination():
     attribute_value = waitForXpath("//div[contains(@class, 'ui pagination menu')]/a[3][@class = 'active item']").get_attribute("value")
     assert_in("1", attribute_value)
     #verify perspective word on the first page
-    source_perspective_word = u'радоваться|радостьʼ (Dictionary of Nizyam dialect of the Khanty language - Lexical Entries)'
+    source_perspective_word = 'радоваться|радостьʼ (Dictionary of Nizyam dialect of the Khanty language - Lexical Entries)'
     waitForXpath("//label[contains(text(), '" + source_perspective_word + "')]")
     assert_equal(len(get_elements("//label[contains(text(), '" + source_perspective_word + "')]")), 1, "perspective word should be found")
     #click 4 page

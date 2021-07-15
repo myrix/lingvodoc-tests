@@ -10,8 +10,8 @@ sys.path.append('./config')
 import config
 from config import *
 
-dictionary = u'Dictionary Upper Pelym dialect of Mansi language, author priest K.Slovcov,  1905'
-dictionary_to_select_01 = u'Dictionary of Mansi language, compiled by archpriest Simeon Cherkalov (Solikamsk city, 1783)'
+dictionary = 'Dictionary Upper Pelym dialect of Mansi language, author priest K.Slovcov,  1905'
+dictionary_to_select_01 = 'Dictionary of Mansi language, compiled by archpriest Simeon Cherkalov (Solikamsk city, 1783)'
 
 def distance_map_select_dictionary(dictionary):
     waitForXpath("//li/span[contains(text(),'" + dictionary + "')]", 20)

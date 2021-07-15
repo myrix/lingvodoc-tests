@@ -19,7 +19,7 @@ COMPUTE_TIMEOUT = 25
 def test_lex_cognate_multisugg_udmurt_lang_orphans_on():
     logout()
     login(admin,password)
-    dictionary = u'Dictionary of Komi-Yazva language'
+    dictionary = 'Dictionary of Komi-Yazva language'
     open_lexical_view(dictionary)
     waiting_for_table_to_appear()
     open_tools(Cognate_multi_language_suggestions)
@@ -29,7 +29,7 @@ def test_lex_cognate_multisugg_udmurt_lang_orphans_on():
     waitForXpath("//button[text() = 'Compute']", COMPUTE_TIMEOUT).click()
     waitForXpath("//h3[contains(text(), 'Analysis results')]", ANALYSIS_TIMEOUT)
     #verify results
-    text_to_verify = u'АВТОСООТВЕТСТВИЯ'
+    text_to_verify = 'АВТОСООТВЕТСТВИЯ'
     waitForXpath("//pre[contains(text(), '" + text_to_verify + "')]")
 
 def test_lex_cognate_multisugg_udmurt_lang_orphans_off():
@@ -37,7 +37,7 @@ def test_lex_cognate_multisugg_udmurt_lang_orphans_off():
     #close previous dialog
     close_dialog()
     open_initial_page()
-    dictionary = u'Dictionary of Komi-Yazva language'
+    dictionary = 'Dictionary of Komi-Yazva language'
     open_lexical_view(dictionary)
     waiting_for_table_to_appear()
     open_tools(Cognate_multi_language_suggestions)
@@ -47,7 +47,7 @@ def test_lex_cognate_multisugg_udmurt_lang_orphans_off():
     waitForXpath("//button[text() = 'Compute']", COMPUTE_TIMEOUT).click()
     waitForXpath("//h3[contains(text(), 'Analysis results')]", ANALYSIS_TIMEOUT)
     #verify results
-    text_to_verify = u'Skipping text output, too long.'
+    text_to_verify = 'Skipping text output, too long.'
     waitForXpath("//pre[contains(text(), '" + text_to_verify + "')]")
     #close previous dialog
     close_dialog()
@@ -56,7 +56,7 @@ def test_lex_cognate_multisugg_udmurt_lang_orphans_off():
 def test_lex_cognate_multisugg_acceptall():
     open_initial_page() #327
     time.sleep(2) #do not remove
-    dictionary = u'Dictionary Upper Pelym dialect of Mansi language, author priest K.Slovcov,  1905' #u'Dictionary of Yukonda dialect of Mansi'
+    dictionary = 'Dictionary Upper Pelym dialect of Mansi language, author priest K.Slovcov,  1905' #u'Dictionary of Yukonda dialect of Mansi'
     open_lexical_view(dictionary)
     waiting_for_table_to_appear()
     open_tools(Cognate_multi_language_suggestions)    
@@ -68,7 +68,7 @@ def test_lex_cognate_multisugg_acceptall():
     element.click()
     time.sleep(1)
     #verify results
-    text_to_verify = u'АВТОСООТВЕТСТВИЯ'
+    text_to_verify = 'АВТОСООТВЕТСТВИЯ'
     waitForXpath("//pre[contains(text(), '" + text_to_verify + "')]")
     #TBD: add more verification points found entries
     WebDriverWait(config.driver, 500).until(EC.invisibility_of_element_located((By.XPATH, "//div[@class = 'item' and contains(text(), '25')]"))) #25 connected

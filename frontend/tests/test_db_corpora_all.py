@@ -24,7 +24,7 @@ def test_corpora_languages_list():
     waitForXpath("//li/button[contains(text(), 'Yakut [')]", 10)
     
 def test_corpora_list():
-    corpora_to_verify = u'Библия. Книга премудрости Иисуса, сына Сирахова (на якутском языке)  (корпус)'
+    corpora_to_verify = 'Библия. Книга премудрости Иисуса, сына Сирахова (на якутском языке)  (корпус)'
     waitForXpath("//li/span[contains(text(),'" + corpora_to_verify + "')]", 10)
 
 def test_navigation_to_corpora():
@@ -37,7 +37,7 @@ def test_navigation_to_corpora():
 
 def test_filter_language():
     #type language
-    lang = u'De'
+    lang = 'De'
     lang_field = waitForXpath("//form/div/div/input")
     lang_field.clear()
     lang_field.send_keys(lang)
