@@ -11,6 +11,7 @@
 		"python.linting.enabled": true,
 		"python.analysis.extraPaths": [
 			"./config"
-		]
+		],
+		"python.pythonPath": "C:\\Python39\\python.exe"
 	}
 }

@@ -13,7 +13,7 @@ if portal_locale_path != None:
 else:
     locale_path = './config/'
 
-context_json = file(locale_path + locale + '.json').read().decode('utf-8-sig')
+context_json = open(locale_path + locale + '.json').read()
 locale_array = json.loads(context_json)
 
 #Additional variables
