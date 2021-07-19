@@ -37,8 +37,7 @@ def test_no_compute_for_nonauthor():
     assert_equal(len(get_elements("//div[contains(text(), '"+ Cognate_analysis +"')]")), 0, "Cognate command should not be found")
 
 def test_lex_cognate_analysis():
-    try_catch(try_lex_cognate_analysis)
-def try_lex_cognate_analysis():
+    raise SkipTest #stability problem
     open_initial_page()
     login(admin, password)
     dictionary = 'Dictionary of Komi-Zyrian language of P.S.Pallas, XVIII cent. form A. J. Sjögren' #u'Dictionary of Izhma dialect of Komi-Zyrian language'
