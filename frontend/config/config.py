@@ -16,6 +16,7 @@ from nose import SkipTest # pylint: disable=unused-import
 import locale_config # pylint: disable=unused-import
 from locale_config import *
 
+jenkins_job   = os.getenv("JOB_URL", "")
 
 portal_server_url = os.environ.get("PORTAL_SERVER_URL")
 if portal_server_url != None:
@@ -338,6 +339,8 @@ def create_screenshot(levFunction=2):
     screenshot_name_to_save = "./Screenshots/" + date_stamp + "_" + function_name + ".png"
     print("Screenshot is taken: " + screenshot_name_to_save)
     driver.save_screenshot(screenshot_name_to_save)
+    if jenkins_job :
+        print("Screenshot URL: " + jenkins_job + "ws/frontend/" +screenshot_name_to_save) # in Jenkins execution it will print URL also
 
 def waitForXpathDisappear(xpath, timeout=5,) :
     return WebDriverWait(driver, timeout).until_not(EC.visibility_of_element_located((By.XPATH, xpath)))
@@ -347,7 +350,21 @@ def waitForXpath(xpath, timeout=5) :
         return WebDriverWait(driver, timeout).until(EC.visibility_of_element_located((By.XPATH, xpath)))
     except TimeoutException:
         create_screenshot(3)
+        safe_print("Failed to find xpath: `" + safe_str(xpath) + "`")
         raise
+        
+def safe_print(text):
+    try: 
+        print(text)
+    except Exception:   #pylint: disable=broad-except
+        None            #pylint: disable=pointless-statement
+    
+def safe_str(obj):
+    try: 
+        return str(obj)
+    except UnicodeEncodeError:
+        return str(obj.encode('utf-8', 'ignore'))
+    return ""
 
 def waitForUnclickableXpath(xpath, timeout=5,) :
     return WebDriverWait(driver, timeout).until_not(EC.element_to_be_clickable((By.XPATH, xpath)))
