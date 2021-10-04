@@ -334,13 +334,16 @@ def waiting_for_table_to_appear():
 def get_current_url():
     return driver.current_url
 
-def try_catch(test_function):
+def try_(test_function, *args):
     try:
-        test_function()
-    except TimeoutException: 
+        return test_function(*args)
+    except TimeoutException:
         create_screenshot(3)
         raise
     except AssertionError:
+        create_screenshot(3)
+        raise
+    except :
         create_screenshot(3)
         raise
 

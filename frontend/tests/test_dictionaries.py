@@ -22,16 +22,15 @@ def get_dictionary_ids(url):
 
 
 def test_undo_remove_perspective():
+    try_ (undo_remove_perspective)
+
+def undo_remove_perspective():
     # https://github.com/ispras/lingvodoc-react/issues/240
     logout()
     login(admin, password)
     open_dictionaries()
     dictionary = "Dictionary of Central Krasnoslobodskoy dialect of the Moksha language (vil. New Sindorovo recorded from V. I. Grishun'a)"
     els = get_elements("//div[contains(text(), 'Dictionary of')]")
-    if len(els)>0 :
-        dictionary = els[0].text
-    else :
-        raise SkipTest
     # for the curl command we need dictionary IDs. They can be taken from the 'Lexical Entries' url
     xpath = "//div[text() = \"" + dictionary + "\"]/../../..//div[text() = 'Lexical Entries']"
     # find URL of 'Lexical View' for this dictionary
