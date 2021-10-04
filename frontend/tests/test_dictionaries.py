@@ -27,6 +27,11 @@ def test_undo_remove_perspective():
     login(admin, password)
     open_dictionaries()
     dictionary = "Dictionary of Central Krasnoslobodskoy dialect of the Moksha language (vil. New Sindorovo recorded from V. I. Grishun'a)"
+    els = get_elements("//div[contains(text(), 'Dictionary of')]")
+    if len(els)>0 :
+        dictionary = els[0].text
+    else :
+        raise SkipTest
     # for the curl command we need dictionary IDs. They can be taken from the 'Lexical Entries' url
     xpath = "//div[text() = \"" + dictionary + "\"]/../../..//div[text() = 'Lexical Entries']"
     # find URL of 'Lexical View' for this dictionary
@@ -61,11 +66,11 @@ def test_undo_remove_dictionary():
     # for the curl command we need dictionary IDs. They can be taken from the 'Lexical Entries' url
     xpath_dict = "//div[text() = \"" + dictionary + "\"]"
     # find URL of 'Lexical View' for this dictionary
-    elt = config.driver.find_element_by_xpath(xpath_dict + "/../../../div[2]/div[1]//a[text()='View']")
+    elt = get_element(xpath_dict + "/../../../div[2]/div[1]//a[text()='View']")
     url = elt.get_attribute('href')
     id1, id2, _ = get_dictionary_ids(url)
     # removing Dictionary
-    elt = config.driver.find_element_by_xpath(xpath_dict)
+    elt = get_element(xpath_dict)
     elt.click()
     waitForXpath("//div[contains(@class, 'menu transition visible')]//span[text() = 'Remove dictionary']").click()
     # wait until Dictionary disappear

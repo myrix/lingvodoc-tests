@@ -106,7 +106,16 @@ def get_elements(xpath):
     return driver.find_elements_by_xpath(xpath)
 
 def get_element(xpath):
-    return get_elements(xpath)[0]
+    try:
+        elements=get_elements(xpath)
+        if elements:
+            return elements[0]
+        return None
+    except TimeoutException:
+        create_screenshot(3)
+        safe_print("Failed to find xpath: `" + safe_str(xpath) + "`")
+        raise
+    return None
 
 
 def teardown_module():
@@ -322,6 +331,9 @@ def my_file_search(search_string):
 def waiting_for_table_to_appear():
     waitForXpath("//th/ul/li/label[contains(text(), 'Word')]", 15)
 
+def get_current_url():
+    return driver.current_url
+
 def try_catch(test_function):
     try:
         test_function()
@@ -341,6 +353,8 @@ def create_screenshot(levFunction=2):
     driver.save_screenshot(screenshot_name_to_save)
     if jenkins_job :
         print("Screenshot URL: " + jenkins_job + "ws/frontend/" +screenshot_name_to_save) # in Jenkins execution it will print URL also
+    else:
+        print ("Failed on URL", get_current_url())
 
 def waitForXpathDisappear(xpath, timeout=5,) :
     return WebDriverWait(driver, timeout).until_not(EC.visibility_of_element_located((By.XPATH, xpath)))
