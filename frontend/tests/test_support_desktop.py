@@ -13,8 +13,7 @@ from config import *
 def test_desktop_open():
     click_menu('Support')
     time.sleep(1) #do not remove
-    waitForXpath("//div[@class = 'img-block']//p[text() = 'Desktop']/../a", 3).click()
-    waitForXpath("//div[text() = '1. Lingvodoc-desktop 0.9.9 (2012-2016)']")
+    assert_equal(len(get_elements("//div[@class = 'img-block']//p[text() = 'Desktop']/../a")), 0, "Desktop should not be found")
     #verify that page is opened
     #TBD: add more verification points
 

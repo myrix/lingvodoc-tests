@@ -69,8 +69,10 @@ def test_submenu_support():
     click_menu('Support')
     #verify submenus
     waitForXpath("//div[@class = 'img-block']//p[text() = 'Help']", 3)
-    waitForXpath("//div[@class = 'img-block']//p[text() = 'Desktop']", 3)
+    waitForXpath("//div[@class = 'img-block']//p[text() = 'Support@Telegram']", 3)
     waitForXpath("//div[@class = 'img-block']//p[text() = 'Version']", 3)
+    assert_equal(len(get_elements("//div[@class = 'img-block']//p[text() = 'Desktop']")), 0, "Desktop should not be found")
+    
 
 #TBD: logout, verify no Dashboard
 
