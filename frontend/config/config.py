@@ -142,10 +142,7 @@ def enter_credentials(user, pwd, attempt = 0):
 
 def login(user, pwd):
     #TBD: improve code
-    #element = waitForXpath("//span[text() = 'User']", 10)
-    #element.click()
-    si_button = waitForXpath("//div[text() = 'Sign In']", 15)
-    si_button.click()
+    waitForXpath("//div[text() = 'Sign In']", 15).click()
     time.sleep(1) #do not remove
     waitForXpath("//h1[text() = 'Please sign in']", 15)
     enter_credentials(user, pwd)
@@ -160,8 +157,7 @@ def logout():
     element = waitForXpath("//div[@class = 'right menu']/div", 10)
     element.click()
     waitForXpath("//a[text() = 'Sign out']", 15).click()
-    anauth_user = 'User'
-    waitForXpath("//div[contains(@class, 'menu')]/div/span[text()='" + anauth_user +"']", 20)
+    waitForXpath("//div[text() = 'Sign In']", 10)
 
 def click_menu(menu_name):
     waitForXpath("//a/label[text() = '" + menu_name + "']/..", 10).click()
