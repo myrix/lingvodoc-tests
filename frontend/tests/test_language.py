@@ -12,13 +12,12 @@ from config import *
 
 def test_to_rus():
     #select Russian language
-    waitForXpath("//div/div[text() = 'Languages (English)']", 10).click()
+    waitForXpath("//div[contains(@class, 'top_menu__item_locale')]/div[text() = ' Eng']", 10).click()
     rus = 'Russian (Русский)'
     waitForXpath("//div/div[@class = 'item' and text() = '"+ rus +"']").click()
 
     #verify  menu
-    verify_rus_lang_menu = 'Languages (Russian (Русский))'
-    waitForXpath("//div/div[text() = '" + verify_rus_lang_menu + "']", 30)
+    waitForXpath("//div[contains(@class, 'top_menu__item_locale')]/div[text() = ' Rus']", 30)
 
     #verify Tools icon-menu
     verify_rus_tools = 'Инструменты'
