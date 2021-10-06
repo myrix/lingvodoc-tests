@@ -14,12 +14,12 @@ from config import *
 
 def test_initial_page():
     #verify available menues
-    waitForXpath("//div[@class = 'top-section-selector_icon']/div/label[text() = 'Languages databases']")
-    waitForXpath("//div[@class = 'top-section-selector_icon']/div/label[text() = 'Tools']", 3)
-    waitForXpath("//div[@class = 'top-section-selector_icon']/div/label[text() = 'Dashboard']", 3)    
-    waitForXpath("//div[@class = 'top-section-selector_icon']/div/label[text() = 'Grants']", 3)
-    waitForXpath("//div[@class = 'top-section-selector_icon']/div/label[text() = 'Lingvodoc creators']", 3)
-    waitForXpath("//div[@class = 'top-section-selector_icon']/div/label[text() = 'Support']", 3)
+    waitForXpath("//label[text() = 'Languages databases']")
+    waitForXpath("//label[text() = 'Tools']", 3)
+    waitForXpath("//label[text() = 'Dashboard']", 3)    
+    waitForXpath("//label[text() = 'Grants']", 3)
+    waitForXpath("//label[text() = 'Lingvodoc creators']", 3)
+    waitForXpath("//label[text() = 'Support']", 3)
 
 def test_submenu_langauage_db():
     click_menu('Languages databases')
