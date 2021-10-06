@@ -13,7 +13,7 @@ from config import *
 def test_version_open():
     click_menu('Support')
     time.sleep(1) #do not remove
-    waitForXpath("//div[@class = 'img-block']//p[text() = 'Version']/../a", 3).click()
+    waitForXpath("//a/label[text() = 'Version']/..", 3).click()
     waitForXpath("//div[@class = 'version-block']//h1[text() = 'Version']")
 
 def test_backend_version():    

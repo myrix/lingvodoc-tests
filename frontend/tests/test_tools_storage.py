@@ -12,7 +12,7 @@ from config import *
 
 def test_open_tools_storage():
     click_menu('Tools')
-    waitForXpath("//div[@class = 'img-block']//p[text() = 'Storage']/../a").click()
+    waitForXpath("//a/label[text() = 'Storage']/..").click()
     time.sleep(1) #do not remove
     #verify that page is opened
     config.driver.switch_to_window(config.driver.window_handles[1])  
@@ -35,6 +35,6 @@ def test_open_search_results_for_map():
 def test_close_storage_page():
     config.driver.close()
     config.driver.switch_to_window(config.driver.window_handles[0])
-    waitForXpath("//div[@class = 'img-block']//p[text() = 'Storage']")
+    waitForXpath("//a/label[text() = 'Storage']")
 
 

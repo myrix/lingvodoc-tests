@@ -12,7 +12,7 @@ from config import *
 
 def test_dashboard_corpora_open():
     click_menu('Dashboard')
-    waitForXpath("//div[@class = 'img-block']//p[text() = 'Corpora']/../a").click()
+    waitForXpath("//a/label[text() = 'Corpora']/..").click()
     time.sleep(1) #do not remove
     #verify My corpora
     waitForXpath("//a[@class = 'active item' and text() = 'My corpora']", 30)

@@ -12,7 +12,7 @@ from config import *
 
 def test_open_tools_languages():
     click_menu('Tools')
-    waitForXpath("//div[@class = 'img-block']//p[text() = 'Languages']/../a").click()
+    waitForXpath("//a/label[text() = 'Languages']/..").click()
     time.sleep(1) #do not remove    
     waitForXpath("//span[text() = 'Uralic']", 30)
     waitForXpath("//button[text() = 'Edit']", 15)

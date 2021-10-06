@@ -15,8 +15,8 @@ def test_grants_open():
     click_menu('Grants')
     text_to_verify = 'Project funded by grants'
     waitForXpath("//h3[text() = '" + text_to_verify + "']", 15)
-    waitForXpath("//div[@class = 'img-block']//p[text() = 'Grants']", 2)
-    waitForXpath("//div[@class = 'img-block']//p[text() = 'Off-grant projects']", 2)
+    waitForXpath("//a/label[text() = 'Grants']", 2)
+    waitForXpath("//a/label[text() = 'Off-grant projects']", 2)
 
 def test_authors_grants():    
     assert_in(RFH_15_04_00361, waitForXpath("//li[1]").text)
@@ -29,7 +29,7 @@ def test_authors_grants():
     assert_in(RF_MD_7005_2015_6, waitForXpath("//li[8]").text)
 
 def test_grants_submenu_open():
-    waitForXpath("//div[@class = 'img-block']//p[text() = 'Grants']/../a").click()
+    waitForXpath("//a/label[text() = 'Grants']/..").click()
     time.sleep(1)
     waitForXpath("//table/tbody/tr[1]/td[position() = 6 and text() = '2015.01.01']")
     waitForXpath("//table/tbody/tr[1]/td[position() = 7 and text() = '2017.01.31']")
@@ -38,7 +38,7 @@ def test_off_grants_submenu_open():
     open_initial_page()
     click_menu('Grants')
     #invoke Off-grant projects submenu
-    waitForXpath("//div[@class = 'img-block']//p[text() = 'Off-grant projects']/../a").click()
+    waitForXpath("//a/label[text() = 'Off-grant projects']/..").click()
     text_to_verify = 'Dictionaries created out of grant'
     waitForXpath("//div[text() = '" + text_to_verify + "']", 30)
 

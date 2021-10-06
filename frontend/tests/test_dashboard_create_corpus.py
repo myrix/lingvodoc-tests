@@ -13,7 +13,7 @@ from config import *
 
 def test_dashboard_create_corpus_open():
     click_menu('Dashboard')
-    waitForXpath("//div[@class = 'img-block']//p[text() = 'Create corpus']/../a").click()
+    waitForXpath("//a/label[text() = 'Create corpus']/..").click()
     time.sleep(1) #do not remove
     waitForXpath("//div[@class = 'ui header' and text() = 'Please, select the parent language']", 40)
 

@@ -13,7 +13,7 @@ from config import *
 def test_desktop_open():
     click_menu('Support')
     time.sleep(1) #do not remove
-    assert_equal(len(get_elements("//div[@class = 'img-block']//p[text() = 'Desktop']/../a")), 0, "Desktop should not be found")
+    assert_equal(len(get_elements("//a/label[text() = 'Desktop']/..")), 0, "Desktop should not be found")
     #verify that page is opened
     #TBD: add more verification points
 

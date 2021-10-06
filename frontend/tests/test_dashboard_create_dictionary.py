@@ -13,7 +13,7 @@ from config import *
 
 def test_dashboard_create_dictionary_open():
     click_menu('Dashboard')
-    waitForXpath("//div[@class = 'img-block']//p[text() = 'Create dictionary']/../a").click()
+    waitForXpath("//a/label[text() = 'Create dictionary']/..").click()
     time.sleep(1) #do not remove
     waitForXpath("//div[@class = 'ui header' and text() = 'Please, select the parent language']", 30)
 

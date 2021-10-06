@@ -244,7 +244,7 @@ def delete_dictionary(dictionary_name):
 
 def open_corpora():
     click_menu('Dashboard')
-    waitForXpath("//div[@class = 'img-block']//p[text() = 'Corpora']/../a", 10).click()
+    waitForXpath("//a/label[text() = 'Corpora']/..", 10).click()
     # waiting for the page to load
     waitForXpath("//div[@class = 'ui bottom attached segment active tab']/div/div/div[@role = 'list' and count(./div[@role = 'listitem']) > 0]", 10)
 

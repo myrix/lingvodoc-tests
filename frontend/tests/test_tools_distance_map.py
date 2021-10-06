@@ -29,14 +29,14 @@ def expand_node_in_dictionary_tree(node_to_expand):
 def test_distance_map_unavailable_for_nonadmin():
     click_menu('Tools')
     #verify that distance map is not available for non-admin user #388
-    assert_equal(len(get_elements("//div[@class = 'img-block']//p[text() = 'Distance map']")), 0, "Distance map should not be available for non-admin user")
+    assert_equal(len(get_elements("//a/label[text() = 'Distance map']")), 0, "Distance map should not be available for non-admin user")
 
 def test_select_1_dictionary_map_admin():
     logout()
     login(admin, password)
     click_menu('Tools')
     #click Distance map
-    waitForXpath("//div[@class = 'img-block']//p[text() = 'Distance map']/../a").click()
+    waitForXpath("//a/label[text() = 'Distance map']/..").click()
     time.sleep(1) #do not remove
     waitForXpath("//h1[text() = 'Select a dictionary for analysis']", 80)
     distance_map_select_dictionary(dictionary)

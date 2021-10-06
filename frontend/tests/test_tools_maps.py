@@ -12,7 +12,7 @@ from config import *
 
 def test_open_tools_maps():
     click_menu('Tools')
-    waitForXpath("//div[@class = 'img-block']//p[text() = 'Maps']/../a").click()
+    waitForXpath("//a/label[text() = 'Maps']/..").click()
     time.sleep(1) #do not remove
     #verify zoom in 
     waitForXpath("//a[@title = 'Zoom in' and text() = '+']", 3)

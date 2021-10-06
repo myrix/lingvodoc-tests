@@ -12,7 +12,7 @@ from config import *
 
 def test_import_dialeqt_dict():
     click_menu('Dashboard')
-    waitForXpath("//div[@class = 'img-block']//p[text() = 'Import Dialeqt dictionary']/../a").click()
+    waitForXpath("//a/label[text() = 'Import Dialeqt dictionary']/..").click()
     waitForXpath("//label[text() = 'Create dictionary']", 10)
     waitForXpath("//label[text() = 'Update dictionary']", 10)
 #TBD: add more verification points
