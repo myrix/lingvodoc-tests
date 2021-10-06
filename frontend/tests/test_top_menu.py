@@ -19,9 +19,10 @@ def test_signed_top_menu():
 def test_top_menu():
     logout()
     waitForXpath("//span[text() = 'Lingvodoc 3.0']", 15)
-    waitForXpath("//div/span[text() = 'User']")
+    waitForXpath("//div[text() = 'Sign In']")
+    waitForXpath("//div[text() = 'Sign Up']")
     waitForXpath("//div/a[text() = 'Tasks']")
-    waitForXpath("//div/div[text() = 'Languages (English)']")
+    waitForXpath("//div[text() = ' Eng']")
     #TBD: add more verification points and position, verify that we do not have Dashboard
 
 #TBD: add more tests for
