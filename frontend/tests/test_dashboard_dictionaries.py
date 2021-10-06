@@ -12,7 +12,7 @@ from config import *
 
 def test_dashboard_dictionaries_open():
     click_menu('Dashboard')
-    waitForXpath("//div[@class = 'img-block']//p[text() = 'Dictionaries']/../a").click()
+    waitForXpath("//a/label[text() = 'Dictionaries']/..", 8).click()
     time.sleep(1) #do not remove
     #verify My dictionaries
     waitForXpath("//a[@class = 'active item' and text() = 'My dictionaries']", 30)

@@ -212,7 +212,7 @@ def scroll_to(element):
 def open_initial_page():
     # Go to initial page with languages list
     waitForXpath("//span[text() = 'Lingvodoc 3.0']", 10).click()
-    waitForXpath("//div/label[contains(text(),'Languages databases')]", 10)
+    waitForXpath("//a/label[contains(text(),'Languages databases')]", 10)
 
 def open_tools(command):
     element = waitForXpath("//div[contains(text(), 'Tools')]/../i", 10)
@@ -228,7 +228,7 @@ def close_dialog():
 
 def open_dictionaries():
     click_menu('Dashboard')
-    waitForXpath("//div[@class = 'img-block']//p[text() = 'Dictionaries']/../a", 10).click()
+    waitForXpath("//a/label[text() = 'Dictionaries']/..", 8).click()
     # waiting for the page to load
     waitForXpath("//div[@class = 'ui bottom attached segment active tab']/div/div/div[@role = 'list' and count(./div[@role = 'listitem']) > 0]", 10)
 

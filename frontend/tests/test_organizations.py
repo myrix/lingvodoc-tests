@@ -10,14 +10,20 @@ sys.path.append('./config')
 import config
 from config import *
 
+Organizations = 'Organizations...'
 dictionary = 'Dictionaryof Sary-Yughur language (Draft)'
+
+def invoke_context_command(command):
+    waitForXpath("//div[contains(@class, 'active tab')]//div[contains(@class, 'menu transition visible')]//span[text() = '" + command +"']", 15).click()
+
+
 def test_dictionaries_organizations():
     logout()
     login(admin, password)
     click_menu('Dashboard')
-    waitForXpath("//div[@class = 'img-block']//p[text() = 'Dictionaries']/../a").click()
+    waitForXpath("//a/label[text() = 'Dictionaries']/..").click()
     waitForXpath("//div[contains(@class, 'active tab')]//div[text() = '" + dictionary + "']", 15).click()
-    waitForXpath("//div[contains(@class, 'active tab')]//div[contains(@class, 'menu transition visible')]//span[text() = 'Organizations...']", 15).click()
+    invoke_context_command(Organizations)
     #verify dialog opens
     waitForXpath("//div[contains(@class,'visible active')]/div/div[contains(@class,'header') and contains(text(), 'Organizations')]")
     waitForXpath("//div[contains(@class,'visible active')]//span[contains(text(), 'Linked organizations: none.')]")
@@ -46,9 +52,9 @@ def test_requests_reject_request():
 def test_requests_accept_request():
     open_initial_page()
     click_menu('Dashboard')
-    waitForXpath("//div[@class = 'img-block']//p[text() = 'Dictionaries']/../a", 8).click()
+    waitForXpath("//a/label[text() = 'Dictionaries']/..", 8).click()
     waitForXpath("//div[contains(@class, 'active tab')]//div[text() = '" + dictionary + "']", 15).click()
-    waitForXpath("//div[contains(@class, 'active tab')]//div[contains(@class, 'menu transition visible')]//span[text() = 'Organizations...']", 15).click()
+    invoke_context_command(Organizations)
     #verify dialog opens
     waitForXpath("//div[contains(@class,'visible active')]/div/div[contains(@class,'header') and contains(text(), 'Organizations')]")
     waitForXpath("//div[contains(@class,'visible active')]//span[contains(text(), 'Linked organizations: none.')]")
@@ -71,9 +77,9 @@ def test_requests_accept_request():
     #verification
     open_initial_page()
     click_menu('Dashboard')
-    waitForXpath("//div[@class = 'img-block']//p[text() = 'Dictionaries']/../a", 8).click()
+    waitForXpath("//a/label[text() = 'Dictionaries']/..", 8).click()
     waitForXpath("//div[contains(@class, 'active tab')]//div[text() = '" + dictionary + "']", 15).click()
-    waitForXpath("//div[contains(@class, 'active tab')]//div[contains(@class, 'menu transition visible')]//span[text() = 'Organizations...']", 15).click()
+    invoke_context_command(Organizations)
     #verify dialog opens
     waitForXpath("//div[contains(@class,'visible active')]/div/div[contains(@class,'header') and contains(text(), 'Organizations')]")
     waitForXpath("//div[contains(@class,'visible active')]//span[contains(text(), 'Linked organizations:')]/../div[1]//span[text() = 'The V. V. Vinogradov Russian Language Institute of the Russian Academy of Sciences']")
