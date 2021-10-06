@@ -63,8 +63,7 @@ def test_not_empty_word_and_transcription():
 def test_remove_dictionary():
     # https://github.com/ispras/lingvodoc-react/issues/217
     open_initial_page()
-    click_menu('Dashboard')
-    waitForXpath("//a/label[text() = 'Dictionaries']/..", 8).click()
+    submenu('Dashboard', 'Dictionaries')
     config.driver.find_element_by_xpath("//div[@class='ui pointing dropdown link item']/div[text() = '" + new_dictionary + "']").click()
     waitForXpath("//div[text() = '" + new_dictionary + "']/..//span[text() = 'Remove dictionary']", 15).click()
     WebDriverWait(config.driver, 5).until(EC.invisibility_of_element_located((By.XPATH, "//div[@class='ui pointing dropdown link item']/div[text() = '" + new_dictionary + "']")))

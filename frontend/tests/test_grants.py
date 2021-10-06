@@ -29,18 +29,17 @@ def test_authors_grants():
     assert_in(RF_MD_7005_2015_6, waitForXpath("//li[8]").text)
 
 def test_grants_submenu_open():
-    waitForXpath("//a/label[text() = 'Grants']/..").click()
+    open_initial_page()
+    submenu('Grants', 'Grants')
     time.sleep(1)
     waitForXpath("//table/tbody/tr[1]/td[position() = 6 and text() = '2015.01.01']")
     waitForXpath("//table/tbody/tr[1]/td[position() = 7 and text() = '2017.01.31']")
 
 def test_off_grants_submenu_open():
     open_initial_page()
-    click_menu('Grants')
-    #invoke Off-grant projects submenu
-    waitForXpath("//a/label[text() = 'Off-grant projects']/..").click()
+    submenu('Grants', 'Off-grant projects')
     text_to_verify = 'Dictionaries created out of grant'
-    waitForXpath("//div[text() = '" + text_to_verify + "']", 30)
+    waitForXpath("//h2[text() = '" + text_to_verify + "']", 30)
 
 #TBD: 
 # veification with ru locale

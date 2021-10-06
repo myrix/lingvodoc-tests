@@ -34,9 +34,7 @@ def test_distance_map_unavailable_for_nonadmin():
 def test_select_1_dictionary_map_admin():
     logout()
     login(admin, password)
-    click_menu('Tools')
-    #click Distance map
-    waitForXpath("//a/label[text() = 'Distance map']/..").click()
+    submenu('Tools', 'Distance map')
     time.sleep(1) #do not remove
     waitForXpath("//h1[text() = 'Select a dictionary for analysis']", 80)
     distance_map_select_dictionary(dictionary)

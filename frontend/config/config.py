@@ -226,9 +226,13 @@ def close_dialog():
     waitForXpath("//i[contains(@class, 'close icon')]").click()
     time.sleep(1)
 
+def submenu(main_menu, sub_menu):
+    click_menu(main_menu)
+    waitForXpath("//a/label[text() = '" + sub_menu + "']/..", 8).click()
+    time.sleep(1)
+
 def open_dictionaries():
-    click_menu('Dashboard')
-    waitForXpath("//a/label[text() = 'Dictionaries']/..", 8).click()
+    submenu('Dashboard', 'Dictionaries')
     # waiting for the page to load
     waitForXpath("//div[@class = 'ui bottom attached segment active tab']/div/div/div[@role = 'list' and count(./div[@role = 'listitem']) > 0]", 10)
 
@@ -243,8 +247,7 @@ def delete_dictionary(dictionary_name):
     assert_equal(len(get_elements("//div[text() = '" + dictionary_name + "']")), 0, "there should be no dictionary in the list")
 
 def open_corpora():
-    click_menu('Dashboard')
-    waitForXpath("//a/label[text() = 'Corpora']/..", 10).click()
+    submenu('Dashboard', 'Corpora')
     # waiting for the page to load
     waitForXpath("//div[@class = 'ui bottom attached segment active tab']/div/div/div[@role = 'list' and count(./div[@role = 'listitem']) > 0]", 10)
 

@@ -11,8 +11,7 @@ import config
 from config import *
 
 def test_import_dialeqt_dict():
-    click_menu('Dashboard')
-    waitForXpath("//a/label[text() = 'Import Dialeqt dictionary']/..").click()
+    submenu('Dashboard', 'Import Dialeqt dictionary')
     waitForXpath("//label[text() = 'Create dictionary']", 10)
     waitForXpath("//label[text() = 'Update dictionary']", 10)
 #TBD: add more verification points

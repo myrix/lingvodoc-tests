@@ -14,8 +14,7 @@ from config import *
 #logout
 def test_open_tools_search():
     logout()
-    click_menu('Tools')
-    waitForXpath("//a/label[text() = 'Search']/..").click()
+    submenu('Tools', 'Search')
     waitForXpath("//h3[text() = 'Search']", 15)
 
 def test_search_01():
@@ -62,8 +61,7 @@ def test_tools_search_export_to_xlsx_01():
     #  https://github.com/ispras/lingvodoc-react/issues/224
     login(admin, password)
     open_initial_page()
-    click_menu('Tools')
-    waitForXpath("//a/label[text() = 'Search']/..", 3).click()
+    submenu('Tools', 'Search')
     elt = waitForXpath("//input[@placeholder='Search String']", 20)
     elt.clear()
     elt.send_keys("кожа")
@@ -73,8 +71,7 @@ def test_tools_search_export_to_xlsx_01():
 def test_export_to_xlsx_02():
     #  https://github.com/ispras/lingvodoc-react/issues/224
     open_initial_page()
-    click_menu('Tools')
-    waitForXpath("//a/label[text() = 'Search']/..", 3).click()
+    submenu('Tools', 'Search')
     waitForXpath("//button[text() = 'Select languages']", 15).click()
     waitForXpath("//button[text() = 'Uncheck all']", 10).click()
     waitForXpath("//div[@class = 'search-language-tree__items']/div[1]//button[@class='search-language-tree__button search-language-tree__button_collapse']", 10).click()
@@ -89,8 +86,7 @@ def test_export_to_xlsx_02():
 def test_get_link_to_search_results():
     #393
     open_initial_page()
-    click_menu('Tools')
-    waitForXpath("//a/label[text() = 'Search']/..", 3).click()
+    submenu('Tools', 'Search')
     elt = waitForXpath("//input[@placeholder='Search String']", 20)
     elt.clear()
     elt.send_keys("something_that_cannot_be_found")

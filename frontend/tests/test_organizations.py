@@ -20,8 +20,7 @@ def invoke_context_command(command):
 def test_dictionaries_organizations():
     logout()
     login(admin, password)
-    click_menu('Dashboard')
-    waitForXpath("//a/label[text() = 'Dictionaries']/..").click()
+    submenu('Dashboard', 'Dictionaries')
     waitForXpath("//div[contains(@class, 'active tab')]//div[text() = '" + dictionary + "']", 15).click()
     invoke_context_command(Organizations)
     #verify dialog opens
@@ -51,8 +50,7 @@ def test_requests_reject_request():
 
 def test_requests_accept_request():
     open_initial_page()
-    click_menu('Dashboard')
-    waitForXpath("//a/label[text() = 'Dictionaries']/..", 8).click()
+    submenu('Dashboard', 'Dictionaries')
     waitForXpath("//div[contains(@class, 'active tab')]//div[text() = '" + dictionary + "']", 15).click()
     invoke_context_command(Organizations)
     #verify dialog opens
@@ -76,8 +74,7 @@ def test_requests_accept_request():
     waitForXpath("//div[contains(text(),'Request accepted successfully')]", 10)
     #verification
     open_initial_page()
-    click_menu('Dashboard')
-    waitForXpath("//a/label[text() = 'Dictionaries']/..", 8).click()
+    submenu('Dashboard', 'Dictionaries')
     waitForXpath("//div[contains(@class, 'active tab')]//div[text() = '" + dictionary + "']", 15).click()
     invoke_context_command(Organizations)
     #verify dialog opens

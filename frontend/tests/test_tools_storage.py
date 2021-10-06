@@ -11,8 +11,7 @@ import config
 from config import *
 
 def test_open_tools_storage():
-    click_menu('Tools')
-    waitForXpath("//a/label[text() = 'Storage']/..").click()
+    submenu('Tools', 'Storage')
     time.sleep(1) #do not remove
     #verify that page is opened
     config.driver.switch_to_window(config.driver.window_handles[1])  

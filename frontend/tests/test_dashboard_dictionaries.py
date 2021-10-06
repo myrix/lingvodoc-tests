@@ -11,8 +11,7 @@ import config
 from config import *
 
 def test_dashboard_dictionaries_open():
-    click_menu('Dashboard')
-    waitForXpath("//a/label[text() = 'Dictionaries']/..", 8).click()
+    submenu('Dashboard', 'Dictionaries')
     time.sleep(1) #do not remove
     #verify My dictionaries
     waitForXpath("//a[@class = 'active item' and text() = 'My dictionaries']", 30)

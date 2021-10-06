@@ -11,8 +11,7 @@ import config
 from config import *
 
 def test_open_tools_maps():
-    click_menu('Tools')
-    waitForXpath("//a/label[text() = 'Maps']/..").click()
+    submenu('Tools', 'Maps')
     time.sleep(1) #do not remove
     #verify zoom in 
     waitForXpath("//a[@title = 'Zoom in' and text() = '+']", 3)

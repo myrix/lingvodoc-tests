@@ -11,8 +11,7 @@ import config
 from config import *
 
 def test_open_tools_languages():
-    click_menu('Tools')
-    waitForXpath("//a/label[text() = 'Languages']/..").click()
+    submenu('Tools', 'Languages')
     time.sleep(1) #do not remove    
     waitForXpath("//span[text() = 'Uralic']", 30)
     waitForXpath("//button[text() = 'Edit']", 15)
