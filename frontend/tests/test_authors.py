@@ -10,7 +10,7 @@ from config import *
 def test_authors_open():
     click_menu('Lingvodoc creators')
     text_to_verify = 'Lingvodoc creators'
-    waitForXpath("//p[text() = '" + text_to_verify + "']", 15)
+    waitForXpath("//h2[text() = '" + text_to_verify + "']", 15)
 
 def test_authors_participant_01():
     waitForXpath("//div[@class = 'header' and text() = 'Норманская Юлия Викторовна']")

@@ -75,7 +75,7 @@ def setup_module():
         driver.get(server_url)
         waitForXpath("//div[@id='root']", 10)
         time.sleep(2) #do not remove
-        wait_for_languages()    
+        #wait_for_languages()    
         """
         language_xpath = "//div[text() = 'Languages (English)']"
         language_timeout = 60 # waiting 60*2 seconds
@@ -142,12 +142,12 @@ def enter_credentials(user, pwd, attempt = 0):
 
 def login(user, pwd):
     #TBD: improve code
-    element = waitForXpath("//span[text() = 'User']", 10)
-    element.click()
-    si_button = waitForXpath("//a[text() = 'Sign In']", 15)
+    #element = waitForXpath("//span[text() = 'User']", 10)
+    #element.click()
+    si_button = waitForXpath("//div[text() = 'Sign In']", 15)
     si_button.click()
     time.sleep(1) #do not remove
-    waitForXpath("//div[text() = 'Please sign in']", 15)
+    waitForXpath("//h1[text() = 'Please sign in']", 15)
     enter_credentials(user, pwd)
     waitForClickableXpath("//form//button[text() = 'Submit']", 5).click()
     if user == 'julianor':
@@ -164,7 +164,7 @@ def logout():
     waitForXpath("//div[contains(@class, 'menu')]/div/span[text()='" + anauth_user +"']", 20)
 
 def click_menu(menu_name):
-    waitForXpath("//div[@class = 'top-section-selector_icon']/div/label[text() = '" + menu_name + "']/../a", 10).click()
+    waitForXpath("//a/label[text() = '" + menu_name + "']/..", 10).click()
 
 def open_lexical_view(dictionary, table_is_empty=False):
     #open Languages databases
