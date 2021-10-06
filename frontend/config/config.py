@@ -177,12 +177,10 @@ def open_lexical_view(dictionary, table_is_empty=False):
         waitForXpath("//table[contains(@class, 'table')]/thead/tr/th[contains(@class, 'entityHeader')]", 20)
 
 def open_lang_db_dictionaries():
-    waitForXpath("//div/label[contains(text(),'" + Languages_databases +"')]/../a", 10).click()
-    waitForXpath("//a[@href = '/dashboard/dictionaries_all']").click()
+    submenu(Languages_databases, 'Dictionaries')
 
 def open_lang_db_corpora_all():
-    waitForXpath("//div/label[contains(text(),'" + Languages_databases +"')]/../a", 10).click()
-    waitForXpath("//a[@href = '/corpora_all']").click()
+    submenu(Languages_databases, 'Language corpora')
 
 def open_lexical_properties(dictionary, table_is_empty=False):
     open_lexical_view(dictionary, table_is_empty)
