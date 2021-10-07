@@ -15,7 +15,7 @@ from config import *
 def test_dictionaries_display_mode():
     #open dictionaries page
     open_lang_db_dictionaries()
-    waitForXpath("//form/div/label[text() = 'Display mode']", 15)
+    #waitForXpath("//form/div/label[text() = 'Display mode']", 15) #removed in new design
     #Verify options
     waitForXpath("//form//div[text() = 'By Languages']")
     waitForXpath("//form//div[text() = 'By Grants']")
