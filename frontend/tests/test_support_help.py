@@ -25,7 +25,7 @@ def test_help_general():
     config.driver.close()
     config.driver.switch_to_window(config.driver.window_handles[0])
     #verify that Help is still is available 
-    waitForXpath("//div/p[text() = 'Help']")
+    waitForXpath("//a/label[text() = 'Help']")
     waitForXpath("//a[@href = 'https://github.com/ispras/lingvodoc-react/wiki']")
 
 #TBD: add more tests for
