@@ -11,6 +11,8 @@ from selenium.webdriver.firefox.options import Options as FirefoxOptions
 from selenium.webdriver.chrome.options import Options as ChromeOptions
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException
+from selenium.webdriver.common.action_chains import ActionChains
+from selenium.webdriver.common.keys import Keys
 from nose.tools import *
 from nose import SkipTest # pylint: disable=unused-import
 import locale_config # pylint: disable=unused-import
@@ -385,3 +387,11 @@ def waitForUnclickableXpath(xpath, timeout=5,) :
 
 def waitForClickableXpath(xpath, timeout=5) :
     return WebDriverWait(driver, timeout).until(EC.element_to_be_clickable((By.XPATH, xpath)))
+
+def search_for(search_string):
+    search_element = waitForXpath("//form//input[@placeholder='Filter']", 20)
+    search_element.clear()
+    search_element.send_keys(search_string)
+    time.sleep(1)
+    ActionChains(driver).send_keys(Keys.RETURN).perform()
+    time.sleep(1)

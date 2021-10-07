@@ -12,14 +12,6 @@ sys.path.append('./config')
 import config
 from config import *
 
-def search_for(search_string):
-    search_element = waitForXpath("//form//input[@placeholder='Filter']", 20)
-    search_element.clear()
-    search_element.send_keys(search_string)
-    time.sleep(1)
-    ActionChains(config.driver).send_keys(Keys.RETURN).perform()
-    time.sleep(1)
-
 def test_lex_publish_entities():
     # https://github.com/ispras/lingvodoc-react/issues/228
     logout()
