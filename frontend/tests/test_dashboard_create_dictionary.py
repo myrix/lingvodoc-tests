@@ -14,14 +14,14 @@ from config import *
 def test_dashboard_create_dictionary_open():
     submenu('Dashboard', 'Create dictionary')
     time.sleep(1) #do not remove
-    waitForXpath("//div[@class = 'ui header' and text() = 'Please, select the parent language']", 30)
+    waitForXpath("//div[contains(@class,'ui header') and text() = 'Please, select the parent language']", 30)
 
 def test_select_parent_language():
     #verify languages loaded
     waitForXpath("//span[text() = 'Uralic']/../..//button[text() = 'Select']", 20).click()
     time.sleep(1)
     #verify Next Step appeared
-    waitForXpath("//button[@class = 'ui blue fluid button' and text() = 'Next Step']").click()
+    waitForXpath("//button[contains(@class, 'ui fluid button') and text() = 'Next Step']").click()
     time.sleep(1)
     #verify that dictionary name abd metadata is opened
     waitForXpath("//div[text() = 'Fill metadata information']")
@@ -93,7 +93,7 @@ def test_dictionary_name_and_metadata():
     input_field.send_keys(Keys.RETURN)
     time.sleep(1)
     #verify Next Step appeared
-    waitForXpath("//button[@class = 'ui blue fluid button' and text() = 'Next Step']").click()
+    waitForXpath("//button[contains(@class, 'ui fluid button') and text() = 'Next Step']").click()
     time.sleep(1)
     #verify that add perspective is opened
     waitForXpath("//div[text() = 'Add one or more perspectives']")
@@ -109,7 +109,7 @@ def test_dictionary_perspective_add():
     input_field.clear()
     input_field.send_keys("Test_perspective translation")
     #verify Create appeared
-    waitForXpath("//button[@class = 'ui blue fluid button' and text() = 'Create']").click()
+    waitForXpath("//button[contains(@class, 'ui fluid button') and text() = 'Create']").click()
     time.sleep(1)
     #verify that dictionary created
     waitForXpath("//div[text() = 'Dictionary created']")

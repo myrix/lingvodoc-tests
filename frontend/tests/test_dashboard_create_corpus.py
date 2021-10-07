@@ -14,13 +14,13 @@ from config import *
 def test_dashboard_create_corpus_open():
     submenu('Dashboard', 'Create corpus')
     time.sleep(1) #do not remove
-    waitForXpath("//div[@class = 'ui header' and text() = 'Please, select the parent language']", 40)
+    waitForXpath("//div[contains(@class,'ui header') and text() = 'Please, select the parent language']", 40)
 
 def test_select_parent_language():
     #verify languages loaded
     waitForXpath("//span[text() = 'Uralic']/../..//button[text() = 'Select']", 25).click()
     #verify Next Step appeared
-    waitForXpath("//button[@class = 'ui blue fluid button' and text() = 'Next Step']").click()
+    waitForXpath("//button[contains(@class, 'ui fluid button') and text() = 'Next Step']").click()
     #verify that corpus name abd metadata is opened
     waitForXpath("//div[text() = 'Fill metadata information']")
 
@@ -95,7 +95,7 @@ def test_corpus_name_and_metadata():
     input_field.send_keys(Keys.RETURN)
     """
     #verify Next Step appeared
-    waitForXpath("//button[@class = 'ui blue fluid button' and text() = 'Next Step']").click()
+    waitForXpath("//button[contains(@class, 'ui fluid button') and text() = 'Next Step']").click()
     #verify that add perspective is opened
     waitForXpath("//div[text() = 'Add one or more perspectives']")
 
@@ -108,7 +108,7 @@ def test_corpus_perspective_add():
     input_field.clear()
     input_field.send_keys("Test_corpus_perspective translation")
     #verify Create appeared
-    waitForXpath("//button[@class = 'ui blue fluid button' and text() = 'Create']").click()
+    waitForXpath("//button[contains(@class, 'ui fluid button') and text() = 'Create']").click()
     #verify that corpus created
     waitForXpath("//div[text() = 'Corpus created']")
 
