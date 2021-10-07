@@ -74,11 +74,12 @@ def test_cognates_add_connection_default_search_01():
     waitForXpath("//div[contains(@class,'ui tabular menu')]/a[contains(text(),'Edit')]", 15).click()
     #reorder decs to see январь
     waitForXpath("//th//li/label[contains(text(),'Meaning')]/../../..", 10).click()
+    waitForXpath("//td//div[text()='январь']", 5) #wait for word to be appear on the top
     waitForXpath("//button[text()=\"Cognates\"]", 15).click()
     waitForXpath("//div[text()='Grouping tag']", 15)
     waitForXpath("//a[text()='Add connection']", 15).click()
     
-    waitForXpath("//i[contains(@class,'search icon')]", 15).click()
+    waitForXpath("//i[contains(@class,'search icon')]", 60).click()
     check_text_of_element(xpath="//a[starts-with(text(),'Paradigms')]",
                           timeout=15,
                           regex='Paradigms: ((\d)+ result\(s\))?$',
