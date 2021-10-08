@@ -148,12 +148,17 @@ def login(user, pwd):
     time.sleep(1) #do not remove
     waitForXpath("//h1[text() = 'Please sign in']", 15)
     enter_credentials(user, pwd)
-    waitForClickableXpath("//form//button[text() = 'Submit']", 5).click()
+    waitForXpathDisappear("//form//button[text() = 'Submit' and contains(@class, 'disabled')]", 15)
+    for el in get_elements("//form//button[text() = 'Submit']"):
+        safe_try_(click, el)
     if user == 'julianor':
         user_name_to_verify = 'Норманская Юлия Викторовна' 
     else:
         user_name_to_verify = 'Администратор' 
-    waitForXpath("//div[contains(@class, 'menu')]/div/div[text()='" + user_name_to_verify +"']", 100)
+    waitForXpath("//span[@class='top_menu__signed-user' and text()='" + user_name_to_verify +"']", 100)
+
+def click(el):
+    el.click()
 
 def logout():
     element = waitForXpath("//div[@class = 'right menu']/div", 10)
@@ -332,6 +337,13 @@ def waiting_for_table_to_appear():
 
 def get_current_url():
     return driver.current_url
+
+def safe_try_(test_function, *args):
+    try:
+        return test_function(*args)
+    except :
+        None
+    return None
 
 def try_(test_function, *args):
     try:
