@@ -59,11 +59,11 @@ def test_filter_language():
     lang_field.clear()
     lang_field.send_keys(lang)
     time.sleep(1) #do not remove
-    waitForXpath("//form/div/div/input/..//div[1][text() = 'Hor Udege']")
-    waitForXpath("//form/div/div/input/..//div[2][text() = 'Southern Udege']")
-    waitForXpath("//form/div/div/input/..//div[3][text() = 'Udeghe']")
+    waitForXpath("//input/..//div[text() = 'Hor Udege']")
+    waitForXpath("//input/..//div[text() = 'Southern Udege']")
+    waitForXpath("//input/..//div[text() = 'Udeghe']")
     #select it from the list
-    element = waitForXpath("//form/div/div/input/..//div[text() = 'Udeghe']")
+    element = waitForXpath("//input/..//div[text() = 'Udeghe']")
     ActionChains(config.driver).move_to_element(element).click().perform()
     #verify navigation
     waitForXpath("//li[contains(@class, 'highlighted')]/span[text() = 'Udeghe']")
