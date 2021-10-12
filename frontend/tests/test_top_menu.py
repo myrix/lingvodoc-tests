@@ -13,7 +13,7 @@ from config import *
 def test_signed_top_menu():
     waitForXpath("//span[text() = 'Lingvodoc 3.0']", 15)
     #verify dashboard is not in top menu
-    assert_equal(len(get_elements("//div[contains(@class, 'top_menu')]/div[text() = 'Dashboard']")), 0, "menu Dashboard should not be found")
+    assert_equal(len(get_elements("//div[contains(@class, 'top_menu')]/span[text() = 'Dashboard']")), 0, "menu Dashboard should not be found")
 
 #logout
 def test_top_menu():

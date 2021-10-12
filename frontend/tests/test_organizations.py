@@ -39,9 +39,7 @@ def test_organizations_close():
 
 def test_requests_reject_request():
     #Administrator->Requests
-    admin_name = 'Администратор'
-    waitForXpath("//div[contains(@class, 'right menu')]/div[contains(@class, 'top_menu')]/div[text() = '" + admin_name + "']").click()    
-    waitForXpath("//div[contains(@class, 'top_menu')]//a[text() = 'Requests']", 10).click()
+    click_submenu_command(admin_name, 'Requests')
     waitForXpath("//div[contains(@class, 'active tab')]//tbody//td[text() = 'System Administrator']")
     #TBD: add more verification points (header, table, etc)
     waitForXpath("//div[contains(@class, 'active tab')]//tbody//td//button[text() = 'Reject']").click()    
@@ -64,9 +62,7 @@ def test_requests_accept_request():
     #close dialog
     waitForXpath("//div[contains(@class,'visible active')]//div[contains(@class,'actions')]/button[text() = 'Close']").click()
     #Administrator->Requests
-    admin_name = 'Администратор'
-    waitForXpath("//div[contains(@class, 'right menu')]/div[contains(@class, 'top_menu')]/div[text() = '" + admin_name + "']").click()    
-    waitForXpath("//div[contains(@class, 'top_menu')]//a[text() = 'Requests']", 10).click()
+    click_submenu_command(admin_name, 'Requests')
     waitForXpath("//div[contains(@class, 'active tab')]//tbody//td[text() = 'System Administrator']")
     #Click Accept
     waitForXpath("//div[contains(@class, 'active tab')]//tbody//td//button[text() = 'Accept']").click()    
