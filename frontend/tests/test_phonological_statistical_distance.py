@@ -28,7 +28,7 @@ def test_phonological_statistical_distance_create():
     waitForXpath("//div[text() = 'Phonological statistical distance comparison is being computed. Please check out tasks for details.']", 15)
 
 def test_phonological_delete_task():
-    waitForXpath("//div/a[text() = 'Tasks']").click()
+    click_tasks_button()
     time.sleep(1) #do not remove
     waitForXpath("//div[text() = 'Phonological statistical distance computation']/..//div[text() = '(1/1) Finished']", 25)
     # Check that there was no error message in the operation

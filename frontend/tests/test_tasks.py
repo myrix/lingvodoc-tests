@@ -11,7 +11,7 @@ import config
 from config import *
 
 def test_open_tasks_panel():
-    waitForXpath("//div/a[text() = 'Tasks']").click()
+    click_tasks_button()
     waitForXpath("//h3[text() = 'No background tasks']")
     #verify tasks panel visibility
     element = waitForXpath("//h3[text() = 'No background tasks']/..")
@@ -24,13 +24,13 @@ def test_open_tasks_panel():
 
 def test_close_tasks():
     #close tasks sidebar by clicking on Tasks menu
-    waitForXpath("//div/a[text() = 'Tasks']").click()
+    click_tasks_button()
     waitForXpath("//div[@class='pushable']")
     assert_equal(len(get_elements("//div[@class='pushable']/div[contains(@class,'visible')]")), 0, "sidebar should be invisible")
 
 def test_open_close_tasks_by_angle():
     #open tasks sidebar
-    waitForXpath("//div/a[text() = 'Tasks']").click()
+    click_tasks_button()
     time.sleep(1)
     assert_equal(len(get_elements("//div[@class='pushable']/div[contains(@class,'visible')]")), 1, "sidebar should be visible")
     #close tasks sidebar by clicking on angle

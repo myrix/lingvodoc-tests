@@ -212,6 +212,8 @@ def maps_search(search_string):
 def scroll_to(element):
     driver.execute_script('return arguments[0].scrollIntoView({block: "center"});', element)
 
+def click_tasks_button():
+    click_tasks_button()
 
 def open_initial_page():
     # Go to initial page with languages list

@@ -17,19 +17,19 @@ def test_dictionaries_display_mode():
     open_lang_db_dictionaries()
     #waitForXpath("//form/div/label[text() = 'Display mode']", 15) #removed in new design
     #Verify options
-    waitForXpath("//form//div[text() = 'By Languages']")
-    waitForXpath("//form//div[text() = 'By Grants']")
-    waitForXpath("//form//div[text() = 'By Organizations']")
+    waitForXpath("//div/label[text() = 'By Languages']")
+    waitForXpath("//div/label[text() = 'By Grants']")
+    waitForXpath("//div/label[text() = 'By Organizations']")
 
 def test_dictionaries_sorting():
     #Sort by Organizations #441
     #Selecting by Organizations
-    waitForXpath("//form//div[text() = 'By Organizations']").click()
+    waitForXpath("//div/label[text() = 'By Organizations']").click()
     #Verifying Display mode By Organization
     organization_to_verify = 'Институт языка, литературы и истории КарНЦ РАН'
     waitForXpath("//div[contains(text(),'" + organization_to_verify + "')]", 10)
     #Selecting by Languages to run following tests
-    waitForXpath("//form//div[text() = 'By Languages']").click()
+    waitForXpath("//div/label[text() = 'By Languages']").click()
     assert_equal(len(get_elements("//div[contains(text(),'" + organization_to_verify + "')]")), 0, "Organizations should be invisible")
 
 def test_languages_list():
@@ -59,11 +59,11 @@ def test_filter_language():
     lang_field.clear()
     lang_field.send_keys(lang)
     time.sleep(1) #do not remove
-    waitForXpath("//form/div/div/input/..//div[1][text() = 'Hor Udege']")
-    waitForXpath("//form/div/div/input/..//div[2][text() = 'Southern Udege']")
-    waitForXpath("//form/div/div/input/..//div[3][text() = 'Udeghe']")
+    waitForXpath("//input/..//div[text() = 'Hor Udege']")
+    waitForXpath("//input/..//div[text() = 'Southern Udege']")
+    waitForXpath("//input/..//div[text() = 'Udeghe']")
     #select it from the list
-    element = waitForXpath("//form/div/div/input/..//div[text() = 'Udeghe']")
+    element = waitForXpath("//input/..//div[text() = 'Udeghe']")
     ActionChains(config.driver).move_to_element(element).click().perform()
     #verify navigation
     waitForXpath("//li[contains(@class, 'highlighted')]/span[text() = 'Udeghe']")

@@ -46,7 +46,7 @@ def test_close_save_dialog():
 
 def test_saving_task_xlsx():
     #open Tasks menu
-    waitForXpath("//div/a[text() = 'Tasks']").click()
+    click_tasks_button()
     waitForXpath("//div[@class='pushable']")
     #verify 
     waitForXpath("//div[@class='pushable']//div[contains(text(),'Saving dictionary')]")
@@ -68,7 +68,7 @@ def test_delete_saving_tasks():
     #verify 0 saving tasks
     waitForXpath("//h3[text() = 'No background tasks']")
     #close tasks sidebar by clicking on Tasks menu
-    waitForXpath("//div/a[text() = 'Tasks']").click()
+    click_tasks_button()
 
 def test_unlogged_save_remove_task():
     logout()
@@ -86,7 +86,7 @@ def test_unlogged_save_remove_task():
     #close save dialog
     waitForXpath("//div[contains(@class,'visible active')]//div[contains(@class,'actions')]/button[text() = 'Close']").click()
     #open Tasks menu
-    waitForXpath("//div/a[text() = 'Tasks']").click()
+    click_tasks_button()
     waitForXpath("//div[@class='pushable']")
     #verify 
     waitForXpath("//div[@class='pushable']//div[contains(text(),'Saving dictionary')]")
