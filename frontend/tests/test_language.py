@@ -21,19 +21,19 @@ def test_to_rus():
 
     #verify Tools icon-menu
     verify_rus_tools = 'Инструменты'
-    waitForXpath("//div[@class = 'top-section-selector_icon']/div/label[text() = '" + verify_rus_tools + "']", 8)
+    waitForXpath("//div[@class = 'top-section-selector_icon']//a/label[text() = '" + verify_rus_tools + "']", 8)
     
     #verify Grants icon-menu
     verify_rus_grants = 'Гранты'
-    waitForXpath("//div[@class = 'top-section-selector_icon']/div/label[text() = '" + verify_rus_grants + "']", 8)
+    waitForXpath("//div[@class = 'top-section-selector_icon']//a/label[text() = '" + verify_rus_grants + "']", 8)
 
     #verify dashboard icon-menu
     verify_rus_dashboard = 'Панель управления'
-    waitForXpath("//div[@class = 'top-section-selector_icon']/div/label[text() = '" + verify_rus_dashboard + "']", 8)
+    waitForXpath("//div[@class = 'top-section-selector_icon']//a/label[text() = '" + verify_rus_dashboard + "']", 8)
 
     #verify Start typing language name
-    open_lang_db_dictionaries()
-    waitForXpath("//input[@placeholder = '" + Start_typing_language_name + "']", 30)
+    submenu('Языковые базы данных', 'Словари')
+    waitForXpath("//input[@placeholder = '" + 'Начните вводить название языка' + "']", 30)
 
     #verify list of languages
     verify_rus_lang = 'Финский [1]'
