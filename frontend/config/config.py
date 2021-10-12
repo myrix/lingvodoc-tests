@@ -149,8 +149,7 @@ def login(user, pwd):
     waitForXpath("//h1[text() = 'Please sign in']", 15)
     enter_credentials(user, pwd)
     waitForXpathDisappear("//form//button[text() = 'Submit' and contains(@class, 'disabled')]", 15)
-    for el in get_elements("//form//button[text() = 'Submit']"):
-        safe_try_(click, el)
+    waitForXpath("//form//button[text() = 'Submit']").click()
     if user == 'julianor':
         user_name_to_verify = 'Норманская Юлия Викторовна' 
     else:
