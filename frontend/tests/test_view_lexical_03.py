@@ -25,7 +25,7 @@ def test_unauth_open_tabs():
     element = waitForXpath("//div/a[@class = 'active item' and contains(text(),'View published') and position() = 1]", 15)
     assert_equal('View published (74)', element.text)
     element = waitForXpath("//div/a[@class = 'item' and contains(text(),'View contributions') and position() = 2]")
-    assert_equal('View contributions (5)', element.text)
+    assert_in('View contributions (', element.text)
     element = waitForXpath("//div/a[@class = 'item' and contains(text(),'Merge suggestions') and position() = 3]")
     assert_equal('Merge suggestions', element.text)
 
@@ -51,7 +51,7 @@ def test_cognates_button():
     open_initial_page()
     dictionary = 'Dictionary of the Middle-Cheptsa Dialect of the Northern Dialect of the Udmurt Language (Village Kabakovo, Glazov District)'
     open_lexical_view(dictionary)
-    waitForXpath("//div[contains(@class,'ui tabular menu')]/a[contains(text(),'Edit')]", 15).click()
+    waitForXpath("//div[contains(@class,'ui tabular')]/a[contains(text(),'Edit')]", 15).click()
     waitForXpath("//button[text()='Cognates']", 15).click()
     check_text_of_element(xpath=xpath,
                           timeout=timeout,
@@ -80,7 +80,7 @@ def test_search_and_cognates_button():
     open_initial_page()
     dictionary = 'Dictionary of the Middle-Cheptsa Dialect of the Northern Dialect of the Udmurt Language (Village Kabakovo, Glazov District)'
     open_lexical_view(dictionary)
-    wait_for_successful_click("//div[contains(@class,'ui tabular menu')]/a[contains(text(), 'Edit')]", 15)
+    wait_for_successful_click("//div[contains(@class,'ui tabular')]/a[contains(text(), 'Edit')]", 15)
     waitForXpath("//button[text() = 'Cognates']", 15)
     element = waitForXpath("//input[contains(@class, 'white')]", 15)
     input_text = "perV"
@@ -143,7 +143,7 @@ def test_cognates_add_connection_search_performance():
     open_initial_page()
     dictionary = 'Dictionary of the Middle-Cheptsa Dialect of the Northern Dialect of the Udmurt Language (Village Kabakovo, Glazov District)'
     open_lexical_view(dictionary)
-    waitForXpath("//div[contains(@class,'ui tabular menu')]/a[contains(text(),'Edit')]", 15).click()
+    waitForXpath("//div[contains(@class,'ui tabular')]/a[contains(text(),'Edit')]", 15).click()
     waitForXpath("//button[text()='Cognates']", 15).click()
     waitForXpath("//a[text()='Add connection']", 15).click()
     element = waitForXpath("//input[@placeholder = 'Type to search']", 15)

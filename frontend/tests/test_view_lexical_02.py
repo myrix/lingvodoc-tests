@@ -13,7 +13,7 @@ def test_cognates_add_connection_default_search_01():
     open_initial_page()
     dictionary = 'Dictionary of the Written Record “God’s Law: Picture Book for Young Children. In the Votyak Language of the Glazov Dialect”, (1912)'
     open_lexical_view(dictionary)
-    waitForXpath("//div[contains(@class,'ui tabular menu')]/a[contains(text(),'Edit')]", 15).click()
+    waitForXpath("//div[contains(@class,'ui tabular')]/a[contains(text(),'Edit')]", 15).click()
     search_for('январь')
     waitForXpath("//td//div[text()='январь']", 5) #wait for word to appear on the top
     waitForXpath("//button[text()=\"Cognates\"]", 15).click()
