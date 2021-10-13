@@ -12,6 +12,7 @@ from config import *
 
 Organizations = 'Organizations...'
 dictionary = 'Dictionaryof Sary-Yughur language (Draft)'
+organization_name = 'The V. V. Vinogradov Russian Language Institute of the Russian Academy of Sciences'
 
 def invoke_context_command(command):
     waitForXpath("//div[contains(@class, 'active tab')]//div[contains(@class, 'menu transition visible')]//span[text() = '" + command +"']", 15).click()
@@ -26,7 +27,7 @@ def test_dictionaries_organizations():
     #verify dialog opens
     waitForXpath("//div[contains(@class,'visible active')]/div/div[contains(@class,'header') and contains(text(), 'Organizations')]")
     waitForXpath("//div[contains(@class,'visible active')]//span[contains(text(), 'Linked organizations: none.')]")
-    waitForXpath("//div[contains(@class,'visible active')]//span[contains(text(), 'Organizations available to link to:')]/../div[1]//span[text() = 'The V. V. Vinogradov Russian Language Institute of the Russian Academy of Sciences']")
+    waitForXpath("//div[contains(@class,'visible active')]//span[contains(text(), 'Organizations available to link to:')]/../div[1]//span[text() = '" + organization_name + "']")
 
 def test_organizations_request_link():
     waitForXpath("//div[contains(@class,'visible active')]//span[contains(text(), 'Organizations available to link to:')]/../div[1]//button[text() = 'Request link']").click()
@@ -54,7 +55,7 @@ def test_requests_accept_request():
     #verify dialog opens
     waitForXpath("//div[contains(@class,'visible active')]/div/div[contains(@class,'header') and contains(text(), 'Organizations')]")
     waitForXpath("//div[contains(@class,'visible active')]//span[contains(text(), 'Linked organizations: none.')]")
-    waitForXpath("//div[contains(@class,'visible active')]//span[contains(text(), 'Organizations available to link to:')]/../div[1]//span[text() = 'The V. V. Vinogradov Russian Language Institute of the Russian Academy of Sciences']")
+    waitForXpath("//div[contains(@class,'visible active')]//span[contains(text(), 'Organizations available to link to:')]/../div[1]//span[text() = '" + organization_name + "']")
     #request link
     waitForXpath("//div[contains(@class,'visible active')]//span[contains(text(), 'Organizations available to link to:')]/../div[1]//button[text() = 'Request link']").click()
     waitForXpath("//div[contains(@class,'message')]", 10)
@@ -75,4 +76,4 @@ def test_requests_accept_request():
     invoke_context_command(Organizations)
     #verify dialog opens
     waitForXpath("//div[contains(@class,'visible active')]/div/div[contains(@class,'header') and contains(text(), 'Organizations')]")
-    waitForXpath("//div[contains(@class,'visible active')]//span[contains(text(), 'Linked organizations:')]/../div[1]//span[text() = 'The V. V. Vinogradov Russian Language Institute of the Russian Academy of Sciences']")
+    waitForXpath("//div[contains(@class,'visible active')]//span[contains(text(), 'Linked organizations:')]/../div[1]//span[text() = '" + organization_name + "']")
