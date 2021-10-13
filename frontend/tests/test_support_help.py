@@ -11,9 +11,7 @@ import config
 from config import *
 
 def test_help():
-    click_menu('Support')
-    time.sleep(1) #do not remove
-    waitForXpath("//a/label[text() = 'Help']/..", 3).click()
+    submenu(Support, 'Help')
     #verify that page is opened
     config.driver.switch_to_window(config.driver.window_handles[1])
     time.sleep(1) #do not remove specific for chrome
