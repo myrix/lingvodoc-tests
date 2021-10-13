@@ -17,10 +17,9 @@ def test_open_tasks_panel():
     element = waitForXpath("//h3[text() = 'No background tasks']/..")
     assert_in('visible', element.get_attribute("class"))
     assert_equal(len(get_elements("//div[@class='pushable']/div[contains(@class,'visible')]")), 1, "sidebar should be visible")
-    #verify double angle
-    double_angle = waitForXpath("//h3[text() = 'No background tasks']/../i")
-    assert_in('angle', double_angle.get_attribute("class"))
-    assert_in('double', double_angle.get_attribute("class"))
+    #verify no tasks message
+    waitForXpath("//h3[text() = 'No background tasks']")
+    waitForXpath("//div/button/i[@class = 'lingvo-icon-close']")
 
 def test_close_tasks():
     #close tasks sidebar by clicking on Tasks menu
@@ -34,6 +33,6 @@ def test_open_close_tasks_by_angle():
     time.sleep(1)
     assert_equal(len(get_elements("//div[@class='pushable']/div[contains(@class,'visible')]")), 1, "sidebar should be visible")
     #close tasks sidebar by clicking on angle
-    waitForXpath("//h3[text() = 'No background tasks']/../i").click()
+    waitForXpath("//div/button/i[@class = 'lingvo-icon-close']").click()
     assert_equal(len(get_elements("//div[@class='pushable']/div[contains(@class,'visible')]")), 0, "sidebar should be invisible")
 
