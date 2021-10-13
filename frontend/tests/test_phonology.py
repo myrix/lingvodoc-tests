@@ -19,8 +19,7 @@ def test_phonology():
     login(admin, password)
     config.driver.get(server_url + "/dictionary/2088/4/perspective/2088/7/view")
     time.sleep(2)
-    config.driver.find_element_by_xpath("//div[text() = 'Tools']").click()
-    waitForXpath("//div[text() = 'Phonology']").click()
+    open_tools(Phonology)
     time.sleep(1) #do not remove
     # Waiting for the page to load
     waitForXpath("//div[contains(@class, 'visible active')]/div[text() = 'Phonology']", 35)

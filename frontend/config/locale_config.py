@@ -58,6 +58,8 @@ else:
     Dictionaries = 'Dictionaries'
     Languages_databases = 'Languages databases'
     Support = 'Support'
+    Phonology = 'Phonology'
+    Phonological_statistical_distance = 'Phonological statistical distance'
     RFBR_14_06_00271 = 'Development of a virtual computational laboratory for management and processing data for endangered languages 2014-2016'
     RF_MD_7005_2015_6 = '(President of the Russian Federation МД -7005.2015.6) The project of the historical-comparative dictionary of the Uralic languages 2015-2016'
     RSF_15_18_00044 = '(RSF 15-18-00044) Information system for description of minority languages of the world. Development of descriptions for endangered Altaic and Uralic languages of Russia (V. M. Alpatov) 2015-2017'

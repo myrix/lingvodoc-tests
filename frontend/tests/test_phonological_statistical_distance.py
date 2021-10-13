@@ -12,15 +12,13 @@ sys.path.append('./config')
 import config
 from config import *
 
-
 def test_phonological_statistical_distance_create():
     # https://github.com/ispras/lingvodoc-react/issues/259
     logout()
     login(admin, password)
     dictionary = 'Dictionary of Mansi language (collected by P.S.Pallas XVIII cent. from archive of M.A.Sjögren)'
     open_lexical_view(dictionary)
-    config.driver.find_element_by_xpath("//div[text() = 'Tools']").click()
-    waitForXpath("//div[text() = 'Phonological statistical distance']").click()
+    open_tools(Phonological_statistical_distance)
     # Waiting for the page to load
     waitForXpath("//div[text() = 'Add perspective']", 35)
     waitForXpath("//button[text() = 'Create']", 15).click()
