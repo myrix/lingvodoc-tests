@@ -43,7 +43,7 @@ def test_requests_reject_request():
     click_submenu_command(admin_name, 'Requests')
     waitForXpath("//div[contains(@class, 'active tab')]//tbody//td[text() = 'System Administrator']")
     #TBD: add more verification points (header, table, etc)
-    waitForXpath("//div[contains(@class, 'active tab')]//tbody//td//button[text() = 'Reject']").click()    
+    waitForXpath("//div[contains(@class, 'active tab')]//td[text() = 'System Administrator']/..//button[text() = 'Reject']").click()
     waitForXpath("//div[contains(@class,'message')]", 10)
     waitForXpath("//div[contains(text(),'Request rejected successfully')]", 10)
 
@@ -66,7 +66,7 @@ def test_requests_accept_request():
     click_submenu_command(admin_name, 'Requests')
     waitForXpath("//div[contains(@class, 'active tab')]//tbody//td[text() = 'System Administrator']")
     #Click Accept
-    waitForXpath("//div[contains(@class, 'active tab')]//tbody//td//button[text() = 'Accept']").click()    
+    waitForXpath("//div[contains(@class, 'active tab')]//td[text() = 'System Administrator']/..//button[text() = 'Accept']").click()    
     waitForXpath("//div[contains(@class,'message')]", 10)
     waitForXpath("//div[contains(text(),'Request accepted successfully')]", 10)
     #verification
