@@ -15,8 +15,8 @@ def test_user_topmenu_grants_date():
     element = waitForXpath("//div[@class = 'right menu']/div", 10)
     element.click()
     waitForXpath("//a[text() = 'Grants']").click()
-    waitForXpath("//table/tbody/tr[1]/td[position() = 6 and text() = '2015.01.01']")
-    waitForXpath("//table/tbody/tr[1]/td[position() = 7 and text() = '2017.01.31']")
+    waitForXpath("//table/tbody/tr[*]/td[position() = 6 and text() = '2015.01.01']")
+    waitForXpath("//table/tbody/tr[*]/td[position() = 7 and text() = '2017.01.31']")
 
 
     #TBD: add more verification points (header names, table content)
