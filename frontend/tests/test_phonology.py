@@ -30,7 +30,7 @@ def test_phonology():
 def test_phonology_verify_results():
     click_tasks_button()
     time.sleep(1) #do not remove
-    waitForXpath("//div[text() = 'Phonology compilation']/..//div[text() = '(4/4) Finished']", 25)
+    waitForXpath("//div[text() = 'Phonology compilation']/..//div[text() = '(4/4) Finished']", 35)
     waitForXpath("//div[@class = 'lingvo-tasks-link']/a[contains(text(), '.xlsx')]")
     waitForXpath("//div[@class = 'lingvo-tasks-link']/a[contains(text(), '.png')]")
     # Check that there was no error message in the operation
