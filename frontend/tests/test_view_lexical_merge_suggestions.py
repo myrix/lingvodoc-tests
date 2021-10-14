@@ -60,7 +60,7 @@ def test_merge_on_several_pages():
     waitForXpath("//button[text()= 'Add field']", 15).click()
     waitForXpath("//div[contains(text(), 'Levenshtein')]/../../../div[1]/div[*]", 15).click()
     waitForXpath("//span[text() = 'Word']", 15).click()
-    elt = waitForXpath("//div[@class = 'ui labeled input']/input", 15)
+    elt = waitForXpath("//div[contains(@class, 'ui labeled input')]/input", 15)
     elt.clear()
     elt.send_keys("1.0")
 

@@ -28,7 +28,7 @@ def test_corpus_name_and_metadata():
     #add more translation click Add button
     waitForXpath("//button[text() = 'Add']").click()
     #enter translation field
-    input_field = waitForXpath("//div[@class = 'ui action input']/input")
+    input_field = waitForXpath("//div[contains(@class, 'ui action input')]/input")
     input_field.clear()
     input_field.send_keys("Test_corpus_translation")
     
@@ -104,7 +104,7 @@ def test_corpus_perspective_add():
     waitForXpath("//button[text() = 'Add perspective']").click()
     waitForXpath("//button[text() = 'Add']").click()
     #enter perspective translation field
-    input_field = waitForXpath("//div[@class = 'ui action input']/input")
+    input_field = waitForXpath("//div[contains(@class, 'ui action input')]/input")
     input_field.clear()
     input_field.send_keys("Test_corpus_perspective translation")
     #verify Create appeared

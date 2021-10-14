@@ -31,7 +31,7 @@ def test_dictionary_name_and_metadata():
     waitForXpath("//button[text() = 'Add']").click()
     time.sleep(1)
     #enter translation field
-    input_field = waitForXpath("//div[@class = 'ui action input']/input")
+    input_field = waitForXpath("//div[contains(@class, 'ui action input')]/input")
     input_field.clear()
     input_field.send_keys("Test_translation")
 
@@ -105,7 +105,7 @@ def test_dictionary_perspective_add():
     waitForXpath("//button[text() = 'Add']").click()
     time.sleep(1)
     #enter perspective translation field
-    input_field = waitForXpath("//div[@class = 'ui action input']/input")
+    input_field = waitForXpath("//div[contains(@class, 'ui action input')]/input")
     input_field.clear()
     input_field.send_keys("Test_perspective translation")
     #verify Create appeared
