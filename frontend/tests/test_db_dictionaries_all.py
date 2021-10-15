@@ -15,7 +15,6 @@ from config import *
 def test_dictionaries_display_mode():
     #open dictionaries page
     open_lang_db_dictionaries()
-    #waitForXpath("//form/div/label[text() = 'Display mode']", 15) #removed in new design
     #Verify options
     waitForXpath("//div/label[text() = 'By Languages']")
     waitForXpath("//div/label[text() = 'By Grants']")
@@ -33,8 +32,7 @@ def test_dictionaries_sorting():
     assert_equal(len(get_elements("//div[contains(text(),'" + organization_to_verify + "')]")), 0, "Organizations should be invisible")
 
 def test_languages_list():
-    waitForXpath("//div/h3[text() = 'Select language']")
-    #TBD: Verify 'Start typing language name
+    waitForXpath("//div//input[@placeholder = 'Start typing language name']")
     #Verify list of languages (e.g.): Dolgan [3]
     waitForXpath("//li/button[text() = 'Dolgan [3]']", 10)
     

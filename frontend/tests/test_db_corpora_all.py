@@ -18,8 +18,7 @@ def test_corpora_all_open():
     waitForXpath("//h2[text() = 'Language corpora']", 15)
 
 def test_corpora_languages_list():
-    waitForXpath("//div/h3[text() = 'Select language']")
-    #TBD: Verify 'Start typing language name
+    waitForXpath("//div//input[@placeholder = 'Start typing language name']")
     #Verify list of languages (e.g.): Yakut [1]
     waitForXpath("//li/button[contains(text(), 'Yakut [')]", 10)
     
