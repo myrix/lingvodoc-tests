@@ -197,10 +197,14 @@ def open_lang_db_dictionaries():
 def open_lang_db_corpora_all():
     submenu(Languages_databases, 'Language corpora')
 
-def open_lexical_properties(dictionary, table_is_empty=False):
-    open_lexical_view(dictionary, table_is_empty)
+def click_lexical_properties():
+    #TBD: improve (add parameters)
     wait_for_successful_click("//div[contains(text(),'Lexical Entries')]", 20, scroll=False)
     waitForXpath("//span[contains(text(),\"'Lexical Entries' properties...\")]", 15).click()
+
+def open_lexical_properties(dictionary, table_is_empty=False):
+    open_lexical_view(dictionary, table_is_empty)
+    click_lexical_properties()
 
 
 def open_paradigms(dictionary):
