@@ -11,6 +11,7 @@ sys.path.append('./config')
 import config
 from config import *
 
+
 def test_lex_cognate_sugg_no_compute():
     logout()
     login(admin, password) #login as admin to see all Tools commands #387
@@ -22,7 +23,7 @@ def test_lex_cognate_sugg_no_compute():
     text_to_verify2 = 't have multiple dictionaries with selected cognate grouping field present, cognate analysis is impossible.'
     waitForXpath("//span[contains(text(),'" + text_to_verify1 +"')]", 40)
     waitForXpath("//span[contains(text(),'" + text_to_verify2 +"')]", 40)
-    waitForXpath("//button[contains(@class,'ui negative') and text() = 'Close']", 10).click()
+    click_button_in_dialog('Close')
     #TBD: verify that Compute is disabled
     # -Cognate analysis, Cognate multi-language reconstruction, Cognate multi-language suggesions, Cognate reconstruction, Cognate suggestions
 
@@ -36,7 +37,7 @@ def test_lex_cognate_suggestions():
     #add more verification points
 
 def test_lex_cognate_sugg_compute_yukonda():
-    waitForXpath("//button[text() = 'Compute']", 10).click()
+    click_button_in_dialog('Compute')
     #verify Analysis results (13 dictionaries, 863 cognate groups and 2439 transcriptions analysed):
     element = waitForXpath("//h3[contains(text(), 'Analysis results')]", 70)
     assert_in('dictionaries', element.text)
@@ -71,7 +72,7 @@ def test_lex_cognate_sugg_unselect_match():
     open_tools(Cognate_suggestions)    
     #deselect Match transtlations
     waitForXpath("//label[contains(text(), 'Match translations')]").click()
-    waitForXpath("//button[text() = 'Compute']", 10).click()
+    click_button_in_dialog('Compute') #waitForXpath("//button[text() = 'Compute']", 10).click()
     waitForXpath("//h3[contains(text(), 'Analysis results')]", 80)
     #TBD: verify numbers
     #close dialog by clicking on [x]
@@ -83,7 +84,7 @@ def test_compute_nizyam_pagination():
     open_lexical_view(dictionary)
     waiting_for_table_to_appear()
     open_tools(Cognate_suggestions)    
-    waitForXpath("//button[text() = 'Compute']", 10).click()
+    click_button_in_dialog('Compute')
     waitForXpath("//h3[contains(text(), 'Analysis results')]", 120)
     #verify pagination
     waitForXpath("//div[contains(@class, 'ui pagination menu')]")

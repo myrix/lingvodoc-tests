@@ -16,11 +16,11 @@ def test_phonemic_open_dialog():
     open_tools(Phonemic_analysis)
     waitForXpath("//div//div[contains(@class,'visible active')]/div[@class = 'header' and text() = '" + Phonemic_analysis + "']", 10)
     waitForXpath("//div/div[text() = 'Phonemic  transcription']")
-    waitForXpath("//button[text() = 'Close']")
+    waitForXpath("//div[@class='actions']//button[text() = 'Close']", 10)
     #TBD: add more verification points
 
 def test_phonemic_compute():
-    waitForXpath("//button[text() = 'Compute']", 10).click()
+    click_button_in_dialog('Compute')
     element = waitForXpath("//h3[contains(text(), 'Analysis results')]", 45)
     assert_in('text entities analysed):', element.text)
     element = waitForXpath("//h3[contains(text(), 'Analysis results')]/../div/pre")

@@ -245,6 +245,9 @@ def close_dialog():
     waitForXpath("//i[contains(@class, 'close icon')]").click()
     time.sleep(1)
 
+def click_button_in_dialog(button_name):
+    waitForXpath("//div[@class='actions']//button[text() = '" + button_name + "']", 10).click()
+
 def submenu(main_menu, sub_menu):
     click_menu(main_menu)
     waitForXpath("//a/label[text() = '" + sub_menu + "']/..", 8).click()

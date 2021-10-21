@@ -30,7 +30,7 @@ def test_properties_set():
     config.driver.find_element_by_xpath("(//div[contains(@class,'ui checked')]/following-sibling::div)[1]").click()
     config.driver.find_element_by_xpath("(//span[text()='Sound'])[2]").click()
     config.driver.find_element_by_xpath("//div[text()='Sound']")
-    config.driver.find_element_by_xpath("//button[text() = 'Close']").click()
+    click_button_in_dialog('Close')
     #reopen
     click_lexical_properties()
     # verify that modified options are still there
@@ -47,7 +47,7 @@ def test_properties_unset_option():
                                                                                        
     #modify options (unset option has linked field)
     config.driver.find_element_by_xpath("(//div[contains(@class,'ui checked')]//label)[1]").click()
-    config.driver.find_element_by_xpath("//button[text() = 'Close']").click()
+    click_button_in_dialog('Close')
     #reopen
     click_lexical_properties()
 
