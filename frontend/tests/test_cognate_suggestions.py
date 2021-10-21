@@ -22,7 +22,7 @@ def test_lex_cognate_sugg_no_compute():
     text_to_verify2 = 't have multiple dictionaries with selected cognate grouping field present, cognate analysis is impossible.'
     waitForXpath("//span[contains(text(),'" + text_to_verify1 +"')]", 40)
     waitForXpath("//span[contains(text(),'" + text_to_verify2 +"')]", 40)
-    waitForXpath("//button[text() = 'Close']", 10).click()
+    waitForXpath("//button[contains(@class,'ui negative') and text() = 'Close']", 10).click()
     #TBD: verify that Compute is disabled
     # -Cognate analysis, Cognate multi-language reconstruction, Cognate multi-language suggesions, Cognate reconstruction, Cognate suggestions
 
