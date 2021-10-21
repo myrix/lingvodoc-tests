@@ -14,7 +14,7 @@ def test_open_tasks_panel():
     click_tasks_button()
     waitForXpath("//h3[text() = 'No background tasks']")
     #verify tasks panel visibility
-    element = waitForXpath("//h3[text() = 'No background tasks']/..")
+    element = waitForXpath("//h3[text() = 'No background tasks']/../../..")
     assert_in('visible', element.get_attribute("class"))
     assert_equal(len(get_elements("//div[@class='pushable']/div[contains(@class,'visible')]")), 1, "sidebar should be visible")
     #verify no tasks message
