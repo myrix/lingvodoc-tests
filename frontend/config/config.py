@@ -418,7 +418,7 @@ def waitForClickableXpath(xpath, timeout=5) :
     return WebDriverWait(driver, timeout).until(EC.element_to_be_clickable((By.XPATH, xpath)))
 
 def search_for(search_string):
-    search_element = waitForXpath("//form//input[@placeholder='Filter']", 20)
+    search_element = waitForXpath("//form//input[@placeholder='Search']", 20)
     search_element.clear()
     search_element.send_keys(search_string)
     time.sleep(1)
