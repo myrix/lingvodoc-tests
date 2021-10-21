@@ -76,7 +76,7 @@ def test_export_to_xlsx_02():
     waitForXpath("//button[text() = 'Uncheck all']", 10).click()
     waitForXpath("//div[@class = 'search-language-tree__items']/div[1]//button[@class='search-language-tree__button search-language-tree__button_collapse']", 10).click()
     waitForXpath("//div[text() = 'Khanty']/../div[1]", 10).click()
-    waitForXpath("//button[text() = 'Close']", 10).click()
+    click_button_in_dialog('Close')
     elt = waitForXpath("//input[@placeholder='Search String']", 20)
     elt.clear()
     elt.send_keys("кожа")

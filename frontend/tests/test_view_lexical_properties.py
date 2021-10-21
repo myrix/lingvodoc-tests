@@ -43,7 +43,7 @@ def test_lexical_properties():
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), \"Lexical Entries' properties\")]/../div[*]/"
                                                                                        "div[text()='Translations']/../"
                                                                                        "div[text()='Fields']")))
-    config.driver.find_element_by_xpath("//button[text() = 'Close']").click()
+    click_button_in_dialog('Close')
 
 
 def test_perspective_properties_has_linked_field_error():
@@ -78,4 +78,4 @@ def test_perspective_properties_has_linked_field_error():
         # Restore to the original state
         delete_last_lexical_property_column()
         delete_last_lexical_property_column()
-        waitForXpath("//button[text() = 'Close']").click()
+        click_button_in_dialog('Close')

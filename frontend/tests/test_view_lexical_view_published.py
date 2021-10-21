@@ -37,7 +37,7 @@ def test_convert_to_dictionary():
     waitForXpath("//button[text() = 'Select']", 15).click()
     waitForXpath("//button[text() = 'Convert']", 15).click()
     time.sleep(1) #do not remove
-    waitForXpath("//button[text() = 'Close']", 15).click()
+    click_button_in_dialog('Close')
     # check tasks
     WebDriverWait(config.driver, 15).until(EC.presence_of_element_located((By.XPATH, "//div[text() = '" + new_dictionary + "']")))
     # waiting while the dictionary is being converted
