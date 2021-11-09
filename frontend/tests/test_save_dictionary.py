@@ -60,10 +60,10 @@ def test_saving_task_zip():
 
 def test_delete_saving_tasks():
     #delete the 1st task
-    waitForXpath("//div[@class='pushable']//div[contains(text(),'Saving dictionary')]/../button[contains(@class,'delete-task-button')]").click()
+    waitForXpath("//div[@class='pushable']//div[contains(text(),'Saving dictionary')]/../button[contains(@class,'lingvo-task__delete')]").click()
     time.sleep(1) #do not remove
     #delete the 2d task
-    waitForXpath("//div[@class='pushable']//div[contains(text(),'Saving dictionary')]/../button[contains(@class,'delete-task-button')]").click()
+    waitForXpath("//div[@class='pushable']//div[contains(text(),'Saving dictionary')]/../button[contains(@class,'lingvo-task__delete')]").click()
     time.sleep(1) #do not remove
     #verify 0 saving tasks
     waitForXpath("//h3[text() = 'No background tasks']")
@@ -94,7 +94,7 @@ def test_unlogged_save_remove_task():
     waitForXpath("//div[@class='pushable']//div[text() = '(4/4) Finished']", 200)
     waitForXpath("//div[@class='pushable']//a[contains(text(), '.xlsx')]", 100)
     #delete the task
-    waitForXpath("//div[@class='pushable']//div[contains(text(),'Saving dictionary')]/../button[contains(@class,'delete-task-button')]").click()
+    waitForXpath("//div[@class='pushable']//div[contains(text(),'Saving dictionary')]/../button[contains(@class,'lingvo-task__delete')]").click()
     time.sleep(1) #do not remove
     #verify 0 saving tasks
     waitForXpath("//h3[text() = 'No background tasks']")

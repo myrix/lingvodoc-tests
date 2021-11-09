@@ -31,8 +31,8 @@ def test_phonology_verify_results():
     click_tasks_button()
     time.sleep(1) #do not remove
     waitForXpath("//div[text() = 'Phonology compilation']/..//div[text() = '(4/4) Finished']", 35)
-    waitForXpath("//div[@class = 'lingvo-tasks-link']/a[contains(text(), '.xlsx')]")
-    assert_equal(len(get_elements("//div[@class = 'lingvo-tasks-link']/a[contains(text(), '.png')]")), 0, "png should not be generated") #523
+    waitForXpath("//div[@class = 'lingvo-task__link']/a[contains(text(), '.xlsx')]")
+    assert_equal(len(get_elements("//div[@class = 'lingvo-task__link']/a[contains(text(), '.png')]")), 0, "png should not be generated") #523
     # Check that there was no error message in the operation
     assert_xpath_found("//div[text() = 'Phonology compilation']/..//div[contains(text(), '(4/4) Finished, no result produced')]",
                        timeout=5,
@@ -40,7 +40,7 @@ def test_phonology_verify_results():
     
 def test_phonology_delete_task():
     #delete task
-    waitForXpath("//div[text() = 'Phonology compilation']/..//button[contains(@class, 'delete-task-button')]", 15).click()
+    waitForXpath("//div[text() = 'Phonology compilation']/..//button[contains(@class, 'lingvo-task__delete')]", 15).click()
     time.sleep(1)
 
 #TBD:

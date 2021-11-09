@@ -34,5 +34,5 @@ def test_phonological_delete_task():
                        timeout=5,
                        assert_msg="Error message <(1/1) Finished (ERROR)> found!")
     #delete task
-    waitForXpath("//div[text() = 'Phonological statistical distance computation']/..//button[contains(@class, 'delete-task-button')]", 15).click()
+    waitForXpath("//div[text() = 'Phonological statistical distance computation']/..//button[contains(@class, 'lingvo-task__delete')]", 15).click()
     time.sleep(1)
