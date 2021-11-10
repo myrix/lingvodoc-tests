@@ -51,6 +51,8 @@ def test_requests_accept_request():
     open_initial_page()
     submenu('Dashboard', 'Dictionaries')
     time.sleep(1) #do not remove
+    element = waitForXpath("//div[contains(@class, 'active tab')]//div[text() = '" + dictionary + "']", 15)
+    scroll_to(element)
     waitForXpath("//div[contains(@class, 'active tab')]//div[text() = '" + dictionary + "']", 15).click()
     invoke_context_command(Organizations)
     #verify dialog opens
@@ -73,6 +75,9 @@ def test_requests_accept_request():
     #verification
     open_initial_page()
     submenu('Dashboard', 'Dictionaries')
+    time.sleep(1) #do not remove
+    element = waitForXpath("//div[contains(@class, 'active tab')]//div[text() = '" + dictionary + "']", 15)
+    scroll_to(element)
     waitForXpath("//div[contains(@class, 'active tab')]//div[text() = '" + dictionary + "']", 15).click()
     invoke_context_command(Organizations)
     #verify dialog opens
