@@ -256,14 +256,14 @@ def submenu(main_menu, sub_menu):
 def open_dictionaries():
     submenu('Dashboard', 'Dictionaries')
     # waiting for the page to load
-    waitForXpath("//div[@class = 'ui bottom attached segment active tab']/div/div/div[@role = 'list' and count(./div[@role = 'listitem']) > 0]", 10)
+    waitForXpath("//div[contains(@class, 'active tab lingvo-tab__pane')]/div/div/div[@role = 'list' and count(./div[@role = 'listitem']) > 0]", 10)
 
 def delete_dictionary(dictionary_name):
     open_initial_page()
     open_dictionaries()
     #in My dictionaries tab
     waitForXpath("//div[text() = '" + dictionary_name + "']", 35).click()
-    waitForXpath("//span[text() = 'Remove dictionary']").click()
+    waitForXpath("//div[text() = 'Remove dictionary']").click()
     #verify dictionary has been deleted
     waitForXpathDisappear("//div[text() = '" + dictionary_name + "']", 10)
     assert_equal(len(get_elements("//div[text() = '" + dictionary_name + "']")), 0, "there should be no dictionary in the list")
@@ -271,7 +271,7 @@ def delete_dictionary(dictionary_name):
 def open_corpora():
     submenu('Dashboard', 'Corpora')
     # waiting for the page to load
-    waitForXpath("//div[@class = 'ui bottom attached segment active tab']/div/div/div[@role = 'list' and count(./div[@role = 'listitem']) > 0]", 10)
+    waitForXpath("//div[contains(@class, 'active tab lingvo-tab__pane')]/div/div/div[@role = 'list' and count(./div[@role = 'listitem']) > 0]", 10)
 
 def delete_corpus(corpus_name):
     open_initial_page()
@@ -279,7 +279,7 @@ def delete_corpus(corpus_name):
     #in My corpora tab
     waitForXpath("//div[text() = '" + corpus_name + "']", 35).click()
     time.sleep(1) #do not remove
-    waitForXpath("//span[text() = 'Remove dictionary']").click()
+    waitForXpath("//div[text() = 'Remove dictionary']").click()
     #verify corpora has been deleted
     waitForXpathDisappear("//div[text() = '" + corpus_name + "']", 30)
     assert_equal(len(get_elements("//div[text() = '" + corpus_name + "']")), 0, "there should be no corpora in the list")
