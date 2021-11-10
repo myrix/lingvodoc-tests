@@ -261,6 +261,7 @@ def open_dictionaries():
 def delete_dictionary(dictionary_name):
     open_initial_page()
     open_dictionaries()
+    time.sleep(1)
     #in My dictionaries tab
     waitForXpath("//div[text() = '" + dictionary_name + "']", 35).click()
     waitForXpath("//div[text() = 'Remove dictionary']").click()

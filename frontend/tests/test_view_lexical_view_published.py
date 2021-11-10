@@ -64,8 +64,10 @@ def test_remove_dictionary():
     # https://github.com/ispras/lingvodoc-react/issues/217
     open_initial_page()
     submenu('Dashboard', 'Dictionaries')
-    config.driver.find_element_by_xpath("//div[@class='ui pointing dropdown link item']/div[text() = '" + new_dictionary + "']").click()
-    waitForXpath("//div[text() = '" + new_dictionary + "']/..//span[text() = 'Remove dictionary']", 15).click()
+    waitForXpath("//div[contains(@class, 'ui dropdown link item')]//div[text() = '" + new_dictionary + "']").click()
+    time.sleep(1) #do not remove
+    waitForXpath("//div[text() = '" + new_dictionary + "']/..//div[text() = 'Remove dictionary']", 15).click()
     WebDriverWait(config.driver, 5).until(EC.invisibility_of_element_located((By.XPATH, "//div[@class='ui pointing dropdown link item']/div[text() = '" + new_dictionary + "']")))
+    
     # check that there is no error
     assert_xpath_found("//div[starts-with(@class,'ui red message')]", timeout=5)

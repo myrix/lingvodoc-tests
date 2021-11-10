@@ -10,12 +10,12 @@ sys.path.append('./config')
 import config
 from config import *
 
-Organizations = 'Organizations...'
+Organizations = 'Organizations'
 dictionary = 'Dictionaryof Sary-Yughur language (Draft)'
 organization_name = 'The V. V. Vinogradov Russian Language Institute of the Russian Academy of Sciences'
 
 def invoke_context_command(command):
-    waitForXpath("//div[contains(@class, 'active tab')]//div[contains(@class, 'menu transition visible')]//span[text() = '" + command +"']", 15).click()
+    waitForXpath("//div[contains(@class, 'active tab')]//div[contains(@class, 'menu transition visible')]//div[text() = '" + command +"']", 15).click()
 
 
 def test_dictionaries_organizations():
@@ -50,6 +50,7 @@ def test_requests_reject_request():
 def test_requests_accept_request():
     open_initial_page()
     submenu('Dashboard', 'Dictionaries')
+    time.sleep(1) #do not remove
     waitForXpath("//div[contains(@class, 'active tab')]//div[text() = '" + dictionary + "']", 15).click()
     invoke_context_command(Organizations)
     #verify dialog opens
