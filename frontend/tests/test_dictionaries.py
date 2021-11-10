@@ -32,15 +32,17 @@ def undo_remove_perspective():
     dictionary = "Dictionary of Central Krasnoslobodskoy dialect of the Moksha language (vil. New Sindorovo recorded from V. I. Grishun'a)"
     els = get_elements("//div[contains(text(), 'Dictionary of')]")
     # for the curl command we need dictionary IDs. They can be taken from the 'Lexical Entries' url
-    xpath = "//div[text() = \"" + dictionary + "\"]/../../..//div[text() = 'Lexical Entries']"
+    xpath = "//div[text() = \"" + dictionary + "\"]/../../../..//span[text() = 'Lexical Entries']"
+    #xpath = "//div[text() = \"" + dictionary + "\"]/../../..//div[text() = 'Lexical Entries']"
     # find URL of 'Lexical View' for this dictionary
-    elt = config.driver.find_element_by_xpath(xpath + "/../following-sibling::a[1]")
+    elt = config.driver.find_element_by_xpath(xpath + "/../following-sibling::div/a[1]")
+    #elt = config.driver.find_element_by_xpath(xpath + "/../following-sibling::a[1]")
     url = elt.get_attribute('href')
     id1, _, id2 = get_dictionary_ids(url)
     # removing Lexical Entry
     elt = config.driver.find_element_by_xpath(xpath)
     elt.click()
-    waitForXpath("//div[@class = 'menu transition visible']//span[text() = 'Remove perspective']").click()
+    waitForXpath("//div[@class = 'menu transition visible']//div[text() = 'Remove perspective']").click()
     # wait until Lexical Entry disappear
     WebDriverWait(config.driver, 10).until(EC.invisibility_of_element(elt))
     # run curl command
@@ -65,13 +67,13 @@ def test_undo_remove_dictionary():
     # for the curl command we need dictionary IDs. They can be taken from the 'Lexical Entries' url
     xpath_dict = "//div[text() = \"" + dictionary + "\"]"
     # find URL of 'Lexical View' for this dictionary
-    elt = get_element(xpath_dict + "/../../../div[2]/div[1]//a[text()='View']")
+    elt = get_element(xpath_dict + "/../../../../div[2]/div[1]//i[@class = 'lingvo-icon lingvo-icon_view']/..")
     url = elt.get_attribute('href')
     id1, id2, _ = get_dictionary_ids(url)
     # removing Dictionary
     elt = get_element(xpath_dict)
     elt.click()
-    waitForXpath("//div[contains(@class, 'menu transition visible')]//span[text() = 'Remove dictionary']").click()
+    waitForXpath("//div[contains(@class, 'menu transition visible')]//div[text() = 'Remove dictionary']").click()
     # wait until Dictionary disappear
     WebDriverWait(config.driver, 10).until(EC.invisibility_of_element(elt))
     # run curl command
