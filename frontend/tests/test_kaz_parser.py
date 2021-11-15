@@ -111,6 +111,39 @@ def test_dictionary_open_created():
     #close tasks
     close_tasks_by_x()
 
+word_01 = 'Кішкентай'
+def test_text_markup_navigation():
+    #https://github.com/ispras/lingvodoc-react/issues/507
+    #refresh to see the table icon
+    config.driver.refresh()
+    time.sleep(1)
+    #click table icon to open text markup dialog
+    waitForXpath("//button[text() = '" + parser_name + "']/following-sibling::button//i[@class = 'table icon']").click()
+    #click the first word unverified
+    waitForXpath("//div[@id = 'markup-content']//p//span[@id = '1' and @class = 'unverified' and text() = '" + word_01 + "']").click()
+    #verify word becomes selected
+    waitForXpath("//div[@id = 'markup-content']//p//span[@id = '1' and @class = 'unverified selected' and text() = '" + word_01 + "']")
+    #Press Enter (Note: we are using Add variant interactive element)
+    element = waitForXpath("//button[text()='Add variant']")
+    element.send_keys(Keys.RETURN)
+    #verify word is verified
+    waitForXpath("//div[@id = 'markup-content']//p//span[@id = '1' and @class = 'verified' and text() = '" + word_01 + "']")
+    #navigate back to the first word by arrow left button
+    element.send_keys(Keys.ARROW_LEFT)
+    #verify option is active for the first word
+    waitForXpath("//span[text()='кішкентай']/preceding-sibling::div[contains(@class, 'checked fitted checkbox')]")
+    element.send_keys(Keys.ARROW_RIGHT)
+    element.send_keys("2")
+    element.send_keys(Keys.ARROW_LEFT)
+    #verify the second option is active for the second word
+    waitForXpath("(//span[text()='қонақ үй'])[2]/preceding-sibling::div[contains(@class, 'checked fitted checkbox')]")
+
+def test_close_markup_dialog():
+    #click Close in markup dialog
+    click_button_in_dialog("Close")
+    #Click Ok in Confirmation dialog
+    click_button_in_dialog("OK")
+
 def test_delete_created_dictionary():
     # just to clean up
     delete_dictionary(dictionary_name)
