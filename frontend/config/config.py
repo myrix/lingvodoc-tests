@@ -228,6 +228,10 @@ def scroll_to(element):
 def click_tasks_button():
     waitForXpath("//img[@class = 'icon-tasks']").click()
 
+def close_tasks_by_x():
+    #close tasks sidebar by clicking on [x]
+    waitForXpath("//div/button/i[@class = 'lingvo-icon-close']").click()
+
 def open_initial_page():
     # Go to initial page with languages list
     waitForXpath("//span[text() = 'Lingvodoc 3.0']", 10).click()

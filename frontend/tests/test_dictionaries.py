@@ -33,10 +33,8 @@ def undo_remove_perspective():
     els = get_elements("//div[contains(text(), 'Dictionary of')]")
     # for the curl command we need dictionary IDs. They can be taken from the 'Lexical Entries' url
     xpath = "//div[text() = \"" + dictionary + "\"]/../../../..//span[text() = 'Lexical Entries']"
-    #xpath = "//div[text() = \"" + dictionary + "\"]/../../..//div[text() = 'Lexical Entries']"
     # find URL of 'Lexical View' for this dictionary
     elt = config.driver.find_element_by_xpath(xpath + "/../following-sibling::div/a[1]")
-    #elt = config.driver.find_element_by_xpath(xpath + "/../following-sibling::a[1]")
     url = elt.get_attribute('href')
     id1, _, id2 = get_dictionary_ids(url)
     # removing Lexical Entry
