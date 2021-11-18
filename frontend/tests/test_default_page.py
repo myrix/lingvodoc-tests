@@ -11,6 +11,11 @@ sys.path.append('./config')
 import config
 from config import *
 
+lingvodoc_text_01 = 'Это ЛингвоДок. Лингвистическая платформа.'
+lingvodoc_text_02 = 'Например, восточно-мансийский, и те, которые находятся под угрозой исчезновения (осталось не более 10 носителей старше 60 лет).'
+lingvodoc_text_03 = 'Одновременная и независимая работа многих исследователей'
+lingvodoc_text_04 = 'Работа со словарями'
+lingvodoc_text_05 = 'Подробнее о применении этих опций в '
 
 def test_initial_page():
     #verify available menues
@@ -20,6 +25,18 @@ def test_initial_page():
     waitForXpath("//label[text() = 'Grants']", 3)
     waitForXpath("//label[text() = 'Lingvodoc creators']", 3)
     waitForXpath("//label[text() = 'Support']", 3)
+
+def test_lingvodoc_01():
+    #verify additional text on the default page
+    waitForXpath("//h2[text() = '" + lingvodoc_text_01 + "']")
+    waitForXpath("//div[text() = '" + lingvodoc_text_02 + "']")
+    waitForXpath("//div[text() = '" + lingvodoc_text_03 + "']")
+    #expand opportunities
+    waitForXpath("//div[text() = '" + lingvodoc_text_04 + "']")
+    waitForXpath("//div[text() = '" + lingvodoc_text_04 + "']/i").click()
+    waitForXpath("//div[text() = '" + lingvodoc_text_04 + "']//following-sibling::div[contains(@class, 'active lingvo-main-block__opportunities-list-content')]//li")
+    #verify link to wiki
+    waitForXpath("//div[text() = '" + lingvodoc_text_05 + "']/a[@href = 'https://github.com/ispras/lingvodoc-react/wiki']")
 
 def test_submenu_langauage_db():
     click_menu('Languages databases')
