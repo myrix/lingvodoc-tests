@@ -61,6 +61,7 @@ def test_tools_search_export_to_xlsx_01():
     #  https://github.com/ispras/lingvodoc-react/issues/224
     login(admin, password)
     open_initial_page()
+    time.sleep(0.5)
     submenu('Tools', 'Search')
     elt = waitForXpath("//input[@placeholder='Search String']", 20)
     elt.clear()
