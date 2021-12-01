@@ -15,6 +15,8 @@ from config import *
 string_to_search = 'два'
 def test_cognate_performance():
     # https://github.com/ispras/lingvodoc-react/issues/518
+    logout()
+    login(admin, password)
     config.driver.get(server_url + "/dictionary/2639/4200/perspective/2639/4204/edit")
     time.sleep(2) #do not remove
     search_for(string_to_search)
