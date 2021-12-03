@@ -155,7 +155,7 @@ def test_cognates_add_connection_search_performance():
 
 def test_hidden_perspective_access():
     #https://github.com/ispras/lingvodoc-react/issues/389
-    config.driver.get("http://83.149.198.62/dictionary/1574/274855/perspective/1574/274858/view")
+    config.driver.get(server_url + "/dictionary/1574/274855/perspective/1574/274858/view")
     time.sleep(5) #do not remove
     #verify that admin has access to the perspective
     waitForXpath("//div[contains(text(),'Tools')]")
@@ -165,7 +165,7 @@ def test_hidden_perspective_no_access():
     #https://github.com/ispras/lingvodoc-react/issues/389
     logout()
     login(username, password)
-    config.driver.get("http://83.149.198.62/dictionary/1574/274855/perspective/1574/274858/view")
+    config.driver.get(server_url + "/dictionary/1574/274855/perspective/1574/274858/view")
     time.sleep(5) #do not remove
     #verify that julianor does not have access to the perspective 
     text_to_verify_01 = 'Perspective is hidden and you'
