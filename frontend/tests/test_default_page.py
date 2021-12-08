@@ -52,8 +52,9 @@ def test_submenu_tools():
     waitForXpath("//a/label[text() = 'Maps']", 3)
     waitForXpath("//a/label[text() = 'Search']", 3)
     waitForXpath("//a/label[text() = 'Storage']", 3)
-    assert_equal(len(get_elements("//a/label[text() = 'Distance map']")), 0, "Distance map should not be available for non-admin user") #388 
+    assert_equal(len(get_elements("//a/label[text() = 'Distance map']")), 0, "Distance map should not be available for non-admin user") #388
     waitForXpath("//a/label[text() = 'Languages']", 3)
+    assert_equal(len(get_elements("//a/label[text() = 'Edit interface translations']")), 0, "Edit interface translations should not be found") #538
 
 def test_submenu_dashboard():
     config.driver.back()
