@@ -56,6 +56,7 @@ def test_saving_task_xlsx():
 
 def test_saving_task_zip():
     #verify zip file with sounds is generated
+    time.sleep(400)
     waitForXpath("//div[@class='pushable']//a[contains(text(), '.zip')]", 700)
 
 def test_delete_saving_tasks():
