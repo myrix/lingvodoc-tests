@@ -11,7 +11,7 @@ from config import *
 
 ANALYSIS_TIMEOUT = 250
 COMPUTE_TIMEOUT = 25
-
+# testing https://github.com/ispras/lingvodoc-react/issues/272
 def test_cognate_multi_reconstr_disabled():
     logout()
     login(admin,password)
