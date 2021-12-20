@@ -1,0 +1,86 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+import sys, time
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+from nose.tools import *
+sys.path.append('./config')
+import config
+import os
+from config import *
+
+file_01 = 'Хантыйская базисная лексика.csv'
+text_to_click = 'берёз.'
+translation_to_enter = 'Autotest: 559'
+
+def open_my_files():
+    element = waitForXpath("//div[@class = 'right menu']/div", 10)
+    element.click()
+    waitForXpath("//a[text() = 'My files']").click()
+    waitForXpath("//table/thead/tr[1]/th/button[text() = '" + Browse + "']", 10)
+
+# Testing https://github.com/ispras/lingvodoc-react/issues/559
+def test_add_csv_file():
+    open_my_files()
+    text_to_enter = '/files/' + file_01
+    input_element = config.driver.find_element_by_xpath("//input[@id='file-select']") 
+    config.driver.execute_script("arguments[0];", input_element)
+    input_element.send_keys(os.getcwd() + text_to_enter)
+    #select Starling option
+    waitForXpath("//table//div[contains(@class, 'basic button dropdown')]").click()
+    waitForXpath("//table//div[contains(@class, 'visible menu transition')]//span[text() = 'Starling']").click()
+    #click Upload
+    waitForXpath("//table/thead/tr[1]/th/button[text() = 'Upload']", 10).click()
+    #verify that file is uploaded
+    my_file_search(file_01)
+    time.sleep(2)
+    #verify 1 match
+    assert_equal(len(get_elements("//table/tbody/tr")), 1, "we should have only 1 match in the table")
+
+def test_import_starling_dict():
+    open_initial_page()
+    submenu('Dashboard', 'Import Starling dictionaries')
+    waitForXpath("//div[@class = 'linker']//i[@class = 'dropdown icon']").click()
+    waitForXpath("//div//span[text() = '" + file_01 + "']").click()
+    waitForXpath("//div[@class = 'blob-columns']//button[text() = '" + text_to_click + "']").click()
+    #select Keep
+    waitForXpath("//div[contains(@class, 'flowing popup')]//*[text() = 'Keep']").click()
+    #click Next Step
+    waitForXpath("//button[contains(@class, 'fluid button') and text() = 'Next Step']").click()
+    #set Field type to Word
+    waitForXpath("//button[text()='Field Type']").click()
+    waitForXpath("//div[contains(@class, 'content popup-field-type')]//button[contains(@class, 'button') and text() = 'Word']").click()
+
+    #click Next Step
+    waitForXpath("//button[contains(@class, 'fluid button') and text() = 'Next Step']").click()
+
+    #select parent language (any)
+    waitForXpath("//button[contains(@class, 'button') and text() = 'Select Parent Language']").click()
+    waitForXpath("(//button[text()='Select'])[1]", 25).click()
+    
+    #type any name translation (any)
+    input_element = waitForXpath("(//div[@class='ui input']//input)[1]")
+    input_element.send_keys(translation_to_enter)
+    waitForXpath("//button[contains(@class, 'fluid button') and text() = 'Submit']").click()
+    #open tasks and verify success
+    click_tasks_button()
+    time.sleep(1) #do not remove
+    waitForXpath("//div[text() = 'Starling dictionary conversion']/..//div[text() = '(10/10) Finished']", 25)
+    
+def test_starling_delete_task():
+    #delete task
+    waitForXpath("//div[text() = 'Starling dictionary conversion']/..//button[contains(@class, 'lingvo-task__delete')]", 15).click()
+    close_tasks_by_x()
+
+def test_remove_uploaded_file():
+    open_initial_page()
+    open_my_files()
+    my_file_search(file_01)
+    #click remove button
+    waitForXpath("//table/tbody/tr[1]//button[text() = 'Remove']").click()
+    time.sleep(1) #do not remove
+    #verify 0 
+    assert_equal(len(get_elements("//table/tbody/tr")), 0, "we should have nothing in the table")
+
