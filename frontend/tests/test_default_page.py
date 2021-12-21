@@ -11,11 +11,17 @@ sys.path.append('./config')
 import config
 from config import *
 
-lingvodoc_text_01 = 'Это ЛингвоДок. Лингвистическая платформа.'
-lingvodoc_text_02 = 'Например, восточно-мансийский, и те, которые находятся под угрозой исчезновения (осталось не более 10 носителей старше 60 лет).'
-lingvodoc_text_03 = 'Одновременная и независимая работа многих исследователей'
-lingvodoc_text_04 = 'Работа со словарями'
-lingvodoc_text_05 = 'Подробнее о применении этих опций в '
+lingvodoc_text_01 = 'LingvoDoc is a linguistic platform.'
+lingvodoc_text_02 = '(for example, Eastern Mansi) as well as those that are in danger of extinction (that is, languages that have no more than 10 speakers over 60 years old left).'
+lingvodoc_text_03 = 'A chance for many researchers to work simultaneously and independently'
+lingvodoc_text_04 = 'User options for working with dictionaries'
+lingvodoc_text_05 = 'Follow the link to learn more about using these options:'
+
+lingvodoc_text_01_rus = 'Это ЛингвоДок. Лингвистическая платформа.' #567
+lingvodoc_text_02_rus = 'Например, восточно-мансийский, и те, которые находятся под угрозой исчезновения (осталось не более 10 носителей старше 60 лет).'
+lingvodoc_text_03_rus = 'Одновременная и независимая работа многих исследователей'
+lingvodoc_text_04_rus = 'Работа со словарями'
+lingvodoc_text_05_rus = 'Подробнее о применении этих опций в '
 
 def test_initial_page():
     #verify available menues
