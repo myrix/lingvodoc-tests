@@ -25,11 +25,31 @@ def test_cognate_multi_reconstr_disabled():
     #verify message
     waitForXpath("//div[@class = 'header' and text() = 'Multiple languages required']")
 
-def test_cognate_multisugg_compute():
+def test_cognate_multi_options():
     #add language
     waitForXpath("//div[contains(text(), 'Add language')]", 20).click()
     waitForXpath("//span[contains(text(), 'Udmurt')]", 20).click()
     time.sleep(1) #do not remove
+    #verify that Compute button is available #547
+    waitForXpath("//button[@class = 'ui button lingvo-button-violet' and text() = 'Compute']", COMPUTE_TIMEOUT)
+    #Make the first Select/deselect all language's dictionaries option - OFF (unchecked)
+    waitForXpath("//span[contains(text(), 'Select/deselect all language')]/../div[contains(@class, 'checkbox')]").click()
+    #verify that Compute button becomes disabled #568
+    #waitForXpath("//button[contains(@class, 'disabled') and text() = 'Compute']")
+    #Make Select/deselect all dictionaries - ON (from '-' to 'checked')
+    waitForXpath("//span[text() = 'Select/deselect all dictionaries']/../div[contains(@class, 'checkbox')]").click()
+    #verify that Compute button becomes enabled
+    waitForXpath("//button[@class = 'ui button lingvo-button-violet' and text() = 'Compute']")
+    #Make Select/deselect all dictionaries - OFF (from 'checked' to 'unchecked')
+    waitForXpath("//span[text() = 'Select/deselect all dictionaries']/../div[contains(@class, 'checkbox')]").click()
+    #verify that Compute button becomes disabled
+    waitForXpath("//button[contains(@class, 'disabled') and text() = 'Compute']")
+    #Make Select/deselect all dictionaries - ON (from 'unchecked' to 'checked')
+    waitForXpath("//span[text() = 'Select/deselect all dictionaries']/../div[contains(@class, 'checkbox')]").click()
+    #verify that Compute button becomes enabled
+    waitForXpath("//button[@class = 'ui button lingvo-button-violet' and text() = 'Compute']")
+
+def test_cognate_multisugg_compute():
     #click Compute button
     waitForXpath("//button[text() = 'Compute']", COMPUTE_TIMEOUT).click()
     waitForXpath("//h3[contains(text(), 'Analysis results')]", ANALYSIS_TIMEOUT)

@@ -36,18 +36,20 @@ def test_no_compute_for_nonauthor():
     #Verify that for nonauthors Cognate commands are not accessible #445
     assert_equal(len(get_elements("//div[contains(text(), '"+ Cognate_analysis +"')]")), 0, "Cognate command should not be found")
 
-def test_lex_cognate_analysis():
-    raise SkipTest #stability problem
+def test_select_all_dictionaries_option():
     open_initial_page()
     login(admin, password)
-    dictionary = 'Dictionary of Komi-Zyrian language of P.S.Pallas, XVIII cent. form A. J. Sjögren' #u'Dictionary of Izhma dialect of Komi-Zyrian language'
+    dictionary = 'Dictionary of Komi-Zyrian language of P.S.Pallas, XVIII cent. form A. J. Sjögren'
     open_lexical_view(dictionary)
     waiting_for_table_to_appear()
-    open_tools(Cognate_analysis)    
-    waitForXpath("//button[text() = 'Compute']", 25).click()
-    WebDriverWait(config.driver, 200).until(EC.presence_of_element_located((By.XPATH, "//h3[contains(text(), 'Analysis results')]")))
-    text_to_verify = 'XLSX-exported analysis results'
-    waitForXpath("//a[contains(text(), '" + text_to_verify + "')]")
-    text_to_verify = 'ЭТИМОЛОГИЧЕСКИЙ АНАЛИЗ'
-    waitForXpath("//pre[contains(text(), '" + text_to_verify + "')]")
-    #TBD: add more verification points
+    open_tools(Cognate_analysis)
+    #verify that Compute button is available #547
+    waitForXpath("//button[@class = 'ui button lingvo-button-violet' and text() = 'Compute']", 25)
+    #Make Select/deselect all dictionaries - OFF
+    waitForXpath("//span[text() = 'Select/deselect all dictionaries']/../div[contains(@class, 'checkbox')]").click()
+    #verify that Compute button becomes disabled
+    waitForXpath("//button[contains(@class, 'disabled') and text() = 'Compute']")
+    #Make Select/deselect all dictionaries - ON
+    waitForXpath("//span[text() = 'Select/deselect all dictionaries']/../div[contains(@class, 'checkbox')]").click()
+    #verify that Compute button becomes enabled
+    waitForXpath("//button[@class = 'ui button lingvo-button-violet' and text() = 'Compute']")
