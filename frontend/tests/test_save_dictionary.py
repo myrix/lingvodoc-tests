@@ -10,7 +10,7 @@ from nose.tools import *
 sys.path.append('./config')
 import config
 from config import *
-
+# https://github.com/ispras/lingvodoc-react/issues/282
 def test_lexical_save_dictionary_dialog():
     dictionary = 'Dictionary of Livvik dialect in Finland'
     open_lexical_view(dictionary)
