@@ -25,7 +25,7 @@ def test_lexical_open_statistics():
     waitForXpath("//div[contains(@class,'visible active')]/div/i[contains(@class,'close icon')]")
 
 def test_lexical_close_statistics():
-    waitForXpath("//div[contains(@class,'visible active')]//div[contains(@class,'actions')]/button[text() = 'Close']").click()
+    click_button_in_dialog('Close')
 
 
 #TBD: click show statistic

@@ -70,7 +70,7 @@ def test_lex_cognate_sugg_unselect_match():
     open_lexical_view(dictionary)
     waiting_for_table_to_appear()
     open_tools(Cognate_suggestions)    
-    #deselect Match transtlations
+    #deselect Match translations
     waitForXpath("//label[contains(text(), 'Match translations')]").click()
     click_button_in_dialog('Compute') #waitForXpath("//button[text() = 'Compute']", 10).click()
     waitForXpath("//h3[contains(text(), 'Analysis results')]", 80)

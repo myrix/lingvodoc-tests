@@ -36,7 +36,7 @@ def test_organizations_request_link():
     waitForXpath("//div[contains(@class,'visible active')]//span[contains(text(), 'Organizations available to link to:')]/../div[1]//button[text() = 'Link requested']", 10)
 
 def test_organizations_close():
-    waitForXpath("//div[contains(@class,'visible active')]//div[contains(@class,'actions')]/button[text() = 'Close']").click()
+    click_button_in_dialog('Close')
 
 def test_requests_reject_request():
     #Administrator->Requests
@@ -64,7 +64,7 @@ def test_requests_accept_request():
     waitForXpath("//div[contains(@class,'message')]", 10)
     waitForXpath("//div[contains(@class,'visible active')]//span[contains(text(), 'Organizations available to link to:')]/../div[1]//button[text() = 'Link requested']", 10)
     #close dialog
-    waitForXpath("//div[contains(@class,'visible active')]//div[contains(@class,'actions')]/button[text() = 'Close']").click()
+    click_button_in_dialog('Close')
     #Administrator->Requests
     click_submenu_command(admin_name, 'Requests')
     waitForXpath("//div[contains(@class, 'active tab')]//tbody//td[text() = 'System Administrator']")

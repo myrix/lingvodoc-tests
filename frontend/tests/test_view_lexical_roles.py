@@ -46,7 +46,7 @@ def test_add_user():
     assert_equal(len(get_elements("//div[contains(@class,'visible active')]//button[@title = 'Remove user']")), 1, "Remove user button should be found")
 
 def test_lexical_close_roles():
-    waitForXpath("//div[contains(@class,'visible active')]//div[contains(@class,'actions')]/button[text() = 'Close']").click()
+    click_button_in_dialog('Close')
 
 
 def test_lexical_roles_user_not_logged_in():

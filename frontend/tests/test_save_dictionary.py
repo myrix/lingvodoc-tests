@@ -30,19 +30,19 @@ def test_lexical_save_dictionary_dialog():
     waitForXpath("//div[contains(@class,'visible active')]//div/label[text() = 'Save sound recordings']")
 
 def test_save_all():
-    waitForXpath("//div[contains(@class,'visible active')]//div/button[text() = 'Save all']").click()
+    click_button_in_dialog('Save all')
     #verify notification msg
     waitForXpath("//div[@id = 'root']//div[contains(text(),'" + Saving_dictionary + "')]")
 
 def test_save_sound_rec_on():
     #set option ON
     waitForXpath("//div[contains(@class,'visible active')]//div/label[text() = 'Save sound recordings']").click()
-    waitForXpath("//div[contains(@class,'visible active')]//div/button[text() = 'Save only published']").click()
+    click_button_in_dialog('Save only published')
     #verify notification msg
     waitForXpath("//div[@id = 'root']//div[contains(text(),'" + Saving_dictionary + "')]")
 
 def test_close_save_dialog():
-    waitForXpath("//div[contains(@class,'visible active')]//div[contains(@class,'actions')]/button[text() = 'Close']").click()
+    click_button_in_dialog('Close')
 
 def test_saving_task_xlsx():
     #open Tasks menu
@@ -81,11 +81,11 @@ def test_unlogged_save_remove_task():
     element = waitForXpath("//h2//div[contains(@class,'menu transition visible')]/div[3]/span[contains(text(),'Save dictionary')]")
     element.click()
     #save only published, option is OFF
-    waitForXpath("//div[contains(@class,'visible active')]//div/button[text() = 'Save only published']").click()
+    click_button_in_dialog('Save only published')
     #verify notification msg
     waitForXpath("//div[@id = 'root']//div[contains(text(),'" + Saving_dictionary + "')]")
     #close save dialog
-    waitForXpath("//div[contains(@class,'visible active')]//div[contains(@class,'actions')]/button[text() = 'Close']").click()
+    click_button_in_dialog('Close')
     #open Tasks menu
     click_tasks_button()
     waitForXpath("//div[@class='pushable']")

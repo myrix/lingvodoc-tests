@@ -31,7 +31,7 @@ def test_cognate_multi_analysis_compute():
     text_to_verify = 'ЭТИМОЛОГИЧЕСКИЙ АНАЛИЗ'
     waitForXpath("//pre[contains(text(), '" + text_to_verify + "')]")
     #close dialog
-    close_dialog()
+    close_dialog_x()
 
 def test_cognate_multi_udmurt_lang():
     open_initial_page()

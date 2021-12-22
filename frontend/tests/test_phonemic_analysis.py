@@ -34,9 +34,9 @@ def test_phonemic_compute():
     assert_in(text_to_verify, element.text)
     text_to_verify = '#____:  + + + +   + + + + +    + +   +   + +          +'
 
-def test_phonemic_close_dialog():    
+def test_phonemic_close_dialog_x():    
     #close dialog by clicking on [x]
-    waitForXpath("//i[contains(@class, 'close icon')]").click()  
+    close_dialog_x()
 
 #TBD: add more verification points
 

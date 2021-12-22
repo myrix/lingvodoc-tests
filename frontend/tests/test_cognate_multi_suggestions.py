@@ -35,7 +35,7 @@ def test_lex_cognate_multisugg_udmurt_lang_orphans_on():
 def test_lex_cognate_multisugg_udmurt_lang_orphans_off():
     # https://github.com/ispras/lingvodoc-react/issues/237
     #close previous dialog
-    close_dialog()
+    close_dialog_x()
     open_initial_page()
     dictionary = 'Dictionary of Komi-Yazva language'
     open_lexical_view(dictionary)
@@ -50,7 +50,7 @@ def test_lex_cognate_multisugg_udmurt_lang_orphans_off():
     text_to_verify = 'Skipping text output, too long.'
     waitForXpath("//pre[contains(text(), '" + text_to_verify + "')]")
     #close previous dialog
-    close_dialog()
+    close_dialog_x()
 
 
 def test_lex_cognate_multisugg_acceptall():

@@ -245,7 +245,7 @@ def open_tools(command):
     waitForXpath("//div[contains(text(), '"+ command +"')]", 10).click()    
     time.sleep(1) #do not remove
 
-def close_dialog():
+def close_dialog_x():
     waitForXpath("//i[contains(@class, 'close icon')]").click()
     time.sleep(1)
 
@@ -429,3 +429,6 @@ def search_for(search_string):
     time.sleep(1)
     ActionChains(driver).send_keys(Keys.RETURN).perform()
     time.sleep(1)
+
+def click_button_in_dialog(button_name):
+    waitForXpath("//div[contains(@class,'visible active')]//div[contains(@class,'actions')]/button[text() = '" + button_name + "']").click()
