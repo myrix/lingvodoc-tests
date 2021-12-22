@@ -106,7 +106,7 @@ def test_compute_nizyam_pagination():
     waitForXpath("//i[contains(@class, 'close icon')]").click()
 
 def test_cognate_sugg_unauth_user():
-    config.driver.get("http://lingvodoc.ispras.ru/dictionary/3151/24308/perspective/3151/24309/view")
+    config.driver.get(server_url + "/dictionary/3151/24308/perspective/3151/24309/view")
     time.sleep(5) #do not remove
     waitForXpath("//th/ul/li/label[contains(text(),'Word')]", 30)
     #verify that there is no Cognate suggestions in Tools menu for unauth user #387
