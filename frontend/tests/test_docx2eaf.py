@@ -17,6 +17,9 @@ def file_to_upload_with_browse(file_to_upload):
     config.driver.execute_script("arguments[0];", input_element)
     input_element.send_keys(os.getcwd() + file_to_upload)
 
+def click_convert_button():
+    waitForXpath("//button[contains(@class, 'green button') and text() = 'Convert']").click()
+
 
 # https://github.com/ispras/lingvodoc-react/issues/545
 def test_docx2eaf_01():
@@ -24,8 +27,13 @@ def test_docx2eaf_01():
     time.sleep(2) #do not remove
     #verify Browse button
     waitForXpath("//button[text() = 'Browse...']")
+    #verify that Convert button is disabled
+    waitForXpath("//button[contains(@class, 'disabled') and text() = 'Convert']")
+
     file_to_use = '/files/' + 'Чертыкова_Беседы_14.09.2019_545.docx'
     file_to_upload_with_browse(file_to_use)
+    #verify that Convert button becomes enabled and click it
+    click_convert_button()
     #verify four files
     waitForXpath("//div[text() = 'Converted successfully']", 20)
     waitForXpath("//a[text() = '.eaf file']")
@@ -38,11 +46,13 @@ def test_docx2eaf_02():
     time.sleep(2) #do not remove
     #verify Browse button
     waitForXpath("//button[text() = 'Browse...']")
-    #set option All tables option
-    waitForXpath("//label[text() = 'All tables']/..").click()
+    #select file and then set options
     file_to_use = '/files/' + 'Маркешта Святой Іôванӷели (2).docx'
     file_to_upload_with_browse(file_to_use)
-    #verify four files
+    #set option All tables option
+    waitForXpath("//label[text() = 'All tables']/..").click()
+    click_convert_button()
+    #verify two files
     waitForXpath("//div[text() = 'Converted successfully']", 60)
     waitForXpath("//a[text() = '.eaf file']")
     waitForXpath("//a[text() = 'check .txt']")
@@ -52,11 +62,12 @@ def test_docx2eaf_03():
     time.sleep(2) #do not remove
     #verify Browse button
     waitForXpath("//button[text() = 'Browse...']")
-    #set option Separate by paragraphs option
+    #set option Separate by paragraphs option and then select file
     waitForXpath("//label[text() = 'Separate by paragraphs']/..").click()
     file_to_use = '/files/' + 'Деяния_апостолов_2_часть_Якутский.docx'
     file_to_upload_with_browse(file_to_use)
-    #verify four files
+    click_convert_button()
+    #verify two files
     waitForXpath("//div[text() = 'Converted successfully']", 20)
     waitForXpath("//a[text() = '.eaf file']")
     waitForXpath("//a[text() = 'check .txt']")
