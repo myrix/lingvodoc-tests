@@ -35,7 +35,7 @@ def test_cognate_multi_options():
     #Make the first Select/deselect all language's dictionaries option - OFF (unchecked)
     waitForXpath("//span[contains(text(), 'Select/deselect all language')]/../div[contains(@class, 'checkbox')]").click()
     #verify that Compute button becomes disabled #568
-    #waitForXpath("//button[contains(@class, 'disabled') and text() = 'Compute']")
+    waitForXpath("//button[contains(@class, 'disabled') and text() = 'Compute']")
     #Make Select/deselect all dictionaries - ON (from '-' to 'checked')
     waitForXpath("//span[text() = 'Select/deselect all dictionaries']/../div[contains(@class, 'checkbox')]").click()
     #verify that Compute button becomes enabled
