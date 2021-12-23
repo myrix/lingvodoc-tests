@@ -37,7 +37,7 @@ def test_view_lexical_entry():
     waitForXpath("//a[contains(text(),'" + Lexical_entries + "')]").click()
     #TBD: add table verification
     time.sleep(2) #do not remove
-    waitForXpath("//div/button[text() = '" + Cancel + "']").click()
+    click_button_in_dialog('Cancel')
 
 def test_map_point():
     #zoom out and click on the mark on the map
