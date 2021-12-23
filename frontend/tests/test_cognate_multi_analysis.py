@@ -43,7 +43,7 @@ def test_cognate_multi_udmurt_lang():
     waitForXpath("//span[contains(text(), 'Udmurt')]", 20).click()
     time.sleep(1) #do not remove 
     waitForXpath( "//button[text() = 'Compute']", COMPUTE_TIMEOUT).click()
-    waitForXpath("//h3[contains(text(), 'Analysis results')]", 250)
+    waitForXpath("//h3[contains(text(), 'Analysis results')]",500)
     text_to_verify = 'XLSX-exported analysis results'
     waitForXpath("//a[contains(text(), '" + text_to_verify + "')]")
     waitForXpath("//div[contains(text(), 'Etymological distance tree:')]")
