@@ -11,18 +11,18 @@ sys.path.append('./config')
 import config
 from config import *
 
+dictionary = 'Dictionary of Alexandrowo dialect of Khanty language (village Novonikol' #/dictionary/866/5/perspective/866/6/view #546
+
 # https://github.com/ispras/lingvodoc-react/issues/450
 def test_save_dictionary_dialog():
-    dictionary = 'Dictionary of Yukonda dialect of Mansi'
     open_lexical_view(dictionary)
     waitForXpath("//h2//div[contains(text(),'" + dictionary + "')]", 15).click()
     waitForXpath("//h2//div[contains(text(),'" + dictionary + "')]/..//div[contains(@class,'menu transition visible')]")
     #open save dictionary dialog
     element = waitForXpath("//h2//div[contains(@class,'menu transition visible')]/div[6]/span[contains(text(),'Save dictionary')]")
     element.click()
-    header_text = 'Save \'Dictionary of Yukonda dialect of Mansi\'?'
     text_value = waitForXpath("//div[contains(@class,'visible active')]/div/div[contains(@class,'header') and contains(text(), 'Save')]", 10).text
-    assert_equal(header_text, text_value)
+    assert_in(dictionary, text_value)
 
 def test_murkup_saving_task_zip():
     #set save_markup option ON
@@ -35,7 +35,7 @@ def test_murkup_saving_task_zip():
     #open Tasks menu
     click_tasks_button()
     #verify zip file with murkup is generated
-    waitForXpath("//div[@class='pushable']//a[contains(text(), '.zip')]", 1000)
+    waitForXpath("//div[@class='pushable']//a[contains(text(), '.zip')]", 200)
     waitForXpath("//div[@class='pushable']//div[text() = '(4/4) Finished']")
 
 def test_delete_saving_tasks():

@@ -10,18 +10,20 @@ from nose.tools import *
 sys.path.append('./config')
 import config
 from config import *
+
+dictionary = 'Dictionary of Alexandrowo dialect of Khanty language (village Novonikol' #/dictionary/866/5/perspective/866/6/view #546
+
 # https://github.com/ispras/lingvodoc-react/issues/282
+
 def test_lexical_save_dictionary_dialog():
-    dictionary = 'Dictionary of Livvik dialect in Finland'
     open_lexical_view(dictionary)
     waitForXpath("//h2//div[contains(text(),'" + dictionary + "')]", 15).click()
     waitForXpath("//h2//div[contains(text(),'" + dictionary + "')]/..//div[contains(@class,'menu transition visible')]")
     #open save dictionary dialog
     element = waitForXpath("//h2//div[contains(@class,'menu transition visible')]/div[6]/span[contains(text(),'Save dictionary')]")
     element.click()
-    header_text = 'Save \'Dictionary of Livvik dialect in Finland\'?'
     text_value = waitForXpath("//div[contains(@class,'visible active')]/div/div[contains(@class,'header') and contains(text(), 'Save')]", 10).text
-    assert_equal(header_text, text_value)
+    assert_in(dictionary, text_value)
     waitForXpath("//div[contains(@class,'visible active')]//div/button[text() = 'Save all']")
     waitForXpath("//div[contains(@class,'visible active')]//div/button[text() = 'Save only published']")
     waitForXpath("//div[contains(@class,'visible active')]//div/button[text() = 'Close']")
@@ -49,22 +51,21 @@ def test_saving_task_xlsx():
     click_tasks_button()
     waitForXpath("//div[@class='pushable']")
     #verify 
-    waitForXpath("//div[@class='pushable']//div[contains(text(),'Saving dictionary')]")
-    #verify
+    waitForXpath("//div[@class='pushable']//div[contains(text(),'Saving dictionary (with unpublished)')]")
     waitForXpath("//div[@class='pushable']//div[text() = '(4/4) Finished']", 250)
     waitForXpath("//div[@class='pushable']//a[contains(text(), '.xlsx')]", 100)
 
 def test_saving_task_zip():
     #verify zip file with sounds is generated
-    time.sleep(400)
-    waitForXpath("//div[@class='pushable']//a[contains(text(), '.zip')]", 700)
+    waitForXpath("//div[@class='pushable']//div[contains(text(),'Saving dictionary (published only, with sound)')]")
+    waitForXpath("//div[@class='pushable']//a[contains(text(), '.zip')]", 250)
 
 def test_delete_saving_tasks():
     #delete the 1st task
-    waitForXpath("//div[@class='pushable']//div[contains(text(),'Saving dictionary')]/../button[contains(@class,'lingvo-task__delete')]").click()
+    waitForXpath("//div[@class='pushable']//div[contains(text(),'Saving dictionary (with unpublished)')]/../button[contains(@class,'lingvo-task__delete')]").click()
     time.sleep(1) #do not remove
     #delete the 2d task
-    waitForXpath("//div[@class='pushable']//div[contains(text(),'Saving dictionary')]/../button[contains(@class,'lingvo-task__delete')]").click()
+    waitForXpath("//div[@class='pushable']//div[contains(text(),'Saving dictionary (published only, with sound)')]/../button[contains(@class,'lingvo-task__delete')]").click()
     time.sleep(1) #do not remove
     #verify 0 saving tasks
     waitForXpath("//h3[text() = 'No background tasks']")
@@ -73,7 +74,6 @@ def test_delete_saving_tasks():
 
 def test_unlogged_save_remove_task():
     logout()
-    dictionary = 'Dictionary of Livvik dialect in Finland'
     open_lexical_view(dictionary)
     waitForXpath("//h2//div[contains(text(),'" + dictionary + "')]", 15).click()
     waitForXpath("//h2//div[contains(text(),'" + dictionary + "')]/..//div[contains(@class,'menu transition visible')]")
@@ -90,12 +90,12 @@ def test_unlogged_save_remove_task():
     click_tasks_button()
     waitForXpath("//div[@class='pushable']")
     #verify 
-    waitForXpath("//div[@class='pushable']//div[contains(text(),'Saving dictionary')]")
+    waitForXpath("//div[@class='pushable']//div[contains(text(),'Saving dictionary (published only)')]")
     #verify
     waitForXpath("//div[@class='pushable']//div[text() = '(4/4) Finished']", 200)
     waitForXpath("//div[@class='pushable']//a[contains(text(), '.xlsx')]", 100)
     #delete the task
-    waitForXpath("//div[@class='pushable']//div[contains(text(),'Saving dictionary')]/../button[contains(@class,'lingvo-task__delete')]").click()
+    waitForXpath("//div[@class='pushable']//div[contains(text(),'Saving dictionary (published only)')]/../button[contains(@class,'lingvo-task__delete')]").click()
     time.sleep(1) #do not remove
     #verify 0 saving tasks
     waitForXpath("//h3[text() = 'No background tasks']")
