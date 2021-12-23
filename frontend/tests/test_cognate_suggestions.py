@@ -72,20 +72,20 @@ def test_lex_cognate_sugg_unselect_match():
     open_tools(Cognate_suggestions)    
     #deselect Match translations
     waitForXpath("//label[contains(text(), 'Match translations')]").click()
-    click_button_in_dialog('Compute') #waitForXpath("//button[text() = 'Compute']", 10).click()
-    waitForXpath("//h3[contains(text(), 'Analysis results')]", 80)
+    click_button_in_dialog('Compute')
+    waitForXpath("//h3[contains(text(), 'Analysis results')]", 180) #571
     #TBD: verify numbers
-    #close dialog by clicking on [x]
-    waitForXpath("//i[contains(@class, 'close icon')]").click()
 
 def test_compute_nizyam_pagination():
+    #close dialog by clicking on [x]
+    waitForXpath("//i[contains(@class, 'close icon')]").click()
     open_initial_page()
     dictionary = 'Dictionary of Nizyam dialect of the Khanty language'
     open_lexical_view(dictionary)
     waiting_for_table_to_appear()
     open_tools(Cognate_suggestions)    
     click_button_in_dialog('Compute')
-    waitForXpath("//h3[contains(text(), 'Analysis results')]", 120)
+    waitForXpath("//h3[contains(text(), 'Analysis results')]", 220)
     #verify pagination
     waitForXpath("//div[contains(@class, 'ui pagination menu')]")
     attribute_value = waitForXpath("//div[contains(@class, 'ui pagination menu')]/a[1]").get_attribute("aria-label")
@@ -106,8 +106,9 @@ def test_compute_nizyam_pagination():
     waitForXpath("//i[contains(@class, 'close icon')]").click()
 
 def test_cognate_sugg_unauth_user():
-    config.driver.get(server_url + "/dictionary/3151/24308/perspective/3151/24309/view")
-    time.sleep(5) #do not remove
+    logout()
+    config.driver.get(server_url + "/dictionary/1559/19/perspective/1559/20/view")
+    time.sleep(2) #do not remove
     waitForXpath("//th/ul/li/label[contains(text(),'Word')]", 30)
     #verify that there is no Cognate suggestions in Tools menu for unauth user #387
     element = waitForXpath("//div[contains(text(), 'Tools')]/../i", 10)
