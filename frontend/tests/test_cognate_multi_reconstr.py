@@ -52,7 +52,7 @@ def test_cognate_multi_options():
 def test_cognate_multisugg_compute():
     #click Compute button
     waitForXpath("//button[text() = 'Compute']", COMPUTE_TIMEOUT).click()
-    waitForXpath("//h3[contains(text(), 'Analysis results')]", ANALYSIS_TIMEOUT)
+    waitForXpath("//h3[contains(text(), 'Analysis results')]", 600)
     #verify РЕКОНСТРУКЦИЯ ПРАПРАФОРМ
     text_to_verify = 'РЕКОНСТРУКЦИЯ ПРАПРАФОРМ'
     waitForXpath("//h3[contains(text(), 'Analysis results')]/../div/pre[contains(text(), '" + text_to_verify + "')]", 180)
