@@ -9,7 +9,7 @@ sys.path.append('./config')
 import config
 from config import *
 
-ANALYSIS_TIMEOUT = 250
+ANALYSIS_TIMEOUT = 350
 COMPUTE_TIMEOUT = 25
 # testing https://github.com/ispras/lingvodoc-react/issues/272
 def test_cognate_multi_reconstr_disabled():
