@@ -27,11 +27,13 @@ def test_cognate_acoustic_analysis():
 def test_acoustic_delete_task():
     click_tasks_button()
     time.sleep(1) #do not remove
-    waitForXpath("//div[text() = '" + Cognate_acoustic_analysis + "']/..//div[text() = '(5/5) Finished']", 100)
+    waitForXpath("//div[text() = '" + Cognate_acoustic_analysis + "']/..//div[text() = '(5/5) Finished']", 200)
     waitForXpath("//div[@class = 'lingvo-task__link']/a[contains(text(), '.xlsx')]")
     # Check that there was no error message in the operation
     assert_xpath_found("//div[text() = 'Cognate acoustic analysis']/..//div[contains(text(), '(1/1) Finished (ERROR)')]",
                        timeout=5,
                        assert_msg="Error message <(1/1) Finished (ERROR)> found!")
+
+def test_delete_acoustic_task():
     #delete task
     waitForXpath("//div[text() = '" + Cognate_acoustic_analysis + "']/..//button[contains(@class, 'lingvo-task__delete')]", 15).click()
