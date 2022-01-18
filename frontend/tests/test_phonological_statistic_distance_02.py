@@ -29,14 +29,16 @@ def test_phonological_statistical_distance_572():
     # Check that there was a message about the successful completion of the operation
     waitForXpath("//div[text() = 'Phonological statistical distance comparison is being computed. Please check out tasks for details.']", 15)
 
-def test_phonological_static_distance_delete_task():
+def test_result_verification():
     click_tasks_button()
     time.sleep(1) #do not remove
-    waitForXpath("//div[text() = 'Phonological statistical distance computation']/..//div[text() = '(1/1) Finished']", 120)
+    waitForXpath("//div[text() = 'Phonological statistical distance computation']/..//div[text() = '(1/1) Finished']", 300)
     waitForXpath("//div[@class = 'lingvo-task__link']/a[contains(text(), 'Phonological statistical distance (2 perspectives).xlsx')]")
     # Check that there was no error message in the operation
     assert_xpath_found("//div[text() = 'Phonological statistical distance computation']/..//div[contains(text(), 'Finished. no results produced')]",
                        timeout=5,
                        assert_msg="Error message <no results produced> found!")
+    
+def test_static_distance_delete_task():
     #delete task
     waitForXpath("//div[text() = 'Phonological statistical distance computation']/..//button[contains(@class, 'lingvo-task__delete')]", 15).click()

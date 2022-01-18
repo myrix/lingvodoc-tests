@@ -68,7 +68,7 @@ def test_delete_saving_tasks():
     waitForXpath("//div[@class='pushable']//div[contains(text(),'Saving dictionary (published only, with sound)')]/../button[contains(@class,'lingvo-task__delete')]").click()
     time.sleep(1) #do not remove
     #verify 0 saving tasks
-    waitForXpath("//h3[text() = 'No background tasks']")
+    assert_equal(len(get_elements("//div[@class='pushable']//div[contains(text(),'Saving dictionary (published only, with sound)')]")), 0, "Task should be deleted")
     #close tasks sidebar by clicking on Tasks menu
     click_tasks_button()
 
@@ -96,14 +96,12 @@ def test_unlogged_save_remove_task():
     waitForXpath("//div[@class='pushable']//a[contains(text(), '.xlsx')]", 100)
     #delete the task
     waitForXpath("//div[@class='pushable']//div[contains(text(),'Saving dictionary (published only)')]/../button[contains(@class,'lingvo-task__delete')]").click()
-    time.sleep(1) #do not remove
+    time.sleep(2) #do not remove
     #verify 0 saving tasks
-    waitForXpath("//h3[text() = 'No background tasks']")
-
+    assert_equal(len(get_elements("//div[@class='pushable']//div[contains(text(),'Saving dictionary (published only)')]")), 0, "Task should be deleted")
 
 
 #TBD: 
-# logout and save
 # open generated file
 
 
