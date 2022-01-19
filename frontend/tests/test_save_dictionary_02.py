@@ -41,9 +41,9 @@ def test_murkup_saving_task_zip():
 def test_delete_saving_tasks():
     #delete the task
     waitForXpath("//div[@class='pushable']//div[contains(text(),'Saving dictionary')]/../button[contains(@class,'lingvo-task__delete')]").click()
-    time.sleep(1) #do not remove
+    time.sleep(2) #do not remove
     #verify 0 saving tasks
-    waitForXpath("//h3[text() = 'No background tasks']")
+    assert_equal(len(get_elements("//div[@class='pushable']//div[contains(text(),'Saving dictionary')]")), 0, "Task should be deleted")
     #close tasks sidebar by clicking on Tasks menu
     click_tasks_button()
 
