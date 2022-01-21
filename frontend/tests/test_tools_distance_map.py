@@ -36,7 +36,7 @@ def test_select_1_dictionary_map_admin():
     login(admin, password)
     submenu('Tools', 'Distance map')
     time.sleep(1) #do not remove
-    waitForXpath("//h1[text() = 'Select a dictionary for analysis']", 80)
+    waitForXpath("//h1[text() = 'Select a dictionary for analysis']", 150)
     distance_map_select_dictionary(dictionary)
     #TBD: verify list, search etc
     #uncheck all button
