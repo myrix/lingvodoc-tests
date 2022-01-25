@@ -432,3 +432,56 @@ def search_for(search_string):
 
 def click_button_in_dialog(button_name):
     waitForXpath("//div[contains(@class,'visible active')]//div[contains(@class,'actions')]/button[text() = '" + button_name + "']").click()
+
+def dashboard_create_dictionary_open():
+    submenu('Dashboard', 'Create dictionary')
+    time.sleep(1) #do not remove
+    waitForXpath("//div[contains(@class,'ui header') and text() = 'Please, select the parent language']", 30)
+
+def select_parent_language(parent_language):
+    #verify languages loaded
+    waitForXpath("//span[text() = '" + parent_language + "']/../..//button[text() = 'Select']", 20).click()
+    time.sleep(1)
+    #verify Next Step appeared
+    waitForXpath("//button[contains(@class, 'ui fluid button') and text() = 'Next Step']").click()
+    time.sleep(1)
+    #verify that dictionary name and metadata is opened
+    waitForXpath("//div[text() = 'Add one or more translations']")
+
+def dictionary_name_and_metadata(dictionary_name):
+    #add more translation click Add button
+    waitForXpath("//button[text() = 'Add']").click()
+    time.sleep(1)
+    #enter translation field
+    input_field = waitForXpath("//div[contains(@class, 'ui action input')]/input")
+    input_field.clear()
+    input_field.send_keys(dictionary_name)
+    time.sleep(1)
+    #verify Next Step appeared
+    waitForXpath("//button[contains(@class, 'ui fluid button') and text() = 'Next Step']").click()
+    time.sleep(1)
+    #verify that add perspective is opened
+    waitForXpath("//div[text() = 'Add one or more perspectives']")
+
+def dictionary_markup_perspective_add(perspective_name):
+    #add perspective
+    waitForXpath("//button[text() = 'Add perspective']").click()
+    time.sleep(1)
+    waitForXpath("//button[text() = 'Add']").click()
+    time.sleep(1)
+    #enter perspective translation field
+    input_field = waitForXpath("//div[contains(@class, 'ui action input')]/input")
+    input_field.clear()
+    input_field.send_keys(perspective_name)
+
+    #add new column
+    waitForXpath("//button[text() = 'Add new column']").click()
+    #select markup
+    waitForXpath("//div[text() = 'Fields']/following-sibling::div//div[@class = 'ui selection dropdown']").click()
+    time.sleep(1)
+    waitForXpath("//div[@class = 'visible menu transition']//span[text() = 'Markup']").click()
+    #verify Create appeared
+    waitForXpath("//button[contains(@class, 'ui fluid button') and text() = 'Create']").click()
+    time.sleep(1)
+    #verify that dictionary created
+    waitForXpath("//div[text() = 'Dictionary created']")

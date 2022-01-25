@@ -16,59 +16,13 @@ dictionary_name = 'Test_kaz_parser'
 file_to_upload = 'kaz.odt'
 parser_name = 'Парсер казахского языка Apertium'
 msg_in_task = '(2/2) Parsing of file kaz.odt finished'
+parent_language = 'Altaic languages'
 
-def test_dashboard_create_dictionary_open():
-    submenu('Dashboard', 'Create dictionary')
-    time.sleep(1) #do not remove
-    waitForXpath("//div[contains(@class,'ui header') and text() = 'Please, select the parent language']", 30)
-
-def test_select_parent_language():
-    #verify languages loaded
-    waitForXpath("//span[text() = 'Altaic languages']/../..//button[text() = 'Select']", 20).click()
-    time.sleep(1)
-    #verify Next Step appeared
-    waitForXpath("//button[contains(@class, 'ui fluid button') and text() = 'Next Step']").click()
-    time.sleep(1)
-    #verify that dictionary name and metadata is opened
-    waitForXpath("//div[text() = 'Add one or more translations']")
-
-def test_dictionary_name_and_metadata():
-    #add more translation click Add button
-    waitForXpath("//button[text() = 'Add']").click()
-    time.sleep(1)
-    #enter translation field
-    input_field = waitForXpath("//div[contains(@class, 'ui action input')]/input")
-    input_field.clear()
-    input_field.send_keys(dictionary_name)
-    time.sleep(1)
-    #verify Next Step appeared
-    waitForXpath("//button[contains(@class, 'ui fluid button') and text() = 'Next Step']").click()
-    time.sleep(1)
-    #verify that add perspective is opened
-    waitForXpath("//div[text() = 'Add one or more perspectives']")
-
-def test_dictionary_perspective_add():
-    #add perspective
-    waitForXpath("//button[text() = 'Add perspective']").click()
-    time.sleep(1)
-    waitForXpath("//button[text() = 'Add']").click()
-    time.sleep(1)
-    #enter perspective translation field
-    input_field = waitForXpath("//div[contains(@class, 'ui action input')]/input")
-    input_field.clear()
-    input_field.send_keys(perspective_name)
-
-    #add new column
-    waitForXpath("//button[text() = 'Add new column']").click()
-    #select markup
-    waitForXpath("//div[text() = 'Fields']/following-sibling::div//div[@class = 'ui selection dropdown']").click()
-    time.sleep(1)
-    waitForXpath("//div[@class = 'visible menu transition']//span[text() = 'Markup']").click()
-    #verify Create appeared
-    waitForXpath("//button[contains(@class, 'ui fluid button') and text() = 'Create']").click()
-    time.sleep(1)
-    #verify that dictionary created
-    waitForXpath("//div[text() = 'Dictionary created']")
+def test_create_dictionary():
+    dashboard_create_dictionary_open()
+    select_parent_language(parent_language)
+    dictionary_name_and_metadata(dictionary_name)
+    dictionary_markup_perspective_add(perspective_name)
 
 def test_dictionary_open_created():
     waitForXpath("//a[text() = 'here']").click()

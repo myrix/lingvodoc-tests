@@ -11,22 +11,13 @@ sys.path.append('./config')
 import config
 from config import *
 
-def test_dashboard_create_dictionary_open():
-    submenu('Dashboard', 'Create dictionary')
-    time.sleep(1) #do not remove
-    waitForXpath("//div[contains(@class,'ui header') and text() = 'Please, select the parent language']", 30)
+parent_language = 'Uralic'
 
-def test_select_parent_language():
-    #verify languages loaded
-    waitForXpath("//span[text() = 'Uralic']/../..//button[text() = 'Select']", 20).click()
-    time.sleep(1)
-    #verify Next Step appeared
-    waitForXpath("//button[contains(@class, 'ui fluid button') and text() = 'Next Step']").click()
-    time.sleep(1)
-    #verify that dictionary name abd metadata is opened
-    waitForXpath("//div[text() = 'Fill metadata information']")
 
 def test_dictionary_name_and_metadata():
+    dashboard_create_dictionary_open()
+    select_parent_language(parent_language)
+
     #add more translation click Add button
     waitForXpath("//button[text() = 'Add']").click()
     time.sleep(1)
