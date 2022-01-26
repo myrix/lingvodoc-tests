@@ -51,7 +51,6 @@ def test_dictionary_open_created():
     click_button_in_dialog('Execute')
     #verify
     waitForXpath("//div[@class = 'content' and text() = 'Parser task has been started']")
-    time.sleep(2)
     #close dialog
     click_button_in_dialog('Close')
     #verify task view
