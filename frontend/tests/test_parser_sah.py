@@ -124,7 +124,6 @@ def test_variant_edition():
     enter_data('Gloss', gross_variant_01)
     enter_data('Gr', gr_variant_01_updated)
     enter_data('Trans_ru', trans_ru_variant_01)
-    time.sleep(2)
     #click Save in User defined variant dialog
     waitForXpath("//div[text() = 'User defined variant']/..//div[contains(@class,'actions')]/button[text() = 'Save']").click()
     #verify lex modified
