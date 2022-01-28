@@ -34,7 +34,7 @@ def test_distance_map_unavailable_for_nonadmin():
 def test_select_1_dictionary_map_admin():
     logout()
     login(admin, password)
-    submenu('Tools', 'Distance map')
+    submenu('Tools', 'Language genetic proximity map')
     time.sleep(1) #do not remove
     waitForXpath("//h1[text() = 'Select a dictionary for analysis']", 150)
     distance_map_select_dictionary(dictionary)

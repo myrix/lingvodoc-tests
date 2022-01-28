@@ -11,7 +11,7 @@ import config
 from config import *
 
 def test_open_tools_maps():
-    submenu('Tools', 'Maps')
+    submenu('Tools', 'Map of the languages and dialects')
     time.sleep(1) #do not remove
     #verify zoom in 
     waitForXpath("//a[@title = 'Zoom in' and text() = '+']", 3)

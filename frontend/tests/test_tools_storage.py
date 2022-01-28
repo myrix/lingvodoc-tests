@@ -11,7 +11,7 @@ import config
 from config import *
 
 def test_open_tools_storage():
-    submenu('Tools', 'Storage')
+    submenu('Tools', 'Library of linguistic maps')
     time.sleep(1) #do not remove
     #verify that page is opened
     config.driver.switch_to_window(config.driver.window_handles[1])  
