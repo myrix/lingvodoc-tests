@@ -58,9 +58,9 @@ def test_submenu_tools():
     waitForXpath("//a/label[text() = 'Map of the languages and dialects']", 3)
     waitForXpath("//a/label[text() = 'Search and map’s creating']", 3)
     waitForXpath("//a/label[text() = 'Library of linguistic maps']", 3)
-    assert_equal(len(get_elements("//a/label[text() = 'Edit of the dialects classification']")), 0, "Distance map should not be available for non-admin user") #388
-    waitForXpath("//a/label[text() = 'Languages']", 3)
-    assert_equal(len(get_elements("//a/label[text() = 'Edit interface translations']")), 0, "Edit interface translations should not be found") #538
+    waitForXpath("//a/label[text() = 'Edit of the dialects classification']", 3)
+    assert_equal(len(get_elements("//a/label[text() = 'Language genetic proximity map']")), 0, "Distance map should not be available for non-admin user") #388
+    assert_equal(len(get_elements("//a/label[text() = 'Edit translations']")), 0, "Edit interface translations should not be found") #538
 
 def test_submenu_dashboard():
     config.driver.back()

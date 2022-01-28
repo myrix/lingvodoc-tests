@@ -41,7 +41,7 @@ def test_add_csv_file():
 
 def test_import_starling_dict():
     open_initial_page()
-    submenu('Dashboard', 'Import Starling dictionaries')
+    submenu('Dashboard', 'Import Excel and Starling dictionaries')
     waitForXpath("//div[@class = 'linker']//i[@class = 'dropdown icon']").click()
     waitForXpath("//div//span[text() = '" + file_01 + "']").click()
     waitForXpath("//div[@class = 'blob-columns']//button[text() = '" + text_to_click + "']").click()

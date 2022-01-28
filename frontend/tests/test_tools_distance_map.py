@@ -29,7 +29,7 @@ def expand_node_in_dictionary_tree(node_to_expand):
 def test_distance_map_unavailable_for_nonadmin():
     click_menu('Tools')
     #verify that distance map is not available for non-admin user #388
-    assert_equal(len(get_elements("//a/label[text() = 'Distance map']")), 0, "Distance map should not be available for non-admin user")
+    assert_equal(len(get_elements("//a/label[text() = 'Language genetic proximity map']")), 0, "Distance map should not be available for non-admin user")
 
 def test_select_1_dictionary_map_admin():
     logout()

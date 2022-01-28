@@ -11,7 +11,7 @@ import config
 from config import *
 
 def test_open_tools_languages():
-    submenu('Tools', 'Edit translations')
+    submenu('Tools', 'Edit of the dialects classification')
     time.sleep(1) #do not remove    
     waitForXpath("//span[text() = 'Uralic']", 30)
     waitForXpath("//button[text() = 'Edit']", 15)
