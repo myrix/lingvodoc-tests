@@ -34,6 +34,6 @@ def test_open_search_results_for_map():
 def test_close_storage_page():
     config.driver.close()
     config.driver.switch_to_window(config.driver.window_handles[0])
-    waitForXpath("//a/label[text() = 'Storage']")
+    waitForXpath("//a/label[text() = 'Library of linguistic maps']")
 
 
