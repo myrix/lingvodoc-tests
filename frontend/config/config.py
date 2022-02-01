@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 import time, os, datetime, traceback
 
 import re
@@ -71,7 +71,8 @@ def setup_module():
         driver = webdriver.Chrome(desired_capabilities=capabilities, chrome_options=chrome_options)
 
     try:
-        driver.implicitly_wait(4)
+        driver.implicitly_wait(8)
+        driver.set_page_load_timeout(16)
         driver.maximize_window()
         driver.set_window_size(1920, 1080)
         driver.delete_all_cookies()
