@@ -11,7 +11,7 @@ sys.path.append('./config')
 import config
 from config import *
 
-date_stamp = str(datetime.datetime.now())
+date_stamp = str(datetime.datetime.now())[-4:]
 perspective_name = 'Test_sah_parser perspective' + date_stamp
 dictionary_name = 'Test_sah_parser' + date_stamp
 file_to_upload = 'sah.odt'
@@ -23,7 +23,7 @@ lex_variant_01 = 'саха'
 lex_variant_01_updated = lex_variant_01 + '_updated'
 parts_variant_01 = 'parts_entered'
 gr_variant_01 = 'N,attr'
-gr_variant_01_updated = gr_variant_01 + '_updated'
+gr_variant_01_updated = gr_variant_01 + '_updated1'
 gross_variant_01 = 'gross_entered'
 trans_ru_variant_01 = 'trans_ru_entered'
 
@@ -88,9 +88,9 @@ def test_text_markup_word_01():
     #click table icon to open text markup dialog
     waitForXpath("//button[text() = '" + parser_name + "']/following-sibling::button//i[@class = 'table icon']").click()
     #click word_01
-    waitForXpath("//div[@id = 'markup-content']//p//span[@id = '4' and @class = 'unverified' and text() = '" + word_01 + "']").click()
+    waitForXpath("(//div[@id = 'markup-content']//p//span[@class = 'unverified' and text() = '" + word_01 + "'])[1]").click()
     #verify word becomes selected
-    waitForXpath("//div[@id = 'markup-content']//p//span[@id = '4' and @class = 'unverified selected' and text() = '" + word_01 + "']")
+    waitForXpath("(//div[@id = 'markup-content']//p//span[@class = 'unverified selected' and text() = '" + word_01 + "'])[1]")
     #verify button appears
     waitForXpath("//button[text()='Add variant']")
     #verify proposed variant
@@ -136,11 +136,38 @@ def test_variant_edition():
     #verify trans_ru
     assert_equal('trans_ru: ' + trans_ru_variant_01, waitForXpath("//span[text() = 'trans_ru: ']/..").text)
 
-def test_close_markup_dialog():
+def test_discard_markup():
     #click Close in markup dialog
     click_button_in_dialog("Close")
     #discard changes by clicking OK in Confirmation dialog
     click_button_in_dialog("OK")
+
+def test_save_markup():
+    raise SkipTest
+    #TBD: uncomment as soon as #611 is fixed
+    #click table icon to open text markup dialog
+    waitForXpath("//button[text() = '" + parser_name + "']/following-sibling::button//i[@class = 'table icon']").click()
+    #click word_01
+    waitForXpath("//div[@id = 'markup-content']//p//span[@id = '5' and @class = 'unverified' and text() = '" + word_01 + "']").click()
+    #open User defined variant dialog
+    waitForXpath("(//i[@class='edit icon'])[1]").click()
+    value = waitForXpath("//div[contains(@class,'visible active')]//label[text() = 'Gr']/..//input").get_attribute("value")
+    assert_equal(gr_variant_01, value)
+    enter_data('Lex', lex_variant_01_updated)
+    enter_data('Parts', parts_variant_01)
+    enter_data('Gloss', gross_variant_01)
+    enter_data('Gr', gr_variant_01_updated)
+    enter_data('Trans_ru', trans_ru_variant_01)
+    #click Save in User defined variant dialog
+    waitForXpath("//div[text() = 'User defined variant']/..//div[contains(@class,'actions')]/button[text() = 'Save']").click()
+    time.sleep(1)
+    #click Save in markup dialog
+    click_button_in_dialog("Save")
+    # check that there is no error #TBD: #611
+    assert_xpath_found("//div[starts-with(@class,'ui red')]", timeout=5)
+    click_button_in_dialog("Close")
+    #dialog should disapear
+    assert_equal(len(get_elements("//div[contains(@class,'header') and contains(text(), 'Text markup')]")), 0, "Text markup dialog should disappear")
 
 def test_delete_created_dictionary():
     # just to clean up
