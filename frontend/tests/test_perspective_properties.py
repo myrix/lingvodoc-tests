@@ -34,7 +34,7 @@ def test_properties_set():
     #reopen
     click_lexical_properties()
     # verify that modified options are still there
-    time.sleep(1)
+    time.sleep(2) #do not remove
     config.driver.find_element_by_xpath("(//div[contains(@class,'ui checked')]//label)[1]")
     config.driver.find_element_by_xpath("//div[text()='Sound']")
 
