@@ -14,7 +14,7 @@ def test_open_tools_translations():
     logout()
     login(admin,password)
     #login as admin
-    submenu('Tools', 'Edit interface translations')
+    submenu('Tools', 'Edit translations')
     time.sleep(1) #do not remove
     #verify menu
     waitForXpath("//div/a[text() = 'Perspective']")
