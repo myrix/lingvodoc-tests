@@ -143,8 +143,6 @@ def test_discard_markup():
     click_button_in_dialog("OK")
 
 def test_save_markup():
-    raise SkipTest
-    #TBD: uncomment as soon as #611 is fixed
     #click table icon to open text markup dialog
     waitForXpath("//button[text() = '" + parser_name + "']/following-sibling::button//i[@class = 'table icon']").click()
     #click word_01
@@ -163,7 +161,7 @@ def test_save_markup():
     time.sleep(1)
     #click Save in markup dialog
     click_button_in_dialog("Save")
-    # check that there is no error #TBD: #611
+    #check that there is no error #611
     assert_xpath_found("//div[starts-with(@class,'ui red')]", timeout=5)
     click_button_in_dialog("Close")
     #dialog should disapear
