@@ -73,7 +73,7 @@ def test_lex_cognate_sugg_unselect_match():
     #deselect Match translations
     waitForXpath("//label[contains(text(), 'Match translations')]").click()
     click_button_in_dialog('Compute')
-    waitForXpath("//h3[contains(text(), 'Analysis results')]", 180) #571
+    waitForXpath("//h3[contains(text(), 'Analysis results')]", 500) #571
     #TBD: verify numbers
 
 def test_compute_nizyam_pagination():
