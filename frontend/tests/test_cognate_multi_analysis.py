@@ -22,6 +22,8 @@ def test_cognate_multi_analysis_compute():
     Cognate_multi_lang_analysis = 'Cognate multi-language analysis'
     open_tools(Cognate_multi_lang_analysis)
     #click Compute button
+    waitForXpath("//button[text() = 'Compute']", COMPUTE_TIMEOUT)
+    time.sleep(1)
     waitForXpath("//button[text() = 'Compute']", COMPUTE_TIMEOUT).click()
     waitForXpath("//h3[contains(text(), 'Analysis results')]", ANALYSIS_TIMEOUT)
     #verify results
