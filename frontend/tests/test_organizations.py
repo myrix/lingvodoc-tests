@@ -34,7 +34,7 @@ def test_organizations_request_link():
     waitForXpath("//table//td[text() = '" + organization_name + "']/../td[2]/button[text() = 'Request link']").click()
     #TBD:verify  text of success message
     waitForXpath("//div[contains(@class,'message')]", 10)
-    waitForXpath("//table//td[text() = '" + organization_name + "']/../td[2]/button[text() = 'Link requested'], 10")
+    waitForXpath("//table//td[text() = '" + organization_name + "']/../td[2]/button[text() = 'Link requested']", 10)
 
 def test_organizations_close():
     click_button_in_dialog('Close')

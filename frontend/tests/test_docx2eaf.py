@@ -35,7 +35,7 @@ def test_docx2eaf_01():
     #verify that Convert button becomes enabled and click it
     click_convert_button()
     #verify four files
-    waitForXpath("//div[text() = 'Converted successfully']", 20)
+    waitForXpath("//div[text() = 'Converted successfully']", 50)
     waitForXpath("//a[text() = '.eaf file']")
     waitForXpath("//a[text() = 'check .txt']")
     waitForXpath("//a[text() = 'check .docx']")
@@ -53,7 +53,7 @@ def test_docx2eaf_02():
     waitForXpath("//label[text() = 'All tables']/..").click()
     click_convert_button()
     #verify two files
-    waitForXpath("//div[text() = 'Converted successfully']", 60)
+    waitForXpath("//div[text() = 'Converted successfully']", 100)
     waitForXpath("//a[text() = '.eaf file']")
     waitForXpath("//a[text() = 'check .txt']")
 
@@ -68,7 +68,7 @@ def test_docx2eaf_03():
     file_to_upload_with_browse(file_to_use)
     click_convert_button()
     #verify two files
-    waitForXpath("//div[text() = 'Converted successfully']", 20)
+    waitForXpath("//div[text() = 'Converted successfully']", 50)
     waitForXpath("//a[text() = '.eaf file']")
     waitForXpath("//a[text() = 'check .txt']")
 

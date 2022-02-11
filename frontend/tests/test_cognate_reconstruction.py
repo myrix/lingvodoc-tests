@@ -11,7 +11,7 @@ sys.path.append('./config')
 import config
 from config import *
 
-ANALYSIS_TIMEOUT = 500
+ANALYSIS_TIMEOUT = 800
 COMPUTE_TIMEOUT = 25
 
 def test_cognate_reconst_compute():
