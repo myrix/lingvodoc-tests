@@ -26,14 +26,15 @@ def test_dictionaries_organizations():
     invoke_context_command(Organizations)
     #verify dialog opens
     waitForXpath("//div[contains(@class,'visible active')]/div/div[contains(@class,'header') and contains(text(), 'Organizations')]")
-    waitForXpath("//div[contains(@class,'visible active')]//span[contains(text(), 'Linked organizations: none.')]")
-    waitForXpath("//div[contains(@class,'visible active')]//span[contains(text(), 'Organizations available to link to:')]/../div[1]//span[text() = '" + organization_name + "']")
+    waitForXpath("//div[contains(@class,'visible active')]//div[text() = 'Linked organizations:']")
+    waitForXpath("//div[contains(@class,'visible active')]//div[@class = 'lingvo-organizations-none' and text() = '—']")
+    waitForXpath("//div[contains(@class,'visible active')]//div[contains(text(), 'Organizations available to link to:')]/../table//td[text() = '" + organization_name + "']")
 
 def test_organizations_request_link():
-    waitForXpath("//div[contains(@class,'visible active')]//span[contains(text(), 'Organizations available to link to:')]/../div[1]//button[text() = 'Request link']").click()
+    waitForXpath("//table//td[text() = '" + organization_name + "']/../td[2]/button[text() = 'Request link']").click()
     #TBD:verify  text of success message
     waitForXpath("//div[contains(@class,'message')]", 10)
-    waitForXpath("//div[contains(@class,'visible active')]//span[contains(text(), 'Organizations available to link to:')]/../div[1]//button[text() = 'Link requested']", 10)
+    waitForXpath("//table//td[text() = '" + organization_name + "']/../td[2]/button[text() = 'Link requested'], 10")
 
 def test_organizations_close():
     click_button_in_dialog('Close')
@@ -57,12 +58,12 @@ def test_requests_accept_request():
     invoke_context_command(Organizations)
     #verify dialog opens
     waitForXpath("//div[contains(@class,'visible active')]/div/div[contains(@class,'header') and contains(text(), 'Organizations')]")
-    waitForXpath("//div[contains(@class,'visible active')]//span[contains(text(), 'Linked organizations: none.')]")
-    waitForXpath("//div[contains(@class,'visible active')]//span[contains(text(), 'Organizations available to link to:')]/../div[1]//span[text() = '" + organization_name + "']")
+    waitForXpath("//div[contains(@class,'visible active')]//div[text() = 'Linked organizations:']")
+    waitForXpath("//div[contains(@class,'visible active')]//div[@class = 'lingvo-organizations-none' and text() = '—']")
     #request link
-    waitForXpath("//div[contains(@class,'visible active')]//span[contains(text(), 'Organizations available to link to:')]/../div[1]//button[text() = 'Request link']").click()
+    waitForXpath("//table//td[text() = '" + organization_name + "']/../td[2]/button[text() = 'Request link']").click()
     waitForXpath("//div[contains(@class,'message')]", 10)
-    waitForXpath("//div[contains(@class,'visible active')]//span[contains(text(), 'Organizations available to link to:')]/../div[1]//button[text() = 'Link requested']", 10)
+    waitForXpath("//table//td[text() = '" + organization_name + "']/../td[2]/button[text() = 'Link requested']", 10)
     #close dialog
     click_button_in_dialog('Close')
     #Administrator->Requests
@@ -82,4 +83,4 @@ def test_requests_accept_request():
     invoke_context_command(Organizations)
     #verify dialog opens
     waitForXpath("//div[contains(@class,'visible active')]/div/div[contains(@class,'header') and contains(text(), 'Organizations')]")
-    waitForXpath("//div[contains(@class,'visible active')]//span[contains(text(), 'Linked organizations:')]/../div[1]//span[text() = '" + organization_name + "']")
+    waitForXpath("//div[contains(@class,'visible active')]//div[contains(text(), 'Linked organizations:')]/..//td[text() = '" + organization_name + "']")
