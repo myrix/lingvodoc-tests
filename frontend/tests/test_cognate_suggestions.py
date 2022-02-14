@@ -64,21 +64,7 @@ def test_lex_cognate_sugg_connect_closedialog():
     #close dialog by clicking on [x]
     waitForXpath("//i[contains(@class, 'close icon')]").click()  
 
-def test_lex_cognate_sugg_unselect_match():
-    open_initial_page()
-    dictionary = 'Dictionary of Livvik dialect in Finland'
-    open_lexical_view(dictionary)
-    waiting_for_table_to_appear()
-    open_tools(Cognate_suggestions)    
-    #deselect Match translations
-    waitForXpath("//label[contains(text(), 'Match translations')]").click()
-    click_button_in_dialog('Compute')
-    waitForXpath("//h3[contains(text(), 'Analysis results')]", 800) #571
-    #TBD: verify numbers
-
 def test_compute_nizyam_pagination():
-    #close dialog by clicking on [x]
-    waitForXpath("//i[contains(@class, 'close icon')]").click()
     open_initial_page()
     dictionary = 'Dictionary of Nizyam dialect of the Khanty language'
     open_lexical_view(dictionary)
