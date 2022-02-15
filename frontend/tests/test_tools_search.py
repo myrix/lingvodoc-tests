@@ -26,10 +26,13 @@ def test_search_01():
     waitForXpath("//button[contains(text(),'Only registered users can create new search links')]") #393
 
 def test_view_lexical_entry():
+    #Uralic-Udmurt-Middle
     waitForXpath("//span[text() = 'Uralic']")
     #expand
     waitForXpath("//div/button[@aria-label='Expand'][1]").click()
     waitForXpath("//span[text() = 'Udmurt']")
+    waitForXpath("//div/button[@aria-label='Expand'][1]").click()
+    waitForXpath("//span[text() = 'Middle']")
     waitForXpath("//div/button[@aria-label='Expand'][1]").click()
     dict_name = 'Dictionary of the Middle Subdialect of the Udmurt Language (Village Vylyngurt, Syumsinsky District)'
     waitForXpath("//span[text() = '" + dict_name + "']")
