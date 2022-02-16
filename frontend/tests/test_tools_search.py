@@ -21,7 +21,7 @@ def test_search_01():
     #search for: Категориальое ударение
     search_string = 'Категориальое ударение'
     maps_search(search_string)
-    element = waitForXpath("//div[contains(text(),'Found ')]", 15)
+    element = waitForXpath("//div[contains(text(),'Found')]", 15)
     assert_equal('Found 1 results on map', element.text)
     waitForXpath("//button[contains(text(),'Only registered users can create new search links')]") #393
 
@@ -95,7 +95,7 @@ def test_get_link_to_search_results():
     elt.clear()
     elt.send_keys("something_that_cannot_be_found")
     waitForXpath("//button[text() =  'Search']", 10).click()
-    element = waitForXpath("//div[contains(text(),'Found ')]", 15)
+    element = waitForXpath("//div[contains(text(),'Found')]", 15)
     assert_equal('Found 0 results on map', element.text)
     waitForXpath("//button[contains(text(),'Get link to search results')]", 15).click()
     #verify that link is created
@@ -104,7 +104,7 @@ def test_get_link_to_search_results():
     link_text = waitForXpath("//div[contains(text(),'Link to search results:')]/a").text
     waitForXpath("//div[contains(text(),'Link to search results:')]/a", 15).click()
     time.sleep(1) #do not remove
-    element = waitForXpath("//div[contains(text(),'Found ')]", 15)
+    element = waitForXpath("//div[contains(text(),'Found')]", 15)
     assert_equal('Found 0 results on map', element.text)
     #verify that url is changed after clicking on the link
     new_url = config.driver.current_url

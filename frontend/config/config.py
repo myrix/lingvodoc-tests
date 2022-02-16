@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 import time, os, datetime, traceback
 
 import re
@@ -221,7 +221,7 @@ def maps_search(search_string):
     search_element.clear()
     search_element.send_keys(search_string)
     waitForXpath("//button[text() = 'Search']", 8).click()
-    waitForXpath("//div[contains(text(),'Found ')]", 15)
+    waitForXpath("//div[contains(text(),'Found')]", 15)
 
 def scroll_to(element):
     driver.execute_script('return arguments[0].scrollIntoView({block: "center"});', element)
