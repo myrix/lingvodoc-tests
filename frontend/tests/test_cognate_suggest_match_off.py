@@ -25,8 +25,11 @@ def test_lex_cognate_sugg_unselect_match():
     time.sleep(1)
     click_button_in_dialog('Compute')
     time.sleep(2) #do not remove
-    waitForXpath("//button[contains(@class, 'lingvo-button-violet') and text() = 'Compute']", 900)
-    time.sleep(10) #do not remove (h3 appears after sometime Compute becomes available)
-    waitForXpath("//h3[contains(text(), 'Analysis results')]", 100) #571 #612
+    waitForXpathDisappear("//div[contains(@class, 'visible active lingvo-modal2')]//button/span[contains(text(), 'Computing...')]", 1000)
+    waitForXpath("//button[text() = 'Compute']", 50)
+    time.sleep(5) #do not remove
+    assert_equal(len(get_elements("//h3[contains(text(), 'Analysis results')]")), 1, "Analysis results should be found") #571 #612
+    waitForXpath("//h3[contains(text(), 'Analysis results')]", 100)
+    assert_equal(len(get_elements("//pre[text()='Skipping text output, too long.']")), 1, "too long text should be found")
     #close dialog by clicking on [x]
     waitForXpath("//i[contains(@class, 'close icon')]").click()

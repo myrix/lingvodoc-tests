@@ -45,6 +45,9 @@ def test_cognate_multi_udmurt_lang():
     waitForXpath("//span[contains(text(), 'Udmurt')]", 20).click()
     time.sleep(1) #do not remove 
     waitForXpath( "//button[text() = 'Compute']", COMPUTE_TIMEOUT).click()
+    time.sleep(2) #do not remove
+    waitForXpathDisappear("//div[contains(@class, 'visible active lingvo-modal2')]//button/span[contains(text(), 'Computing...')]", 1000)
+    time.sleep(2) # do not remove
     waitForXpath("//h3[contains(text(), 'Analysis results')]",600)
     text_to_verify = 'XLSX-exported analysis results'
     waitForXpath("//a[contains(text(), '" + text_to_verify + "')]")
