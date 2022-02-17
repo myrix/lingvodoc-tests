@@ -94,7 +94,7 @@ def test_compute_nizyam_pagination():
 def test_cognate_sugg_unauth_user():
     logout()
     config.driver.get(server_url + "/dictionary/1559/19/perspective/1559/20/view")
-    time.sleep(2) #do not remove
+    time.sleep(5) #do not remove
     waitForXpath("//th/ul/li/label[contains(text(),'Word')]", 30)
     #verify that there is no Cognate suggestions in Tools menu for unauth user #387
     element = waitForXpath("//div[contains(text(), 'Tools')]/../i", 10)

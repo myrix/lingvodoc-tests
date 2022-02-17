@@ -18,7 +18,7 @@ def test_cognate_performance():
     logout()
     login(admin, password)
     config.driver.get(server_url + "/dictionary/2639/4200/perspective/2639/4204/edit")
-    time.sleep(2) #do not remove
+    time.sleep(5) #do not remove
     search_for(string_to_search)
     time.sleep(1) #do not remove
     #wait for 1 entry to be found

@@ -20,7 +20,7 @@ def test_convert_to_dictionary():
     logout()
     login(admin, password)
     config.driver.get(server_url + "/dictionary/2866/5/perspective/2866/9/view")
-    time.sleep(2)
+    time.sleep(5)
     # wait for a table appearance
     waitForXpath("//th[contains(@class, 'entityHeader')]", 50)
     waitForXpath("//div/a[contains(text(),'View published')]", 50).click()

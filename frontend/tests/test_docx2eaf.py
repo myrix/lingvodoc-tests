@@ -24,7 +24,7 @@ def click_convert_button():
 # https://github.com/ispras/lingvodoc-react/issues/545
 def test_docx2eaf_01():
     config.driver.get(server_url + "/docx2eaf")
-    time.sleep(2) #do not remove
+    time.sleep(5) #do not remove
     #verify Browse button
     waitForXpath("//button[text() = 'Browse...']")
     #verify that Convert button is disabled
@@ -43,7 +43,7 @@ def test_docx2eaf_01():
 
 def test_docx2eaf_02():
     config.driver.get(server_url + "/docx2eaf")
-    time.sleep(2) #do not remove
+    time.sleep(5) #do not remove
     #verify Browse button
     waitForXpath("//button[text() = 'Browse...']")
     #select file and then set options
@@ -59,7 +59,7 @@ def test_docx2eaf_02():
 
 def test_docx2eaf_03():
     config.driver.get(server_url + "/docx2eaf")
-    time.sleep(2) #do not remove
+    time.sleep(5) #do not remove
     #verify Browse button
     waitForXpath("//button[text() = 'Browse...']")
     #set option Separate by paragraphs option and then select file
