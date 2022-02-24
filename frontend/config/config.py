@@ -1,27 +1,9 @@
 ﻿# -*- coding: utf-8 -*-
-import time, os, datetime, traceback
-
-import re
-import uuid
-import webtest
-from selenium import webdriver
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.firefox.options import Options as FirefoxOptions
-from selenium.webdriver.chrome.options import Options as ChromeOptions
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.common.exceptions import TimeoutException
-from selenium.webdriver.common.action_chains import ActionChains
-from selenium.webdriver.common.keys import Keys
-from nose.tools import *
-from nose import SkipTest # pylint: disable=unused-import
-import locale_config # pylint: disable=unused-import
+from globconf import *
 from locale_config import *
 
-jenkins_job   = os.getenv("JOB_URL", "")
-
 portal_server_url = os.environ.get("PORTAL_SERVER_URL")
-if portal_server_url != None:
+if portal_server_url is not None:
     server_url = portal_server_url
 else:
     server_url = "http://83.149.198.62"
@@ -105,22 +87,6 @@ def wait_for_languages(attempt = 0):
         wait_for_languages(attempt + 1)
 
 
-def get_elements(xpath):
-    return driver.find_elements_by_xpath(xpath)
-
-def get_element(xpath):
-    try:
-        elements=get_elements(xpath)
-        if elements:
-            return elements[0]
-        return None
-    except TimeoutException:
-        create_screenshot(3)
-        safe_print("Failed to find xpath: `" + safe_str(xpath) + "`")
-        raise
-    return None
-
-
 def teardown_module():
     driver.quit()
 
@@ -156,9 +122,6 @@ def login(user, pwd):
     else:
         user_name_to_verify = 'Администратор' 
     waitForXpath("//span[@class='top_menu__signed-user' and text()='" + user_name_to_verify +"']", 100)
-
-def click(el):
-    el.click()
 
 def logout():
     element = waitForXpath("//div[@class = 'right menu']/div", 10)
@@ -221,9 +184,6 @@ def maps_search(search_string):
     search_element.send_keys(search_string)
     waitForXpath("//button[text() = 'Search']", 8).click()
     waitForXpath("//div[contains(text(),'Found ')]", 15)
-
-def scroll_to(element):
-    driver.execute_script('return arguments[0].scrollIntoView({block: "center"});', element)
 
 def click_tasks_button():
     waitForXpath("//img[@class = 'icon-tasks']").click()
@@ -294,18 +254,6 @@ def check_text_of_element(xpath, timeout, regex, assert_msg=""):
     match = re.match(regex, element.text)
     assert_is_not_none(match, assert_msg)
 
-
-def assert_xpath_found(xpath, timeout, assert_msg=""):
-    # asserts if element found
-    # please note that presence_of_element_located() is used here instead of visibility_of_element_located()
-    found = True
-    try:
-        WebDriverWait(driver, timeout).until(EC.presence_of_element_located((By.XPATH, xpath)))
-    except: # pylint: disable=bare-except
-        found = False
-    assert not found, assert_msg
-
-
 def wait_for_successful_click(xpath, timeout, scroll=True):
     start = time.time()
     while time.time() - start < timeout:
@@ -329,9 +277,9 @@ def generate_unique_name(length=7):
     return uuid.uuid4().hex[:length]
 
 
-def get_auth_header(login, password):
+def get_auth_header(plogin, ppassword):
     res = app.post('/api/signin',
-                   params='{"login":"%s","password":"%s"}' % (login, password),
+                   params='{"login":"%s","password":"%s"}' % (plogin, ppassword),
                    content_type='application/json')
     headers = str(res.headers)
     auth_tkt  = re.match('.*(auth_tkt[^;]*).*', headers).group(1)
@@ -357,71 +305,6 @@ def my_file_search(search_string):
 def waiting_for_table_to_appear():
     waitForXpath("//th/ul/li/label[contains(text(), 'Word')]", 15)
 
-def get_current_url():
-    return driver.current_url
-
-def safe_try_(test_function, *args):
-    try:
-        return test_function(*args)
-    except :
-        None
-    return None
-
-def try_(test_function, *args):
-    try:
-        return test_function(*args)
-    except TimeoutException:
-        create_screenshot(3)
-        raise
-    except AssertionError:
-        create_screenshot(3)
-        raise
-    except :
-        create_screenshot(3)
-        raise
-
-def create_screenshot(levFunction=2):
-    function_name =  traceback.extract_stack(None, levFunction)[0][2]
-    date_stamp = str(datetime.datetime.now())
-    date_stamp = date_stamp.replace(" ", "_").replace(":", "_").replace("-", "_")
-    screenshot_name_to_save = "./Screenshots/" + date_stamp + "_" + function_name + ".png"
-    print("Screenshot is taken: " + screenshot_name_to_save)
-    driver.save_screenshot(screenshot_name_to_save)
-    if jenkins_job :
-        print("Screenshot URL: " + jenkins_job + "ws/frontend/" +screenshot_name_to_save) # in Jenkins execution it will print URL also
-    else:
-        print ("Failed on URL", get_current_url())
-
-def waitForXpathDisappear(xpath, timeout=5,) :
-    return WebDriverWait(driver, timeout).until_not(EC.visibility_of_element_located((By.XPATH, xpath)))
-
-def waitForXpath(xpath, timeout=5) :
-    try:
-        return WebDriverWait(driver, timeout).until(EC.visibility_of_element_located((By.XPATH, xpath)))
-    except TimeoutException:
-        create_screenshot(3)
-        safe_print("Failed to find xpath: `" + safe_str(xpath) + "`")
-        raise
-        
-def safe_print(text):
-    try: 
-        print(text)
-    except Exception:   #pylint: disable=broad-except
-        None            #pylint: disable=pointless-statement
-    
-def safe_str(obj):
-    try: 
-        return str(obj)
-    except UnicodeEncodeError:
-        return str(obj.encode('utf-8', 'ignore'))
-    return ""
-
-def waitForUnclickableXpath(xpath, timeout=5,) :
-    return WebDriverWait(driver, timeout).until_not(EC.element_to_be_clickable((By.XPATH, xpath)))
-
-def waitForClickableXpath(xpath, timeout=5) :
-    return WebDriverWait(driver, timeout).until(EC.element_to_be_clickable((By.XPATH, xpath)))
-
 def search_for(search_string):
     search_element = waitForXpath("//form//input[@placeholder='Search']", 20)
     search_element.clear()
@@ -429,9 +312,6 @@ def search_for(search_string):
     time.sleep(1)
     ActionChains(driver).send_keys(Keys.RETURN).perform()
     time.sleep(1)
-
-def click_button_in_dialog(button_name):
-    waitForXpath("//div[contains(@class,'visible active')]//div[contains(@class,'actions')]/button[text() = '" + button_name + "']").click()
 
 def dashboard_create_dictionary_open():
     submenu('Dashboard', 'Create dictionary')
