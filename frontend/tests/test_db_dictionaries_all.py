@@ -33,8 +33,8 @@ def test_dictionaries_sorting():
 
 def test_languages_list():
     waitForXpath("//div//input[@placeholder = 'Start typing language name']")
-    #Verify list of languages (e.g.): Dolgan [3]
-    waitForXpath("//li/button[text() = 'Dolgan [3]']", 10)
+    #Verify list of languages (e.g.): Dolgan [4
+    waitForXpath("//li/button[contains(text(), 'Dolgan [')]", 10)
     
 def test_dictionaries_list():
     #verify list of dictionaries
@@ -43,7 +43,7 @@ def test_dictionaries_list():
 
 def test_navigation_to_dictionary():
     #click any language in the list, verify navigation
-    waitForXpath("//li/button[text() = 'Dolgan [3]']").click()
+    waitForXpath("//li/button[contains(text(), 'Dolgan [')]").click()
     #verify that dictionary is highlighted
     waitForXpath("//li[contains(@class, 'highlighted')]/span[text() = 'Dolgan']")
     #navigation - Up

@@ -24,7 +24,7 @@ def click_convert_button():
 # https://github.com/ispras/lingvodoc-react/issues/545
 def test_docx2eaf_01():
     config.driver.get(server_url + "/docx2eaf")
-    time.sleep(2) #do not remove
+    time.sleep(5) #do not remove
     #verify Browse button
     waitForXpath("//button[text() = 'Browse...']")
     #verify that Convert button is disabled
@@ -35,7 +35,7 @@ def test_docx2eaf_01():
     #verify that Convert button becomes enabled and click it
     click_convert_button()
     #verify four files
-    waitForXpath("//div[text() = 'Converted successfully']", 20)
+    waitForXpath("//div[text() = 'Converted successfully']", 50)
     waitForXpath("//a[text() = '.eaf file']")
     waitForXpath("//a[text() = 'check .txt']")
     waitForXpath("//a[text() = 'check .docx']")
@@ -43,7 +43,7 @@ def test_docx2eaf_01():
 
 def test_docx2eaf_02():
     config.driver.get(server_url + "/docx2eaf")
-    time.sleep(2) #do not remove
+    time.sleep(5) #do not remove
     #verify Browse button
     waitForXpath("//button[text() = 'Browse...']")
     #select file and then set options
@@ -53,13 +53,13 @@ def test_docx2eaf_02():
     waitForXpath("//label[text() = 'All tables']/..").click()
     click_convert_button()
     #verify two files
-    waitForXpath("//div[text() = 'Converted successfully']", 60)
+    waitForXpath("//div[text() = 'Converted successfully']", 100)
     waitForXpath("//a[text() = '.eaf file']")
     waitForXpath("//a[text() = 'check .txt']")
 
 def test_docx2eaf_03():
     config.driver.get(server_url + "/docx2eaf")
-    time.sleep(2) #do not remove
+    time.sleep(5) #do not remove
     #verify Browse button
     waitForXpath("//button[text() = 'Browse...']")
     #set option Separate by paragraphs option and then select file
@@ -68,7 +68,7 @@ def test_docx2eaf_03():
     file_to_upload_with_browse(file_to_use)
     click_convert_button()
     #verify two files
-    waitForXpath("//div[text() = 'Converted successfully']", 20)
+    waitForXpath("//div[text() = 'Converted successfully']", 50)
     waitForXpath("//a[text() = '.eaf file']")
     waitForXpath("//a[text() = 'check .txt']")
 

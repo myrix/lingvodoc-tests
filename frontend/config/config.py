@@ -53,7 +53,8 @@ def setup_module():
         driver = webdriver.Chrome(desired_capabilities=capabilities, chrome_options=chrome_options)
 
     try:
-        driver.implicitly_wait(4)
+        driver.implicitly_wait(8)
+        driver.set_page_load_timeout(16)
         driver.maximize_window()
         driver.set_window_size(1920, 1080)
         driver.delete_all_cookies()
@@ -183,7 +184,7 @@ def maps_search(search_string):
     search_element.clear()
     search_element.send_keys(search_string)
     waitForXpath("//button[text() = 'Search']", 8).click()
-    waitForXpath("//div[contains(text(),'Found ')]", 15)
+    waitForXpath("//div[contains(text(),'Found')]", 15)
 
 def click_tasks_button():
     waitForXpath("//img[@class = 'icon-tasks']").click()

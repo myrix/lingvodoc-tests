@@ -18,7 +18,7 @@ def test_phonology():
     logout()
     login(admin, password)
     config.driver.get(server_url + "/dictionary/2088/4/perspective/2088/7/view")
-    time.sleep(2)
+    time.sleep(5)
     open_tools(Phonology)
     time.sleep(1) #do not remove
     # Waiting for the page to load

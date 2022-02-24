@@ -11,7 +11,7 @@ sys.path.append('./config')
 import config
 from config import *
 
-date_stamp = str(datetime.datetime.now())
+date_stamp = str(datetime.datetime.now())[-4:]
 perspective_name = 'Test_mariyskiy_parser perspective' + date_stamp
 dictionary_name = 'Test_mariyskiy_parser' + date_stamp
 file_to_upload = 'pochelamut.docx'
@@ -78,29 +78,31 @@ def test_text_markup_word_01():
     #click table icon to open text markup dialog
     waitForXpath("//button[text() = '" + parser_name + "']/following-sibling::button//i[@class = 'table icon']").click()
     #click word_01
-    waitForXpath("//div[@id = 'markup-content']//p//span[@id = '284' and @class = 'unverified' and text() = '" + word_01 + "']").click()
+    waitForXpath("//div[@id = 'markup-content']//p//span[@class = 'unverified' and text() = '" + word_01 + "']").click()
     #verify word becomes selected
-    waitForXpath("//div[@id = 'markup-content']//p//span[@id = '284' and @class = 'unverified selected' and text() = '" + word_01 + "']")
+    waitForXpath("//div[@id = 'markup-content']//p//span[@class = 'unverified selected' and text() = '" + word_01 + "']")
     #verify button appears
     waitForXpath("//button[text()='Add variant']")
     #verify proposed variant
     waitForXpath("//div[@class = 'header']//span[text() = 'мастар']") 
     
-word_02_1 = 'эр'
+word_02_1 = 'Эр'
+word_02_1_variant = 'эр'
 word_02_2 = 'эрдене'
+word_02_2_variant = 'эрдене'
 def test_text_markup_word_02():
     #click word_02
-    waitForXpath("//div[@id = 'markup-content']//p//span[@id = '1201' and @class = 'unverified' and text() = '" + word_02_1 + "']").click()
+    waitForXpath("(//div[@id = 'markup-content']//p//span[@class = 'unverified' and text() = '" + word_02_1 + "'])[1]").click()
     #verify button appears
     waitForXpath("//button[text()='Add variant']")
     #verify proposed variant
-    waitForXpath("//div[@class = 'header']//span[text() = '" + word_02_1 + "']")
+    waitForXpath("//div[@class = 'header']//span[text() = '" + word_02_1_variant + "']")
     #verify word becomes selected
-    waitForXpath("//div[@id = 'markup-content']//p//span[@id = '1204' and @class = 'unverified' and text() = '" + word_02_2 + "']").click()
+    waitForXpath("(//div[@id = 'markup-content']//p//span[@class = 'unverified' and text() = '" + word_02_2 + "'])[1]").click()
     #verify button appears
     waitForXpath("//button[text()='Add variant']")
     #verify proposed variant
-    waitForXpath("//div[@class = 'header']//span[text() = '" + word_02_2 + "']")
+    waitForXpath("//div[@class = 'header']//span[text() = '" + word_02_2_variant + "']")
 
 def test_close_markup_dialog():
     #click Close in markup dialog

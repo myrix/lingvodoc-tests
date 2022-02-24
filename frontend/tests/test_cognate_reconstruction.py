@@ -11,8 +11,6 @@ sys.path.append('./config')
 import config
 from config import *
 
-ANALYSIS_TIMEOUT = 400
-COMPUTE_TIMEOUT = 25
 
 def test_cognate_reconst_compute():
     logout()
@@ -23,10 +21,15 @@ def test_cognate_reconst_compute():
     Cognate_reconstruction = 'Cognate reconstruction'
     open_tools(Cognate_reconstruction)
     #click Compute button
-    waitForXpath("//button[text() = 'Compute']", COMPUTE_TIMEOUT).click()
-    waitForXpath("//h3[contains(text(), 'Analysis results')]", ANALYSIS_TIMEOUT)
+    time.sleep(1)
+    click_button_in_dialog('Compute')
+    time.sleep(2) #do not remove
+    waitForXpathDisappear("//div[contains(@class, 'visible active lingvo-modal2')]//button/span[contains(text(), 'Computing...')]", 800)
+    waitForXpath("//button[text() = 'Compute']", 50)
+    time.sleep(3) #do not remove
+    assert_equal(len(get_elements("//h3[contains(text(), 'Analysis results')]")), 1, "Analysis results should be found")
+    waitForXpath("//h3[contains(text(), 'Analysis results')]", 100)
     #verify РЕКОНСТРУКЦИЯ ПРАФОРМ
     text_to_verify = 'РЕКОНСТРУКЦИЯ ПРАФОРМ'
     waitForXpath("//h3[contains(text(), 'Analysis results')]/../div/pre[contains(text(), '" + text_to_verify + "')]", 180)
-
 

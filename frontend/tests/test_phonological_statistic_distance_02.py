@@ -17,7 +17,7 @@ perspective_to_add_01 = 'Uralic › Mansi › Eastern dialect › Dictionary of 
 def test_phonological_statistical_distance_572():
     # https://github.com/ispras/lingvodoc-react/issues/572
     config.driver.get(server_url + "/dictionary/1230/570/perspective/1230/571/view")
-    time.sleep(5)
+    time.sleep(8) #do not remove
     open_tools(Phonological_statistical_distance)
     # Waiting for the page to load
     waitForXpath("//div[text() = 'Add perspective']", 35)

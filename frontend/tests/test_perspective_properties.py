@@ -34,13 +34,13 @@ def test_properties_set():
     #reopen
     click_lexical_properties()
     # verify that modified options are still there
-    time.sleep(1)
+    time.sleep(2) #do not remove
     config.driver.find_element_by_xpath("(//div[contains(@class,'ui checked')]//label)[1]")
     config.driver.find_element_by_xpath("//div[text()='Sound']")
 
 def test_properties_unset_option():
     config.driver.get(server_url + "/dictionary/4003/17/perspective/4003/21/edit")
-    time.sleep(1) #do not remove
+    time.sleep(5) #do not remove
     click_lexical_properties()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), \"Lexical Entries' properties\")]/../div[*]/"
                                                                                        "div[text()='Translations']/../"

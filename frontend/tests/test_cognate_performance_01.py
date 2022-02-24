@@ -18,10 +18,11 @@ def test_cognate_performance():
     logout()
     login(admin, password)
     config.driver.get(server_url + "/dictionary/2639/4200/perspective/2639/4204/edit")
-    time.sleep(2) #do not remove
+    time.sleep(5) #do not remove
     search_for(string_to_search)
+    time.sleep(1) #do not remove
     #wait for 1 entry to be found
-    waitForXpath("//td//div[text()='" + string_to_search + "']")
+    waitForXpath("//td//div[text()='" + string_to_search + "']", 8)
     #click Cognates button for this entry
     waitForXpath("//td//button[text() = 'Cognates']").click()
     #verify that it does not take too much time to open dialog (10 sec)
