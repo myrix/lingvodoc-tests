@@ -4,7 +4,6 @@ import traceback
 import re                       # pylint: disable=unused-import
 import uuid                     # pylint: disable=unused-import
 import time                     # pylint: disable=unused-import
-import webtest                  # pylint: disable=unused-import
 from selenium import webdriver  # pylint: disable=unused-import
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
@@ -23,6 +22,10 @@ jenkins_job   = os.getenv("JOB_URL", "")
 
 def cdriver():
     return config.driver
+
+def refresh():
+    cdriver().refresh()
+    time.sleep(2)
 
 def get_current_url():
     return cdriver().current_url
@@ -67,7 +70,7 @@ def waitForXpathDisappear(xpath, timeout=5,) :
         return WebDriverWait(cdriver(), timeout).until_not(EC.visibility_of_element_located((By.XPATH, xpath)))
     except TimeoutException:
         create_screenshot(3)
-        safe_print("Failed to find xpath: `" + safe_str(xpath) + "`")
+        safe_print("Failed to wait dissapearing xpath: `" + safe_str(xpath) + "`")
         raise
 
 def waitForXpath(xpath, timeout=5) :
@@ -126,3 +129,30 @@ def assert_xpath_found(xpath, timeout, assert_msg=""):
     except: # pylint: disable=bare-except
         found = False
     assert not found, assert_msg
+
+def safe_check_element(xpath, exists, warnings) :
+    e = len(get_elements(xpath))>0
+    if e != exists :  # if not found element but should be
+        if exists :
+            print("Failed to find element `{0}`.\n{1}".format(xpath, warnings))
+        else:
+            print("Found element `{0}`.\n{1}".format(xpath, warnings))
+    return e != exists
+
+def safe_assert_equal(val1, val2, message=""):
+    try :
+        assert_equal(val1, val2, message)
+    except Exception as err:   #pylint: disable=broad-except
+        print(err)
+        create_screenshot(3)
+        return True
+    return False
+
+def safe_assert_in(val1, val2, message=""):
+    try :
+        assert_in(val1, val2, message)
+    except Exception as err:   #pylint: disable=broad-except
+        print(err)
+        create_screenshot(3)
+        return True
+    return False

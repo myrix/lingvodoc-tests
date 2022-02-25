@@ -1,4 +1,5 @@
 ﻿# -*- coding: utf-8 -*-
+import webtest
 from globconf import *
 from locale_config import *
 
