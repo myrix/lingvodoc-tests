@@ -13,8 +13,8 @@ def test_authors_open():
     waitForXpath("//h2[text() = '" + text_to_verify + "']", 15)
 
 def test_authors_participant_01():
-    waitForXpath("//div[@class = 'header' and text() = 'Норманская Юлия Викторовна']")
-    href_to_verify = waitForXpath("//div[@class = 'header' and text() = 'Норманская Юлия Викторовна']/../..").get_attribute("href")
+    waitForXpath("//div[@class = 'header' and text() = 'Normanskaya Julia Viktorovna']")
+    href_to_verify = waitForXpath("//div[@class = 'header' and text() = 'Normanskaya Julia Viktorovna']/../..").get_attribute("href")
     assert_in("http://iling-ran.ru/main/scholars/normanskaya", href_to_verify)
 
 #TBD: verify links, verify contacts
