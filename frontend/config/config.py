@@ -17,7 +17,7 @@ else:
 
 platfrom = "windows"
 driver = None
-browser = os.environ.get("SELENIUM_BROWSER")
+browser = os.getenv("SELENIUM_BROWSER", "")   #  no default browser
 admin = "modis"
 username = "julianor"
 password = "G59TVXu2unvbtg"
@@ -30,7 +30,7 @@ def setup_module():
     global driver
     global browser
     global app
-    browser = os.environ.get("SELENIUM_BROWSER")
+    browser = os.getenv("SELENIUM_BROWSER", "")   #  no default browser
 
     if browser == "firefox":
         firefox_options = FirefoxOptions()
