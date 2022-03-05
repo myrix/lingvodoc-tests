@@ -16,7 +16,7 @@ parser_name = 'Парсер коми-зырянского языка Т.Арха
 msg_in_task = '(2/2) Reparsing of file Куратова Вӧр гормӧг.odt finished'
 href_01 = 'Куратова Вӧр гормӧг.odt'
 
-word_01 = 'овнытӧ' #red
+word_01 = 'овнытӧ' #db has been changed red -> green
 word_02 = 'корсьлы' #green
 
 
@@ -40,12 +40,12 @@ def test_remove_from_markup():
     waitForXpath("//li//a[contains(@href, '" + href_01 + "')]/../../ul//button[text() = '" + parser_name + "']/..//button//i[@class = 'table icon']").click()
     time.sleep(1)
     #word is unverified
-    waitForXpath("//div[@id = 'markup-content']//p//span[@class = 'unverified' and text() = '" + word_01 + "']")
+    #waitForXpath("//div[@id = 'markup-content']//p//span[@class = 'verified' and text() = '" + word_01 + "']")
     waitForXpath("//div[@id = 'markup-content']//p//span[@class = 'verified' and text() = '" + word_02 + "']")
     #click word_01
     waitForXpath("//div[@id = 'markup-content']//p//span[text() = '" + word_01 + "']").click()
     #verify word becomes selected
-    waitForXpath("//div[@id = 'markup-content']//p//span[@class = 'unverified selected' and text() = '" + word_01 + "']")
+    waitForXpath("//div[@id = 'markup-content']//p//span[@class = 'verified selected' and text() = '" + word_01 + "']")
     #verify button appears
     waitForXpath("//button[text()='Add variant']")
     waitForXpath("//div[@class='actions']//button[contains(text(), 'Remove from markup')]").click()
@@ -53,7 +53,7 @@ def test_remove_from_markup():
     #confirm removing from markup by clicking OK in Confirmation dialog
     click_button_in_dialog("OK")
     time.sleep(1)
-    assert_equal(len(get_elements("//div[@id = 'markup-content']//p//span[@class = 'unverified selected' and text() = '" + word_01 + "']")), 0, "Word should be not be selected")
+    assert_equal(len(get_elements("//div[@id = 'markup-content']//p//span[@class = 'verified selected' and text() = '" + word_01 + "']")), 0, "Word should be not be selected")
     #click Save in markup dialog
     click_button_in_dialog("Save")
     time.sleep(3) #do not remove
@@ -79,7 +79,7 @@ def test_delete_tasks():
 def test_verify_redo():
     waitForXpath("//li//a[contains(@href, '" + href_01 + "')]/../../ul//button[text() = '" + parser_name + "']/..//button//i[@class = 'table icon']").click()
     #verify initial state
-    waitForXpath("//div[@id = 'markup-content']//p//span[@class = 'unverified' and text() = '" + word_01 + "']")
+    #waitForXpath("//div[@id = 'markup-content']//p//span[@class = 'verified' and text() = '" + word_01 + "']")
     waitForXpath("//div[@id = 'markup-content']//p//span[@class = 'verified' and text() = '" + word_02 + "']")
 
 
