@@ -72,3 +72,20 @@ def test_docx2eaf_03():
     waitForXpath("//a[text() = '.eaf file']")
     waitForXpath("//a[text() = 'check .txt']")
 
+def test_docx2eaf_04():
+    config.driver.get(server_url + "/docx2eaf")
+    time.sleep(5) #do not remove
+    #verify Browse button
+    waitForXpath("//button[text() = 'Browse...']")
+    #set options (All tables, Separate by paragraphs, No header, No parsing) #632
+    waitForXpath("//label[text() = 'All tables']/..").click()
+    waitForXpath("//label[text() = 'Separate by paragraphs']/..").click()
+    waitForXpath("//label[text() = 'No header']/..").click()
+    waitForXpath("//label[text() = 'No parsing']/..").click()
+    file_to_use = '/files/' + 'Сказки_Рамстенд Г.Й..docx'
+    file_to_upload_with_browse(file_to_use)
+    click_convert_button()
+    #verify two files
+    waitForXpath("//div[text() = 'Converted successfully']", 500)
+    waitForXpath("//a[text() = '.eaf file']")
+    waitForXpath("//a[text() = 'check .txt']")
