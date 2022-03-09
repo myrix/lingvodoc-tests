@@ -39,8 +39,7 @@ def test_remove_from_markup():
     #click table icon to open text markup dialog
     waitForXpath("//li//a[contains(@href, '" + href_01 + "')]/../../ul//button[text() = '" + parser_name + "']/..//button//i[@class = 'table icon']").click()
     time.sleep(1)
-    #word is unverified
-    #waitForXpath("//div[@id = 'markup-content']//p//span[@class = 'verified' and text() = '" + word_01 + "']")
+    #word
     waitForXpath("//div[@id = 'markup-content']//p//span[@class = 'verified' and text() = '" + word_02 + "']")
     #click word_01
     waitForXpath("//div[@id = 'markup-content']//p//span[text() = '" + word_01 + "']").click()
@@ -79,13 +78,4 @@ def test_delete_tasks():
 def test_verify_redo():
     waitForXpath("//li//a[contains(@href, '" + href_01 + "')]/../../ul//button[text() = '" + parser_name + "']/..//button//i[@class = 'table icon']").click()
     #verify initial state
-    #waitForXpath("//div[@id = 'markup-content']//p//span[@class = 'verified' and text() = '" + word_01 + "']")
     waitForXpath("//div[@id = 'markup-content']//p//span[@class = 'verified' and text() = '" + word_02 + "']")
-
-
-
-
-
-
-
-

@@ -137,7 +137,7 @@ def click_signed_user_in_top_menu(user_name):
 def click_submenu_command(user_name, command):
     #click user_name in top menu and from dropdown menu select command
     click_signed_user_in_top_menu(user_name)
-    waitForXpath("//div[contains(@class, 'top_menu')]//a[text() = 'Requests']", 10).click()
+    waitForXpath("//div[contains(@class, 'top_menu')]//a[text() = '" + command + "']", 10).click()
 
 def click_menu(menu_name):
     waitForXpath("//a/label[text() = '" + menu_name + "']/..", 10).click()
