@@ -10,16 +10,39 @@ sys.path.append('./config')
 import config
 from config import *
 
-def test_add_organization():
+date_stamp = str(datetime.datetime.now())[-4:]
+org_name = 'AutoTest Название Организации' + date_stamp
+org_about = 'AutoTest Об Организации' + date_stamp
+
+def test_add_org_cancel():
     logout()
     login(admin, password)
     click_submenu_command(admin_name, 'Organizations')
     time.sleep(2) #do not remove
     waitForXpath("//button[text() = 'Add organization']").click()
-    #TBD: add organization name, About info
     click_button_in_dialog('Cancel')
 
-def test_requests_organization_admins():
+def test_add_org():
+    waitForXpath("//button[text() = 'Add organization']").click()
+    #add organization name, About info #618
+    set_text("//div[contains(@class, 'visible active lingvo-modal2')]//input", org_name)
+    #add About info
+    set_text("//div[contains(@class, 'visible active lingvo-modal2')]//textarea", org_about)
+    time.sleep(1)
+    click_button_in_dialog('Save')
+    #verify the created organization
+    waitForXpath("//table//div[text() = '" + org_name + "']")
+    waitForXpath("//table//div[text() = '" + org_about + "']")
+
+def test_become_an_admin():
+    waitForXpath("//div[text() = '" + org_name + "']/../..//td//button[text() = 'Become an administrator']").click() #629
+    #TBD: verify message
+
+def test_become_a_member():
+    waitForXpath("//div[text() = '" + org_name + "']/../..//td//button[text() = 'Become a member']").click() #629
+    #TBD: verify message
+
+def test_requests_org_admins():
     #Administrator->Requests
     click_submenu_command(admin_name, 'Requests')
     #make active Organization admins
@@ -27,14 +50,37 @@ def test_requests_organization_admins():
     waitForXpath("//div[contains(@class, 'tabular menu')]//a[@class='active item' and text() = 'Organization admins']")
     #verify table header
     waitForXpath("//th[text()='User']") #478
+    #accept request to become an administrator
+    waitForXpath("//div[contains(@class, 'active tab')]//tbody//td[text() = 'System Administrator']")
+    #Click Accept
+    waitForXpath("//div[contains(@class, 'active tab')]//td[text() = 'System Administrator']/..//button[text() = 'Accept']").click()    
+    waitForXpath("//div[contains(@class,'message')]", 10)
+    waitForXpath("//div[contains(text(),'Request accepted successfully')]", 10)
 
-#TBD: 
-# add organization
-# Become a member #629
-# Become an administrator
-# Accept a request
-# verify accepted Admin in Members and in Administrators columns 
-# delete the created organization
+def test_request_org_member():
+    #make active Organization users
+    waitForXpath("//div[contains(@class, 'tabular menu')]//a[@class='item' and text() = 'Organization users']").click()
+    #Click Accept
+    waitForXpath("//div[contains(@class, 'active tab')]//td[text() = 'System Administrator']/..//button[text() = 'Accept']").click()    
+    waitForXpath("//div[contains(@class,'message')]", 10)
+    waitForXpath("//div[contains(text(),'Request accepted successfully')]", 10)
+
+def test_accepted_admin_request():
+    click_submenu_command(admin_name, 'Organizations')
+    waitForXpath("//div[text() = '" + org_name + "']/../..//td//span[text()='You are an administrator']")
+    waitForXpath("//div[text() = '" + org_name + "']/../..//td[4]//div[text()='Администратор']")
+
+def test_accepted_member_request():
+    waitForXpath("//div[text() = '" + org_name + "']/../..//td//span[text()='You are a member']")
+    waitForXpath("//div[text() = '" + org_name + "']/../..//td[3]//div[text()='Администратор']")
+
+def test_delete_org():
+    waitForXpath("//div[text() = '" + org_name + "']/../..//td//button[@title = 'Delete']").click()
+    #confirm
+    click_button_in_dialog('Yes')
+    time.sleep(1)
+    assert_equal(len(get_elements("//div[text() = '" + org_name + "']")), 0, "Organization should not be in the table")
+
 
 
 
