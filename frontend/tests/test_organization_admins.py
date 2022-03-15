@@ -13,6 +13,8 @@ from config import *
 date_stamp = str(datetime.datetime.now())[-4:]
 org_name = 'AutoTest Название Организации' + date_stamp
 org_about = 'AutoTest Об Организации' + date_stamp
+org_name_en = 'AutoTest Название Организации' + date_stamp
+org_about_en = 'AutoTest Об Организации' + date_stamp
 
 def test_add_org_cancel():
     logout()
@@ -22,24 +24,30 @@ def test_add_org_cancel():
     waitForXpath("//button[text() = 'Add organization']").click()
     click_button_in_dialog('Cancel')
 
-def test_add_org():
+def test_add_org_en_ru():
     waitForXpath("//button[text() = 'Add organization']").click()
     #add organization name, About info #618
     set_text("//div[contains(@class, 'visible active lingvo-modal2')]//input", org_name)
     #add About info
     set_text("//div[contains(@class, 'visible active lingvo-modal2')]//textarea", org_about)
+    #add name  - English version for the added organization
+    waitForXpath("(//button[text()='Add translation'])[1]").click()
+    set_text("(//div[contains(@class,'ui fluid')]//input)[2]", org_name_en)
+    #add about  - English version for the added organization
+    waitForXpath("(//button[text()='Add translation'])[2]").click()
+    set_text("(//textarea[@rows='2'])[2]", org_about_en)
     time.sleep(1)
     click_button_in_dialog('Save')
     #verify the created organization
-    waitForXpath("//table//div[text() = '" + org_name + "']")
-    waitForXpath("//table//div[text() = '" + org_about + "']")
+    waitForXpath("//table//div[text() = '" + org_name_en + "']")
+    waitForXpath("//table//div[text() = '" + org_about_en + "']")
 
 def test_become_an_admin():
-    waitForXpath("//div[text() = '" + org_name + "']/../..//td//button[text() = 'Become an administrator']").click() #629
+    waitForXpath("//div[text() = '" + org_name_en + "']/../..//td//button[text() = 'Become an administrator']").click() #629
     #TBD: verify message
 
 def test_become_a_member():
-    waitForXpath("//div[text() = '" + org_name + "']/../..//td//button[text() = 'Become a member']").click() #629
+    waitForXpath("//div[text() = '" + org_name_en + "']/../..//td//button[text() = 'Become a member']").click() #629
     #TBD: verify message
 
 def test_requests_org_admins():
@@ -67,21 +75,18 @@ def test_request_org_member():
 
 def test_accepted_admin_request():
     click_submenu_command(admin_name, 'Organizations')
-    waitForXpath("//div[text() = '" + org_name + "']/../..//td//span[text()='You are an administrator']")
-    waitForXpath("//div[text() = '" + org_name + "']/../..//td[4]//div[text()='Администратор']")
+    waitForXpath("//div[text() = '" + org_name_en + "']/../..//td//span[text()='You are an administrator']")
+    waitForXpath("//div[text() = '" + org_name_en + "']/../..//td[4]//div[text()='Администратор']")
 
 def test_accepted_member_request():
-    waitForXpath("//div[text() = '" + org_name + "']/../..//td//span[text()='You are a member']")
-    waitForXpath("//div[text() = '" + org_name + "']/../..//td[3]//div[text()='Администратор']")
+    waitForXpath("//div[text() = '" + org_name_en + "']/../..//td//span[text()='You are a member']")
+    waitForXpath("//div[text() = '" + org_name_en + "']/../..//td[3]//div[text()='Администратор']")
 
 def test_delete_org():
-    waitForXpath("//div[text() = '" + org_name + "']/../..//td//button[@title = 'Delete']").click()
+    waitForXpath("//div[text() = '" + org_name_en + "']/../..//td//button[@title = 'Delete']").click()
     #confirm
     click_button_in_dialog('Yes')
     time.sleep(1)
-    assert_equal(len(get_elements("//div[text() = '" + org_name + "']")), 0, "Organization should not be in the table")
+    assert_equal(len(get_elements("//div[text() = '" + org_name_en + "']")), 0, "Organization should not be in the table")
 
-
-
-
-
+#TBD: switch to Rus and verify Russian localization for organization (name and about)
