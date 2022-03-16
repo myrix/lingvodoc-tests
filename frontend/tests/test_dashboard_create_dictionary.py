@@ -12,7 +12,9 @@ import config
 from config import *
 
 parent_language = 'Uralic'
-
+date_stamp = str(datetime.datetime.now())[-4:]
+dict_name_01 = "Test_dictionary_name" + date_stamp
+dict_perspective_name_01 = "Test_perspective_name" + date_stamp
 
 def test_dictionary_name_and_metadata():
     dashboard_create_dictionary_open()
@@ -24,7 +26,7 @@ def test_dictionary_name_and_metadata():
     #enter translation field
     input_field = waitForXpath("//div[contains(@class, 'ui action input')]/input")
     input_field.clear()
-    input_field.send_keys("Test_translation")
+    input_field.send_keys(dict_name_01)
 
     #verify that Expedition is ON by default
     class_attr = waitForXpath("//label[text() = 'Expedition']/..").get_attribute("class")
@@ -98,7 +100,7 @@ def test_dictionary_perspective_add():
     #enter perspective translation field
     input_field = waitForXpath("//div[contains(@class, 'ui action input')]/input")
     input_field.clear()
-    input_field.send_keys("Test_perspective translation")
+    input_field.send_keys(dict_perspective_name_01)
     #verify Create appeared
     waitForXpath("//button[contains(@class, 'ui fluid button') and text() = 'Create']").click()
     time.sleep(1)
@@ -113,8 +115,7 @@ def test_dictionary_open_created():
     #TBD: add more verification points (names etc) Uralic - Test_translation - Test_perspective translation
 
 def test_delete_created_dictionary():
-    dictionary_name = 'Test_translation'
-    delete_dictionary(dictionary_name)
+    delete_dictionary(dict_name_01)
 
 
 #TBD: 

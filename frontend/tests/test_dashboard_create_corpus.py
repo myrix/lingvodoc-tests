@@ -11,6 +11,10 @@ sys.path.append('./config')
 import config
 from config import *
 
+date_stamp = str(datetime.datetime.now())[-4:]
+corpus_name_01 = "Test_corpus_translation" + date_stamp
+corpus_perspective_name_01 = "Test_corpus perspective" + date_stamp
+
 def test_dashboard_create_corpus_open():
     submenu('Dashboard', 'Create corpus')
     time.sleep(1) #do not remove
@@ -30,7 +34,7 @@ def test_corpus_name_and_metadata():
     #enter translation field
     input_field = waitForXpath("//div[contains(@class, 'ui action input')]/input")
     input_field.clear()
-    input_field.send_keys("Test_corpus_translation")
+    input_field.send_keys(corpus_name_01)
     
     #verify that Expedition is ON by default
     class_attr = waitForXpath("//label[text() = 'Expedition']/..").get_attribute("class")
@@ -106,7 +110,7 @@ def test_corpus_perspective_add():
     #enter perspective translation field
     input_field = waitForXpath("//div[contains(@class, 'ui action input')]/input")
     input_field.clear()
-    input_field.send_keys("Test_corpus_perspective translation")
+    input_field.send_keys(corpus_perspective_name_01)
     #verify Create appeared
     waitForXpath("//button[contains(@class, 'ui fluid button') and text() = 'Create']").click()
     #verify that corpus created
@@ -119,8 +123,7 @@ def test_corpus_open_created():
     #TBD: add more verification points (names etc) Uralic - Test_translation - Test_perspective translation
 
 def test_delete_created_corpus():
-    corpus_name = 'Test_corpus_translation'
-    delete_corpus(corpus_name)
+    delete_corpus(corpus_name_01)
 
 
 #TBD: 

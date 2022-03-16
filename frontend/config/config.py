@@ -231,6 +231,8 @@ def delete_dictionary(dictionary_name):
     #in My dictionaries tab
     waitForXpath("//div[text() = '" + dictionary_name + "']", 35).click()
     waitForXpath("//div[text() = 'Remove dictionary']").click()
+    #confirm deletion by clicking OK in Confirmation dialog
+    click_button_in_dialog("OK")
     #verify dictionary has been deleted
     waitForXpathDisappear("//div[text() = '" + dictionary_name + "']", 10)
     assert_equal(len(get_elements("//div[text() = '" + dictionary_name + "']")), 0, "there should be no dictionary in the list")
@@ -247,6 +249,8 @@ def delete_corpus(corpus_name):
     waitForXpath("//div[text() = '" + corpus_name + "']", 35).click()
     time.sleep(1) #do not remove
     waitForXpath("//div[text() = 'Remove dictionary']").click()
+    #confirm deletion by clicking OK in Confirmation dialog
+    click_button_in_dialog("OK")
     #verify corpora has been deleted
     waitForXpathDisappear("//div[text() = '" + corpus_name + "']", 30)
     assert_equal(len(get_elements("//div[text() = '" + corpus_name + "']")), 0, "there should be no corpora in the list")

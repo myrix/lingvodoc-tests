@@ -41,6 +41,8 @@ def undo_remove_perspective():
     elt = config.driver.find_element_by_xpath(xpath)
     elt.click()
     waitForXpath("//div[@class = 'menu transition visible']//div[text() = 'Remove perspective']").click()
+    #confirm deletion by clicking OK in Confirmation dialog
+    click_button_in_dialog("OK")
     # wait until Lexical Entry disappear
     WebDriverWait(config.driver, 10).until(EC.invisibility_of_element(elt))
     # run curl command
@@ -72,6 +74,8 @@ def test_undo_remove_dictionary():
     elt = get_element(xpath_dict)
     elt.click()
     waitForXpath("//div[contains(@class, 'menu transition visible')]//div[text() = 'Remove dictionary']").click()
+    #confirm deletion by clicking OK in Confirmation dialog
+    click_button_in_dialog("OK")
     # wait until Dictionary disappear
     WebDriverWait(config.driver, 10).until(EC.invisibility_of_element(elt))
     # run curl command
