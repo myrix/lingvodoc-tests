@@ -80,6 +80,8 @@ def test_remove_uploaded_file():
     my_file_search(file_01)
     #click remove button
     waitForXpath("//table/tbody/tr[1]//button[text() = 'Remove']").click()
+    #confirm deletion by clicking OK in Confirmation dialog
+    click_button_in_dialog("OK")
     time.sleep(1) #do not remove
     #verify 0 
     assert_equal(len(get_elements("//table/tbody/tr")), 0, "we should have nothing in the table")
