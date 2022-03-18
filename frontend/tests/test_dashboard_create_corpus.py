@@ -61,7 +61,8 @@ def test_corpus_name_and_metadata():
     input_field.clear()
     input_field.send_keys("Test_corpus_Years")
     input_field.send_keys(Keys.RETURN)
-    """#TBD: uncomment after #351 is fixed
+    #Testing #351, #647
+
     #enter Title of the work
     input_field = waitForXpath("//label[text() = 'Title of the work']/../div/input")
     input_field.clear()
@@ -97,7 +98,7 @@ def test_corpus_name_and_metadata():
     input_field.clear()
     input_field.send_keys("Test_corpus_Bibliographic data of the translation")
     input_field.send_keys(Keys.RETURN)
-    """
+
     #verify Next Step appeared
     waitForXpath("//button[contains(@class, 'ui fluid button') and text() = 'Next Step']").click()
     #verify that add perspective is opened
@@ -107,8 +108,9 @@ def test_corpus_perspective_add():
     #add perspective
     waitForXpath("//button[text() = 'Add perspective']").click()
     waitForXpath("//button[text() = 'Add']").click()
+    time.sleep(1)
     #enter perspective translation field
-    input_field = waitForXpath("//div[contains(@class, 'ui action input')]/input")
+    input_field = waitForXpath("//div[contains(@class,'ui action')]//input[1]")
     input_field.clear()
     input_field.send_keys(corpus_perspective_name_01)
     #verify Create appeared
