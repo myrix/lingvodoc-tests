@@ -124,11 +124,13 @@ def login(user, pwd):
     else:
         user_name_to_verify = 'Администратор' 
     waitForXpath("//span[@class='top_menu__signed-user' and text()='" + user_name_to_verify +"']", 100)
+    time.sleep(2) #do not remove
 
 def logout():
     element = waitForXpath("//div[@class = 'right menu']/div", 10)
     element.click()
     waitForXpath("//a[text() = 'Sign out']", 15).click()
+    time.sleep(2) #do not remove
     waitForXpath("//div[text() = 'Sign In']", 10)
 
 def click_signed_user_in_top_menu(user_name):
