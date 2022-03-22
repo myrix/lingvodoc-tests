@@ -10,7 +10,7 @@ import config
 from config import *
 
 WORD_TIMEOUT = 15
-ANALYSIS_TIMEOUT = 800
+ANALYSIS_TIMEOUT = 1100
 COMPUTE_TIMEOUT = 25
 
 def test_cognate_multi_analysis_compute():
