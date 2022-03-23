@@ -18,6 +18,7 @@ def test_properties_set():
     logout()
     login(admin, password)
     config.driver.get(server_url + "/dictionary/4003/17/perspective/4003/21/edit")
+    time.sleep(5)
     click_lexical_properties()
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), \"Lexical Entries' properties\")]/../div[*]/"
                                                                                        "div[text()='Translations']/../"
