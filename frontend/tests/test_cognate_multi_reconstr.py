@@ -52,6 +52,8 @@ def test_cognate_multi_options():
 def test_cognate_multisugg_compute():
     #click Compute button
     waitForXpath("//button[text() = 'Compute']", COMPUTE_TIMEOUT).click()
+    time.sleep(2) #do not remove
+    waitForXpathDisappear("//div[contains(@class, 'visible active lingvo-modal2')]//button/span[contains(text(), 'Computing...')]", 1700)
     waitForXpath("//h3[contains(text(), 'Analysis results')]", 600)
     #verify РЕКОНСТРУКЦИЯ ПРАПРАФОРМ
     text_to_verify = 'РЕКОНСТРУКЦИЯ ПРАПРАФОРМ'
