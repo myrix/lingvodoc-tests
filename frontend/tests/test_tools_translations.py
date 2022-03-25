@@ -10,6 +10,11 @@ sys.path.append('./config')
 import config
 from config import *
 
+date_stamp = str(datetime.datetime.now())[-4:]
+translation_en_01 = 'AutoTest translation' + date_stamp
+translation_ru_01 = 'AutoTest перевод' + date_stamp
+updated = '_updated'
+
 def test_open_tools_translations():
     logout()
     login(admin,password)
@@ -19,7 +24,72 @@ def test_open_tools_translations():
     #verify menu
     waitForXpath("//div/a[text() = 'Perspective']")
 
-#TBD: add more verification points
+def test_add_new_translation_gist():
+    waitForXpath("//button[text() = 'Add new translation gist']").click() #659
+    time.sleep(1)
+    set_text("//button[text() = 'Add new translation gist']/../div[1]//input", translation_en_01)
+    time.sleep(1)    
+    waitForXpath("//h4[text() = '" + translation_en_01 + "']/..//button[text() = 'Add Translation']").click()
+    set_text("//h4[text() = '" + translation_en_01 + "']/..//../div[1]/div[2]//input", translation_ru_01)
+    time.sleep(1)
+    waitForXpath("//h4[text() = '" + translation_en_01 + "']/..//button[text() = 'Save']").click()
+    time.sleep(1)
+    #verify en
+    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + "']/..//input[@value = '" + translation_en_01 + "']")), 1)
+    #verify rus
+    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + "']/..//input[@value = '" + translation_ru_01 + "']")), 1)
+
+def test_f5_verify_added_gists():
+    #F5 and verify
+    config.driver.refresh()
+    time.sleep(5) #do not remove
+    #verify en
+    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + "']/..//input[@value = '" + translation_en_01 + "']")), 1)
+    #verify rus
+    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + "']/..//input[@value = '" + translation_ru_01 + "']")), 1)
+
+def test_edit_ru_translation():
+    #edit ru value
+    waitForXpath("//h4[text() = '" + translation_en_01 + "']/..//input[@value = '" + translation_ru_01 + "']").click()
+    set_text("//h4[text() = '" + translation_en_01 + "']/..//input[@value = '" + translation_ru_01 + "']", translation_ru_01 + updated)
+    time.sleep(1)
+    waitForXpath("//h4[text() = '" + translation_en_01 + "']/..//button[text() = 'Save']").click()
+    #F5 and verify
+    config.driver.refresh()
+    time.sleep(5)
+    #verify en
+    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + "']/..//input[@value = '" + translation_en_01 + "']")), 1)
+    #verify rus
+    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + "']/..//input[@value = '" + translation_ru_01 + updated + "']")), 1)
+
+def test_edit_en_translation():
+    #edit ru value
+    waitForXpath("//h4[text() = '" + translation_en_01 + "']/..//input[@value = '" + translation_en_01 + "']").click()
+    set_text("//h4[text() = '" + translation_en_01 + "']/..//input[@value = '" + translation_en_01 + "']", translation_en_01 + updated)
+    time.sleep(1)
+    waitForXpath("//h4[text() = '" + translation_en_01 + updated + "']/..//button[text() = 'Save']").click()
+    #F5 and verify
+    config.driver.refresh()
+    time.sleep(5)
+    #verify en
+    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + updated + "']/..//input[@value = '" + translation_en_01 + updated + "']")), 1)
+    #verify rus
+    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + updated + "']/..//input[@value = '" + translation_ru_01 + updated + "']")), 1)
+
+def test_delete_ru_translation():
+    #delete ru
+    waitForXpath("//input[@value = '" + translation_ru_01 + updated + "']/../../..//button[contains(@class, 'lingvo-button-atom-delete')]").click() #556
+    time.sleep(1)
+    waitForXpath("//h4[text() = '" + translation_en_01 + updated + "']/..//button[text() = 'Save']").click()
+    #F5 and verify
+    config.driver.refresh()
+    time.sleep(5)
+    #verify en
+    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + updated + "']/..//input[@value = '" + translation_en_01 + updated + "']")), 1)
+    #verify rus
+    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + updated + "']/..//input[@value = '" + translation_ru_01 + updated + "']")), 0)
+
+
 
 
 
