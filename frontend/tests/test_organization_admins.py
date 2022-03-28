@@ -13,8 +13,8 @@ from config import *
 date_stamp = str(datetime.datetime.now())[-4:]
 org_name = 'AutoTest Название Организации' + date_stamp
 org_about = 'AutoTest Об Организации' + date_stamp
-org_name_en = 'AutoTest Название Организации' + date_stamp
-org_about_en = 'AutoTest Об Организации' + date_stamp
+org_name_en = 'AutoTest Organization name' + date_stamp
+org_about_en = 'AutoTest About info' + date_stamp
 
 def test_add_org_cancel():
     logout()
@@ -61,7 +61,7 @@ def test_requests_org_admins():
     #accept request to become an administrator
     waitForXpath("//div[contains(@class, 'active tab')]//tbody//td[text() = 'System Administrator']")
     #Click Accept
-    waitForXpath("//div[contains(@class, 'active tab')]//td[text() = 'System Administrator']/..//button[text() = 'Accept']").click()    
+    waitForXpath("//div[contains(@class, 'active tab')]//td//div[@class = 'header' and text() = '" + org_name_en + "']/../../../..//button[text() = 'Accept']").click()    
     waitForXpath("//div[contains(@class,'message')]", 10)
     waitForXpath("//div[contains(text(),'Request accepted successfully')]", 10)
 
@@ -69,7 +69,7 @@ def test_request_org_member():
     #make active Organization users
     waitForXpath("//div[contains(@class, 'tabular menu')]//a[@class='item' and text() = 'Organization users']").click()
     #Click Accept
-    waitForXpath("//div[contains(@class, 'active tab')]//td[text() = 'System Administrator']/..//button[text() = 'Accept']").click()    
+    waitForXpath("//div[contains(@class, 'active tab')]//td//div[@class = 'header' and text() = '" + org_name_en + "']/../../../..//button[text() = 'Accept']").click()    
     waitForXpath("//div[contains(@class,'message')]", 10)
     waitForXpath("//div[contains(text(),'Request accepted successfully')]", 10)
 
