@@ -25,11 +25,11 @@ def test_dictionaries_sorting():
     #Selecting by Organizations
     waitForXpath("//div/label[text() = 'By Organizations']").click()
     #Verifying Display mode By Organization
-    organization_to_verify = 'Институт языка, литературы и истории КарНЦ РАН'
-    waitForXpath("//div[contains(text(),'" + organization_to_verify + "')]", 10)
+    organization_to_verify_en = 'Institute of Language, Literature and History KarRC RAS'
+    waitForXpath("//div[contains(text(),'" + organization_to_verify_en + "')]", 10)
     #Selecting by Languages to run following tests
     waitForXpath("//div/label[text() = 'By Languages']").click()
-    assert_equal(len(get_elements("//div[contains(text(),'" + organization_to_verify + "')]")), 0, "Organizations should be invisible")
+    assert_equal(len(get_elements("//div[contains(text(),'" + organization_to_verify_en + "')]")), 0, "Organizations should be invisible")
 
 def test_languages_list():
     waitForXpath("//div//input[@placeholder = 'Start typing language name']")
