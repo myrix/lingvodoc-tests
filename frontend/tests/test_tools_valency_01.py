@@ -18,6 +18,8 @@ word_01 = 'Сӥзьыл'
 #https://github.com/ispras/lingvodoc-react/issues/650
 
 def test_open_tools_valency():
+    logout()
+    login(admin, password)
     submenu('Tools', 'Verb valency')
     time.sleep(2) #do not remove
     config.driver.refresh() #workaround
