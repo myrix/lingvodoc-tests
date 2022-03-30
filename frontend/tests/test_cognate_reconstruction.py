@@ -24,7 +24,7 @@ def test_cognate_reconst_compute():
     time.sleep(1)
     click_button_in_dialog('Compute')
     time.sleep(2) #do not remove
-    waitForXpathDisappear("//div[contains(@class, 'visible active lingvo-modal2')]//button/span[contains(text(), 'Computing...')]", 800)
+    waitForXpathDisappear("//div[contains(@class, 'visible active lingvo-modal2')]//button/span[contains(text(), 'Computing...')]", 1200)
     waitForXpath("//button[text() = 'Compute']", 50)
     time.sleep(3) #do not remove
     assert_equal(len(get_elements("//h3[contains(text(), 'Analysis results')]")), 1, "Analysis results should be found")
