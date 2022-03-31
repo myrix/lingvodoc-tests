@@ -29,8 +29,6 @@ def test_cognate_multi_analysis_compute():
     waitForXpathDisappear("//div[contains(@class, 'visible active lingvo-modal2')]//button/span[contains(text(), 'Computing...')]", ANALYSIS_TIMEOUT)
     waitForXpath("//button[text() = 'Compute']", 50)
     time.sleep(3) #do not remove
-    #waitForXpath("//button[text() = 'Compute']", COMPUTE_TIMEOUT).click()
-    #waitForXpath("//h3[contains(text(), 'Analysis results')]", ANALYSIS_TIMEOUT)
     #verify results
     assert_equal(len(get_elements("//h3[contains(text(), 'Analysis results')]")), 1, "Analysis results should be found")
     text_to_verify = 'XLSX-exported analysis results'
