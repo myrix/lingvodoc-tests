@@ -38,12 +38,12 @@ def test_sort_by_verbs():
     waitForXpath("//button[text() = 'Apply filter (prefix \"" + word_01 + "\")']").click()
     #verify
     text_to_verify = waitForXpath("//p[contains(text(),'Instances')]").text
-    safe_assert_equal(text_to_verify, 'Instances (1-1/1):')
+    assert_equal(text_to_verify, 'Instances (1-1/1):')
 
 def test_sort_by_cases():
     waitForXpath("//label[text()='Sort by cases']").click()
     time.sleep(1)
     #verify
     text_to_verify = waitForXpath("//p[contains(text(),'Instances')]").text
-    safe_assert_equal(text_to_verify, 'Instances (1-1/1):')
+    assert_equal(text_to_verify, 'Instances (1-1/1):')
 
