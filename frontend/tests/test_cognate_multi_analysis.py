@@ -10,7 +10,7 @@ import config
 from config import *
 
 WORD_TIMEOUT = 15
-ANALYSIS_TIMEOUT = 1700
+ANALYSIS_TIMEOUT = 2000
 COMPUTE_TIMEOUT = 25
 
 def test_cognate_multi_analysis_compute():
@@ -24,9 +24,15 @@ def test_cognate_multi_analysis_compute():
     #click Compute button
     waitForXpath("//button[text() = 'Compute']", COMPUTE_TIMEOUT)
     time.sleep(1)
-    waitForXpath("//button[text() = 'Compute']", COMPUTE_TIMEOUT).click()
-    waitForXpath("//h3[contains(text(), 'Analysis results')]", ANALYSIS_TIMEOUT)
+    waitForXpath( "//button[text() = 'Compute']", COMPUTE_TIMEOUT).click()
+    time.sleep(2) #do not remove
+    waitForXpathDisappear("//div[contains(@class, 'visible active lingvo-modal2')]//button/span[contains(text(), 'Computing...')]", ANALYSIS_TIMEOUT)
+    waitForXpath("//button[text() = 'Compute']", 50)
+    time.sleep(3) #do not remove
+    #waitForXpath("//button[text() = 'Compute']", COMPUTE_TIMEOUT).click()
+    #waitForXpath("//h3[contains(text(), 'Analysis results')]", ANALYSIS_TIMEOUT)
     #verify results
+    assert_equal(len(get_elements("//h3[contains(text(), 'Analysis results')]")), 1, "Analysis results should be found")
     text_to_verify = 'XLSX-exported analysis results'
     waitForXpath("//a[contains(text(), '" + text_to_verify + "')]")
     waitForXpath("//div[contains(text(), 'Etymological distance tree:')]")
