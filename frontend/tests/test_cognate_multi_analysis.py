@@ -34,6 +34,7 @@ def test_cognate_multi_analysis_compute():
     close_dialog_x()
 
 def test_cognate_multi_udmurt_lang():
+    raise SkipTest
     open_initial_page()
     dictionary = 'Dictionary of Yukonda dialect of Mansi'
     open_lexical_view(dictionary)
