@@ -10,8 +10,9 @@ import config
 from config import *
 
 WORD_TIMEOUT = 15
-ANALYSIS_TIMEOUT = 2000
+ANALYSIS_TIMEOUT = 2500
 COMPUTE_TIMEOUT = 25
+
 
 def test_cognate_multi_analysis_compute():
     logout()
@@ -21,14 +22,7 @@ def test_cognate_multi_analysis_compute():
     waiting_for_table_to_appear()
     Cognate_multi_lang_analysis = 'Cognate multi-language analysis'
     open_tools(Cognate_multi_lang_analysis)
-    #click Compute button
-    waitForXpath("//button[text() = 'Compute']", COMPUTE_TIMEOUT)
-    time.sleep(1)
-    waitForXpath( "//button[text() = 'Compute']", COMPUTE_TIMEOUT).click()
-    time.sleep(2) #do not remove
-    waitForXpathDisappear("//div[contains(@class, 'visible active lingvo-modal2')]//button/span[contains(text(), 'Computing...')]", ANALYSIS_TIMEOUT)
-    waitForXpath("//button[text() = 'Compute']", 50)
-    time.sleep(3) #do not remove
+    wait_for_compute_results(ANALYSIS_TIMEOUT, COMPUTE_TIMEOUT)
     #verify results
     assert_equal(len(get_elements("//h3[contains(text(), 'Analysis results')]")), 1, "Analysis results should be found")
     text_to_verify = 'XLSX-exported analysis results'
@@ -47,11 +41,8 @@ def test_cognate_multi_udmurt_lang():
     open_tools(Cognate_multi_lang_analysis)
     waitForXpath("//div[contains(text(), 'Add language')]", 20).click()
     waitForXpath("//span[contains(text(), 'Udmurt')]", 20).click()
-    time.sleep(1) #do not remove 
-    waitForXpath( "//button[text() = 'Compute']", COMPUTE_TIMEOUT).click()
-    time.sleep(2) #do not remove
-    waitForXpathDisappear("//div[contains(@class, 'visible active lingvo-modal2')]//button/span[contains(text(), 'Computing...')]", 1700)
-    time.sleep(2) # do not remove
+    time.sleep(1) #do not remove
+    wait_for_compute_results(ANALYSIS_TIMEOUT, COMPUTE_TIMEOUT)
     waitForXpath("//h3[contains(text(), 'Analysis results')]",600)
     text_to_verify = 'XLSX-exported analysis results'
     waitForXpath("//a[contains(text(), '" + text_to_verify + "')]")

@@ -373,3 +373,13 @@ def dictionary_markup_perspective_add(perspective_name):
     time.sleep(1)
     #verify that dictionary created
     waitForXpath("//div[text() = 'Dictionary created']")
+
+def wait_for_compute_results(timeout_analysis, timeout_compute):
+    #click Compute button
+    waitForXpath("//button[text() = 'Compute']", timeout_compute)
+    time.sleep(1)
+    waitForXpath( "//button[text() = 'Compute']", timeout_compute).click()
+    time.sleep(2) #do not remove
+    waitForXpathDisappear("//div[contains(@class, 'visible active lingvo-modal2')]//button/span[contains(text(), 'Computing...')]", timeout_analysis)
+    waitForXpath("//button[text() = 'Compute']", 50)
+    time.sleep(3) #do not remove

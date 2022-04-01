@@ -22,12 +22,15 @@ def test_lex_cognate_sugg_unselect_match():
     open_tools(Cognate_suggestions)    
     #deselect Match translations
     waitForXpath("//label[contains(text(), 'Match translations')]").click()
+    wait_for_compute_results(1000, 50)
+    """
     time.sleep(1)
     click_button_in_dialog('Compute')
     time.sleep(2) #do not remove
     waitForXpathDisappear("//div[contains(@class, 'visible active lingvo-modal2')]//button/span[contains(text(), 'Computing...')]", 1000)
     waitForXpath("//button[text() = 'Compute']", 50)
-    time.sleep(5) #do not remove
+    """
+    time.sleep(2) #do not remove
     assert_equal(len(get_elements("//h3[contains(text(), 'Analysis results')]")), 1, "Analysis results should be found") #571 #612
     waitForXpath("//h3[contains(text(), 'Analysis results')]", 100)
     assert_equal(len(get_elements("//pre[text()='Skipping text output, too long.']")), 1, "too long text should be found")
