@@ -14,8 +14,8 @@ def test_unauth_open_lexical():
     open_lexical_view(dictionary)
 
 def test_unauth_lexical_header():
-    waitForXpath("//th/ul/li/label[contains(text(),'Word')]", 15)
-    waitForXpath("//th/ul/li/label[contains(text(),'Phonemic  transcription')]")
+    waiting_for_table_to_appear()
+    waitForXpath("//th//li/label[contains(text(),'Phonemic  transcription')]")
     #TBD: add more verification points
     #create def test_unauth_lexical_body()
     #verify that data is the same.

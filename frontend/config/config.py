@@ -179,7 +179,7 @@ def open_paradigms(dictionary):
     #click view ->
     waitForXpath("//li/span[contains(text(),'" + dictionary + "')]/..//div/div[starts-with(text(), 'View (')]").click()
     waitForXpath("//li/span[contains(text(),'" + dictionary + "')]/..//a[text() = 'Paradigms']", 10).click()
-    waitForXpath("//table[@class = 'ui celled padded table content']/thead/tr/th/ul/li/label[text() = 'Paradigmatic forms and contexts']", 10)
+    waitForXpath("//table[@class = 'ui celled padded table content']//th//li/label[text() = 'Paradigmatic forms and contexts']", 10)
 
 
 def maps_search(search_string):
@@ -311,7 +311,7 @@ def my_file_search(search_string):
 
 
 def waiting_for_table_to_appear():
-    waitForXpath("//th/ul/li/label[contains(text(), 'Word')]", 15)
+    waitForXpath("//th//li/label[contains(text(), 'Word')]", 15)
 
 def search_for(search_string):
     search_element = waitForXpath("//form//input[@placeholder='Search']", 20)

@@ -32,7 +32,7 @@ def test_open_lexical():
 
 def test_lexical_header():
     waiting_for_table_to_appear()
-    waitForXpath("//th/ul/li/label[contains(text(),'Phonemic  transcription')]")
+    waitForXpath("//th//li/label[contains(text(),'Phonemic  transcription')]")
     #TBD: add more verification points
 
 def test_lexical_body():
