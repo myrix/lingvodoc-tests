@@ -24,11 +24,24 @@ def test_open_tools_valency():
     time.sleep(1)
     waitForXpath("//div[text() = 'Please select perspective.']", 60)
 
-def test_sort_by_verbs():
+def test_select_perspective():
     waitForXpath("//div[text() = 'Please select perspective.']").click()
     time.sleep(1)
     search = waitForXpath("//input[@class = 'search']")
     search.send_keys(perspective_01, Keys.ENTER)
+
+def test_sort_by_acceptance():
+    waitForXpath("//label[text()='Sort by acceptance']").click() #688
+    time.sleep(1)
+    #verify Accepted items appears
+    waitForXpath("//div[contains(text(), 'Accepted by')]")
+    waitForXpath("//label[text()='Sort by acceptance (accepted first) ']")
+    #click reorder
+    waitForXpath("//i[contains(@class,'sync alternate')]").click()
+    #unselect option
+    waitForXpath("//label[text()='Sort by acceptance (accepted last) ']").click()
+
+def test_sort_by_verbs():
     waitForXpath("//label[text()='Sort by verbs']").click()
     time.sleep(1)
     #click a word
@@ -47,3 +60,4 @@ def test_sort_by_cases():
     text_to_verify = waitForXpath("//p[contains(text(),'Instances')]").text
     assert_equal(text_to_verify, 'Instances (1-1/1):')
 
+#TBD: Sort by acceptance + Sort by verbs
