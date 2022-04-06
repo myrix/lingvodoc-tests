@@ -55,6 +55,7 @@ def test_sort_by_cases():
     #verify
     text_to_verify = waitForXpath("//p[contains(text(),'Instances')]").text
     assert_equal(text_to_verify, 'Instances (1-2/2):')
+    #verify index is changed
     assert_equal(len(get_elements("//div[@class = 'ui header' and text() = '" + word_01 + "']/../div[4]//div[text()='Accepted by Норманская Юлия Викторовна']")), 1, "This is the first item")
 
 def test_sort_by_acceptance():
