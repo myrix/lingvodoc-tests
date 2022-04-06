@@ -326,6 +326,11 @@ def dashboard_create_dictionary_open():
     time.sleep(1) #do not remove
     waitForXpath("//div[contains(@class,'ui header') and text() = 'Please, select the parent language']", 30)
 
+def dashboard_create_corpus_open():
+    submenu('Dashboard', 'Create corpus')
+    time.sleep(1) #do not remove
+    waitForXpath("//div[contains(@class,'ui header') and text() = 'Please, select the parent language']", 40)
+
 def select_parent_language(parent_language):
     #verify languages loaded
     waitForXpath("//span[text() = '" + parent_language + "']/../..//button[text() = 'Select']", 20).click()
@@ -373,6 +378,20 @@ def dictionary_markup_perspective_add(perspective_name):
     time.sleep(1)
     #verify that dictionary created
     waitForXpath("//div[text() = 'Dictionary created']")
+
+def corpus_perspective_add(perspective_name):
+    #add perspective
+    waitForXpath("//button[text() = 'Add perspective']").click()
+    waitForXpath("//button[text() = 'Add']").click()
+    time.sleep(1)
+    #enter perspective translation field
+    input_field = waitForXpath("//div[contains(@class,'ui action')]//input[1]")
+    input_field.clear()
+    input_field.send_keys(perspective_name)
+    #verify Create appeared
+    waitForXpath("//button[contains(@class, 'ui fluid button') and text() = 'Create']").click()
+    #verify that corpus created
+    waitForXpath("//div[text() = 'Corpus created']")
 
 def wait_for_compute_results(timeout_analysis, timeout_compute):
     #click Compute button
