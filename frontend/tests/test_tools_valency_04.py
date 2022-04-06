@@ -26,16 +26,7 @@ def test_open_tools_valency():
     waitForXpath("//div[text() = 'Please select perspective.']", 60)
 
 def test_create_valency_data_01():
-    waitForXpath("//div[text() = 'Please select perspective.']").click()
-    time.sleep(1)
-    search = waitForXpath("//input[@class = 'search']")
-    search.send_keys(perspective_01, Keys.ENTER)
-    time.sleep(1)
-    
-    #click Create valency button if it is avaiable
-    if len(get_elements("//*[contains(text(), 'Create valency data')]")) > 0:
-        waitForXpath("//*[contains(text(), 'Create valency data')]").click()
-
+    create_valency_data(perspective_01)
     #verify
     text_to_verify = waitForXpath("//p[contains(text(),'Instances')]", 20).text
     assert_equal(text_to_verify, 'Instances (1-9/9):')
@@ -44,14 +35,7 @@ def test_create_valency_data_02():
     open_initial_page()
     submenu('Tools', 'Verb valency')
     time.sleep(2) #do not remove
-    waitForXpath("//div[text() = 'Please select perspective.']").click()
-    time.sleep(1)
-    search = waitForXpath("//input[@class = 'search']")
-    search.send_keys(perspective_02, Keys.ENTER) #668
-    time.sleep(1)
-    #click Create valency button if it is avaiable
-    if len(get_elements("//*[contains(text(), 'Create valency data')]")) > 0:
-        waitForXpath("//*[contains(text(), 'Create valency data')]").click()
+    create_valency_data(perspective_02)
     #verify
     text_to_verify = waitForXpath("//p[contains(text(),'Instances')]", 20).text
     assert_equal(text_to_verify, 'Instances (1-25/100):')
@@ -60,14 +44,7 @@ def test_create_valency_data_03():
     open_initial_page()
     submenu('Tools', 'Verb valency')
     time.sleep(2) #do not remove
-    waitForXpath("//div[text() = 'Please select perspective.']").click()
-    time.sleep(1)
-    search = waitForXpath("//input[@class = 'search']")
-    search.send_keys(perspective_03, Keys.ENTER) #684
-    time.sleep(1)
-    #click Create valency button if it is avaiable
-    if len(get_elements("//*[contains(text(), 'Create valency data')]")) > 0:
-        waitForXpath("//*[contains(text(), 'Create valency data')]").click()
+    create_valency_data(perspective_03)
     #verify
     text_to_verify = waitForXpath("//p[contains(text(),'Instances')]", 20).text
     assert_equal(text_to_verify, 'Instances (1-25/5103):')

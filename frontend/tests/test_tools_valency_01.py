@@ -27,10 +27,7 @@ def test_open_tools_valency():
     waitForXpath("//div[text() = 'Please select perspective.']", 60)
 
 def test_select_perspective():
-    waitForXpath("//div[text() = 'Please select perspective.']").click()
-    time.sleep(1)
-    search = waitForXpath("//input[@class = 'search']")
-    search.send_keys(perspective_01, Keys.ENTER)
+    create_valency_data(perspective_01)
     #verify options
     waitForXpath("//label[text()='Selected by default: off']")
     waitForXpath("//label[text()='Sort by verbs']")
@@ -38,7 +35,6 @@ def test_select_perspective():
     #verify disabled buttons
     waitForXpath("//button[contains(@class, 'disabled') and text()='Accept all selected']")
     waitForXpath("//button[contains(@class, 'disabled') and text()='Reject all selected']")
-
 
 def test_hover_over():
     assert_equal(len(get_elements("//span[text() = '" + word_01 + "']")), 1, "there should be 1 item")

@@ -402,3 +402,12 @@ def wait_for_compute_results(timeout_analysis, timeout_compute):
     waitForXpathDisappear("//div[contains(@class, 'visible active lingvo-modal2')]//button/span[contains(text(), 'Computing...')]", timeout_analysis)
     waitForXpath("//button[text() = 'Compute']", 50)
     time.sleep(3) #do not remove
+
+def create_valency_data(perspective_name):
+    waitForXpath("//div[text() = 'Please select perspective.']").click()
+    time.sleep(1)
+    search = waitForXpath("//input[@class = 'search']")
+    search.send_keys(perspective_name, Keys.ENTER)
+    #click Create valency button if it is avaiable
+    if len(get_elements("//*[contains(text(), 'Create valency data')]")) > 0:
+        waitForXpath("//*[contains(text(), 'Create valency data')]").click()

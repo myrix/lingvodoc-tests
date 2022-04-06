@@ -25,10 +25,7 @@ def test_open_tools_valency():
     waitForXpath("//div[text() = 'Please select perspective.']", 60)
 
 def test_select_perspective():
-    waitForXpath("//div[text() = 'Please select perspective.']").click()
-    time.sleep(1)
-    search = waitForXpath("//input[@class = 'search']")
-    search.send_keys(perspective_01, Keys.ENTER)
+    create_valency_data(perspective_01)
 
 def test_sort_by_acceptance():
     waitForXpath("//label[text()='Sort by acceptance']").click() #688
