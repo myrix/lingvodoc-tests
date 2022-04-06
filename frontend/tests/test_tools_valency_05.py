@@ -50,24 +50,24 @@ def test_accept():
     assert_equal(len(get_elements("//div[@class = 'ui header' and text() = '" + word_01 + "']/../div[3]//div[text()='Accepted by Норманская Юлия Викторовна']")), 1, "This is the first item")
 
 def test_sort_by_cases():
-    raise SkipTest #remove this line as soon as 692 is fixed
     waitForXpath("//label[text()='Sort by cases']").click()
     time.sleep(1)
     #verify
     text_to_verify = waitForXpath("//p[contains(text(),'Instances')]").text
     assert_equal(text_to_verify, 'Instances (1-2/2):')
+    assert_equal(len(get_elements("//div[@class = 'ui header' and text() = '" + word_01 + "']/../div[4]//div[text()='Accepted by Норманская Юлия Викторовна']")), 1, "This is the first item")
 
 def test_sort_by_acceptance():
     waitForXpath("//label[text()='Sort by acceptance']").click()
     time.sleep(1)
     #verify the order of items (the first)
-    assert_equal(len(get_elements("//div[@class = 'ui header' and text() = '" + word_01 + "']/../div[3]//div[text()='Accepted by Норманская Юлия Викторовна']")), 1, "This is the first item")
+    assert_equal(len(get_elements("//div[@class = 'ui header' and text() = '" + word_01 + "']/../div[4]//div[text()='Accepted by Норманская Юлия Викторовна']")), 1, "This is the first item")
     waitForXpath("//label[text()='Sort by acceptance (accepted first) ']")
     #click reorder
     waitForXpath("//i[contains(@class,'sync alternate')]").click()
     time.sleep(1)
-    assert_equal(len(get_elements("//div[@class = 'ui header' and text() = '" + word_01 + "']/../div[4]//div[text()='Accepted by Норманская Юлия Викторовна']")), 1, "The order should change (second)")
+    assert_equal(len(get_elements("//div[@class = 'ui header' and text() = '" + word_01 + "']/../div[5]//div[text()='Accepted by Норманская Юлия Викторовна']")), 1, "The order should change (second)")
 
 def test_reject():
     #return to the initial state (reject it)
-    waitForXpath("//div[@class = 'ui header' and text() = '" + word_01 + "']/../div[4]//button[text()='Reject']").click()
+    waitForXpath("//div[@class = 'ui header' and text() = '" + word_01 + "']/../div[5]//button[text()='Reject']").click()
