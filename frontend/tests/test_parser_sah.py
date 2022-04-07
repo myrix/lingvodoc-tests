@@ -18,6 +18,8 @@ file_to_upload = 'sah.odt'
 parser_name = 'Парсер якутского языка Apertium (моноязыковой)'
 msg_in_task = '(2/2) Parsing of file sah.odt finished'
 parent_language = 'Altaic languages'
+word_00 = 'баһылыырыттан'
+lex_variant_00 = 'баһылаа'
 word_01 = 'Саха'
 lex_variant_01 = 'саха'
 lex_variant_01_updated = lex_variant_01 + '_updated'
@@ -32,7 +34,8 @@ def enter_data(label, data):
     input_field.clear()
     input_field.send_keys(data)
 
-#Testing https://github.com/ispras/lingvodoc-react/issues/595
+#https://github.com/ispras/lingvodoc-react/issues/595
+#https://github.com/ispras/lingvodoc-react/issues/694
 
 def test_create_dictionary():
     dashboard_create_dictionary_open()
@@ -81,12 +84,29 @@ def test_dictionary_open_created():
     #close tasks
     close_tasks_by_x()
 
-def test_text_markup_word_01():
+def test_open_text_markup():
     #refresh to see the table icon
     config.driver.refresh()
     time.sleep(1) #do not remove
     #click table icon to open text markup dialog
     waitForXpath("//button[text() = '" + parser_name + "']/following-sibling::button//i[@class = 'table icon']").click()
+    #click word_00 #694
+    waitForXpath("(//div[@id = 'markup-content']//p//span[@class = 'unverified' and text() = '" + word_00 + "'])[1]").click()
+    #verify word becomes selected
+    waitForXpath("(//div[@id = 'markup-content']//p//span[@class = 'unverified selected' and text() = '" + word_00 + "'])[1]")
+    #verify button appears
+    waitForXpath("//button[text()='Add variant']")
+    #verify proposed variant
+    waitForXpath("(//span[text() = '" + lex_variant_00 + "'])")
+    #verify initial gross
+    assert_in('', waitForXpath("//span[text() = 'gloss: ']/..").text)
+    #verify initial gr
+    assert_in('V,tv,ger_aor,px3sg,abl', waitForXpath("//span[text() = 'gr: ']/..").text)
+    #verify initial trans_ru
+    assert_in('', waitForXpath("//span[text() = 'trans_ru: ']/..").text)
+    
+
+def test_text_markup_word_01():    
     #click word_01
     waitForXpath("(//div[@id = 'markup-content']//p//span[@class = 'unverified' and text() = '" + word_01 + "'])[1]").click()
     #verify word becomes selected
@@ -101,7 +121,7 @@ def test_text_markup_word_01():
     assert_in('N,attr', waitForXpath("//span[text() = 'gr: ']/..").text)
     #verify initial trans_ru
     assert_in('', waitForXpath("//span[text() = 'trans_ru: ']/..").text)
-    
+
 def test_user_defined_variant_dialog():
     #open User defined variant dialog #596
     waitForXpath("(//i[@class='edit icon'])[1]").click()
