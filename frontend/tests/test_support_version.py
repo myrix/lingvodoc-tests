@@ -14,7 +14,7 @@ def test_version_open():
     click_menu('Support')
     time.sleep(1) #do not remove
     waitForXpath("//a/label[text() = 'Version']/..", 3).click()
-    waitForXpath("//div[@class = 'version-block']//h1[text() = 'Version']")
+    waitForXpath("//div[contains(@class, 'version-block')]//h1[text() = 'Version']")
 
 def test_backend_version():    
     waitForXpath("//span[text() = 'Backend:']")
@@ -26,3 +26,7 @@ def test_frontend_version():
     element_text = waitForXpath("//span[text() = 'Frontend:']/./following-sibling::span").text
     assert_true(element_text)
 
+def test_back():
+    config.driver.back()
+    time.sleep(1)
+    waitForXpath("//a/label[text() = 'Version']")
