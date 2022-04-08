@@ -24,7 +24,7 @@ word_01 = 'Саха'
 lex_variant_01 = 'саха'
 lex_variant_01_updated = lex_variant_01 + '_updated'
 parts_variant_01 = 'parts_entered'
-gr_variant_01 = 'N,attr'
+gr_variant_01 = 'N,nom,cop,aor,p3,sg'
 gr_variant_01_updated = gr_variant_01 + '_updated1'
 gross_variant_01 = 'gross_entered'
 trans_ru_variant_01 = 'trans_ru_entered'
@@ -118,7 +118,7 @@ def test_text_markup_word_01():
     #verify initial gross
     assert_in('', waitForXpath("//span[text() = 'gloss: ']/..").text)
     #verify initial gr
-    assert_in('N,attr', waitForXpath("//span[text() = 'gr: ']/..").text)
+    assert_in('N,nom,cop,aor,p3,sg', waitForXpath("//span[text() = 'gr: ']/..").text)
     #verify initial trans_ru
     assert_in('', waitForXpath("//span[text() = 'trans_ru: ']/..").text)
 
