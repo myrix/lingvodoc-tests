@@ -24,7 +24,6 @@ def test_lex_publish_entities():
     
     checkbox_to_modify = 'Галатия'
     search_for(checkbox_to_modify)
-    waitForXpath("//tbody//tr/td[1]//div[text() = '" + checkbox_to_modify + "']/div[contains(@class,'checkbox')]", 10).click()
     wait_for_successful_click("//div/button[contains(text(),'Publish Entities')]", 10)
     #verify dialog appears
     waitForXpath("//div[contains(@class,'visible active')]/div[@class = 'header' and contains(text(), 'Publish Entities')]", 10)
@@ -33,7 +32,6 @@ def test_lex_publish_entities():
     waitForXpath("//div[contains(@class,'visible active')]//form//label[text() = '" + user_name_to_select + "']", 30).click()
     #click Publish for Word
     waitForXpath("//div[contains(@class,'visible active')]//td[text() = 'Word']/../td[3]/button[text() = 'Publish']", 30).click()
-    time.sleep(1)
+    time.sleep(2) # do not remove
     #verify "Updated 1 entity" message
-    msg_text = WebDriverWait(config.driver, 10).until(EC.presence_of_element_located((By.XPATH, "//div[contains(@class,'message') and contains(text(), 'Updated')]"))).text
-    assert_in('Updated 1 entity.', msg_text)
+    waitForXpath("//div[text()='Updated 1 entity.']")
