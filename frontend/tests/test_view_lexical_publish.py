@@ -24,6 +24,10 @@ def test_lex_publish_entities():
     
     checkbox_to_modify = 'Галатия'
     search_for(checkbox_to_modify)
+    #deactivate checkbox for a word if it is active (unpublish)
+    if len(get_elements("//td[1]//div[text() = '" + checkbox_to_modify + "']/div[contains(@class,'checked fitted checkbox')]")) > 0:
+        waitForXpath("//td[1]//div[text() = '" + checkbox_to_modify + "']/div[contains(@class,'checked fitted checkbox')]").click()
+
     wait_for_successful_click("//div/button[contains(text(),'Publish Entities')]", 10)
     #verify dialog appears
     waitForXpath("//div[contains(@class,'visible active')]/div[@class = 'header' and contains(text(), 'Publish Entities')]", 10)
