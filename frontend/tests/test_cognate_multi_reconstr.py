@@ -50,7 +50,7 @@ def test_cognate_multi_options():
     waitForXpath("//button[@class = 'ui button lingvo-button-violet' and text() = 'Compute']")
 
 def test_cognate_multisugg_compute():
-    wait_for_compute_results(1700, COMPUTE_TIMEOUT)
+    wait_for_compute_results(2500, COMPUTE_TIMEOUT)
     waitForXpath("//h3[contains(text(), 'Analysis results')]", 600)
     #verify РЕКОНСТРУКЦИЯ ПРАПРАФОРМ
     text_to_verify = 'РЕКОНСТРУКЦИЯ ПРАПРАФОРМ'
