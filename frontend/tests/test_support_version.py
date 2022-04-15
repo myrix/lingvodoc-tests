@@ -18,7 +18,7 @@ def test_version_open():
 
 def test_backend_version():    
     waitForXpath("//span[text() = 'Backend:']")
-    element_text = waitForXpath("//span[text() = 'Backend:']/./following-sibling::span").text
+    element_text = waitForXpath("//span[text() = 'Backend:']/../following-sibling::div/span").text
     assert_true(element_text)
 
 def test_frontend_version():
