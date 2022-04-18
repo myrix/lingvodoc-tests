@@ -11,8 +11,9 @@ sys.path.append('./config')
 import config
 from config import *
 
-perspective_name = 'Test_kaz_parser perspective'
-dictionary_name = 'Test_kaz_parser'
+date_stamp = str(datetime.datetime.now())[-4:]
+perspective_name = 'Test_kaz_parser perspective' + date_stamp
+dictionary_name = 'Test_kaz_parser' + date_stamp
 file_to_upload = 'kaz.odt'
 parser_name = 'Парсер казахского языка Apertium'
 msg_in_task = '(2/2) Parsing of file kaz.odt finished'
@@ -69,9 +70,10 @@ def test_text_markup_navigation():
     #https://github.com/ispras/lingvodoc-react/issues/507
     #refresh to see the table icon
     config.driver.refresh()
-    time.sleep(1)
+    time.sleep(1) # do not remove
+    wait_for_successful_click("//button[text() = '" + parser_name + "']/following-sibling::button//i[@class = 'table icon']",8)
     #click table icon to open text markup dialog
-    waitForXpath("//button[text() = '" + parser_name + "']/following-sibling::button//i[@class = 'table icon']").click()
+    #waitForXpath("//button[text() = '" + parser_name + "']/following-sibling::button//i[@class = 'table icon']").click()
     #click the first word unverified
     waitForXpath("//div[@id = 'markup-content']//p//span[@id = '1' and @class = 'unverified' and text() = '" + word_01 + "']").click()
     #verify word becomes selected
