@@ -32,7 +32,7 @@ def test_add_csv_file():
     waitForXpath("//table//div[contains(@class, 'basic button dropdown')]").click()
     waitForXpath("//table//div[contains(@class, 'visible menu transition')]//span[text() = 'Starling']").click()
     #click Upload
-    waitForXpath("//table/thead/tr[1]/th/button[text() = 'Upload']", 10).click()
+    waitForClickableXpath("//table/thead/tr[1]/th/button[text() = 'Upload']", 10).click()
     #verify that file is uploaded
     my_file_search(file_01)
     time.sleep(2)
