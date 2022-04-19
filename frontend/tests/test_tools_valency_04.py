@@ -39,6 +39,11 @@ def test_create_valency_data_02():
     #verify
     text_to_verify = waitForXpath("//p[contains(text(),'Instances')]", 20).text
     assert_equal(text_to_verify, 'Instances (1-25/100):')
+    #pagination click the 3d page
+    waitForXpath("(//a[@type='pageItem'])[3]").click()
+    time.sleep(1) # do not remove
+    text_to_verify = waitForXpath("//p[contains(text(),'Instances')]").text
+    assert_equal(text_to_verify, 'Instances (51-75/100):')
 
 def test_create_valency_data_03():
     open_initial_page()
