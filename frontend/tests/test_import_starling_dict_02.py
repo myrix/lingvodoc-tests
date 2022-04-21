@@ -32,33 +32,6 @@ verify_03 = 'χŏλĭjewa'
 verify_04 = '1. Он срубил все деревья; 2. Он убил всех животных; 3. Все эти мужчины — братья'
 verify_05 = '1. Λŭw jŭχλaλ χŏλĭjewa sewərsəλe ‘Он деревья все срубил’.'
 
-
-def open_my_files():
-    element = waitForXpath("//div[@class = 'right menu']/div", 10)
-    element.click()
-    waitForXpath("//a[text() = 'My files']").click()
-    #TBD: remove this workaround #704
-    config.driver.refresh()
-    time.sleep(2)
-    waitForXpath("//table/thead/tr[1]/th/button[text() = '" + Browse + "']", 10)
-
-def add_csv_file(file_name):
-    open_my_files()
-    text_to_enter = '/files/' + file_01
-    input_element = config.driver.find_element_by_xpath("//input[@id='file-select']") 
-    config.driver.execute_script("arguments[0];", input_element)
-    input_element.send_keys(os.getcwd() + text_to_enter)
-    #select Starling option
-    waitForXpath("//table//div[contains(@class, 'basic button dropdown')]").click()
-    waitForXpath("//table//div[contains(@class, 'visible menu transition')]//span[text() = 'Starling']").click()
-    #click Upload
-    waitForClickableXpath("//table/thead/tr[1]/th/button[text() = 'Upload']", 10).click()
-    #verify that file is uploaded
-    my_file_search(file_01)
-    time.sleep(2)
-    #verify 1 match
-    assert_equal(len(get_elements("//table/tbody/tr")), 1, "we should have only 1 match in the table")
-
 def set_field_type(column_name, field_type):
     waitForXpath("//button[text() = '" + column_name + "']/following-sibling::button[text()='Field Type']").click()
     search = waitForXpath("//input[@class = 'search']")
@@ -68,7 +41,12 @@ def set_field_type(column_name, field_type):
 
 # Testing https://github.com/ispras/lingvodoc-react/issues/700, #699
 def test_import_starling_dict():
-    add_csv_file(file_01)
+    upload_file_in_my_file(file_01, 'Starling')
+    #verify that file is uploaded
+    my_file_search(file_01)
+    time.sleep(2)
+    #verify 1 match
+    assert_equal(len(get_elements("//table/tbody/tr")), 1, "we should have only 1 match in the table")
     open_initial_page()
     submenu('Dashboard', 'Import Excel and Starling dictionaries')
     waitForXpath("//div[@class = 'linker']//i[@class = 'dropdown icon']").click()
@@ -137,6 +115,10 @@ def test_columns_verification():
 def test_remove_uploaded_file():
     open_initial_page()
     open_my_files()
+    #TBD: remove this workaround #704
+    config.driver.refresh()
+    time.sleep(2)
+    waitForXpath("//table/thead/tr[1]/th/button[text() = '" + Browse + "']", 10)
     my_file_search(file_01)
     #click remove button
     waitForXpath("//table/tbody/tr[1]//button[text() = 'Remove']").click()

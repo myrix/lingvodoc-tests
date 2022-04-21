@@ -121,9 +121,9 @@ def login(user, pwd):
     waitForXpath("//form//button[text() = 'Submit']").click()
     if user == 'julianor':
         user_name_to_verify = 'Норманская Юлия Викторовна' 
+        waitForXpath("//span[@class='top_menu__signed-user' and text()='" + user_name_to_verify +"']", 50)
     else:
         user_name_to_verify = 'Администратор' 
-    waitForXpath("//span[@class='top_menu__signed-user' and text()='" + user_name_to_verify +"']", 100)
     time.sleep(2) #do not remove
 
 def logout():
@@ -139,7 +139,7 @@ def click_signed_user_in_top_menu(user_name):
 def click_submenu_command(user_name, command):
     #click user_name in top menu and from dropdown menu select command
     click_signed_user_in_top_menu(user_name)
-    waitForXpath("//div[contains(@class, 'top_menu')]//a[text() = '" + command + "']", 10).click()
+    waitForXpath("//div[contains(@class, 'top_menu')]//*[text() = '" + command + "']", 10).click()
 
 def click_menu(menu_name):
     waitForXpath("//a/label[text() = '" + menu_name + "']/..", 10).click()
@@ -411,3 +411,28 @@ def create_valency_data(perspective_name):
     #click Create valency button if it is avaiable
     if len(get_elements("//*[contains(text(), 'Create valency data')]")) > 0:
         waitForXpath("//*[contains(text(), 'Create valency data')]").click()
+
+def open_my_files():
+    element = waitForXpath("//div[@class = 'right menu']/div", 10)
+    element.click()
+    waitForXpath("//a[text() = 'My files']").click()
+
+def upload_file_in_my_file(file_name, file_type):
+    open_my_files()
+    text_to_enter = '/files/' + file_name
+    input_element = config.driver.find_element_by_xpath("//input[@id='file-select']") 
+    config.driver.execute_script("arguments[0];", input_element)
+    input_element.send_keys(os.getcwd() + text_to_enter)
+    #select file type
+    waitForXpath("//table//div[contains(@class, 'basic button dropdown')]").click()
+    waitForXpath("//table//div[contains(@class, 'visible menu transition')]//span[text() = '" + file_type + "']").click()
+    #click Upload
+    waitForClickableXpath("//table/thead/tr[1]/th/button[text() = 'Upload']", 10).click()
+
+def remove_uploaded_file(file_name):
+    my_file_search(file_name)
+    #click remove button
+    waitForXpath("//table/tbody/tr[1]//button[text() = 'Remove']").click()
+    #confirm deletion by clicking OK in Confirmation dialog
+    click_button_in_dialog("OK")
+    time.sleep(1) #do not remove

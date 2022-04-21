@@ -15,24 +15,10 @@ file_01 = 'Хантыйская базисная лексика.csv'
 text_to_click = 'берёз.'
 translation_to_enter = 'Autotest: 559'
 
-def open_my_files():
-    element = waitForXpath("//div[@class = 'right menu']/div", 10)
-    element.click()
-    waitForXpath("//a[text() = 'My files']").click()
-    waitForXpath("//table/thead/tr[1]/th/button[text() = '" + Browse + "']", 10)
 
 # Testing https://github.com/ispras/lingvodoc-react/issues/559
 def test_add_csv_file():
-    open_my_files()
-    text_to_enter = '/files/' + file_01
-    input_element = config.driver.find_element_by_xpath("//input[@id='file-select']") 
-    config.driver.execute_script("arguments[0];", input_element)
-    input_element.send_keys(os.getcwd() + text_to_enter)
-    #select Starling option
-    waitForXpath("//table//div[contains(@class, 'basic button dropdown')]").click()
-    waitForXpath("//table//div[contains(@class, 'visible menu transition')]//span[text() = 'Starling']").click()
-    #click Upload
-    waitForClickableXpath("//table/thead/tr[1]/th/button[text() = 'Upload']", 10).click()
+    upload_file_in_my_file(file_01, 'Starling')
     #verify that file is uploaded
     my_file_search(file_01)
     time.sleep(2)
@@ -77,12 +63,15 @@ def test_starling_delete_task():
 def test_remove_uploaded_file():
     open_initial_page()
     open_my_files()
+    remove_uploaded_file(file_01)
+    '''
     my_file_search(file_01)
     #click remove button
     waitForXpath("//table/tbody/tr[1]//button[text() = 'Remove']").click()
     #confirm deletion by clicking OK in Confirmation dialog
     click_button_in_dialog("OK")
     time.sleep(1) #do not remove
+    '''
     #verify 0 
     assert_equal(len(get_elements("//table/tbody/tr")), 0, "we should have nothing in the table")
 
