@@ -18,6 +18,8 @@ user_email_01 = user_login_01 + "@ispras.ru"
 user_pw_01 = "test"
 user_confirm_pw_01 = "test"
 file_01 = 'autotest_image.jpg'
+user_email_01_incorrect = 'incorrect mail adress'
+user_confirm_pw_01_incorrect = 'incorrect pw in confirmation field'
 
 def select_user(search_string):
     search = waitForXpath("//input[@class = 'search']")
@@ -88,4 +90,36 @@ def test_actions_for_inactive_user():
     assert_equal(len(get_elements("//th//button[text() = 'Browse...']")), 0, "Inactive user should be disallowed to upload files")
     assert_equal(len(get_elements("//button[text() = 'Remove']")), 0, "Inactive user should be disallowed to remove files")
 
-#TBD: error cases
+def test_sign_up_error_alerts():
+    logout()
+    waitForXpath("//div[text() = 'Sign Up']", 15).click()
+    time.sleep(1) #do not remove
+    waitForXpath("//form//button[contains(@class, 'disabled') and text() = 'Submit']")
+    #enter data
+    set_text("//input[@placeholder='Full name']", user_fio_01)
+    set_text("//input[@placeholder='Email']", user_email_01_incorrect)
+    set_text("//input[@placeholder='Password']", user_pw_01)
+    set_text("//input[@placeholder='Confirm Password']", user_confirm_pw_01_incorrect)
+    set_text("//input[@placeholder='Login']", user_login_01)
+    #verify alert messages
+    waitForXpath("//div[text() = 'Invalid email address' and contains(@class,'ui pointing')]")
+    waitForXpath("//div[text() = 'Passwords do not match' and contains(@class,'ui pointing')]") #708
+    #verify Submit button unavailable
+    waitForXpath("//form//button[text() = 'Submit' and contains(@class, 'disabled')]")
+    close_dialog_x()
+
+def test_sign_up_error_reg():
+    waitForXpath("//div[text() = 'Sign Up']", 15).click()
+    time.sleep(1) #do not remove
+    waitForXpath("//form//button[contains(@class, 'disabled') and text() = 'Submit']")
+    #enter data
+    set_text("//input[@placeholder='Login']", user_login_01)
+    set_text("//input[@placeholder='Full name']", user_fio_01)
+    set_text("//input[@placeholder='Email']", user_email_01)
+    set_text("//input[@placeholder='Password']", user_pw_01)
+    set_text("//input[@placeholder='Confirm Password']", user_confirm_pw_01)
+    #verify Submit button becomes available
+    waitForXpathDisappear("//form//button[text() = 'Submit' and contains(@class, 'disabled')]")
+    waitForXpath("//form//button[text() = 'Submit']").click()
+    #verify error
+    waitForXpath("//div[contains(text(), 'The user with this login is already registered')]")
