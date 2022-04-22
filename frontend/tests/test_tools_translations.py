@@ -15,12 +15,8 @@ date_stamp = str(datetime.datetime.now())[-4:]
 translation_en_01 = 'AutoTest translation' + date_stamp
 translation_ru_01 = 'AutoTest перевод' + date_stamp
 updated = '_updated'
-
-def search_translation(gist_name):
-    set_text("//input[@placeholder='Filter...']", gist_name)
-    filter_element = waitForXpath("//input[@placeholder='Filter...']")
-    filter_element.send_keys(Keys.ENTER)
-    time.sleep(0.5)
+translation_gist_01 = 'abc'
+translation_gist_01_uppercase = 'ABC'
 
 
 def test_open_tools_translations():
@@ -80,7 +76,7 @@ def test_edit_en_translation():
     waitForXpath("//h4[text() = '" + translation_en_01 + updated + "']/..//button[text() = 'Save']").click()
     #F5 and verify
     config.driver.refresh()
-    search_translation(translation_en_01)
+    search_translation(translation_en_01, True)
     time.sleep(5)
     #verify en
     assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + updated + "']/..//input[@value = '" + translation_en_01 + updated + "']")), 1)
@@ -101,7 +97,16 @@ def test_delete_ru_translation():
     #verify rus
     assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + updated + "']/..//input[@value = '" + translation_ru_01 + updated + "']")), 0)
 
-
-
-
+def test_translation_all():
+    #open All
+    waitForXpath("//div/a[text() = 'All']").click()
+    #search with case-sensitive option ON
+    search_translation(translation_gist_01) #727
+    #verify gists found
+    waitForXpath("//h4[contains(text(), '" + translation_gist_01_uppercase + "')]", 20)
+    #search with case-sensitive option OFF
+    search_translation(translation_gist_01, True) #727
+    #verify gists found
+    waitForXpath("//h1[text() = 'No translations.']")
+    assert_equal(len(get_elements("//h4[contains(text(), '" + translation_gist_01_uppercase + "')]")), 0)
 

@@ -436,3 +436,11 @@ def remove_uploaded_file(file_name):
     #confirm deletion by clicking OK in Confirmation dialog
     click_button_in_dialog("OK")
     time.sleep(1) #do not remove
+
+def search_translation(gist_name, case_sensitive=False):
+    set_text("//input[@placeholder='Filter...']", gist_name)
+    filter_element = waitForXpath("//input[@placeholder='Filter...']")
+    filter_element.send_keys(Keys.ENTER)
+    if case_sensitive:
+        waitForXpath("//label[text()='Case-sensitive']").click()
+    time.sleep(1)
