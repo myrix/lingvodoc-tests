@@ -5,6 +5,7 @@ from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.common.keys import Keys
 from nose.tools import *
 sys.path.append('./config')
 import config
@@ -14,6 +15,13 @@ date_stamp = str(datetime.datetime.now())[-4:]
 translation_en_01 = 'AutoTest translation' + date_stamp
 translation_ru_01 = 'AutoTest перевод' + date_stamp
 updated = '_updated'
+
+def search_translation(gist_name):
+    set_text("//input[@placeholder='Filter...']", gist_name)
+    filter_element = waitForXpath("//input[@placeholder='Filter...']")
+    filter_element.send_keys(Keys.ENTER)
+    time.sleep(0.5)
+
 
 def test_open_tools_translations():
     logout()
@@ -43,6 +51,7 @@ def test_f5_verify_added_gists():
     #F5 and verify
     config.driver.refresh()
     time.sleep(5) #do not remove
+    search_translation(translation_en_01)
     #verify en
     assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + "']/..//input[@value = '" + translation_en_01 + "']")), 1)
     #verify rus
@@ -57,6 +66,7 @@ def test_edit_ru_translation():
     #F5 and verify
     config.driver.refresh()
     time.sleep(5)
+    search_translation(translation_en_01)
     #verify en
     assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + "']/..//input[@value = '" + translation_en_01 + "']")), 1)
     #verify rus
@@ -70,6 +80,7 @@ def test_edit_en_translation():
     waitForXpath("//h4[text() = '" + translation_en_01 + updated + "']/..//button[text() = 'Save']").click()
     #F5 and verify
     config.driver.refresh()
+    search_translation(translation_en_01)
     time.sleep(5)
     #verify en
     assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + updated + "']/..//input[@value = '" + translation_en_01 + updated + "']")), 1)
@@ -84,6 +95,7 @@ def test_delete_ru_translation():
     #F5 and verify
     config.driver.refresh()
     time.sleep(5)
+    search_translation(translation_en_01)
     #verify en
     assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + updated + "']/..//input[@value = '" + translation_en_01 + updated + "']")), 1)
     #verify rus
