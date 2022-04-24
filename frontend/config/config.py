@@ -370,7 +370,7 @@ def dictionary_markup_perspective_add(perspective_name):
     #add new column
     waitForXpath("//button[text() = 'Add new column']").click()
     #select markup
-    waitForXpath("//div[text() = 'Fields']/following-sibling::div//div[@class = 'ui selection dropdown']").click()
+    waitForXpath("//div[text() = 'Fields']/following-sibling::div//div[@class = 'ui search selection dropdown']").click()
     time.sleep(1)
     waitForXpath("//div[@class = 'visible menu transition']//span[text() = 'Markup']").click()
     #verify Create appeared
