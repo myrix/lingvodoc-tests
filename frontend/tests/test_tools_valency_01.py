@@ -17,16 +17,11 @@ word_01 = 'Сӥзьыл'
 
 #https://github.com/ispras/lingvodoc-react/issues/650
 
-def test_open_tools_valency():
+def test_select_perspective():
     logout()
     login(admin, password)
-    submenu('Tools', 'Verb valency')
-    time.sleep(2) #do not remove
-    config.driver.refresh() #workaround
-    time.sleep(1)
-    waitForXpath("//div[text() = 'Please select perspective.']", 60)
+    open_tools_valency()
 
-def test_select_perspective():
     create_valency_data(perspective_01)
     #verify options
     waitForXpath("//label[text()='Selected by default: off']")

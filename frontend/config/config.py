@@ -444,3 +444,8 @@ def search_translation(gist_name, case_sensitive=False):
     if case_sensitive:
         waitForXpath("//label[text()='Case-sensitive']").click()
     time.sleep(1)
+
+def open_tools_valency():
+    submenu('Tools', 'Verb valency')
+    time.sleep(2) #do not remove
+    waitForXpath("//div[text() = 'Please select perspective.']", 60)

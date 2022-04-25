@@ -18,14 +18,8 @@ perspective_03 = 'Uralic › Mari › Meadow Mari › Corpus of Mari literary la
 
 #https://github.com/ispras/lingvodoc-react/issues/664
 
-def test_open_tools_valency():
-    submenu('Tools', 'Verb valency')
-    time.sleep(2) #do not remove
-    config.driver.refresh() #workaround
-    time.sleep(1)
-    waitForXpath("//div[text() = 'Please select perspective.']", 60)
-
 def test_create_valency_data_01():
+    open_tools_valency()
     create_valency_data(perspective_01)
     #verify
     text_to_verify = waitForXpath("//p[contains(text(),'Instances')]", 20).text

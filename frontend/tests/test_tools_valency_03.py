@@ -17,14 +17,8 @@ word_01 = 'азинтыны'
 
 #https://github.com/ispras/lingvodoc-react/issues/650 (sort options)
 
-def test_open_tools_valency():
-    submenu('Tools', 'Verb valency')
-    time.sleep(2) #do not remove
-    config.driver.refresh() #workaround
-    time.sleep(1)
-    waitForXpath("//div[text() = 'Please select perspective.']", 60)
-
 def test_select_perspective():
+    open_tools_valency()
     create_valency_data(perspective_01)
 
 def test_sort_by_acceptance():
