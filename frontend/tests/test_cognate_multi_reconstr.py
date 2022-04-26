@@ -50,7 +50,7 @@ def test_cognate_multi_options():
     waitForXpath("//button[@class = 'ui button lingvo-button-violet' and text() = 'Compute']")
 
 def test_cognate_multisugg_compute():
-    wait_for_compute_results(2500, COMPUTE_TIMEOUT)
+    wait_for_compute_results(2900, COMPUTE_TIMEOUT)
     waitForXpath("//h3[contains(text(), 'Analysis results')]", 600)
     #verify РЕКОНСТРУКЦИЯ ПРАПРАФОРМ
     text_to_verify = 'РЕКОНСТРУКЦИЯ ПРАПРАФОРМ'
@@ -59,7 +59,7 @@ def test_cognate_multisugg_compute():
 def test_remove_lang_disabled():
     #click [x] to remove language
     waitForXpath("//h3[@class = 'ui header']//div[text() = 'Udmurt']/../../span/i[@class = 'delete icon']", 20).click()
-    time.sleep(1) #do not remove
+    time.sleep(2) #do not remove
     #verify Compute button is disable
     waitForXpath("//button[contains(@class, 'disabled')  and text() = 'Compute']", 10)
     #verify message
