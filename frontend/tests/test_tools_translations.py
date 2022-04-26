@@ -17,6 +17,8 @@ translation_ru_01 = 'AutoTest перевод' + date_stamp
 updated = '_updated'
 translation_gist_01 = 'abc'
 translation_gist_01_uppercase = 'ABC'
+regexpr_01_invalid = '*invalid_search_string'
+regexpr_02 = '^' + translation_en_01 + updated + '$'
 
 
 def test_open_tools_translations():
@@ -108,6 +110,25 @@ def test_translation_all():
     search_translation(translation_gist_01, True) #727
     #verify gists found
     waitForXpath("//h1[text() = 'No translations.']")
+    #verify that we do not have add a new gist button in All tab
+    assert_equal(len(get_elements("//button[text() = 'Add new translation gist']")), 0)
     assert_equal(len(get_elements("//h4[contains(text(), '" + translation_gist_01_uppercase + "')]")), 0)
-    waitForXpath("//button[text() = 'Add new translation gist']") #735
 
+def test_regular_expr_01_invalid():
+    #open All
+    waitForXpath("//div/a[text() = 'Perspective']").click()
+    #search invalid
+    search_translation(regexpr_01_invalid) #737
+    #verify nothing is found
+    waitForXpath("//h1[text() = 'No translations.']")
+    waitForXpath("//button[text() = 'Add new translation gist']") #735
+    #Regular expression option ON
+    waitForXpath("//label[text()='Regular expression']").click()
+    waitForXpath("//div[contains(text(), 'Invalid regular expression')]")
+
+def test_regular_expr_02():
+    #search exact 
+    search_translation(regexpr_02) #737
+    #verify gists found
+    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + updated + "']/..//input[@value = '" + translation_en_01 + updated + "']")), 1)
+    
