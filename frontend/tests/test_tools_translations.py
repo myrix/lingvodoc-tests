@@ -109,4 +109,5 @@ def test_translation_all():
     #verify gists found
     waitForXpath("//h1[text() = 'No translations.']")
     assert_equal(len(get_elements("//h4[contains(text(), '" + translation_gist_01_uppercase + "')]")), 0)
+    waitForXpath("//button[text() = 'Add new translation gist']") #735
 
