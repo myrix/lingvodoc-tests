@@ -1,4 +1,5 @@
 ﻿# -*- coding: utf-8 -*-
+import ast
 import webtest
 from globconf import *
 from locale_config import *
@@ -20,6 +21,8 @@ driver = None
 browser = os.getenv("SELENIUM_BROWSER", "")   #  no default browser
 admin = "modis"
 username = "julianor"
+# e.g. PASSWORD_DICT="{'julianor': '<...>', 'modis': '<...>'}"
+password_dict = ast.literal_eval(os.getenv("PASSWORD_DICT", "{}"))
 password = "G59TVXu2unvbtg"
 admin_name = 'Администратор'
 normanskaya = 'Норманская Юлия Викторовна' 
@@ -48,6 +51,8 @@ def setup_module():
         chrome_options.add_argument("--disable-notifications")
         chrome_options.add_argument("--window-size=1920x1080")
         chrome_options.add_argument("--no-sandbox")
+        if os.environ.get("HEADLESS", ""):
+            chrome_options.add_argument("--headless")
         chrome_options.add_argument(locale_option)
         capabilities = webdriver.DesiredCapabilities().CHROME
         capabilities['acceptSslCerts'] = True
@@ -71,7 +76,7 @@ def setup_module():
             language_timeout = language_timeout -1
         waitForXpath(language_xpath, 60)
         """
-        login(username, password)
+        login(username)
     except: # pylint: disable=bare-except
         teardown_module()
     app = webtest.TestApp(server_url)
@@ -111,7 +116,9 @@ def enter_credentials(user, pwd, attempt = 0):
     if field_login_value == '' or field_pw_value == '':
         enter_credentials(user, pwd, attempt + 1)
 
-def login(user, pwd):
+def login(user, pwd = None):
+    if pwd is None:
+        pwd = password_dict.get(user, password)
     #TBD: improve code
     waitForXpath("//div[text() = 'Sign In']", 15).click()
     time.sleep(1) #do not remove
@@ -183,7 +190,7 @@ def open_paradigms(dictionary):
 
 
 def maps_search(search_string):
-    search_element = waitForXpath("//input[@placeholder='Search String']", 20)
+    search_element = waitForXpath("//input[@placeholder='Search string...']", 20)
     search_element.clear()
     search_element.send_keys(search_string)
     waitForXpath("//button[text() = 'Search']", 8).click()

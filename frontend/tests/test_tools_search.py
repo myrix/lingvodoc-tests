@@ -62,11 +62,11 @@ def test_open_pdf():
 
 def test_tools_search_export_to_xlsx_01():
     #  https://github.com/ispras/lingvodoc-react/issues/224
-    login(admin, password)
+    login(admin)
     open_initial_page()
     time.sleep(0.5)
     submenu('Tools', 'Search and map’s creating')
-    elt = waitForXpath("//input[@placeholder='Search String']", 20)
+    elt = waitForXpath("//input[@placeholder='Search string...']", 20)
     elt.clear()
     elt.send_keys("кожа")
     waitForXpathDisappear("//*[contains(text(), 'Loading additional filter data...')]", 10)
@@ -83,7 +83,7 @@ def test_export_to_xlsx_02():
     waitForXpath("//div[@class = 'search-language-tree__items']//div[text() = 'Uralic']/../button[contains(@class, 'search-language-tree__button_collapse')]", 10).click()
     waitForXpath("//div[text() = 'Khanty']/../div[1]", 10).click()
     click_button_in_dialog('Close')
-    elt = waitForXpath("//input[@placeholder='Search String']", 20)
+    elt = waitForXpath("//input[@placeholder='Search string...']", 20)
     elt.clear()
     elt.send_keys("кожа")
     waitForXpath("//label[text() =  'Export to XLSX']", 10).click()
@@ -93,7 +93,7 @@ def test_get_link_to_search_results():
     #393
     open_initial_page()
     submenu('Tools', 'Search and map’s creating')
-    elt = waitForXpath("//input[@placeholder='Search String']", 20)
+    elt = waitForXpath("//input[@placeholder='Search string...']", 20)
     elt.clear()
     elt.send_keys("something_that_cannot_be_found")
     waitForXpath("//button[text() =  'Search']", 10).click()
