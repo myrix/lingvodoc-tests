@@ -11,6 +11,7 @@ sys.path.append('./config')
 import config
 from config import *
 
+dictionary_01 = 'Dictionary of Kildin Saami language (village Voronino)'
 
 def add_lexical_property_column(column_name):
     num_of_columns = len(get_elements("//div[text() = 'Fields']/../div[5]/div/div[*]"))
@@ -43,6 +44,18 @@ def test_lexical_properties():
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), \"Lexical Entries' properties\")]/../div[*]/"
                                                                                        "div[text()='Translations']/../"
                                                                                        "div[text()='Fields']")))
+    click_button_in_dialog('Close')
+
+#https://github.com/ispras/lingvodoc-react/issues/741
+def test_dictionary_properties():
+    config.driver.get(server_url + "/dictionary/502/3/perspective/502/4/view")
+    time.sleep(5) #do not remove
+    #open dictionary properties
+    waitForXpath("//div[contains(@class, 'lingvo-breadcrumbs')]//div[text() = '" + dictionary_01 + "']").click()
+    waitForXpath("//span[contains(text(),\"'"+ dictionary_01 +"' properties...\")]", 15).click()
+    time.sleep(1)
+    #verify dialog
+    waitForXpath("//div[contains(@class, 'visible active lingvo-modal2')]//div[@class = 'header' and contains(text(),'" + dictionary_01 + "')]")
     click_button_in_dialog('Close')
 
 
