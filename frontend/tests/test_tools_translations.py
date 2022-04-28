@@ -33,17 +33,17 @@ def test_open_tools_translations():
 def test_add_new_translation_gist():
     waitForXpath("//button[text() = 'Add new translation gist']").click() #659
     time.sleep(1)
-    set_text("//button[text() = 'Add new translation gist']/../div[1]//input", translation_en_01)
+    set_text("//button[text() = 'Add new translation gist']/../div[1]//textarea", translation_en_01)
     time.sleep(1)    
     waitForXpath("//h4[text() = '" + translation_en_01 + "']/..//button[text() = 'Add Translation']").click()
-    set_text("//h4[text() = '" + translation_en_01 + "']/..//../div[1]/div[2]//input", translation_ru_01)
+    set_text("//h4[text() = '" + translation_en_01 + "']/..//../div[1]/div[2]//textarea", translation_ru_01)
     time.sleep(1)
     waitForXpath("//h4[text() = '" + translation_en_01 + "']/..//button[text() = 'Save']").click()
     time.sleep(1)
     #verify en
-    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + "']/..//input[@value = '" + translation_en_01 + "']")), 1)
+    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + "']/..//textarea[text() = '" + translation_en_01 + "']")), 1)
     #verify rus
-    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + "']/..//input[@value = '" + translation_ru_01 + "']")), 1)
+    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + "']/..//textarea[text() = '" + translation_ru_01 + "']")), 1)
 
 def test_f5_verify_added_gists():
     #F5 and verify
@@ -51,14 +51,15 @@ def test_f5_verify_added_gists():
     time.sleep(5) #do not remove
     search_translation(translation_en_01)
     #verify en
-    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + "']/..//input[@value = '" + translation_en_01 + "']")), 1)
+    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + "']/..//textarea[text() = '" + translation_en_01 + "']")), 1)
     #verify rus
-    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + "']/..//input[@value = '" + translation_ru_01 + "']")), 1)
+    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + "']/..//textarea[text() = '" + translation_ru_01 + "']")), 1)
 
 def test_edit_ru_translation():
     #edit ru value
-    waitForXpath("//h4[text() = '" + translation_en_01 + "']/..//input[@value = '" + translation_ru_01 + "']").click()
-    set_text("//h4[text() = '" + translation_en_01 + "']/..//input[@value = '" + translation_ru_01 + "']", translation_ru_01 + updated)
+    waitForXpath("//h4[text() = '" + translation_en_01 + "']/..//textarea[text() = '" + translation_ru_01 + "']").click()
+    time.sleep(1) #do not remove
+    set_text("//h4[text() = '" + translation_en_01 + "']/..//textarea[text() = '" + translation_ru_01 + "']", translation_ru_01 + updated)
     time.sleep(1)
     waitForXpath("//h4[text() = '" + translation_en_01 + "']/..//button[text() = 'Save']").click()
     #F5 and verify
@@ -66,14 +67,15 @@ def test_edit_ru_translation():
     time.sleep(5)
     search_translation(translation_en_01)
     #verify en
-    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + "']/..//input[@value = '" + translation_en_01 + "']")), 1)
+    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + "']/..//textarea[text() = '" + translation_en_01 + "']")), 1)
     #verify rus
-    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + "']/..//input[@value = '" + translation_ru_01 + updated + "']")), 1)
+    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + "']/..//textarea[text() = '" + translation_ru_01 + updated + "']")), 1)
 
 def test_edit_en_translation():
     #edit ru value
-    waitForXpath("//h4[text() = '" + translation_en_01 + "']/..//input[@value = '" + translation_en_01 + "']").click()
-    set_text("//h4[text() = '" + translation_en_01 + "']/..//input[@value = '" + translation_en_01 + "']", translation_en_01 + updated)
+    waitForXpath("//h4[text() = '" + translation_en_01 + "']/..//textarea[text() = '" + translation_en_01 + "']").click()
+    time.sleep(1)
+    set_text("//h4[text() = '" + translation_en_01 + "']/..//textarea[text() = '" + translation_en_01 + "']", translation_en_01 + updated)
     time.sleep(1)
     waitForXpath("//h4[text() = '" + translation_en_01 + updated + "']/..//button[text() = 'Save']").click()
     #F5 and verify
@@ -81,13 +83,13 @@ def test_edit_en_translation():
     search_translation(translation_en_01, True)
     time.sleep(5)
     #verify en
-    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + updated + "']/..//input[@value = '" + translation_en_01 + updated + "']")), 1)
+    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + updated + "']/..//textarea[text() = '" + translation_en_01 + updated + "']")), 1)
     #verify rus
-    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + updated + "']/..//input[@value = '" + translation_ru_01 + updated + "']")), 1)
+    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + updated + "']/..//textarea[text() = '" + translation_ru_01 + updated + "']")), 1)
 
 def test_delete_ru_translation():
     #delete ru
-    waitForXpath("//input[@value = '" + translation_ru_01 + updated + "']/../../..//button[contains(@class, 'lingvo-button-atom-delete')]").click() #556
+    waitForXpath("//textarea[text() = '" + translation_ru_01 + updated + "']/../..//button[contains(@class, 'lingvo-button-atom-delete')]").click() #556
     time.sleep(1)
     waitForXpath("//h4[text() = '" + translation_en_01 + updated + "']/..//button[text() = 'Save']").click()
     #F5 and verify
@@ -95,9 +97,9 @@ def test_delete_ru_translation():
     time.sleep(5)
     search_translation(translation_en_01)
     #verify en
-    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + updated + "']/..//input[@value = '" + translation_en_01 + updated + "']")), 1)
+    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + updated + "']/..//textarea[text() = '" + translation_en_01 + updated + "']")), 1)
     #verify rus
-    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + updated + "']/..//input[@value = '" + translation_ru_01 + updated + "']")), 0)
+    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + updated + "']/..//textarea[text() = '" + translation_ru_01 + updated + "']")), 0)
 
 def test_translation_all():
     #open All
@@ -130,5 +132,5 @@ def test_regular_expr_02():
     #search exact 
     search_translation(regexpr_02) #737
     #verify gists found
-    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + updated + "']/..//input[@value = '" + translation_en_01 + updated + "']")), 1)
+    assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + updated + "']/..//textarea[text() = '" + translation_en_01 + updated + "']")), 1)
     
