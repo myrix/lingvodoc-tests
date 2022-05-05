@@ -22,7 +22,7 @@ def test_lex_cognate_sugg_unselect_match():
     open_tools(Cognate_suggestions)    
     #deselect Match translations
     waitForXpath("//label[contains(text(), 'Match translations')]").click()
-    wait_for_compute_results(1500, 50)
+    wait_for_compute_results(2500, 50)
     time.sleep(2) #do not remove
     assert_equal(len(get_elements("//h3[contains(text(), 'Analysis results')]")), 1, "Analysis results should be found") #571 #612
     waitForXpath("//h3[contains(text(), 'Analysis results')]", 100)
