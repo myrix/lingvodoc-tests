@@ -12,6 +12,7 @@ import config
 from config import *
 
 dictionary_01 = 'Dictionary of Kildin Saami language (village Voronino)'
+dictionary_02 = 'Corpus of Udmurt texts'
 
 def add_lexical_property_column(column_name):
     num_of_columns = len(get_elements("//div[text() = 'Fields']/../div[5]/div/div[*]"))
@@ -58,6 +59,38 @@ def test_dictionary_properties():
     waitForXpath("//div[contains(@class, 'visible active lingvo-modal2')]//div[@class = 'header' and contains(text(),'" + dictionary_01 + "')]")
     click_button_in_dialog('Close')
 
+#https://github.com/ispras/lingvodoc-react/issues/752
+def test_properties_location():
+    logout()
+    login(admin, password)
+    config.driver.get(server_url + "/dictionary/3648/5/perspective/3648/8/view")
+    time.sleep(5) #do not remove
+    #open dictionary properties
+    waitForXpath("//div[contains(@class, 'lingvo-breadcrumbs')]//div[text() = '" + dictionary_02 + "']").click()
+    waitForXpath("//span[contains(text(),\"'"+ dictionary_02 +"' properties...\")]", 15).click()
+    time.sleep(1)
+    #verify dialog
+    waitForXpath("//div[contains(@class, 'visible active lingvo-modal2')]//div[@class = 'header' and contains(text(),'" + dictionary_02 + "')]")
+    #verify parent language
+    lang_to_verify = waitForXpath("//div[contains(text(), 'Parent language')]").text
+    assert_in("Udmurt", lang_to_verify)
+
+    #click on map to set any Location
+    waitForXpath("//div[contains(@class,'leaflet leaflet-container')]").click()
+    time.sleep(1) # do not remove
+    location_01 = config.driver.find_element_by_xpath("//div[text() = 'Location']/following-sibling::div//input").get_attribute("value")
+    assert_in("lat", location_01)
+    assert_in("lng", location_01)
+    #save location
+    waitForXpath("//div[@class='disabled field']/following-sibling::button[1]").click()
+    click_button_in_dialog('Close')
+    #reopen and verify the saved location
+    waitForXpath("//div[contains(@class, 'lingvo-breadcrumbs')]//div[text() = '" + dictionary_02 + "']").click()
+    waitForXpath("//span[contains(text(),\"'"+ dictionary_02 +"' properties...\")]", 15).click()
+    time.sleep(1)
+    #verfiy location is still set
+    location_02 = config.driver.find_element_by_xpath("//div[text() = 'Location']/following-sibling::div//input").get_attribute("value")
+    assert_equal(location_01, location_02)
 
 def test_perspective_properties_has_linked_field_error():
     raise SkipTest
