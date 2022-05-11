@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
+from asyncio.windows_events import NULL
 import sys, time
 from selenium import webdriver
 from selenium.webdriver.common.by import By
@@ -18,12 +19,12 @@ def test_version_open():
 
 def test_backend_version():    
     waitForXpath("//span[text() = 'Backend:']")
-    element_text = waitForXpath("//span[text() = 'Backend:']/../following-sibling::div/span").text
+    element_text = waitForXpath("//span[text() = 'Backend:']/following-sibling::span").text #753
     assert_true(element_text)
 
 def test_frontend_version():
     waitForXpath("//span[text() = 'Frontend:']")
-    element_text = waitForXpath("//span[text() = 'Frontend:']/./following-sibling::span").text
+    element_text = waitForXpath("//span[text() = 'Frontend:']/following-sibling::span").text
     assert_true(element_text)
 
 def test_back():
