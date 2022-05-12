@@ -1,6 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-from asyncio.windows_events import NULL
 import sys, time
 from selenium import webdriver
 from selenium.webdriver.common.by import By
