@@ -445,8 +445,8 @@ def remove_uploaded_file(file_name):
     time.sleep(1) #do not remove
 
 def search_translation(gist_name, case_sensitive=False):
-    set_text("//input[@placeholder='Filter...']", gist_name)
-    filter_element = waitForXpath("//input[@placeholder='Filter...']")
+    set_text("//input[@placeholder='Search']", gist_name)
+    filter_element = waitForXpath("//input[@placeholder='Search']")
     filter_element.send_keys(Keys.ENTER)
     if case_sensitive:
         waitForXpath("//label[text()='Case-sensitive']").click()
