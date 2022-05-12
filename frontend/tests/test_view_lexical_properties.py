@@ -61,8 +61,6 @@ def test_dictionary_properties():
 
 #https://github.com/ispras/lingvodoc-react/issues/752
 def test_properties_location():
-    logout()
-    login(admin, password)
     config.driver.get(server_url + "/dictionary/3648/5/perspective/3648/8/view")
     time.sleep(5) #do not remove
     #open dictionary properties
