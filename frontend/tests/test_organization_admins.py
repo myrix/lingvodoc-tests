@@ -84,9 +84,14 @@ def test_accepted_member_request():
 
 def test_delete_org():
     waitForXpath("//div[text() = '" + org_name_en + "']/../..//td//button[@title = 'Delete']").click()
+    time.sleep(1)
     #confirm
     click_button_in_dialog('Yes')
     time.sleep(1)
-    assert_equal(len(get_elements("//div[text() = '" + org_name_en + "']")), 0, "Organization should not be in the table")
+    # Wait for confirmation message before checking
+    waitForXpath("//div[contains(text(), 'Successfully deleted organization \"" + org_name_en + "\".')]", 30)
+    time.sleep(1)
+    # Wait for organization to disappear from the table
+    waitForXpathDisappear("//tr/td/div[text() = '" + org_name_en + "']", 30)
 
 #TBD: switch to Rus and verify Russian localization for organization (name and about)
