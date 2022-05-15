@@ -59,7 +59,7 @@ def test_paradigms_view_order():
 
     word = 'армия'
     waitForXpath("//input[@class = 'white']").send_keys(word, Keys.ENTER)
-    waitForXpath("//div[text() = '" + word + "']/../../../..//button[starts-with(text(), 'Paradigm and contexts  (')]").click()
+    waitForXpath("//div[text() = '" + word + "']/../../../..//button[starts-with(text(), 'Paradigm and contexts  (')]", 60).click()
     waitForXpath("//a[text() = 'Add link']", 15).click()
 
     # connect paradigms in another order
@@ -95,7 +95,7 @@ def test_paradigms_view_order():
     config.driver.execute_script("window.scrollTo(0, 0)")
     waitForXpath("//div[@class = 'section']//div[text() = 'Lexical Entries']").click()
     waitForXpath("//span[text() = 'Paradigms']").click()
-    waitForXpath("//li/label[text() = 'Paradigmatic forms and contexts']")
+    waitForXpath("//li/label[text() = 'Paradigmatic forms and contexts']", 60)
 
     search = waitForXpath("//input[@class = 'white']")
     # somehow search.clear() does not work

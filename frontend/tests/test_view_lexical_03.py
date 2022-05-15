@@ -52,7 +52,7 @@ def test_cognates_button():
     dictionary = 'Dictionary of the Middle-Cheptsa Dialect of the Northern Dialect of the Udmurt Language (Village Kabakovo, Glazov District)'
     open_lexical_view(dictionary)
     waitForXpath("//div[contains(@class,'ui tabular')]/a[contains(text(),'Edit')]", 15).click()
-    waitForXpath("//button[text()='Cognates']", 15).click()
+    waitForXpath("//button[text()='Cognates']", 30).click()
     check_text_of_element(xpath=xpath,
                           timeout=timeout,
                           regex=regex,

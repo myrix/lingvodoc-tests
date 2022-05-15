@@ -16,7 +16,7 @@ def test_dictionaries_display_mode():
     #open dictionaries page
     open_lang_db_dictionaries()
     #Verify options
-    waitForXpath("//div/label[text() = 'By Languages']")
+    waitForXpath("//div/label[text() = 'By Languages']", 60)
     waitForXpath("//div/label[text() = 'By Grants']")
     waitForXpath("//div/label[text() = 'By Organizations']")
 

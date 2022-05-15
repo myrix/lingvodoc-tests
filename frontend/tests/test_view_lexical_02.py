@@ -15,14 +15,14 @@ def test_cognates_add_connection_default_search_01():
     open_lexical_view(dictionary)
     waitForXpath("//div[contains(@class,'ui tabular')]/a[contains(text(),'Edit')]", 15).click()
     search_for('январь')
-    waitForXpath("//td//div[text()='январь']", 5) #wait for word to appear on the top
+    waitForXpath("//td//div[text()='январь']", 60) #wait for word to appear on the top
     waitForXpath("//button[text()=\"Cognates\"]", 15).click()
     waitForXpath("//div[text()='Grouping tag']", 15)
     waitForXpath("//a[text()='Add connection']", 15).click()
     
     waitForXpath("//i[contains(@class,'search icon')]", 60).click()
     check_text_of_element(xpath="//a[starts-with(text(),'Paradigms')]",
-                          timeout=15,
+                          timeout=60,
                           regex='Paradigms: ((\d)+ result\(s\))?$',
                           assert_msg='Can not find string like "Paradigms: 1 result(s)"')
 

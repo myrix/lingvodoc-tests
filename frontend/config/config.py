@@ -116,9 +116,8 @@ def enter_credentials(user, pwd, attempt = 0):
     if field_login_value == '' or field_pw_value == '':
         enter_credentials(user, pwd, attempt + 1)
 
-def login(user, pwd = None):
-    if pwd is None:
-        pwd = password_dict.get(user, password)
+def login(user, pwd = password):
+    pwd = password_dict.get(user, pwd)
     #TBD: improve code
     waitForXpath("//div[text() = 'Sign In']", 15).click()
     time.sleep(1) #do not remove
@@ -155,7 +154,7 @@ def open_lexical_view(dictionary, table_is_empty=False):
     #open Languages databases
     open_lang_db_dictionaries()
 
-    waitForXpath("//li/span[contains(text(),'" + dictionary + "')]", 20)
+    waitForXpath("//li/span[contains(text(),'" + dictionary + "')]", 60)
     waitForXpath("//li/span[contains(text(),'" + dictionary + "')]/..//div/div[starts-with(text(), 'View (')]")
     #click view ->Lexical Entries
     waitForXpath("//li/span[contains(text(),'" + dictionary + "')]/..//div/div[starts-with(text(), 'View (')]").click()
@@ -163,7 +162,7 @@ def open_lexical_view(dictionary, table_is_empty=False):
     waitForXpath("//a[starts-with(text(), 'View published')]", 10)
     #wait for a table appearance
     if not table_is_empty:
-        waitForXpath("//table[contains(@class, 'table')]/thead/tr/th[contains(@class, 'entityHeader')]", 20)
+        waitForXpath("//table[contains(@class, 'table')]/thead/tr/th[contains(@class, 'entityHeader')]", 60)
 
 def open_lang_db_dictionaries():
     submenu(Languages_databases, 'Dictionaries')
@@ -211,9 +210,12 @@ def open_initial_page():
 def open_tools(command):
     element = waitForXpath("//div[contains(text(), 'Tools')]/../i", 10)
     scroll_to(element)
+    # Can't click Tools until table is loaded, dimmer is in the way.
+    waitForXpath("//table[contains(@class, 'table')]/thead/tr/th[contains(@class, 'entityHeader')]", 60)
     waitForXpath("//div[contains(text(), 'Tools')]/../i", 10).click()
     time.sleep(1) #do not remove
-    waitForXpath("//div[contains(text(), '"+ command +"')]", 10).click()    
+    # Disambiguation with a parent div in case there's another div with command's text on the page.
+    waitForXpath("//div[contains(@class, 'menu')]/div[contains(text(), '"+ command +"')]", 10).click()    
     time.sleep(1) #do not remove
 
 def close_dialog_x():
@@ -292,7 +294,8 @@ def generate_unique_name(length=7):
     return uuid.uuid4().hex[:length]
 
 
-def get_auth_header(plogin, ppassword):
+def get_auth_header(plogin, ppassword = password):
+    ppassword = password_dict.get(plogin, ppassword)
     res = app.post('/api/signin',
                    params='{"login":"%s","password":"%s"}' % (plogin, ppassword),
                    content_type='application/json')
