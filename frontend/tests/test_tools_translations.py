@@ -113,7 +113,7 @@ def test_translation_all():
     #verify gists found
     waitForXpath("//h1[text() = 'No translations.']")
     #verify that we do not have add a new gist button in All tab
-    assert_equal(len(get_elements("//button[text() = 'Add new translation gist']")), 0)
+    assert_equal(len(get_elements("//button[text() = 'Add new translation gist']")), 0) #765
     assert_equal(len(get_elements("//h4[contains(text(), '" + translation_gist_01_uppercase + "')]")), 0)
 
 def test_regular_expr_01_invalid():
