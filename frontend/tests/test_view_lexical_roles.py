@@ -45,9 +45,17 @@ def test_add_user():
     waitForXpath("//div[contains(@class,'visible active')]//div/table//th[2][text() = '" + user_to_add + "']", 10)
     assert_equal(len(get_elements("//div[contains(@class,'visible active')]//button[@title = 'Remove user']")), 1, "Remove user button should be found")
 
+def test_search_by_login():
+    login_to_search = 'irnor' #759
+    user_to_search = 'Ирина Норманская (irnor)'
+    element = waitForXpath("//div[contains(@class,'visible active')]//input[contains(@class,'search')]")
+    element.clear()
+    element.send_keys(login_to_search)
+    element.send_keys(Keys.RETURN)
+    assert_equal(len(get_elements("//div[contains(@class,'visible active')]//input[contains(@class,'search')]/../div[text() = '" + user_to_search + "']")), 1, "Remove user button should be found")
+
 def test_lexical_close_roles():
     click_button_in_dialog('Close')
-
 
 def test_lexical_roles_user_not_logged_in():
     # https://github.com/ispras/lingvodoc-react/issues/151
@@ -58,7 +66,6 @@ def test_lexical_roles_user_not_logged_in():
     # if user not signed in
     # then "'Lexical Entries' roles..." menu should be not available
     waitForXpathDisappear("//span[text()=\"'Lexical Entries' roles...\"]", 10)
-
 
 def test_lexical_roles_user_logged_as_non_admin():
     # https://github.com/ispras/lingvodoc-react/issues/151
