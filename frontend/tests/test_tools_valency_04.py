@@ -16,6 +16,7 @@ perspective_01 = 'Altaic languages › Turkic languages › Bashkir › Southern
 perspective_02 = 'Altaic languages › Turkic languages › Yakut › Glossed corpus "Tubelteler" on Sakha language  › Khalandaar tubeltelere (calendar of events)'
 perspective_03 = 'Uralic › Mari › Meadow Mari › Corpus of Mari literary language (M. A. Klyucheva) › Марийский корпус (М. А. Ключева)'
 perspective_04 = 'Altaic languages › Turkic languages › Yakut › Glossed corpus "Tubelteler" on Sakha language  › Khalandaar tubeltelere (calendar of events)'
+perspective_05 = 'Uralic › Udmurt › Букварь для вотяцких детей Сарапульского уезда (1882) › Глоссированный текст'
 
 #https://github.com/ispras/lingvodoc-react/issues/664
 
@@ -58,4 +59,13 @@ def test_create_valency_data_04():
     #verify
     text_to_verify = waitForXpath("//p[contains(text(),'Instances')]", 20).text
     assert_equal(text_to_verify, 'Instances (1-25/100):')
-    
+
+#https://github.com/ispras/lingvodoc-react/issues/750
+def test_create_valency_data_05():
+    open_initial_page()
+    submenu('Tools', 'Verb valency')
+    time.sleep(2) #do not remove
+    create_valency_data(perspective_05)
+    #verify
+    text_to_verify = waitForXpath("//p[contains(text(),'Instances')]", 20).text
+    assert_equal(text_to_verify, 'Instances (1-25/401):')
