@@ -63,8 +63,8 @@ def test_merge_on_several_pages():
     elt = waitForXpath("//div[contains(@class, 'ui labeled input')]/input", 15)
     elt.clear()
     elt.send_keys("1.0")
-
-    time.sleep(5) # do not delete
+    time.sleep(1) # do not remove
+    waitForXpathDisappear("//button[contains(@class, 'disabled')]/span[contains(text(), 'Loading perspective data')]", 20) #766
     waitForXpath("//button[text() = 'View suggestions']", 15).click()
     waitForXpath("//div[starts-with(text(), 'Group #0, confidence: ')]", 15)
     merge_first_unmerged_group()
