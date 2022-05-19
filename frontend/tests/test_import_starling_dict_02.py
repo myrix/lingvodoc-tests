@@ -51,19 +51,25 @@ def test_import_starling_dict():
     submenu('Dashboard', 'Import Excel and Starling dictionaries')
     waitForXpath("//div[@class = 'linker']//i[@class = 'dropdown icon']").click()
     waitForXpath("//div//span[text() = '" + file_01 + "']").click()
-    #keep all (5 elements)
-    waitForXpath("//div[@class = 'blob-columns']//button[text() = '" + word_01 + "']").click()
+    #keep all (5 elements) +verify the order #776
+    waitForXpath("//div[@class = 'blob-columns']//button[1][text() = '" + word_01 + "']").click()
     waitForXpath("//div[contains(@class, 'flowing popup')]//*[text() = 'Keep']").click()
-    waitForXpath("//div[@class = 'blob-columns']//button[text() = '" + word_02 + "']").click()
+    waitForXpath("//div[@class = 'blob-columns']//button[2][text() = '" + word_02 + "']").click()
     waitForXpath("//div[contains(@class, 'flowing popup')]//*[text() = 'Keep']").click()
     waitForXpath("//div[@class = 'blob-columns']//button[3][text() = '" + word_03 + "']").click()
     waitForXpath("//div[contains(@class, 'flowing popup')]//*[text() = 'Keep']").click()
-    waitForXpath("//div[@class = 'blob-columns']//button[text() = '" + word_04 + "']").click()
+    waitForXpath("//div[@class = 'blob-columns']//button[4][text() = '" + word_04 + "']").click()
     waitForXpath("//div[contains(@class, 'flowing popup')]//*[text() = 'Keep']").click()
-    waitForXpath("//div[@class = 'blob-columns']//button[text() = '" + word_05 + "']").click()
+    waitForXpath("//div[@class = 'blob-columns']//button[5][text() = '" + word_05 + "']").click()
     waitForXpath("//div[contains(@class, 'flowing popup')]//*[text() = 'Keep']").click()
     #click Next Step
     waitForXpath("//button[contains(@class, 'fluid button') and text() = 'Next Step']").click()
+    #verify the order of buttons #776
+    waitForXpath("//div[@class = 'blob-columns']/div[1]//button[text() = '" + word_01 + "']")
+    waitForXpath("//div[@class = 'blob-columns']/div[2]//button[text() = '" + word_02 + "']")
+    waitForXpath("//div[@class = 'blob-columns']/div[3]//button[text() = '" + word_03 + "']")
+    waitForXpath("//div[@class = 'blob-columns']/div[4]//button[text() = '" + word_04 + "']")
+    waitForXpath("//div[@class = 'blob-columns']/div[5]//button[text() = '" + word_05 + "']")
     #set Field types
     set_field_type(word_01, field_type_01)
     set_field_type(word_02, field_type_02)
@@ -115,9 +121,6 @@ def test_columns_verification():
 def test_remove_uploaded_file():
     open_initial_page()
     open_my_files()
-    #TBD: remove this workaround #704
-    config.driver.refresh()
-    time.sleep(2)
     waitForXpath("//table/thead/tr[1]/th/button[text() = '" + Browse + "']", 10)
     my_file_search(file_01)
     #click remove button
