@@ -53,7 +53,7 @@ def test_eaf_convertion():
     #click Close in markup dialog
     click_button_in_dialog("Convert to dictionary...")
     time.sleep(1) #do not remove
-    waitForXpath("//button[@class = 'rst__collapseButton']", 15)
+    waitForXpath("//button[@class = 'rst__collapseButton']", 20)
     waitForXpath("//button[text() = 'Add']", 15).click()
     elt = waitForXpath("//div/input[@type = 'text']", 15)
     elt.clear()
