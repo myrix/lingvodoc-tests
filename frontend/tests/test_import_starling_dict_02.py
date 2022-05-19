@@ -41,7 +41,7 @@ def set_field_type(column_name, field_type):
 
 # Testing https://github.com/ispras/lingvodoc-react/issues/700, #699
 def test_import_starling_dict():
-    upload_file_in_my_file(file_01, 'Starling')
+    upload_file_in_my_file(file_01, 'Starling/CSV')
     #verify that file is uploaded
     my_file_search(file_01)
     time.sleep(2)

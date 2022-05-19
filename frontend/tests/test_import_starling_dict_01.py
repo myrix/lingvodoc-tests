@@ -18,7 +18,7 @@ translation_to_enter = 'Autotest: 559'
 
 # Testing https://github.com/ispras/lingvodoc-react/issues/559
 def test_add_csv_file():
-    upload_file_in_my_file(file_01, 'Starling')
+    upload_file_in_my_file(file_01, 'Starling/CSV')
     #verify that file is uploaded
     my_file_search(file_01)
     time.sleep(2)

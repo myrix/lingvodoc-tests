@@ -18,7 +18,7 @@ def test_open_my_files():
 
 def test_browse():
     waitForXpath("//table/thead/tr[1]/th/button[text() = '" + Browse + "']", 10)
-    waitForXpath("//table/thead/tr[1]/th/div[2]/div[text() = 'PDF file']")
+    waitForXpath("//table/thead/tr[1]/th/div[2]/div[text() = 'PDF']")
     waitForXpath("//table/thead/tr[1]/th/button[text() = '" + Upload +"']")
 
 def test_header():
@@ -50,7 +50,7 @@ def test_add_csv_file():
     input_element.send_keys(os.getcwd() + text_to_enter)
     #select Starling option
     waitForXpath("//table//div[contains(@class, 'basic button dropdown')]").click()
-    waitForXpath("//table//div[contains(@class, 'visible menu transition')]//span[text() = 'Starling']").click()
+    waitForXpath("//table//div[contains(@class, 'visible menu transition')]//span[text() = 'Starling/CSV']").click()
     #click Upload
     waitForXpath("//table/thead/tr[1]/th/button[text() = 'Upload']", 10).click()
     #verify that file is uploaded
