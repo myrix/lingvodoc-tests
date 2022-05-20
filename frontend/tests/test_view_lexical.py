@@ -26,7 +26,7 @@ def test_open_lexical():
     element = waitForXpath("//div/a[@class = 'active item' and contains(text(),'View published') and position() = 3]")
     assert_equal('View published (74)', element.text)
     element = waitForXpath("//div/a[@class = 'item' and contains(text(),'View contributions') and position() = 4]")
-    assert_equal('View contributions (6)', element.text)
+    assert_equal('View contributions (13)', element.text)
     element = waitForXpath("//div/a[@class = 'item' and contains(text(),'Merge suggestions') and position() = 5]")
     assert_equal('Merge suggestions', element.text)
 
