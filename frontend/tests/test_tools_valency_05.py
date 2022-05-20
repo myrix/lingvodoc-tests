@@ -57,8 +57,8 @@ def test_sort_by_acceptance():
     #click reorder
     waitForXpath("//i[contains(@class,'sync alternate')]").click()
     time.sleep(1)
-    assert_equal(len(get_elements("//div[@class = 'ui header' and text() = '" + word_01 + "']/../div[5]//div[text()='Accepted by Норманская Юлия Викторовна']")), 1, "The order should change (second)")
+    assert_equal(len(get_elements("//div[@class = 'ui header' and text() = '" + word_01 + "']/../div[4]//div[text()='Accepted by Норманская Юлия Викторовна']")), 1, "The order should change (second)")
 
 def test_reject():
     #return to the initial state (reject it)
-    waitForXpath("//div[@class = 'ui header' and text() = '" + word_01 + "']/../div[5]//button[text()='Reject']").click()
+    waitForXpath("//div[@class = 'ui header' and text() = '" + word_01 + "']/../div[4]//button[text()='Reject']").click()
