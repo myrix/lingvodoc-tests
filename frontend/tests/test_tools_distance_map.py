@@ -52,7 +52,7 @@ def test_select_1_dictionary_map_admin():
     #click Next
     waitForXpath("//a//button[text() = 'Next']", 3).click()
     #verify dots' titles on the map
-    dot = waitForXpath("//div/img[1][contains(@class,'leaflet-marker-icon leaflet-zoom-animated leaflet-interactive')]", 15)
+    dot = waitForXpath("//div/img[1][contains(@class,'leaflet-marker-icon leaflet-zoom-animated leaflet-interactive')]", 20)
     assert_in(dictionary_to_select_01, dot.get_attribute("title"), "dots should contains title")
     dot2 = waitForXpath("//div/img[2][contains(@class,'leaflet-marker-icon leaflet-zoom-animated leaflet-interactive')]")
     assert_in(dictionary, dot2.get_attribute("title"), "dots should contains title")
