@@ -52,7 +52,7 @@ def test_dictionary_properties():
     config.driver.get(server_url + "/dictionary/502/3/perspective/502/4/view")
     time.sleep(5) #do not remove
     #open dictionary properties
-    waitForXpath("//div[contains(@class, 'lingvo-breadcrumbs')]//div[text() = '" + dictionary_01 + "']").click()
+    waitForXpath("//div[contains(@class, 'lingvo-breadcrumbs')]//div[text() = '" + dictionary_01 + "']", 15).click()
     waitForXpath("//span[contains(text(),\"'"+ dictionary_01 +"' properties...\")]", 15).click()
     time.sleep(1)
     #verify dialog
@@ -81,6 +81,9 @@ def test_properties_location():
     assert_in("lng", location_01)
     #save location
     waitForXpath("//div[@class='disabled field']/following-sibling::button[1]").click()
+    # wait for save confirmation
+    waitForXpath("//div[@class='disabled field']/following-sibling::button[1][@disabled]")
+    time.sleep(1)
     click_button_in_dialog('Close')
     #reopen and verify the saved location
     waitForXpath("//div[contains(@class, 'lingvo-breadcrumbs')]//div[text() = '" + dictionary_02 + "']").click()
