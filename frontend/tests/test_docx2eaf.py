@@ -53,7 +53,7 @@ def test_docx2eaf_02():
     waitForXpath("//label[text() = 'All tables']/..").click()
     click_convert_button()
     #verify two files
-    waitForXpath("//div[text() = 'Converted successfully']", 100)
+    waitForXpath("//div[text() = 'Converted successfully']", 200)
     waitForXpath("//a[text() = '.eaf file']")
     waitForXpath("//a[text() = 'check .txt']")
 
