@@ -16,7 +16,7 @@ def test_open_tools_maps():
     #verify zoom in 
     waitForXpath("//a[@title = 'Zoom in' and text() = '+']", 3)
     #verify marker
-    waitForXpath("//div[@class = 'leaflet-marker-icon marker-cluster marker-cluster-small leaflet-zoom-animated leaflet-interactive']")
+    waitForXpath("//div[contains(@class, 'leaflet-marker-icon marker-cluster')]//div//span[text() = '4']", 10)
 
 #TBD: add more scenario 
 # hover over the marker
