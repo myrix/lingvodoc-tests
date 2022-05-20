@@ -14,7 +14,7 @@ from config import *
 
 def add_paradigm_lexical_entry(transcription):
     waitForXpath("//button[text() = 'Add lexical entry']", 15).click()
-    waitForXpath("//tr[count(./td/ul/li)=4]/td[3]//button", 15).click()
+    waitForXpath("//tr[count(./td/ul/li)=4]/td[3]//button", 20).click()
     waitForXpath("//table//input[@type = 'text']", 15).send_keys(transcription)
     waitForXpath("//table//button/i[@class = 'save icon']", 15).click()
     waitForXpath("//table//td/ul/li//*[text() = '" + transcription + "']", 15)
@@ -26,7 +26,7 @@ def test_view_paradigms():
     open_lang_db_dictionaries()
     #verify list of dictionaries
     dict_to_verify = 'Materials of P. S. Pallas on dialects of the Ostyak (Ket) language: Yenisei district'
-    waitForXpath("//li/span[contains(text(),'" + dict_to_verify + "')]", 15)
+    waitForXpath("//li/span[contains(text(),'" + dict_to_verify + "')]", 25)
     waitForXpath("//li/span[contains(text(),'" + dict_to_verify + "')]/..//div/div[text()='View (2)']", 15)
     #click view ->Paradigms
     waitForXpath("//li/span[contains(text(),'" + dict_to_verify + "')]/..//div/div[text()='View (2)']", 15).click()
@@ -44,6 +44,8 @@ def test_paradigms_view_order():
     open_lang_db_dictionaries()
     dictionary = 'Dictionary of Yukonda dialect of Mansi'
     open_paradigms(dictionary)
+    #verify page is opened
+    waitForXpath("//table[@class = 'ui celled padded table content']//th//li/label[text() = 'Paradigmatic forms and contexts']", 25)
 
     waitForXpath("//a[starts-with(., 'Edit (')]", 30).click()
     # paradigms to be added
@@ -75,7 +77,7 @@ def test_paradigms_view_order():
     waitForXpath("//button[text() = 'Cancel']", 15).click()
     # for now it is like a bug in lingvo-doc - needs to reload page
     config.driver.refresh()
-    waitForXpath("//div[text() = '" + word + "']/../../../..//button[starts-with(text(), 'Paradigm and contexts  (')]", 15).click()
+    waitForXpath("//div[text() = '" + word + "']/../../../..//button[starts-with(text(), 'Paradigm and contexts  (')]", 20).click()
     waitForXpath("//a[starts-with(., 'Paradigms: ')]", 15).click()
     waitForXpath("//div[text() = 'Paradigms']", 15)
     elements = get_elements("//div[text() = 'Paradigms']/following-sibling::div[1]//table//tr/td[2]/ul/li")

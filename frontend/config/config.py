@@ -185,8 +185,6 @@ def open_paradigms(dictionary):
     #click view ->
     waitForXpath("//li/span[contains(text(),'" + dictionary + "')]/..//div/div[starts-with(text(), 'View (')]").click()
     waitForXpath("//li/span[contains(text(),'" + dictionary + "')]/..//a[text() = 'Paradigms']", 10).click()
-    waitForXpath("//table[@class = 'ui celled padded table content']//th//li/label[text() = 'Paradigmatic forms and contexts']", 10)
-
 
 def maps_search(search_string):
     search_element = waitForXpath("//input[@placeholder='Search string...']", 20)
