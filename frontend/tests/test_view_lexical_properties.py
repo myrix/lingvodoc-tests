@@ -85,8 +85,8 @@ def test_properties_location():
     #reopen and verify the saved location
     waitForXpath("//div[contains(@class, 'lingvo-breadcrumbs')]//div[text() = '" + dictionary_02 + "']").click()
     waitForXpath("//span[contains(text(),\"'"+ dictionary_02 +"' properties...\")]", 15).click()
-    time.sleep(1)
-    #verfiy location is still set
+    time.sleep(2) #do not remove
+    #verify location is still set
     location_02 = config.driver.find_element_by_xpath("//div[text() = 'Location']/following-sibling::div//input").get_attribute("value")
     assert_equal(location_01, location_02)
 
