@@ -81,6 +81,7 @@ def test_accepted_admin_request():
 def test_accepted_member_request():
     waitForXpath("//div[text() = '" + org_name_en + "']/../..//td//span[text()='You are a member']")
     waitForXpath("//div[text() = '" + org_name_en + "']/../..//td[3]//div[text()='Администратор']")
+    waitForXpathDisappear("//div[contains(text(), 'Request accepted successfully.')]", 20)
 
 def test_delete_org():
     waitForXpath("//div[text() = '" + org_name_en + "']/../..//td//button[@title = 'Delete']").click()
