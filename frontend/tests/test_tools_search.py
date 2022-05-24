@@ -69,7 +69,7 @@ def test_tools_search_export_to_xlsx_01():
     elt = waitForXpath("//input[@placeholder='Search string...']", 20)
     elt.clear()
     elt.send_keys("кожа")
-    waitForXpathDisappear("//*[contains(text(), 'Loading additional filter data...')]", 10)
+    waitForXpathDisappear("//*[contains(text(), 'Loading additional filter data...')]", 20)
     waitForXpath("//label[text() =  'Export to XLSX']", 10).click()
     assert_xpath_found("//div[starts-with(@class,'ui red message')]", timeout=10)
 
