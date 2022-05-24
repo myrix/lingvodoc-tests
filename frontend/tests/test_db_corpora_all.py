@@ -15,7 +15,7 @@ from config import *
 def test_corpora_all_open():
     #open dictionaries page
     open_lang_db_corpora_all()
-    waitForXpath("//h2[text() = 'Language corpora']", 15)
+    waitForXpath("//h2[text() = 'Language corpora']", 20)
 
 def test_corpora_languages_list():
     waitForXpath("//div//input[@placeholder = 'Start typing language name']")
