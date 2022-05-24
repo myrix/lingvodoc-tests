@@ -51,8 +51,7 @@ def test_not_empty_word_and_transcription():
     # https://github.com/ispras/lingvodoc-react/issues/258
     # this test must be after adding a new dictionary: test_convert_to_dictionary()
     open_initial_page()
-
-    open_lexical_view(new_dictionary)
+    open_lexical_view(new_dictionary) #791
     waitForXpath("//table[contains(@class, 'table')]/thead/tr/th[contains(@class, 'entityHeader')]", 20)
     waitForXpath("//a[starts-with(., 'Edit (')]", 15).click()
     # Waiting for the page to load
@@ -62,8 +61,19 @@ def test_not_empty_word_and_transcription():
     WebDriverWait(config.driver, 5).until(EC.visibility_of_element_located((By.XPATH, "//tbody/tr[1]/td[3]/ul/li[*]")),
                                           "The first row of the table contains an empty <Phonemic transcription> field!")
 
+def test_properties_for_converted_dict():
+    #https://github.com/ispras/lingvodoc-react/issues/786
+    open_initial_page()
+    submenu('Dashboard', 'Dictionaries')
+    waitForXpath("//div[contains(@class, 'ui dropdown link item')]//div[text() = '" + new_dictionary + "']").click()
+    time.sleep(1) #do not remove
+    waitForXpath("//div[text() = '" + new_dictionary + "']/..//div[contains(text(), = 'Properties')]", 15).click()
+    #verify properties dialog opens
+    waitForXpath("//div[contains(@class, 'visible active lingvo-modal2')]//div[@class = 'header' and text() = 'Properties']")
+
 def test_remove_dictionary():
     # https://github.com/ispras/lingvodoc-react/issues/217
+    close_dialog_x() #close the previous dialog
     open_initial_page()
     submenu('Dashboard', 'Dictionaries')
     waitForXpath("//div[contains(@class, 'ui dropdown link item')]//div[text() = '" + new_dictionary + "']").click()
