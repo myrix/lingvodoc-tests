@@ -12,7 +12,7 @@ def test_open_lexical():
     open_lang_db_dictionaries()
     #verify list of dictionaries
     dict_to_verify = 'Dictionary of Forest dialect of Enets language (1970)'
-    waitForXpath("//li/span[contains(text(),'" + dict_to_verify + "')]", 20)
+    waitForXpath("//li/span[contains(text(),'" + dict_to_verify + "')]", 30)
     waitForXpath("//li/span[contains(text(),'" + dict_to_verify + "')]/..//div/div[text()='View (2)']")
     #click view ->Lexical Entries
     waitForXpath("//li/span[contains(text(),'" + dict_to_verify + "')]/..//div/div[text()='View (2)']").click()
