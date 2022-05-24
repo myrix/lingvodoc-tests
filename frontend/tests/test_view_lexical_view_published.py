@@ -12,7 +12,7 @@ from config import *
 
 # unique new dictionary name
 new_dictionary = generate_unique_name()
-msg_in_task = ') Finished'
+msg_in_task = '(8/8) Finished'
 
 def test_convert_to_dictionary():
     # https://github.com/ispras/lingvodoc-react/issues/214
@@ -28,11 +28,10 @@ def test_convert_to_dictionary():
     waitForXpath("//div[text() = 'literary translation']", 15)
     waitForXpath("//button[text() = 'Convert to dictionary...']", 15).click()
     waitForXpath("//button[@class = 'rst__collapseButton']", 15)
-    waitForXpath("//button[text() = 'Add']", 15).click()
-
     elt = waitForXpath("//div/input[@type = 'text']", 15)
     elt.clear()
     elt.send_keys(new_dictionary)
+    #waitForXpath("//button[text() = 'Add']", 15).click() #TBD uncomment when #791 is fixed
     waitForXpath("//button[text() = 'Select']", 15).click()
     waitForXpath("//button[text() = 'Convert']", 15).click()
     time.sleep(1) #do not remove
@@ -43,10 +42,8 @@ def test_verify_task():
     click_tasks_button()
     time.sleep(1) #do not remove
     #verify file parsed
-    waitForXpath("//div[text() = 'Corpus conversion']/..//div[contains(text(), '" + msg_in_task + "')]", 500)
-    #delete task
-    waitForXpath("//div[text() = 'Corpus conversion']/..//button[contains(@class, 'lingvo-task__delete')]", 15).click()
-    time.sleep(1)
+    waitForXpath("//div[@class = 'progress' and text() = '100%']", 500)
+    waitForXpath("//div[text() = 'Corpus conversion']/..//div[contains(text(), '" + msg_in_task + "')]", 50)
     #close tasks
     close_tasks_by_x()
 
@@ -72,7 +69,17 @@ def test_remove_dictionary():
     waitForXpath("//div[contains(@class, 'ui dropdown link item')]//div[text() = '" + new_dictionary + "']").click()
     time.sleep(1) #do not remove
     waitForXpath("//div[text() = '" + new_dictionary + "']/..//div[text() = 'Remove dictionary']", 15).click()
-    WebDriverWait(config.driver, 5).until(EC.invisibility_of_element_located((By.XPATH, "//div[@class='ui pointing dropdown link item']/div[text() = '" + new_dictionary + "']")))
-    
+    #confirm deletion by clicking OK in Confirmation dialog
+    click_button_in_dialog("OK")
+    waitForXpathDisappear("//div[contains(@class, 'dropdown')]/div[text() = '" + new_dictionary + "']", 20)
     # check that there is no error
     assert_xpath_found("//div[starts-with(@class,'ui red message')]", timeout=5)
+
+def delete_task():
+    click_tasks_button()
+    time.sleep(1) #do not remove
+    #delete task
+    waitForXpath("//div[text() = 'Corpus conversion']/..//button[contains(@class, 'lingvo-task__delete')]", 15).click()
+    time.sleep(1)
+    #close tasks
+    close_tasks_by_x()
