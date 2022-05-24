@@ -13,7 +13,7 @@ from config import *
 
 
 def add_paradigm_lexical_entry(transcription):
-    waitForXpath("//button[text() = 'Add lexical entry']", 15).click()
+    waitForXpath("//button[text() = 'Add lexical entry']", 25).click()
     waitForXpath("//tr[count(./td/ul/li)=4]/td[3]//button", 20).click()
     waitForXpath("//table//input[@type = 'text']", 15).send_keys(transcription)
     waitForXpath("//table//button/i[@class = 'save icon']", 15).click()
