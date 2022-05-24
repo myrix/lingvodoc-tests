@@ -70,12 +70,12 @@ def test_verify_toc():
     #verify a new language appears in TOC
     open_initial_page()
     submenu(Languages_databases, 'Dictionaries')
-    waitForXpath("//li/button[contains(text(), '" + language_name_01 + "')]", 20).click()
+    waitForXpath("//li/button[contains(text(), '" + language_name_01 + "')]", 25).click()
 
 def test_remove_from_toc():
     open_initial_page()
     submenu('Tools', 'Edit of the dialects classification')
-    time.sleep(1) #do not remove
+    time.sleep(2) #do not remove
     waitForXpath("//div[text() = '" + parent_language + "']/../../..//button[text() = 'Remove from TOC']", 20).click()
 
 def test_verify_no_toc():
@@ -95,7 +95,7 @@ def test_delete_language():
     #verify language deleted
     open_initial_page()
     submenu('Tools', 'Edit of the dialects classification')
-    time.sleep(1) #do not remove
+    time.sleep(2) #do not remove
     assert_equal(len(get_elements("//div[text()='" + parent_language + "']")), 0, "Language should be deleted")
 
 #TBD: add more scenario Edit
