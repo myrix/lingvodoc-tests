@@ -18,7 +18,7 @@ file_to_upload = 'избранные_слова_из_Писания_Господ
 dictionary_01 = 'Test_eaf_dictionary' + date_stamp
 
 
-msg_in_task = '(10/10) Finished'
+msg_in_task = ') Finished'
 parent_language = 'Altaic languages'
 
 #https://github.com/ispras/lingvodoc-react/issues/651
