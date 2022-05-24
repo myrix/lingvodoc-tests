@@ -67,7 +67,7 @@ def test_properties_for_converted_dict():
     submenu('Dashboard', 'Dictionaries')
     waitForXpath("//div[contains(@class, 'ui dropdown link item')]//div[text() = '" + new_dictionary + "']").click()
     time.sleep(1) #do not remove
-    waitForXpath("//div[text() = '" + new_dictionary + "']/..//div[contains(text(), = 'Properties')]", 15).click()
+    waitForXpath("//div[text() = '" + new_dictionary + "']/..//div[text() = 'Properties']", 5).click()
     #verify properties dialog opens
     waitForXpath("//div[contains(@class, 'visible active lingvo-modal2')]//div[@class = 'header' and text() = 'Properties']")
 
