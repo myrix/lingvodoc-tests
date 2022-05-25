@@ -21,7 +21,7 @@ def test_cognate_multi_reconstr_disabled():
     Cognate_multi_lang_reconstruction = 'Cognate multi-language reconstruction'
     open_tools(Cognate_multi_lang_reconstruction)
     #verify Compute button is disable
-    waitForXpath("//button[contains(@class, 'disabled')  and text() = 'Compute']", 20)
+    waitForXpath("//button[contains(@class, 'disabled')  and text() = 'Compute']", 25)
     #verify message
     waitForXpath("//div[@class = 'header' and text() = 'Multiple languages required']")
 

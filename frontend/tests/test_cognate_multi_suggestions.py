@@ -23,7 +23,7 @@ def test_lex_cognate_multisugg_udmurt_lang_orphans_on():
     open_lexical_view(dictionary)
     waiting_for_table_to_appear()
     open_tools(Cognate_multi_language_suggestions)
-    waitForXpath("//div[contains(text(), 'Add language')]", 25).click()
+    waitForXpath("//div[contains(text(), 'Add language')]", 35).click()
     waitForXpath("//span[contains(text(), 'Udmurt')]", 20).click()
     time.sleep(1)
     waitForXpath("//button[text() = 'Compute']", COMPUTE_TIMEOUT).click()
