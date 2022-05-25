@@ -181,7 +181,7 @@ def open_lexical_properties(dictionary, table_is_empty=False):
 
 
 def open_paradigms(dictionary):
-    waitForXpath("//li/span[contains(text(),'" + dictionary + "')]", 20)
+    waitForXpath("//li/span[contains(text(),'" + dictionary + "')]", 60)
     #click view ->
     waitForXpath("//li/span[contains(text(),'" + dictionary + "')]/..//div/div[starts-with(text(), 'View (')]").click()
     waitForXpath("//li/span[contains(text(),'" + dictionary + "')]/..//a[text() = 'Paradigms']", 10).click()
