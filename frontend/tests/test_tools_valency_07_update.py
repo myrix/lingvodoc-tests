@@ -25,7 +25,7 @@ def test_update_valency():
         time.sleep(1) #do not remove
         waitForXpathDisappear("//*[contains(text(), 'Update valency data...')]", 15)
         #verify message
-        waitForXpath("//div[contains(@class,'ui green') and text()='Updated valency data.']")
+        waitForXpath("//div[contains(@class,'ui green') and text()='Updated valency data.']", 60)
     
     text_to_verify = waitForXpath("//p[contains(text(),'Instances')]", 20).text
     assert_in('Instances (1-25', text_to_verify)
