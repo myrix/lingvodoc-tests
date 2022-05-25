@@ -123,11 +123,14 @@ def test_remove_uploaded_file():
     open_my_files()
     waitForXpath("//table/thead/tr[1]/th/button[text() = '" + Browse + "']", 10)
     my_file_search(file_01)
+    time.sleep(1)
     #click remove button
-    waitForXpath("//table/tbody/tr[1]//button[text() = 'Remove']").click()
+    waitForXpath("//table/tbody//a[contains(text(), '" + file_01 + "')]/../..//button[text() = 'Remove']").click()
     #confirm deletion by clicking OK in Confirmation dialog
     click_button_in_dialog("OK")
     time.sleep(1) #do not remove
+    waitForXpath("//div[contains(@class,'ui green') and text()='Remove successful']")
     #verify 0 
-    assert_equal(len(get_elements("//table/tbody/tr")), 0, "we should have nothing in the table")
+    waitForXpathDisappear("//table/tbody//a[contains(text(), '" + file_01 + "')]")
+    assert_equal(len(get_elements("//table/tbody//a[contains(text(), '" + file_01 + "')]")), 0, "we should have nothing in the table")
 
