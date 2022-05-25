@@ -69,7 +69,9 @@ def test_properties_for_converted_dict():
     time.sleep(1) #do not remove
     waitForXpath("//div[text() = '" + new_dictionary + "']/..//div[text() = 'Properties']", 5).click()
     #verify properties dialog opens
-    waitForXpath("//div[contains(@class, 'visible active lingvo-modal2')]//div[@class = 'header' and text() = 'Properties']")
+    verify_text = "Dictionary" + " '" + new_dictionary + "' " + "properties" #794
+    header_text = waitForXpath("//div[contains(@class, 'visible active lingvo-modal2')]//div[@class = 'header' and contains(text(), '" + new_dictionary + "')]").text
+    assert_equal(verify_text, header_text)
 
 def test_remove_dictionary():
     # https://github.com/ispras/lingvodoc-react/issues/217
