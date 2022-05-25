@@ -23,7 +23,7 @@ def test_update_valency():
     if len(get_elements("//*[contains(text(), 'Update valency data')]")) > 0:
         waitForXpath("//*[contains(text(), 'Update valency data')]").click()
         time.sleep(1) #do not remove
-        waitForXpathDisappear("//*[contains(text(), 'Update valency data...')]", 5)
+        waitForXpathDisappear("//*[contains(text(), 'Update valency data...')]", 15)
         #verify message
         waitForXpath("//div[contains(@class,'ui green') and text()='Updated valency data.']")
     
