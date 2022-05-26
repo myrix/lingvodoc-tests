@@ -1,0 +1,67 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+import sys, time
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+from nose.tools import *
+sys.path.append('./config')
+import config
+from config import *
+
+# unique new dictionary name
+new_dictionary = generate_unique_name()
+msg_in_task = '(8/8) Finished'
+
+def test_corpus_convert():
+    # https://github.com/ispras/lingvodoc-react/issues/785
+    logout()
+    login(admin, password)
+    config.driver.get(server_url + "/dictionary/4084/5404/perspective/4084/5407/view")
+    time.sleep(5)
+    # wait for a table appearance
+    waitForXpath("//th[contains(@class, 'entityHeader')]", 50)
+    waitForXpath("//div/a[contains(text(),'View published')]", 50).click()
+
+    waitForXpath("//i[@class = 'table icon']").click()
+    waitForXpath("//div[text() = 'literary translation']", 15)
+    waitForXpath("//button[text() = 'Convert to dictionary...']", 15).click()
+    waitForXpath("//button[@class = 'rst__collapseButton']", 15)
+    elt = waitForXpath("//div/input[@type = 'text']", 15)
+    elt.clear()
+    elt.send_keys(new_dictionary)
+    
+    waitForXpath("//button[text() = 'Select']", 15).click()
+    #select options
+    waitForXpath("//label[text()='Only entries of paradigmatic annotated forms.']", 15).click()
+    waitForXpath("//label[text()='Only to entries lacking words and transcriptions.']", 15).click()
+    waitForXpath("//label[text()='Convert additional markup.']", 15).click()
+    #verify
+    waitForXpath("//label[text()='Ӱгет (стр. 3-9).eaf...']", 5)
+    waitForXpath("//label[text()='Ӱгет (стр. 9-15).eaf...']", 5)
+    waitForXpath("//label[text()='Ӱгет (стр. 15-22).eaf...']", 5)
+    waitForXpath("//label[text()='Ӱгет (стр. 22-28).eaf...']", 5)
+    waitForXpath("//label[text()='Ӱгет (стр. 28-35).eaf...']", 5)
+
+    waitForXpath("//button[text() = 'Convert']", 15).click()
+    time.sleep(1) #do not remove
+    click_button_in_dialog('Close')
+
+def test_verify_task():
+    #verify task view
+    click_tasks_button()
+    time.sleep(1) #do not remove
+    #verify file parsed
+    waitForXpath("//div[@class = 'progress' and text() = '100%']", 500)
+    waitForXpath("//div[text() = 'Corpus conversion']/..//div[contains(text(), '" + msg_in_task + "')]", 50)
+    #delete task
+    waitForXpath("//div[text() = 'Corpus conversion']/..//button[contains(@class, 'lingvo-task__delete')]", 15).click()
+    time.sleep(1)
+    #close tasks
+    close_tasks_by_x()
+
+def test_remove_corpus():
+    delete_corpus(new_dictionary) #799
+
+#TBD:Update
