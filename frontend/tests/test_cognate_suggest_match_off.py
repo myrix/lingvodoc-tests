@@ -21,8 +21,8 @@ def test_lex_cognate_sugg_unselect_match():
     waiting_for_table_to_appear()
     open_tools(Cognate_suggestions)    
     #deselect Match translations
-    waitForXpath("//label[contains(text(), 'Match translations')]").click()
-    wait_for_compute_results(2500, 50)
+    waitForXpath("//label[contains(text(), 'Match translations')]", 15).click()
+    wait_for_compute_results(3500, 100)
     time.sleep(2) #do not remove
     assert_equal(len(get_elements("//h3[contains(text(), 'Analysis results')]")), 1, "Analysis results should be found") #571 #612
     waitForXpath("//h3[contains(text(), 'Analysis results')]", 100)
