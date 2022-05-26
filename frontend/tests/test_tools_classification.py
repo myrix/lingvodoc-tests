@@ -70,7 +70,7 @@ def test_verify_toc():
     #verify a new language appears in TOC
     open_initial_page()
     submenu(Languages_databases, 'Dictionaries')
-    waitForXpath("//li/button[contains(text(), '" + language_name_01 + "')]", 25).click()
+    waitForXpath("//li/button[contains(text(), '" + language_name_01 + "')]", 50).click()
 
 def test_remove_from_toc():
     open_initial_page()
