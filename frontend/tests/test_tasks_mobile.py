@@ -13,6 +13,10 @@ from config import *
 def test_tasks_panel_mobile_iphone5():
     config.driver.set_window_size(320, 568) #501
     click_tasks_button()
+    #clean old tasks (if needed)
+    if len(get_elements("//h3[text() = 'No background tasks']")) == 0:
+        waitForXpath("//button[text() = 'Clear completed']").click()
+        time.sleep(1) #do not remove
     #verify tasks panel visibility
     element = waitForXpath("//h3[text() = 'No background tasks']/../../..")
     assert_in('visible', element.get_attribute("class"))

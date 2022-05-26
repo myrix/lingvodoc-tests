@@ -12,6 +12,11 @@ from config import *
 
 def test_open_tasks_panel():
     click_tasks_button()
+    #clean old tasks (if needed)
+    if len(get_elements("//h3[text() = 'No background tasks']")) == 0:
+        waitForXpath("//button[text() = 'Clear completed']").click()
+        time.sleep(1) #do not remove
+
     waitForXpath("//h3[text() = 'No background tasks']")
     #verify tasks panel visibility
     element = waitForXpath("//h3[text() = 'No background tasks']/../../..")
