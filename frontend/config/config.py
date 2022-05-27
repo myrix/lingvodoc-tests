@@ -407,9 +407,9 @@ def wait_for_compute_results(timeout_analysis, timeout_compute):
     time.sleep(1)
     waitForXpath( "//button[text() = 'Compute']", timeout_compute).click()
     time.sleep(2) #do not remove
-    waitForXpathDisappear("//div[contains(@class, 'visible active lingvo-modal2')]//button/span[contains(text(), 'Computing...')]", timeout_analysis)
+    waitForXpathDisappear("//div[@class = 'actions']//button[contains(@class, 'disabled')]/span[contains(text(), 'Computing')]", timeout_analysis)
     time.sleep(1)
-    waitForXpath("//button[text() = 'Compute']", 50)
+    waitForXpath("//div[@class = 'actions']//button[contains(@class, 'ui button lingvo-button-violet') and text() = 'Compute']", 50)
     time.sleep(3) #do not remove
 
 def create_valency_data(perspective_name):
