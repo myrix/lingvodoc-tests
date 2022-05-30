@@ -54,7 +54,11 @@ def test_verify_task():
     time.sleep(1) #do not remove
     #verify file parsed
     waitForXpath("//div[@class = 'progress' and text() = '100%']", 500)
-    waitForXpath("//div[text() = 'Corpus conversion']/..//div[contains(text(), '" + msg_in_task + "')]", 50)
+    # Waiting exactly for our task to finish.
+    waitForXpath(
+        "//div[text() = 'Corpus conversion']/..//div[contains(text(), '" + new_dictionary + "')]"
+        "/following-sibling::div[contains(text(), '" + msg_in_task + "')]",
+        50)
     #delete task
     waitForXpath("//div[text() = 'Corpus conversion']/..//button[contains(@class, 'lingvo-task__delete')]", 15).click()
     time.sleep(1)
@@ -62,6 +66,6 @@ def test_verify_task():
     close_tasks_by_x()
 
 def test_remove_corpus():
-    delete_corpus(new_dictionary) #799
+    delete_dictionary(new_dictionary) #799
 
 #TBD:Update
