@@ -65,6 +65,37 @@ def test_verify_task():
     #close tasks
     close_tasks_by_x()
 
+def test_dictionary_update():
+    waitForXpath("//i[@class = 'table icon']").click()
+    waitForXpath("//div[text() = 'literary translation']", 15)
+    waitForXpath("//button[text() = 'Convert to dictionary...']", 15).click()
+    #select option
+    waitForXpath("//label[text()='Update dictionary']").click()
+    #select the previous created dictionary
+    search = waitForXpath("//input[@class = 'search']")
+    search.send_keys(new_dictionary, Keys.ENTER)
+    waitForXpathDisappear("//button[contains(@class, 'disabled') and text() = 'Convert']")
+    waitForXpath("//button[text() = 'Convert']").click()
+    time.sleep(1) #do not remove
+    click_button_in_dialog('Close')
+
+def test_update_task():
+    #verify task view
+    click_tasks_button()
+    time.sleep(1) #do not remove
+    #verify file parsed
+    waitForXpath("//div[@class = 'progress' and text() = '100%']", 500)
+    # Waiting exactly for our task to finish.
+    waitForXpath(
+        "//div[text() = 'Corpus conversion']/..//div[contains(text(), '" + new_dictionary + "')]"
+        "/following-sibling::div[contains(text(), '" + msg_in_task + "')]",
+        50)
+    #delete task
+    waitForXpath("//div[text() = 'Corpus conversion']/..//button[contains(@class, 'lingvo-task__delete')]", 15).click()
+    time.sleep(1)
+    #close tasks
+    close_tasks_by_x()
+
 def test_remove_corpus():
     delete_dictionary(new_dictionary) #799
 
