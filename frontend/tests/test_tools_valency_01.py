@@ -12,7 +12,7 @@ sys.path.append('./config')
 import config
 from config import *
 
-perspective_01 = 'Uralic › Udmurt › Corpus of Udmurt texts › удмуртские тексты'
+perspective_01 = 'Uralic › Udmurt › Corpus of Udmurt texts › Texts'
 word_01 = 'Сӥзьыл'
 
 #https://github.com/ispras/lingvodoc-react/issues/650
