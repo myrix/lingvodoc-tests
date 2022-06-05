@@ -25,7 +25,7 @@ lingvodoc_text_05_rus = 'Подробнее о применении этих о�
 
 def test_initial_page():
     #verify available menues
-    waitForXpath("//label[text() = 'Languages databases']")
+    waitForXpath("//label[text() = 'Language databases']")
     waitForXpath("//label[text() = 'Tools']", 3)
     waitForXpath("//label[text() = 'Dashboard']", 3)    
     waitForXpath("//label[text() = 'Grants']", 3)
@@ -44,8 +44,8 @@ def test_lingvodoc_01():
     #verify link to wiki
     waitForXpath("//div[text() = '" + lingvodoc_text_05 + "']/a[@href = 'https://github.com/ispras/lingvodoc-react/wiki']")
 
-def test_submenu_langauage_db():
-    click_menu('Languages databases')
+def test_submenu_language_db():
+    click_menu('Language databases')
     #verify submenus
     waitForXpath("//a/label[text() = 'Dictionaries']", 3)
     waitForXpath("//a/label[text() = 'Language corpora']", 3)

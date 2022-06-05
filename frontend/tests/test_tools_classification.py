@@ -69,7 +69,7 @@ def test_add_to_toc():
 def test_verify_toc():
     #verify a new language appears in TOC
     open_initial_page()
-    submenu(Languages_databases, 'Dictionaries')
+    submenu(Language_databases, 'Dictionaries')
     waitForXpath("//li/button[contains(text(), '" + language_name_01 + "')]", 50).click()
 
 def test_remove_from_toc():
@@ -81,7 +81,7 @@ def test_remove_from_toc():
 def test_verify_no_toc():
     #verify a new language disappears from TOC
     open_initial_page()
-    submenu(Languages_databases, 'Dictionaries')
+    submenu(Language_databases, 'Dictionaries')
     assert_equal(len(get_elements("//li/button[contains(text(), '" + language_name_01 + "')]")), 0, "Language should not be in the TOC")
 
 def test_delete_language():

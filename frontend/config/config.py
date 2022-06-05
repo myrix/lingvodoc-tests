@@ -151,7 +151,7 @@ def click_menu(menu_name):
     waitForXpath("//a/label[text() = '" + menu_name + "']/..", 10).click()
 
 def open_lexical_view(dictionary, table_is_empty=False):
-    #open Languages databases
+    #open Language databases
     open_lang_db_dictionaries()
 
     waitForXpath("//li/span[contains(text(),'" + dictionary + "')]", 60)
@@ -165,10 +165,10 @@ def open_lexical_view(dictionary, table_is_empty=False):
         waitForXpath("//table[contains(@class, 'table')]/thead/tr/th[contains(@class, 'entityHeader')]", 60)
 
 def open_lang_db_dictionaries():
-    submenu(Languages_databases, 'Dictionaries')
+    submenu(Language_databases, 'Dictionaries')
 
 def open_lang_db_corpora_all():
-    submenu(Languages_databases, 'Language corpora')
+    submenu(Language_databases, 'Language corpora')
 
 def click_lexical_properties():
     #TBD: improve (add parameters)
@@ -203,7 +203,7 @@ def close_tasks_by_x():
 def open_initial_page():
     # Go to initial page with languages list
     waitForXpath("//span[text() = 'Lingvodoc 3.0']", 10).click()
-    waitForXpath("//a/label[contains(text(),'Languages databases')]", 10)
+    waitForXpath("//a/label[contains(text(),'Language databases')]", 10)
 
 def open_tools(command):
     element = waitForXpath("//div[contains(text(), 'Tools')]/../i", 10)
