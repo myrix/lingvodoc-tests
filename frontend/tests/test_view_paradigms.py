@@ -46,7 +46,7 @@ def test_paradigms_view_order():
     dictionary = 'Dictionary of Yukonda dialect of Mansi'
     open_paradigms(dictionary)
     #verify page is opened
-    waitForXpath("//table[@class = 'ui celled padded table content']//th//li/label[text() = 'Paradigmatic forms and contexts']", 25)
+    waitForXpath("//table[@class = 'ui celled padded table content lingvo-perspective-table']//th//li/label[text() = 'Paradigmatic forms and contexts']", 25)
 
     waitForXpath("//a[starts-with(., 'Edit (')]", 30).click()
     # paradigms to be added

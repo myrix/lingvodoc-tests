@@ -22,7 +22,7 @@ def merge_first_unmerged_group():
     # search first available group with "Merge group" button
     for i in range(2, MAX_GROUPS_ON_PAGE + 2):
         try:
-            config.driver.find_element_by_xpath("//div[@class='ui segment']/div[" + str(i) +"]/div[3]/div/button[text()='Merge group']")
+            config.driver.find_element_by_xpath("//div[@class='lingvo-segment']/div[" + str(i) +"]/div[3]/div/button[text()='Merge group']")
         except Exception as exc:
             pass
         else:
@@ -35,16 +35,16 @@ def merge_first_unmerged_group():
     # sometimes more elements are added to this group and you need to click on this checkbox several times
     MAX_CLICKS_ON_CHECKBOX = 100
     # MAX_CLICKS_ON_CHECKBOX is the maximum number of clicks to select all items from this group
-    xpath = "//div[@class='ui segment']/div[" + str(i) +"]//thead/tr/th[1]/div"
+    xpath = "//div[@class='lingvo-segment']/div[" + str(i) +"]//thead/tr/th[1]/div"
     elt = waitForXpath(xpath, 15)
     # click on the checkbox until all items are selected
     for click_num in range(MAX_CLICKS_ON_CHECKBOX):
         wait_for_successful_click(xpath, 10)
-        if elt.get_attribute('class') == 'ui checked fitted checkbox':
+        if elt.get_attribute('class') == 'ui checked fitted checkbox lingvo-checkbox':
             break
-    if elt.get_attribute('class') != 'ui checked fitted checkbox':
+    if elt.get_attribute('class') != 'ui checked fitted checkbox lingvo-checkbox':
         assert False, "Cannot select all checkboxes in merge group"
-    wait_for_successful_click("//div[@class='ui segment']/div[" + str(i) +"]//button[text()='Merge group']", 10)
+    wait_for_successful_click("//div[@class='lingvo-segment']/div[" + str(i) +"]//button[text()='Merge group']", 10)
 
 
 def test_merge_on_several_pages():
