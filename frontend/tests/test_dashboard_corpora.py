@@ -14,7 +14,7 @@ def test_dashboard_corpora_open():
     submenu('Dashboard', 'Corpora')
     time.sleep(1) #do not remove
     #verify My corpora
-    waitForXpath("//a[@class = 'active item' and text() = 'My corpora']", 30)
+    waitForXpath("//a[@class = 'active item' and text() = 'My corpora']", 45)
     waitForXpath("//a[@class = 'item' and text() = 'Available corpora']")    
     waitForXpath("//div[text() = '\"The rite of baptism\", XIX cent.']")
 

@@ -14,7 +14,7 @@ def test_dashboard_dictionaries_open():
     submenu('Dashboard', 'Dictionaries')
     time.sleep(1) #do not remove
     #verify My dictionaries
-    waitForXpath("//a[@class = 'active item' and text() = 'My dictionaries']", 30)
+    waitForXpath("//a[@class = 'active item' and text() = 'My dictionaries']", 45)
     waitForXpath("//a[@class = 'item' and text() = 'Available dictionaries']")    
     waitForXpath("//div[text() = 'Dictionary of Moksha language  collected by H. Paasonen']")
 
