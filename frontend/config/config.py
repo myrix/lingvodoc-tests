@@ -153,12 +153,10 @@ def click_menu(menu_name):
 def open_lexical_view(dictionary, table_is_empty=False):
     #open Language databases
     open_lang_db_dictionaries()
+    waitForXpath("//div/a[contains(@class, 'item') and contains(text(), 'Dictionaries')]", 10).click()
 
-    waitForXpath("//li/span[contains(text(),'" + dictionary + "')]", 60)
-    waitForXpath("//li/span[contains(text(),'" + dictionary + "')]/..//div/div[starts-with(text(), 'View (')]")
-    #click view ->Lexical Entries
-    waitForXpath("//li/span[contains(text(),'" + dictionary + "')]/..//div/div[starts-with(text(), 'View (')]").click()
-    waitForXpath("//li/span[contains(text(),'" + dictionary + "')]/..//div//div//a[text() = 'Lexical Entries']", 10).click()
+    waitForXpath("//li/div/span[contains(text(),'" + dictionary + "')]", 60).click()
+    waitForXpath("//li/div/span[contains(text(),'" + dictionary + "')]/..//div//a[text() = 'Lexical Entries']", 10).click()
     waitForXpath("//a[starts-with(text(), 'View published')]", 10)
     #wait for a table appearance
     if not table_is_empty:
@@ -181,10 +179,9 @@ def open_lexical_properties(dictionary, table_is_empty=False):
 
 
 def open_paradigms(dictionary):
-    waitForXpath("//li/span[contains(text(),'" + dictionary + "')]", 60)
+    waitForXpath("//li/div/span[contains(text(),'" + dictionary + "')]", 60).click()
     #click view ->
-    waitForXpath("//li/span[contains(text(),'" + dictionary + "')]/..//div/div[starts-with(text(), 'View (')]").click()
-    waitForXpath("//li/span[contains(text(),'" + dictionary + "')]/..//a[text() = 'Paradigms']", 10).click()
+    waitForXpath("//li/div/span[contains(text(),'" + dictionary + "')]/..//div//a[text() = 'Paradigms']", 10).click()
 
 def maps_search(search_string):
     search_element = waitForXpath("//input[@placeholder='Search string...']", 20)

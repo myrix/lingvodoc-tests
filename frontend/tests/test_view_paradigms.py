@@ -24,15 +24,15 @@ def add_paradigm_lexical_entry(transcription):
 def test_view_paradigms():
     logout()
     open_lang_db_dictionaries()
+    waitForXpath("//div/a[contains(@class, 'item') and contains(text(), 'Dictionaries')]", 10).click()
     #verify list of dictionaries
     dict_to_verify = 'Materials of P. S. Pallas on dialects of the Ostyak (Ket) language: Yenisei district'
-    waitForXpath("//li/span[contains(text(),'" + dict_to_verify + "')]", 25)
-    waitForXpath("//li/span[contains(text(),'" + dict_to_verify + "')]/..//div/div[text()='View (2)']", 15)
+    waitForXpath("//li/div/span[contains(text(),'" + dict_to_verify + "')]", 25)
     #click view ->Paradigms
-    waitForXpath("//li/span[contains(text(),'" + dict_to_verify + "')]/..//div/div[text()='View (2)']", 15).click()
-    waitForXpath("//li/span[contains(text(),'" + dict_to_verify + "')]/..//div//div//a[text() = 'Paradigms']", 15)
+    waitForXpath("//li/div/span[contains(text(),'" + dict_to_verify + "')]", 15).click()
+    waitForXpath("//li/div/span[contains(text(),'" + dict_to_verify + "')]/..//div//a[text() = 'Paradigms']", 15)
 
-    waitForXpath("//li/span[contains(text(),'" + dict_to_verify + "')]/..//div//div//a[text() = 'Paradigms']", 15).click()
+    waitForXpath("//li/div/span[contains(text(),'" + dict_to_verify + "')]/..//div//a[text() = 'Paradigms']", 15).click()
     #TBD: add verification points
 
 
@@ -42,6 +42,7 @@ def test_paradigms_view_order():
     open_initial_page()
     login(admin, password)
     open_lang_db_dictionaries()
+    waitForXpath("//div/a[contains(@class, 'item') and contains(text(), 'Dictionaries')]", 10).click()
     dictionary = 'Dictionary of Yukonda dialect of Mansi'
     open_paradigms(dictionary)
     #verify page is opened

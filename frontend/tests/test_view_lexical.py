@@ -10,16 +10,16 @@ from config import *
 
 def test_open_lexical():
     open_lang_db_dictionaries()
+    waitForXpath("//div/a[contains(@class, 'item') and contains(text(), 'Dictionaries')]", 10).click()
     #verify list of dictionaries
     dict_to_verify = 'Dictionary of Forest dialect of Enets language (1970)'
-    waitForXpath("//li/span[contains(text(),'" + dict_to_verify + "')]", 30)
-    waitForXpath("//li/span[contains(text(),'" + dict_to_verify + "')]/..//div/div[text()='View (2)']")
+    waitForXpath("//li/div/span[contains(text(),'" + dict_to_verify + "')]", 30)
     #click view ->Lexical Entries
-    waitForXpath("//li/span[contains(text(),'" + dict_to_verify + "')]/..//div/div[text()='View (2)']").click()
-    waitForXpath("//li/span[contains(text(),'" + dict_to_verify + "')]/..//div//div//a[text() = 'Lexical Entries']")
-    waitForXpath("//li/span[contains(text(),'" + dict_to_verify + "')]/..//div//div//a[text() = 'Paradigms']")
+    waitForXpath("//li/div/span[contains(text(),'" + dict_to_verify + "')]").click()
+    waitForXpath("//li/div/span[contains(text(),'" + dict_to_verify + "')]/..//div//a[text() = 'Lexical Entries']")
+    waitForXpath("//li/div/span[contains(text(),'" + dict_to_verify + "')]/..//div//a[text() = 'Paradigms']")
 
-    waitForXpath("//li/span[contains(text(),'" + dict_to_verify + "')]/..//div//div//a[text() = 'Lexical Entries']").click()
+    waitForXpath("//li/div/span[contains(text(),'" + dict_to_verify + "')]/..//div//a[text() = 'Lexical Entries']").click()
     #TBD: add verification points
     waitForXpath("//div/div[text() = 'Lexical Entries']")
     time.sleep(2) #do not remove
