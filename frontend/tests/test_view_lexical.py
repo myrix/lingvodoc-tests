@@ -83,3 +83,11 @@ def test_pagination_in_view():
     waitForXpath("//div[contains(@class, 'pagination')]/a[@class = 'item' and @value = '3']")
     #the table contains some data
     waitForXpath("//table[contains(@class,'ui celled')]//td//li")
+
+def test_go_to_page():
+    #type page number and Enter #703
+    page_number = waitForXpath("//span[text() ='Go to page']//input")
+    page_number.send_keys('2')
+    page_number.send_keys(Keys.ENTER)
+    #verify the 1st page becomes active
+    waitForXpath("//div[contains(@class, 'pagination')]/a[@class = 'active item' and @value = '2']").click()
