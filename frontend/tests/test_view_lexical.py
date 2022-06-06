@@ -68,18 +68,18 @@ def test_order_meaning():
 
 def test_pagination_in_view():
     #verify the 1st page is active
-    waitForXpath("//div[contains(@class, 'pagination')]/a[@class = 'active item' and contains(@href,'/perspective/482/5/view?page=1')]")
+    waitForXpath("//div[contains(@class, 'pagination')]/a[@class = 'active item' and @value = '1']")
     #click the 3d page
-    waitForXpath("//div[contains(@class, 'pagination')]/a[@class = 'item' and contains(@href,'/perspective/482/5/view?page=3')]").click()
+    waitForXpath("//div[contains(@class, 'pagination')]/a[@class = 'item' and @value = '3']").click()
     #verify the 3d page is opened
-    waitForXpath("//div[contains(@class, 'pagination')]/a[@class = 'active item' and contains(@href,'/perspective/482/5/view?page=3')]")
+    waitForXpath("//div[contains(@class, 'pagination')]/a[@class = 'active item' and @value = '3']")
     #the table contains some data
     waitForXpath("//table[contains(@class,'ui celled')]//td//li")
     #click inactive the 1st page
-    waitForXpath("//div[contains(@class, 'pagination')]/a[@class = 'item' and contains(@href,'/perspective/482/5/view?page=1')]").click()
+    waitForXpath("//div[contains(@class, 'pagination')]/a[@class = 'item' and @value = '1']").click()
     #verify the 1st page becomes active
-    waitForXpath("//div[contains(@class, 'pagination')]/a[@class = 'active item' and contains(@href,'/perspective/482/5/view?page=1')]").click()
+    waitForXpath("//div[contains(@class, 'pagination')]/a[@class = 'active item' and @value = '1']").click()
     #the 3d page is inactive
-    waitForXpath("//div[contains(@class, 'pagination')]/a[@class = 'item' and contains(@href,'/perspective/482/5/view?page=3')]")
+    waitForXpath("//div[contains(@class, 'pagination')]/a[@class = 'item' and @value = '3']")
     #the table contains some data
     waitForXpath("//table[contains(@class,'ui celled')]//td//li")
