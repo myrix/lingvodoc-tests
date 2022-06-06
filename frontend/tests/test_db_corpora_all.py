@@ -18,15 +18,17 @@ def test_corpora_all_open():
     waitForXpath("//h2[text() = 'Language corpora']", 20)
 
 def test_corpora_languages_list():
-    waitForXpath("//div//input[@placeholder = 'Start typing language name']")
+    waitForXpath("//div//input/../div[text() = 'Start typing language name']")
     #Verify list of languages (e.g.): Yakut [1]
     waitForXpath("//li/button[contains(text(), 'Yakut [')]", 10)
     
 def test_corpora_list():
+    waitForXpath("//div/a[contains(@class, 'item') and contains(text(), 'Corpora')]", 10).click()
     corpora_to_verify = 'Библия. Книга премудрости Иисуса, сына Сирахова (на якутском языке)  (корпус)'
-    waitForXpath("//li/span[contains(text(),'" + corpora_to_verify + "')]", 10)
+    waitForXpath("//li/div/span[contains(text(), '" + corpora_to_verify + "')]", 10)
 
 def test_navigation_to_corpora():
+    waitForXpath("//div/a[contains(@class, 'item') and contains(text(), 'Table of contents')]", 10).click()
     #click any language in the list, verify navigation
     waitForXpath("//li/button[contains(text(), 'Yakut [')]").click()
     #verify that corpora is highlighted
@@ -41,10 +43,10 @@ def test_filter_language():
     lang_field.clear()
     lang_field.send_keys(lang)
     time.sleep(1) #do not remove
-    waitForXpath("//form/div/div/input/..//div[1][text() = 'Sаmargа Udege']")
-    waitForXpath("//form/div/div/input/..//div[2][text() = 'Udeghe']")
+    waitForXpath("//form/div/div/input/..//div[1]/span[text() = 'Sаmargа Udege']")
+    waitForXpath("//form/div/div/input/..//div[2]/span[text() = 'Udeghe']")
     #select it from the list
-    element = waitForXpath("//form/div/div/input/..//div[text() = 'Udeghe']")
+    element = waitForXpath("//form/div/div/input/..//div/span[text() = 'Udeghe']")
     ActionChains(config.driver).move_to_element(element).click().perform()
     #verify navigation
     waitForXpath("//li[contains(@class, 'highlighted')]/span[text() = 'Udeghe']")

@@ -26,22 +26,24 @@ def test_dictionaries_sorting():
     waitForXpath("//div/label[text() = 'By Organizations']").click()
     #Verifying Display mode By Organization
     organization_to_verify_en = 'Institute of Language, Literature and History KarRC RAS'
-    waitForXpath("//div[contains(text(),'" + organization_to_verify_en + "')]", 10)
+    waitForXpath("//div/a[contains(text(), '" + organization_to_verify_en + "')]", 10)
     #Selecting by Languages to run following tests
     waitForXpath("//div/label[text() = 'By Languages']").click()
     assert_equal(len(get_elements("//div[contains(text(),'" + organization_to_verify_en + "')]")), 0, "Organizations should be invisible")
 
 def test_languages_list():
-    waitForXpath("//div//input[@placeholder = 'Start typing language name']")
+    waitForXpath("//div//input/../div[text() = 'Start typing language name']")
     #Verify list of languages (e.g.): Dolgan [4
     waitForXpath("//li/button[contains(text(), 'Dolgan [')]", 10)
     
 def test_dictionaries_list():
     #verify list of dictionaries
+    waitForXpath("//div/a[contains(@class, 'item') and contains(text(), 'Dictionaries')]", 10).click()
     dict_to_verify = 'Škotowo dialect of Primorije Korø-mar language  - speaker: Witalij W. Lee, né 1947. recorded in 2017 by Paulina Lee in Habarowsk'
-    waitForXpath("//li/span[contains(text(),'" + dict_to_verify + "')]", 10)
+    waitForXpath("//li/div/span[contains(text(), '" + dict_to_verify + "')]", 10)
 
 def test_navigation_to_dictionary():
+    waitForXpath("//div/a[contains(@class, 'item') and contains(text(), 'Table of contents')]", 10).click()
     #click any language in the list, verify navigation
     waitForXpath("//li/button[contains(text(), 'Dolgan [')]").click()
     #verify that dictionary is highlighted
@@ -57,11 +59,11 @@ def test_filter_language():
     lang_field.clear()
     lang_field.send_keys(lang)
     time.sleep(1) #do not remove
-    waitForXpath("//input/..//div[text() = 'Hor Udege']")
-    waitForXpath("//input/..//div[text() = 'Southern Udege']")
-    waitForXpath("//input/..//div[text() = 'Udeghe']")
+    waitForXpath("//input/..//span[text() = 'Hor Udege']")
+    waitForXpath("//input/..//span[text() = 'Southern Udege']")
+    waitForXpath("//input/..//span[text() = 'Udeghe']")
     #select it from the list
-    element = waitForXpath("//input/..//div[text() = 'Udeghe']")
+    element = waitForXpath("//input/..//span[text() = 'Udeghe']")
     ActionChains(config.driver).move_to_element(element).click().perform()
     #verify navigation
     waitForXpath("//li[contains(@class, 'highlighted')]/span[text() = 'Udeghe']")
