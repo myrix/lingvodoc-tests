@@ -25,7 +25,7 @@ def test_properties_set():
                                                                                        "div[text()='Fields']")))
                                                                                        
     #modify options (set option has linked field, select Sound)
-    config.driver.find_element_by_xpath("(//div[@class='ui checkbox']//label)[1]").click()
+    config.driver.find_element_by_xpath("(//div[contains(@class,'ui checkbox')]//label)[1]").click()
     time.sleep(1)
     config.driver.find_element_by_xpath("(//div[contains(@class,'ui checked')]//label)[1]")
     config.driver.find_element_by_xpath("(//div[contains(@class,'ui checked')]/following-sibling::div)[1]").click()

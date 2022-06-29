@@ -170,6 +170,8 @@ def open_lang_db_corpora_all():
 
 def click_lexical_properties():
     #TBD: improve (add parameters)
+    # Can't click 'Lexical Entries' menu until table is loaded, dimmer is in the way.
+    waitForXpath("//table[contains(@class, 'table')]/thead/tr/th[contains(@class, 'entityHeader')]", 60)
     wait_for_successful_click("//div[contains(text(),'Lexical Entries')]", 20, scroll=False)
     waitForXpath("//span[contains(text(),\"'Lexical Entries' properties...\")]", 15).click()
 
@@ -268,17 +270,18 @@ def check_text_of_element(xpath, timeout, regex, assert_msg=""):
 
 def wait_for_successful_click(xpath, timeout, scroll=True):
     start = time.time()
+    exc = None
     while time.time() - start < timeout:
         try:
             elt = waitForXpath(xpath, 1)
             if scroll:
                 scroll_to(elt)
             elt.click()
-        except Exception as exc: # pylint: disable=broad-except
-            pass
+        except Exception as e: # pylint: disable=broad-except
+            exc = e
         else:
             return
-    raise exc
+    raise exc or TimeoutException()
 
 
 def get_xpath_from_element(element):
