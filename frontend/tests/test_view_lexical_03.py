@@ -35,7 +35,7 @@ def test_unauth_lexical_entries_cmds():
     waitForXpath("//h2//div[contains(text(),'Lexical Entries')]")
     waitForXpath("//h2//div[contains(text(),'Lexical Entries')]/..//div[contains(@class,'menu transition visible')]")
     waitForXpath("//h2//div[contains(@class,'menu transition visible')]/a/span[contains(text(),'Paradigms')]")
-    waitForXpath("//h2//div[contains(@class,'menu transition visible')]/div[2]/span[contains(text(),'statistics...')]")
+    waitForXpath("//h2//div[contains(@class,'menu transition visible')]//span[contains(text(),'Statistics')]")
     #TBD: add more verification points
 
 

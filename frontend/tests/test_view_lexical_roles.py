@@ -14,7 +14,7 @@ def test_lexical_roles():
     open_lexical_view(dictionary)
     waitForXpath("//h2//div[contains(text(),'Lexical Entries')]", 15).click()
     waitForXpath("//h2//div[contains(text(),'Lexical Entries')]/..//div[contains(@class,'menu transition visible')]")
-    element = waitForXpath("//h2//div[contains(@class,'menu transition visible')]/div[2]/span[contains(text(),'roles...')]")
+    element = waitForXpath("//h2//div[contains(@class, 'menu transition visible')]//span[text() = 'Roles']")
     element.click()
     header_text = '\'Lexical Entries\' roles'
     text_value = waitForXpath("//div[contains(@class,'visible active')]/div/div[contains(@class,'header') and contains(text(), 'roles')]", 10).text
@@ -65,7 +65,7 @@ def test_lexical_roles_user_not_logged_in():
     waitForXpath("//div[contains(text(),'Lexical Entries')]", 10).click()
     # if user not signed in
     # then "'Lexical Entries' roles..." menu should be not available
-    waitForXpathDisappear("//span[text()=\"'Lexical Entries' roles...\"]", 10)
+    waitForXpathDisappear("//div[contains(@class, 'menu transition visible')]//span[text() = 'Roles']", 10)
 
 def test_lexical_roles_user_logged_as_non_admin():
     # https://github.com/ispras/lingvodoc-react/issues/151
@@ -77,7 +77,7 @@ def test_lexical_roles_user_logged_as_non_admin():
     scroll_to(element)
     time.sleep(1) # do not remove
     waitForXpath("//div[contains(@class,'dropdown')]//div[text() = 'Lexical Entries']", 10).click()
-    waitForXpath("//span[text()=\"'Lexical Entries' roles...\"]", 10).click()
+    waitForXpath("//div[contains(@class, 'menu transition visible')]//span[text() = 'Roles']", 10).click()
     # message like "GraphQL error: Client 3069 doesn't have 'view' permissions for 'perspective_role' [2774, 35]."
     # should appear
     check_text_of_element(xpath="//div[starts-with(@class,'ui red message')]",

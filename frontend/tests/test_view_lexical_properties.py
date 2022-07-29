@@ -53,7 +53,7 @@ def test_dictionary_properties():
     time.sleep(5) #do not remove
     #open dictionary properties
     waitForXpath("//div[contains(@class, 'lingvo-breadcrumbs')]//div[text() = '" + dictionary_01 + "']", 15).click()
-    waitForXpath("//span[contains(text(),\"'"+ dictionary_01 +"' properties...\")]", 15).click()
+    waitForXpath("//div[contains(@class, 'menu transition visible')]//span[text() = 'Properties']", 15).click()
     time.sleep(1)
     #verify dialog
     waitForXpath("//div[contains(@class, 'visible active lingvo-modal2')]//div[@class = 'header' and contains(text(),'" + dictionary_01 + "')]")
@@ -65,7 +65,7 @@ def test_properties_location():
     time.sleep(5) #do not remove
     #open dictionary properties
     waitForXpath("//div[contains(@class, 'lingvo-breadcrumbs')]//div[text() = '" + dictionary_02 + "']").click()
-    waitForXpath("//span[contains(text(),\"'"+ dictionary_02 +"' properties...\")]", 15).click()
+    waitForXpath("//div[contains(@class, 'menu transition visible')]//span[text() = 'Properties']", 15).click()
     time.sleep(1)
     #verify dialog
     waitForXpath("//div[contains(@class, 'visible active lingvo-modal2')]//div[@class = 'header' and contains(text(),'" + dictionary_02 + "')]")
@@ -87,7 +87,7 @@ def test_properties_location():
     click_button_in_dialog('Close')
     #reopen and verify the saved location
     waitForXpath("//div[contains(@class, 'lingvo-breadcrumbs')]//div[text() = '" + dictionary_02 + "']").click()
-    waitForXpath("//span[contains(text(),\"'"+ dictionary_02 +"' properties...\")]", 15).click()
+    waitForXpath("//div[contains(@class, 'menu transition visible')]//span[text() = 'Properties']", 15).click()
     time.sleep(2) #do not remove
     #verify location is still set
     location_02 = config.driver.find_element_by_xpath("//div[text() = 'Location']/following-sibling::div//input").get_attribute("value")

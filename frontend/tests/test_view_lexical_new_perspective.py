@@ -21,7 +21,7 @@ def test_create_new_perspective():
     waitForXpath("//button[contains(text(), 'Add lexical entry')]", 15)
     waitForXpath("//h2//div[text() = '" + dictionary_name_01 + "']", 15).click()
     waitForXpath("//h2//div[contains(text(),'" + dictionary_name_01 + "')]/..//div[contains(@class,'menu transition visible')]")
-    element = waitForXpath("//h2//div[contains(@class,'menu transition visible')]//span[contains(text(),'perspective...')]")
+    element = waitForXpath("//h2//div[contains(@class,'menu transition visible')]//span[contains(text(),'perspective')]")
     element.click()
     #verify dialog Create perspective appears
     waitForXpath("//div[contains(@class,'visible active')]//div[text() = 'Create perspective']", 10)

@@ -173,7 +173,7 @@ def click_lexical_properties():
     # Can't click 'Lexical Entries' menu until table is loaded, dimmer is in the way.
     waitForXpath("//table[contains(@class, 'table')]/thead/tr/th[contains(@class, 'entityHeader')]", 60)
     wait_for_successful_click("//div[contains(text(),'Lexical Entries')]", 20, scroll=False)
-    waitForXpath("//span[contains(text(),\"'Lexical Entries' properties...\")]", 15).click()
+    waitForXpath("//div[contains(text(),'Lexical Entries')]/..//span[text() = 'Properties']", 15).click()
 
 def open_lexical_properties(dictionary, table_is_empty=False):
     open_lexical_view(dictionary, table_is_empty)

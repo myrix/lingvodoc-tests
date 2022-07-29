@@ -21,7 +21,7 @@ def test_lexical_open_statistics():
     open_lexical_view(dictionary)
     waitForXpath("//h2//div[contains(text(),'Lexical Entries')]", 15).click()
     waitForXpath("//h2//div[contains(text(),'Lexical Entries')]/..//div[contains(@class,'menu transition visible')]")
-    element = waitForXpath("//h2//div[contains(@class,'menu transition visible')]/div[4]/span[contains(text(),'statistics...')]")
+    element = waitForXpath("//h2//div[contains(@class,'menu transition visible')]//span[text() = 'Statistics']")
     element.click()
     header_text = '\'Lexical Entries\' statistics'
     text_value = waitForXpath("//div[contains(@class,'visible active')]//div[@class  = 'header' and contains(text(), 'statistics')]", 10).text
