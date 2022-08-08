@@ -20,7 +20,7 @@ def test_roles_edit_order():
     waiting_for_table_to_appear()
     waitForXpath("//h2//div[contains(text(),'Lexical Entries')]", 15).click()
     waitForXpath("//h2//div[contains(text(),'Lexical Entries')]/..//div[contains(@class,'menu transition visible')]")
-    element = waitForXpath("//h2//div[contains(@class,'menu transition visible')]/div[2]/span[contains(text(),'roles...')]")
+    element = waitForXpath("//h2//div[contains(@class, 'menu transition visible')]//span[text() = 'Roles']")
     element.click()
     waitForXpath("//div[contains(@class,'visible active')]//div/table//th[text() = 'Role']", 10)
     #verify the order of users
