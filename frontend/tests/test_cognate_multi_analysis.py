@@ -27,7 +27,7 @@ def test_cognate_multi_analysis_compute():
     assert_equal(len(get_elements("//h3[contains(text(), 'Analysis results')]")), 1, "Analysis results should be found")
     text_to_verify = 'XLSX-exported analysis results'
     waitForXpath("//a[contains(text(), '" + text_to_verify + "')]")
-    waitForXpath("//div[contains(text(), 'Etymological distance tree:')]")
+    waitForXpath("//div[contains(text(), 'Etymological distance tree')]")
     text_to_verify = 'ЭТИМОЛОГИЧЕСКИЙ АНАЛИЗ'
     waitForXpath("//pre[contains(text(), '" + text_to_verify + "')]")
     #close dialog
@@ -47,6 +47,6 @@ def test_cognate_multi_udmurt_lang():
     waitForXpath("//h3[contains(text(), 'Analysis results')]",600)
     text_to_verify = 'XLSX-exported analysis results'
     waitForXpath("//a[contains(text(), '" + text_to_verify + "')]")
-    waitForXpath("//div[contains(text(), 'Etymological distance tree:')]")
+    waitForXpath("//div[contains(text(), 'Etymological distance tree')]")
     text_to_verify = 'ЭТИМОЛОГИЧЕСКИЙ АНАЛИЗ'
     waitForXpath("//pre[contains(text(), '" + text_to_verify + "')]")
