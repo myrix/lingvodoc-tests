@@ -35,6 +35,8 @@ def test_lexical_open_statistics():
     assert_in(today_formated, text_to_verify)
 
 def test_statistics_lexical_entry():
+    date_from = waitForXpath("//div[text() = 'From']//input")
+    date_from.send_keys(Keys.LEFT * 6 + Keys.BACKSPACE * 2 + "15" + Keys.ENTER)
     waitForXpath("//div[contains(@class,'visible active')]//button[text() = 'Show statistics']").click()
     #button becomes disabled
     waitForXpath("//div[contains(@class,'visible active')]//button[contains(@class, 'disabled') and text() = 'Show statistics']")
