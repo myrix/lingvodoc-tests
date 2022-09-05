@@ -86,7 +86,7 @@ def test_pagination_in_view():
 
 def test_go_to_page():
     #type page number and Enter #703
-    page_number = waitForXpath("//span[text() ='Go to page']//input")
+    page_number = waitForXpath("//div[text() = 'Go to page']//input")
     page_number.send_keys('2')
     page_number.send_keys(Keys.ENTER)
     #verify the 1st page becomes active
