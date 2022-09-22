@@ -46,10 +46,10 @@ def test_select_all_dictionaries_option():
     #verify that Compute button is available #547
     waitForXpath("//button[@class = 'ui button lingvo-button-violet' and text() = 'Compute']", 25)
     #Make Select/deselect all dictionaries - OFF
-    waitForXpath("//span[text() = 'Select/deselect all dictionaries']/../div[contains(@class, 'checkbox')]").click()
+    waitForXpath("//label[text() = 'Select/deselect all dictionaries']/../../div[contains(@class, 'checkbox')]").click()
     #verify that Compute button becomes disabled
     waitForXpath("//button[contains(@class, 'disabled') and text() = 'Compute']")
     #Make Select/deselect all dictionaries - ON
-    waitForXpath("//span[text() = 'Select/deselect all dictionaries']/../div[contains(@class, 'checkbox')]").click()
+    waitForXpath("//label[text() = 'Select/deselect all dictionaries']/../../div[contains(@class, 'checkbox')]").click()
     #verify that Compute button becomes enabled
     waitForXpath("//button[@class = 'ui button lingvo-button-violet' and text() = 'Compute']")

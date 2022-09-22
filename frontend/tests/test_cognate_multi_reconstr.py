@@ -23,7 +23,7 @@ def test_cognate_multi_reconstr_disabled():
     #verify Compute button is disable
     waitForXpath("//button[contains(@class, 'disabled')  and text() = 'Compute']", 25)
     #verify message
-    waitForXpath("//div[@class = 'header' and text() = 'Multiple languages required']")
+    waitForXpath("//div[contains(@class, 'header') and text() = 'Multiple languages required']")
 
 def test_cognate_multi_options():
     #add language
@@ -33,19 +33,19 @@ def test_cognate_multi_options():
     #verify that Compute button is available #547
     waitForXpath("//button[@class = 'ui button lingvo-button-violet' and text() = 'Compute']", COMPUTE_TIMEOUT)
     #Make the first Select/deselect all language's dictionaries option - OFF (unchecked)
-    waitForXpath("//span[contains(text(), 'Select/deselect all language')]/../div[contains(@class, 'checkbox')]").click()
+    waitForXpath("//label[text() = 'Select/deselect all dictionaries']/../../div[contains(@class, 'checkbox')]").click()
     #verify that Compute button becomes disabled #568
     waitForXpath("//button[contains(@class, 'disabled') and text() = 'Compute']")
     #Make Select/deselect all dictionaries - ON (from '-' to 'checked')
-    waitForXpath("//span[text() = 'Select/deselect all dictionaries']/../div[contains(@class, 'checkbox')]").click()
+    waitForXpath("//label[text() = 'Select/deselect all dictionaries']/../../div[contains(@class, 'checkbox')]").click()
     #verify that Compute button becomes enabled
     waitForXpath("//button[@class = 'ui button lingvo-button-violet' and text() = 'Compute']")
     #Make Select/deselect all dictionaries - OFF (from 'checked' to 'unchecked')
-    waitForXpath("//span[text() = 'Select/deselect all dictionaries']/../div[contains(@class, 'checkbox')]").click()
+    waitForXpath("//label[text() = 'Select/deselect all dictionaries']/../../div[contains(@class, 'checkbox')]").click()
     #verify that Compute button becomes disabled
     waitForXpath("//button[contains(@class, 'disabled') and text() = 'Compute']")
     #Make Select/deselect all dictionaries - ON (from 'unchecked' to 'checked')
-    waitForXpath("//span[text() = 'Select/deselect all dictionaries']/../div[contains(@class, 'checkbox')]").click()
+    waitForXpath("//label[text() = 'Select/deselect all dictionaries']/../../div[contains(@class, 'checkbox')]").click()
     #verify that Compute button becomes enabled
     waitForXpath("//button[@class = 'ui button lingvo-button-violet' and text() = 'Compute']")
 
@@ -58,9 +58,9 @@ def test_cognate_multisugg_compute():
 
 def test_remove_lang_disabled():
     #click [x] to remove language
-    waitForXpath("//h3[@class = 'ui header']//div[text() = 'Udmurt']/../../span/i[@class = 'delete icon']", 20).click()
+    waitForXpath("//h3[contains(@class, 'header')]//div[text() = 'Udmurt']/../../i[contains(@class, 'trash')]", 20).click()
     time.sleep(2) #do not remove
     #verify Compute button is disable
     waitForXpath("//button[contains(@class, 'disabled')  and text() = 'Compute']", 10)
     #verify message
-    waitForXpath("//div[@class = 'header' and text() = 'Multiple languages required']")
+    waitForXpath("//div[contains(@class, 'header') and text() = 'Multiple languages required']")
