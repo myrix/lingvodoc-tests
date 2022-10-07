@@ -40,9 +40,10 @@ def test_lex_cognate_sugg_compute_yukonda():
     click_button_in_dialog('Compute')
     #verify Analysis results (13 dictionaries, 863 cognate groups and 2439 transcriptions analysed):
     element = waitForXpath("//h3[contains(text(), 'Analysis results')]", 70)
-    assert_in('dictionaries', element.text)
-    assert_in('cognate groups and', element.text)
-    assert_in('transcriptions analysed):', element.text)
+    template_str = "//div[@class = 'lingvo-cognate-results']//div[contains(text(), '{}')]"
+    waitForXpath(template_str.format('dictionaries'))
+    waitForXpath(template_str.format('cognate groups'))
+    waitForXpath(template_str.format('transcriptions analysed'))
     #add more verification points #171
 
 def test_lex_cognate_sugg_connect():
@@ -50,13 +51,13 @@ def test_lex_cognate_sugg_connect():
     source_perspective_word = 'один (первый) вариант 1ʼ (Dictionary of Yukonda dialect of Mansi - Lexical Entries)'
     waitForXpath("//label[contains(text(), '" + source_perspective_word + "')]").click()
     time.sleep(1) #do not remove
-    element = waitForXpath("//div[@class='ui segment' and position()=2]//button[text() = 'Connect']")
+    element = waitForXpath("//div[@class='lingvo-cognate-result-segment' and position()=2]//button[text() = 'Connect']")
     scroll_to(element)
     element.click()
     time.sleep(1) #do not remove
-    element = waitForXpath("//div[@class = 'ui header']/../div[2]//div[1][@class = 'item']", 10)
+    element = waitForXpath("//div[@class = 'lingvo-cognate-count']/span[1]", 10)
     assert_in('left', element.text)
-    element = waitForXpath("//div[@class = 'ui header']/../div[2]//div[2][@class = 'item']", 10)
+    element = waitForXpath("//div[@class = 'lingvo-cognate-count']/span[2]", 10)
     assert_in('connect', element.text) #connecting, then connected
     #TBD: add more points for verification
 
@@ -73,21 +74,22 @@ def test_compute_nizyam_pagination():
     click_button_in_dialog('Compute')
     waitForXpath("//h3[contains(text(), 'Analysis results')]", 220)
     #verify pagination
-    waitForXpath("//div[contains(@class, 'ui pagination menu')]")
-    attribute_value = waitForXpath("//div[contains(@class, 'ui pagination menu')]/a[1]").get_attribute("aria-label")
+    pagination_xpath = "//div[@class='lingvo-cognate-result-block']//div[contains(@class, 'ui pagination lingvo-pagination menu')]"
+    waitForXpath(pagination_xpath)
+    attribute_value = waitForXpath(pagination_xpath + "/a[1]").get_attribute("aria-label")
     assert_in("First item", attribute_value)
-    attribute_value = waitForXpath("//div[contains(@class, 'ui pagination menu')]/a[3][@class = 'active item']").get_attribute("value")
+    attribute_value = waitForXpath(pagination_xpath + "/a[3][@class = 'active item']").get_attribute("value")
     assert_in("1", attribute_value)
     #verify perspective word on the first page
     source_perspective_word = 'радоваться|радостьʼ (Dictionary of Nizyam dialect of the Khanty language - Lexical Entries)'
     waitForXpath("//label[contains(text(), '" + source_perspective_word + "')]")
     assert_equal(len(get_elements("//label[contains(text(), '" + source_perspective_word + "')]")), 1, "perspective word should be found")
     #click 4 page
-    waitForXpath("//div[contains(@class, 'ui pagination menu')]/a[6]").click()
-    attribute_value = waitForXpath("//div[contains(@class, 'ui pagination menu')]/a[6][@class = 'active item']").get_attribute("value")
+    waitForXpath(pagination_xpath + "/a[6]").click()
+    attribute_value = waitForXpath(pagination_xpath + "/a[6][@class = 'active item']").get_attribute("value")
     assert_in("4", attribute_value)
     assert_equal(len(get_elements("//label[contains(text(), '" + source_perspective_word + "')]")), 0, "perspective word should not be found")
-    assert_equal(len(get_elements("//div[contains(@class, 'ui pagination menu')]")), 2, "There should be 2 pagination menus")
+    assert_equal(len(get_elements(pagination_xpath)), 2, "There should be 2 pagination menus")
     #close dialog by clicking on [x]
     waitForXpath("//i[contains(@class, 'close icon')]").click()
 
