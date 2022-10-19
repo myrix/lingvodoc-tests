@@ -36,7 +36,8 @@ def test_open_search_results_for_map():
     #verify
     element = waitForXpath("//div[contains(text(),'Found')]", 15)
     assert_in('Found', element.text)
-    assert_in('results on map', element.text)
+    assert_in('results,', element.text)
+    assert_in('on map', element.text)
     waitForXpath("//div[contains(text(),'Link to search results:')]", 15)
 
 def test_close_storage_page():
