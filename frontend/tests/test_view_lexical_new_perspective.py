@@ -25,11 +25,9 @@ def test_create_new_perspective():
     element.click()
     #verify dialog Create perspective appears
     waitForXpath("//div[contains(@class,'visible active')]//div[text() = 'Create perspective']", 10)
-    #add perspective name
-    waitForXpath("//button[text() = 'Add']").click()
     time.sleep(1)
     #enter perspective translation field
-    set_text("//div[contains(@class, 'ui action input')]/input", perspective_name_01)
+    set_text("//div[contains(@class, 'input lingvo-gist-elem')]/input", perspective_name_01)
     time.sleep(1)
     waitForXpathDisappear("//div[@class='actions']//button[contains(@class, 'disabled') and text() = 'Save']")
     click_button_in_dialog('Save')
