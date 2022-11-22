@@ -33,11 +33,11 @@ def test_open_komi_corpus():
     config.driver.get(server_url + "/dictionary/3428/6/perspective/3428/9/edit")
     time.sleep(8) #do not remove
     #verify odt file is present
-    waitForXpath("//li//a[contains(@href, '" + href_01 + "')]/../../ul//button[text() = '" + parser_name + "']/..//button//i[@class = 'table icon']")
+    waitForXpath("//li//a[contains(@href, '" + href_01 + "')]/../../ul//button[text() = '" + parser_name + "']/..//button//i[contains(@class, 'lingvo-icon_table2')]")
 
 def test_remove_from_markup():
     #click table icon to open text markup dialog
-    waitForXpath("//li//a[contains(@href, '" + href_01 + "')]/../../ul//button[text() = '" + parser_name + "']/..//button//i[@class = 'table icon']").click()
+    waitForXpath("//li//a[contains(@href, '" + href_01 + "')]/../../ul//button[text() = '" + parser_name + "']/..//button//i[contains(@class, 'lingvo-icon_table2')]").click()
     time.sleep(1)
     #word
     waitForXpath("//div[@id = 'markup-content']//p//span[@class = 'verified' and text() = '" + word_02 + "']")
@@ -76,6 +76,6 @@ def test_delete_tasks():
     time.sleep(2) #do not remove
 
 def test_verify_redo():
-    waitForXpath("//li//a[contains(@href, '" + href_01 + "')]/../../ul//button[text() = '" + parser_name + "']/..//button//i[@class = 'table icon']").click()
+    waitForXpath("//li//a[contains(@href, '" + href_01 + "')]/../../ul//button[text() = '" + parser_name + "']/..//button//i[contains(@class, 'lingvo-icon_table2')]").click()
     #verify initial state
     waitForXpath("//div[@id = 'markup-content']//p//span[@class = 'verified' and text() = '" + word_02 + "']")

@@ -24,7 +24,7 @@ def test_corpus_convert():
     waitForXpath("//th[contains(@class, 'entityHeader')]", 50)
     waitForXpath("//div/a[contains(text(),'View published')]", 50).click()
 
-    waitForXpath("//i[@class = 'table icon']").click()
+    waitForXpath("//i[contains(@class, 'lingvo-icon_table2')]").click()
     waitForXpath("//div[text() = 'literary translation']", 15)
     waitForXpath("//button[text() = 'Convert to dictionary...']", 15).click()
     waitForXpath("//button[@class = 'rst__collapseButton']", 15)
@@ -66,7 +66,7 @@ def test_verify_task():
     close_tasks_by_x()
 
 def test_dictionary_update():
-    waitForXpath("//i[@class = 'table icon']").click()
+    waitForXpath("//i[contains(@class, 'lingvo-icon_table2')]").click()
     waitForXpath("//div[text() = 'literary translation']", 15)
     waitForXpath("//button[text() = 'Convert to dictionary...']", 15).click()
     #select option

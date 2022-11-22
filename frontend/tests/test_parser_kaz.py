@@ -31,7 +31,7 @@ def test_dictionary_open_created():
     #verify that page with Edit, Add lexical entry button opens
     waitForXpath("//button[text() = 'Add lexical entry']").click()
     # click '+'
-    waitForXpath("//ul//i[@class = 'plus icon']/..").click()
+    waitForXpath("//ul//i[contains(@class, 'lingvo-icon_plus')]/..").click()
     # and browse for a file 
     text_to_enter = '/files/' + file_to_upload
     input_element = config.driver.find_element_by_xpath("//ul//input") 
@@ -40,7 +40,7 @@ def test_dictionary_open_created():
     #verify that file is loaded
     waitForXpath("//ul//button[contains(text(), '" + file_to_upload + "')]")
     #open Parser execution dialog
-    waitForXpath("//ul//i[@class = 'power icon']/..").click()
+    waitForXpath("//ul//i[contains(@class, 'lingvo-icon_power')]/..").click()
     time.sleep(1)
     waitForXpath("//div[@class = 'header' and text() = 'Parser execution']")
 
@@ -71,9 +71,9 @@ def test_text_markup_navigation():
     #refresh to see the table icon
     config.driver.refresh()
     time.sleep(1) # do not remove
-    wait_for_successful_click("//button[text() = '" + parser_name + "']/following-sibling::button//i[@class = 'table icon']",8)
+    wait_for_successful_click("//button[text() = '" + parser_name + "']/following-sibling::button//i[contains(@class, 'lingvo-icon_table2')]",8)
     #click table icon to open text markup dialog
-    #waitForXpath("//button[text() = '" + parser_name + "']/following-sibling::button//i[@class = 'table icon']").click()
+    #waitForXpath("//button[text() = '" + parser_name + "']/following-sibling::button//i[contains(@class, 'lingvo-icon_table2')]").click()
     #click the first word unverified
     waitForXpath("//div[@id = 'markup-content']//p//span[@id = '1' and @class = 'unverified' and text() = '" + word_01 + "']").click()
     #verify word becomes selected

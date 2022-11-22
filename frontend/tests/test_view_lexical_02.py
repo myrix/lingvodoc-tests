@@ -15,7 +15,7 @@ def test_cognates_add_connection_default_search_01():
     open_lexical_view(dictionary)
     waitForXpath("//div[contains(@class,'ui tabular')]/a[contains(text(),'Edit')]", 15).click()
     search_for('январь')
-    waitForXpath("//td//div[text()='январь']", 60) #wait for word to appear on the top
+    waitForXpath("//td//span[text()='январь']", 60) #wait for word to appear on the top
     waitForXpath("//button[text()=\"Cognates\"]", 15).click()
     waitForXpath("//div[text()='Grouping tag']", 15)
     waitForXpath("//a[text()='Add connection']", 15).click()

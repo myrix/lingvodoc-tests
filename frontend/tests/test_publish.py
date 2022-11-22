@@ -29,7 +29,7 @@ def test_create_open_dictionary():
     #verify that page with Edit, Add lexical entry button opens
     waitForXpath("//button[text() = 'Add lexical entry']").click()
     # click '+'
-    waitForXpath("//ul//i[@class = 'plus icon']/..").click()
+    waitForXpath("//ul//i[contains(@class, 'lingvo-icon_plus')]/..").click()
     # and browse for a file 
     text_to_enter = '/files/' + file_to_upload
     input_element = config.driver.find_element_by_xpath("//ul//input") 

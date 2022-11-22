@@ -35,7 +35,7 @@ def test_create_corpus_upload_file():
     #add entry
     waitForXpath("//button[text() = 'Add lexical entry']").click()
     # click '+'
-    waitForXpath("//td[3]//i[@class='plus icon']/..").click()
+    waitForXpath("//td[3]//i[contains(@class, 'lingvo-icon_plus')]/..").click()
     # and browse for a file 
     text_to_enter = '/files/' + file_to_upload
     input_element = config.driver.find_element_by_xpath("//ul//input") 
@@ -49,7 +49,7 @@ def test_eaf_convertion():
     config.driver.refresh()
     time.sleep(1)
     #click table icon to open text markup dialog
-    waitForXpath("//td[3]//a[contains(@href, '" + file_to_upload + "')]/following-sibling::button//i[@class = 'table icon']").click()
+    waitForXpath("//td[3]//a[contains(@href, '" + file_to_upload + "')]/following-sibling::button//i[contains(@class, 'lingvo-icon_table2')]").click()
     #click Close in markup dialog
     click_button_in_dialog("Convert to dictionary...")
     time.sleep(1) #do not remove

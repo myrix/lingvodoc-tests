@@ -112,11 +112,11 @@ def test_columns_verification():
     waitForXpath("//thead//th[6]//label[text() = '" + field_type_05 + "']")
     #verify table content
     search_for(search_01)
-    waitForXpath("//tbody//td[2]//div[contains(text(), '" + verify_01 + "')]")
-    waitForXpath("//tbody//td[3]//div[contains(text(), '" + verify_02 + "')]")
-    waitForXpath("//tbody//td[4]//div[contains(text(), '" + verify_03 + "')]")
-    waitForXpath("//tbody//td[5]//div[contains(text(), '" + verify_04 + "')]")
-    waitForXpath("//tbody//td[6]//div[contains(text(), '" + verify_05 + "')]")
+    waitForXpath("//tbody//td[2]//span[contains(text(), '" + verify_01 + "')]")
+    waitForXpath("//tbody//td[3]//span[contains(text(), '" + verify_02 + "')]")
+    waitForXpath("//tbody//td[4]//span[contains(text(), '" + verify_03 + "')]")
+    waitForXpath("//tbody//td[5]//span[contains(text(), '" + verify_04 + "')]")
+    waitForXpath("//tbody//td[6]//span[contains(text(), '" + verify_05 + "')]")
 
 def test_remove_uploaded_file():
     open_initial_page()
