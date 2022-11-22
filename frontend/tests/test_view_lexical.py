@@ -37,34 +37,34 @@ def test_lexical_header():
 
 def test_lexical_body():
     text_to_verify = 'piiʔɛza, piis- AOR.3SG.SOsg piiʔɛ-za'
-    waitForXpath("//tbody/tr[8]/td[1]/ul/li[text() = '" + text_to_verify + "']")
+    waitForXpath("//tbody/tr[8]/td[1]/ul/li/span[text() = '" + text_to_verify + "']")
     text_to_verify = 'maxa [maxa]'
-    waitForXpath("//tbody/tr[3]/td[2]/ul/li[text() = '" + text_to_verify + "']")
+    waitForXpath("//tbody/tr[3]/td[2]/ul/li/span[text() = '" + text_to_verify + "']")
     text_to_verify = 'бояться (он его боится)'
-    waitForXpath("//tbody/tr[8]/td[3]/ul/li[text() = '" + text_to_verify + "']")
+    waitForXpath("//tbody/tr[8]/td[3]/ul/li/span[text() = '" + text_to_verify + "']")
     #TBD: add more verification points
 
 def test_order_meaning():
     #390
     #initial sorted by meaning column asc
     text_to_verify = 'бояться (он его боится)'
-    waitForXpath("//tbody/tr[8]/td[3]/ul/li[text() = '" + text_to_verify + "']", 10)
+    waitForXpath("//tbody/tr[8]/td[3]/ul/li/span[text() = '" + text_to_verify + "']", 10)
     #click on the header column -desc
     waitForXpath("//th//li/label[contains(text(),'Meaning')]/../../..").click()
     text_to_verify = 'шест на чуму бывает (0,43)'
-    waitForXpath("//tbody/tr[1]/td[3]/ul/li[text() = '" + text_to_verify + "']")
+    waitForXpath("//tbody/tr[1]/td[3]/ul/li/span[text() = '" + text_to_verify + "']")
     text_to_verify = 'чумовище (0,20 двойной)'
-    waitForXpath("//tbody/tr[2]/td[3]/ul/li[text() = '" + text_to_verify + "']")
+    waitForXpath("//tbody/tr[2]/td[3]/ul/li/span[text() = '" + text_to_verify + "']")
     #click on the header column - no sorting
     waitForXpath("//th//li/label[contains(text(),'Meaning')]/../../..").click()
     text_to_verify = 'мы двое'
-    waitForXpath("//tbody/tr[8]/td[3]/ul/li[text() = '" + text_to_verify + "']", 10)
+    waitForXpath("//tbody/tr[8]/td[3]/ul/li/span[text() = '" + text_to_verify + "']", 10)
     #click on the column header - asc
     waitForXpath("//th//li/label[contains(text(),'Meaning')]/../../..").click()
     text_to_verify = 'бояться (он его боится)'
-    waitForXpath("//tbody/tr[8]/td[3]/ul/li[text() = '" + text_to_verify + "']", 10)
+    waitForXpath("//tbody/tr[8]/td[3]/ul/li/span[text() = '" + text_to_verify + "']", 10)
     text_to_verify = 'бояться (я боюсь)'
-    waitForXpath("//tbody/tr[9]/td[3]/ul/li[text() = '" + text_to_verify + "']")
+    waitForXpath("//tbody/tr[9]/td[3]/ul/li/span[text() = '" + text_to_verify + "']")
 
 def test_pagination_in_view():
     #verify the 1st page is active

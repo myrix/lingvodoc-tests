@@ -52,15 +52,15 @@ def test_result_lexical_entry():
     #verify view published active
     waitForXpath("//div[contains(@class, 'tabular menu')]//a[@class='active item' and contains(text(), 'View published')]")
     #verify found word
-    waitForXpath("//td[3]//li[text()='" + meaning_01_upper_case + "']")
+    waitForXpath("//td[3]//li//span[text()='" + meaning_01_upper_case + "']")
     #activate Edit tab
     waitForXpath("//div[contains(@class, 'tabular menu')]//a[@class='item' and contains(text(), 'Edit')]").click()
     #verify
-    waitForXpath("//td[4]//li//div[text()='" + meaning_01_upper_case + "']")
-    waitForXpath("//td[11]//li//div[contains(text(), '" + meaning_01_lower_case + "')]")
+    waitForXpath("//td[4]//li//div//span[text()='" + meaning_01_upper_case + "']")
+    waitForXpath("//td[11]//li//div//span[contains(text(), '" + meaning_01_lower_case + "')]")
     #activate Publish tab
     waitForXpath("//div[contains(@class, 'tabular menu')]//a[@class='item' and contains(text(), 'Publish')]").click()
     #verify
-    waitForXpath("//td[3]//li//div[text()='" + meaning_01_upper_case + "']")
-    waitForXpath("//td[10]//li//div[contains(text(), '" + meaning_01_lower_case + "')]")
+    waitForXpath("//td[3]//li//div//span[text()='" + meaning_01_upper_case + "']")
+    waitForXpath("//td[10]//li//div//span[contains(text(), '" + meaning_01_lower_case + "')]")
 

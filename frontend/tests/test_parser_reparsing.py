@@ -59,11 +59,11 @@ def test_remove_from_markup():
     #click Close in markup dialog
     click_button_in_dialog("Close")
     time.sleep(2) #do not remove
-    waitForXpath("//li//a[contains(@href, '" + href_01 + "')]/../../ul//button[text() = '" + parser_name + "']/..//button//i[@class = 'sync alternate icon']")
+    waitForXpath("//li//a[contains(@href, '" + href_01 + "')]/../../ul//button[text() = '" + parser_name + "']/..//button//i[contains(@class, 'lingvo-icon_refresh')]")
 
 def test_redo_parser_execution():
     #reparsing
-    waitForXpath("//li//a[contains(@href, '" + href_01 + "')]/../../ul//button[text() = '" + parser_name + "']/..//button//i[@class = 'sync alternate icon']").click()
+    waitForXpath("//li//a[contains(@href, '" + href_01 + "')]/../../ul//button[text() = '" + parser_name + "']/..//button//i[contains(@class, 'lingvo-icon_refresh')]").click()
     click_button_in_dialog("OK")
     #open tasks and verify reparsing file completed
     click_tasks_button()

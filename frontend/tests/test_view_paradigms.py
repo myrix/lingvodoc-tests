@@ -16,7 +16,7 @@ def add_paradigm_lexical_entry(transcription):
     waitForXpath("//button[text() = 'Add lexical entry']", 25).click()
     waitForXpath("//tr[count(./td/ul/li)=4]/td[3]//button", 20).click()
     waitForXpath("//table//input[@type = 'text']", 15).send_keys(transcription)
-    waitForXpath("//table//button/i[@class = 'save icon']", 15).click()
+    waitForXpath("//table//button/i[contains(@class, 'lingvo-icon_save2')]", 15).click()
     waitForXpath("//table//td/ul/li//*[text() = '" + transcription + "']", 15)
 
 
@@ -62,7 +62,7 @@ def test_paradigms_view_order():
 
     word = 'армия'
     waitForXpath("//input[@class = 'white']").send_keys(word, Keys.ENTER)
-    waitForXpath("//div[text() = '" + word + "']/../../../..//button[starts-with(text(), 'Paradigm and contexts  (')]", 60).click()
+    waitForXpath("//div/span[text() = '" + word + "']/../../../../..//button[starts-with(text(), 'Paradigm and contexts  (')]", 60).click()
     waitForXpath("//a[text() = 'Add link']", 15).click()
 
     # connect paradigms in another order
@@ -78,7 +78,7 @@ def test_paradigms_view_order():
     waitForXpath("//button[text() = 'Cancel']", 15).click()
     # for now it is like a bug in lingvo-doc - needs to reload page
     config.driver.refresh()
-    waitForXpath("//div[text() = '" + word + "']/../../../..//button[starts-with(text(), 'Paradigm and contexts  (')]", 20).click()
+    waitForXpath("//div/span[text() = '" + word + "']/../../../../..//button[starts-with(text(), 'Paradigm and contexts  (')]", 20).click()
     waitForXpath("//a[starts-with(., 'Paradigms: ')]", 15).click()
     waitForXpath("//div[text() = 'Paradigms']", 15)
     elements = get_elements("//div[text() = 'Paradigms']/following-sibling::div[1]//table//tr/td[2]/ul/li")

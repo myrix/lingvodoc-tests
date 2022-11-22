@@ -105,8 +105,6 @@ def test_text_markup_word_01():
 def test_user_defined_variant_dialog():
     #open User defined variant dialog
     waitForXpath("(//i[@class='edit icon'])[1]").click()
-    import pdb
-    pdb.set_trace()
     #verify dialog
     waitForXpath("//div[contains(@class,'visible active')]//div[contains(@class,'header') and contains(text(), 'User defined variant')]")
     #in the opened dialog verify data
