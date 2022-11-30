@@ -71,11 +71,11 @@ def test_import_starling_dict():
     waitForXpath("//div[@class = 'blob-columns']/div[4]//button[text() = '" + word_04 + "']")
     waitForXpath("//div[@class = 'blob-columns']/div[5]//button[text() = '" + word_05 + "']")
     #set Field types
-    set_field_type(word_01, field_type_01)
-    set_field_type(word_02, field_type_02)
-    set_field_type(word_03, field_type_03)
-    set_field_type(word_04, field_type_04)
-    set_field_type(word_05, field_type_05)
+    set_field_type(word_01, field_type_01 + ' (Text)')
+    set_field_type(word_02, field_type_02 + ' (Text)')
+    set_field_type(word_03, field_type_03 + ' (Text)')
+    set_field_type(word_04, field_type_04 + ' (Text)')
+    set_field_type(word_05, field_type_05 + ' (Text)')
     #click any column to make Next step visible
     waitForXpath("//button[text() = '" + word_01 + "']").click()
     #click Next Step

@@ -380,7 +380,7 @@ def dictionary_markup_perspective_add(perspective_name):
     #select markup
     waitForXpath("//div[text() = 'Fields']/following-sibling::div//div[contains(@class, 'ui search selection dropdown')]").click()
     time.sleep(1)
-    waitForXpath("//div[@class = 'visible menu transition']//span[text() = 'Markup']").click()
+    waitForXpath("//div[@class = 'visible menu transition']//span[text() = 'Markup (Markup)']").click()
     #verify Create appeared
     waitForXpath("//button[contains(@class, 'ui fluid button') and text() = 'Create']").click()
     time.sleep(1)

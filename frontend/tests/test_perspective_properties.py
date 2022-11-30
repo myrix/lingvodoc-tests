@@ -29,15 +29,15 @@ def test_properties_set():
     time.sleep(1)
     config.driver.find_element_by_xpath("(//div[contains(@class,'ui checked')]//label)[1]")
     config.driver.find_element_by_xpath("(//div[contains(@class,'ui checked')]/following-sibling::div)[1]").click()
-    config.driver.find_element_by_xpath("(//span[text()='Sound'])[2]").click()
-    config.driver.find_element_by_xpath("//div[text()='Sound']")
+    config.driver.find_element_by_xpath("(//span[text()='Sound (Sound)'])[2]").click()
+    config.driver.find_element_by_xpath("//div[text()='Sound (Sound)']")
     click_button_in_dialog('Close')
     #reopen
     click_lexical_properties()
     # verify that modified options are still there
     time.sleep(2) #do not remove
     config.driver.find_element_by_xpath("(//div[contains(@class,'ui checked')]//label)[1]")
-    config.driver.find_element_by_xpath("//div[text()='Sound']")
+    config.driver.find_element_by_xpath("//div[text()='Sound (Sound)']")
 
 def test_properties_unset_option():
     config.driver.get(server_url + "/dictionary/4003/17/perspective/4003/21/edit")

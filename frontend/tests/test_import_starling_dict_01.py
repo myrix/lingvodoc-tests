@@ -37,7 +37,7 @@ def test_import_starling_dict():
     waitForXpath("//button[contains(@class, 'fluid button') and text() = 'Next Step']").click()
     #set Field type to Word
     waitForXpath("//button[text()='Field Type']").click()
-    waitForXpath("//div[contains(@class, 'content popup-field-type')]//button[contains(@class, 'button') and text() = 'Word']").click()
+    waitForXpath("//div[contains(@class, 'content popup-field-type')]//button[contains(@class, 'button') and text() = 'Word (Text)']").click()
 
     #click Next Step
     waitForXpath("//button[contains(@class, 'fluid button') and text() = 'Next Step']").click()
