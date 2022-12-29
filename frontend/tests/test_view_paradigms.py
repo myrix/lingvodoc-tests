@@ -67,7 +67,7 @@ def test_paradigms_view_order():
 
     # connect paradigms in another order
     for paradigm in [paradigms[1], paradigms[2], paradigms[0]]:
-        elt = waitForXpath("//div[@class = 'ui action input']/input", 15)
+        elt = waitForXpath("//div[contains(@class, 'ui action input')]/input", 15)
         elt.clear()
         elt.send_keys(paradigm)
         waitForXpath("//input//following-sibling::button[@class = 'ui icon button']", 15).click()

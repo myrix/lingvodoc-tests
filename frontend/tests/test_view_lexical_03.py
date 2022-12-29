@@ -92,7 +92,7 @@ def test_search_and_cognates_button():
     element = waitForXpath("//input[@placeholder = 'Type to search']", 15)
     element.clear()
     element.send_keys(input_text)
-    waitForXpath("//i[contains(@class, 'search icon')]", 15).click()
+    waitForXpath("//i[contains(@class, 'lingvo-icon_search2')]", 15).click()
     time.sleep(2)
     waitForClickableXpath("//a[starts-with(text(), 'starling_source')]", 15).click()
     waitForXpath("//tbody[*]/tr[1]/td[*]/button[text() = 'Connect']", 15).click()

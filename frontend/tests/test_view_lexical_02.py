@@ -20,7 +20,7 @@ def test_cognates_add_connection_default_search_01():
     waitForXpath("//div[text()='Grouping tag']", 15)
     waitForXpath("//a[text()='Add connection']", 15).click()
     
-    waitForXpath("//i[contains(@class,'search icon')]", 60).click()
+    waitForXpath("//i[contains(@class, 'lingvo-icon_search2')]", 60).click()
     check_text_of_element(xpath="//a[starts-with(text(),'Paradigms')]",
                           timeout=60,
                           regex='Paradigms: ((\d)+ result\(s\))?$',
