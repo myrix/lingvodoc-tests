@@ -9,7 +9,7 @@ from nose.tools import *
 sys.path.append('./config')
 import config
 from config import *
-
+import requests
 
 #logout
 def test_open_tools_search():
@@ -110,7 +110,20 @@ def test_get_link_to_search_results():
     assert_equal('Found 0 results, 0 on map', element.text)
     #verify that url is changed after clicking on the link
     new_url = config.driver.current_url
-    assert_equal(link_text, new_url)   
+    assert_equal(link_text, new_url)
+
+def test_xlsx_exported_search_results():
+    # https://github.com/ispras/lingvodoc-react/issues/922
+    open_initial_page()
+    submenu('Tools', 'Search and map’s creating')
+    elt = waitForXpath("//input[@placeholder='Search string...']", 20)
+    elt.clear()
+    elt.send_keys("^\wā")
+    waitForXpathDisappear("//*[contains(text(), 'Loading additional filter data...')]", 20)
+    waitForXpath("//label[text() = 'Export to XLSX']", 5).click()
+    waitForXpath("//button[@class = 'ui basic primary button' and text() = 'Search']", 5).click()
+    url = waitForXpath("//a[text() = 'XLSX-exported search results']", 20).get_attribute('href')
+    assert_equal(requests.head(url).status_code, 200)
 
 #TBD:
 #add more verification points
