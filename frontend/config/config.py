@@ -237,13 +237,16 @@ def delete_dictionary(dictionary_name):
     open_dictionaries()
     time.sleep(1)
     #in My dictionaries tab
-    waitForXpath("//div[text() = '" + dictionary_name + "']", 35).click()
-    waitForXpath("//div[text() = 'Remove dictionary']").click()
-    #confirm deletion by clicking OK in Confirmation dialog
-    click_button_in_dialog("OK")
+    waitForXpath(f"//div[text() = '{dictionary_name}']", 35)
+    dics = get_elements(f"//div[text() = '{dictionary_name}']")
+    for dic in dics:
+        dic.click()
+        waitForXpath("//div[@class = 'menu transition visible']//div[text() = 'Remove dictionary']").click()
+        #confirm deletion by clicking OK in Confirmation dialog
+        click_button_in_dialog("OK")
     #verify dictionary has been deleted
-    waitForXpathDisappear("//div[text() = '" + dictionary_name + "']", 10)
-    assert_equal(len(get_elements("//div[text() = '" + dictionary_name + "']")), 0, "there should be no dictionary in the list")
+    waitForXpathDisappear(f"//div[text() = '{dictionary_name}']", 10)
+    assert_equal(len(get_elements(f"//div[text() = '{dictionary_name}']")), 0, "there should be no dictionary in the list")
 
 def open_corpora():
     submenu('Dashboard', 'Corpora')
