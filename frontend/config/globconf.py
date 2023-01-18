@@ -30,7 +30,8 @@ def refresh():
 def refreshForXpathAppear(xpath, times=3):
     for count in range(times):
         elem = get_element(xpath)
-        if elem: return elem
+        if elem:
+            return elem
         refresh()
     return None
 
@@ -54,7 +55,7 @@ def get_elements(xpath):
 
 def get_element(xpath):
     try:
-        elements=get_elements(xpath)
+        elements = get_elements(xpath)
         if elements:
             return elements[0]
         return None
@@ -82,6 +83,7 @@ def waitForXpathDisappear(xpath, timeout=5,) :
 
 def waitForXpath(xpath, timeout=5) :
     try:
+        time.sleep(0.05)
         return WebDriverWait(cdriver(), timeout).until(EC.visibility_of_element_located((By.XPATH, xpath)))
     except TimeoutException:
         create_screenshot(3)

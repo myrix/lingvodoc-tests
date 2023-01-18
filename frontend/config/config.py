@@ -101,15 +101,12 @@ def enter_credentials(user, pwd, attempt = 0):
     if attempt > 4:
         print("lots of problems with log-in, exiting")
         return
-    time.sleep(1) #do not remove
     user_input = waitForXpath("//input[@name = 'login']", 8)
     user_input.clear()
     user_input.send_keys(user)
-    time.sleep(1) #do not remove
     pw_input = waitForXpath("//input[@name = 'password']", 8)
     pw_input.clear()
     pw_input.send_keys(pwd)
-    time.sleep(1) #do not remove
     field_login_value = waitForXpath("//input[@name = 'login']", 8).get_attribute("value")
     field_pw_value = waitForXpath("//input[@name = 'password']", 8).get_attribute("value")
     #enter credentials again if they becomes empty
@@ -130,7 +127,7 @@ def login(user, pwd = password):
         waitForXpath("//span[@class='top_menu__signed-user' and text()='" + user_name_to_verify +"']", 50)
     else:
         user_name_to_verify = 'Администратор' 
-    time.sleep(2) #do not remove
+    time.sleep(1) #do not remove
 
 def logout():
     element = waitForXpath("//div[@class = 'right menu']/div", 10)
