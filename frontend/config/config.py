@@ -233,20 +233,22 @@ def open_dictionaries():
     waitForXpath("//div[contains(@class, 'active tab lingvo-tab__pane')]/div/div/div[@role = 'list' and count(./div[@role = 'listitem']) > 0]", 10)
 
 def delete_dictionary(dictionary_name):
+    xpath_to_dic = f"//div[@class = 'divider text' and text() = '{dictionary_name}']"
     open_initial_page()
     open_dictionaries()
     time.sleep(1)
     #in My dictionaries tab
-    waitForXpath(f"//div[text() = '{dictionary_name}']", 35)
-    dics = get_elements(f"//div[text() = '{dictionary_name}']")
+    waitForXpath(xpath_to_dic, 35)
+    dics = get_elements(xpath_to_dic)
     for dic in dics:
         dic.click()
         waitForXpath("//div[@class = 'menu transition visible']//div[text() = 'Remove dictionary']").click()
         #confirm deletion by clicking OK in Confirmation dialog
         click_button_in_dialog("OK")
+        time.sleep(1)
     #verify dictionary has been deleted
-    waitForXpathDisappear(f"//div[text() = '{dictionary_name}']", 10)
-    assert_equal(len(get_elements(f"//div[text() = '{dictionary_name}']")), 0, "there should be no dictionary in the list")
+    waitForXpathDisappear(xpath_to_dic, 10)
+    assert_equal(len(get_elements(xpath_to_dic)), 0, "there should be no dictionary in the list")
 
 def open_corpora():
     submenu('Dashboard', 'Corpora')

@@ -1,10 +1,11 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-import sys
+
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from nose.tools import *
+import sys, time
 sys.path.append('./config')
 import config
 from config import *
@@ -87,3 +88,65 @@ def test_undo_remove_dictionary():
     config.driver.refresh()
     # check that deleted dictionary have appeared
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, xpath_dict)), 'The deleted dictionary did not appear')
+
+
+def test_dic_not_empty():
+    # https://github.com/ispras/lingvodoc-react/issues/923
+    my_csv = "nsamoyedmerged4.csv"
+    column = "SOURCE"
+    dictionary_name = "Autotest: 923"
+
+    # upload csv file
+    upload_file_in_my_file(my_csv, 'Starling/CSV')
+
+    # import dictionary from my_file
+    open_initial_page()
+    submenu('Dashboard', 'Import Excel and Starling dictionaries')
+    waitForXpath("//div[@class = 'linker']//i[@class = 'dropdown icon']").click()
+    waitForXpath(f"//div//span[text() = '{my_csv}']").click()
+    waitForXpath(f"//div[@class = 'blob-columns']//button[text() = '{column}']").click()
+    # select Keep
+    waitForXpath("//div[contains(@class, 'flowing popup')]//*[text() = 'Keep']").click()
+    # click Next Step
+    waitForXpath("//button[contains(@class, 'fluid button') and text() = 'Next Step']").click()
+    # set Field 'type' to Word
+    waitForXpath("//button[text()='Field Type']").click()
+    waitForXpath(
+        "//div[contains(@class, 'content popup-field-type')]//button[contains(@class, 'button') and text() = 'Word (Text)']").click()
+    # click Next Step
+    waitForXpath("//button[contains(@class, 'fluid button') and text() = 'Next Step']").click()
+    # select parent language (any)
+    waitForXpath("//button[contains(@class, 'button') and text() = 'Select Parent Language']").click()
+    waitForXpath("(//button[text()='Select'])[1]", 25).click()
+    # type name translation
+    waitForXpath("(//div[@class='ui input']//input)[1]").send_keys(dictionary_name)
+    # open tasks and clear completed
+    click_tasks_button()
+    time.sleep(1)  # do not remove
+    clear_button = get_element("//button[not(contains(@class, 'disabled')) and text() = 'Clear completed']")
+    if clear_button:
+        clear_button.click()
+    # submit task and verify success
+    waitForXpath("//button[contains(@class, 'fluid button') and text() = 'Submit']").click()
+    waitForXpath("//div[text() = 'Starling dictionary conversion']/..//div[text() = '(10/10) Finished']", 25)
+    time.sleep(2)  # don't remove
+
+    # Check if the dictionary is not empty
+    xpath_to_view = \
+        f"//div[@class = 'divider text' and text() = '{dictionary_name}']/../../../..//span[text() = 'CSV (Starling) data']/../..//i[contains(@class, 'lingvo-icon_view')]"
+    open_initial_page()
+    open_dictionaries()
+    #in My dictionaries tab
+    waitForXpath(xpath_to_view, 35).click()
+    # Verify that the dictionary is not empty
+    # here is just <dot> instead of text() because of multiply text nodes
+    is_empty = get_element("//a[. = 'Publish (0)']")
+
+    # remove my_file
+    open_initial_page()
+    open_my_files()
+    remove_uploaded_file(my_csv)
+    # remove my_dictionary(s)
+    delete_dictionary(dictionary_name)
+
+    assert_is_none(is_empty)
