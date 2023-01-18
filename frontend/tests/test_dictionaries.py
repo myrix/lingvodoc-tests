@@ -129,6 +129,7 @@ def test_dic_not_empty():
     # submit task and verify success
     waitForXpath("//button[contains(@class, 'fluid button') and text() = 'Submit']").click()
     waitForXpath("//div[text() = 'Starling dictionary conversion']/..//div[text() = '(10/10) Finished']", 25)
+    waitForXpath("//button[not(contains(@class, 'disabled')) and text() = 'Clear completed']").click()
     time.sleep(2)  # don't remove
 
     # Check if the dictionary is not empty
@@ -137,7 +138,7 @@ def test_dic_not_empty():
     open_initial_page()
     open_dictionaries()
     #in My dictionaries tab
-    waitForXpath(xpath_to_view, 35).click()
+    refreshForXpathAppear(xpath_to_view).click()
     # Verify that the dictionary is not empty
     # here is just <dot> instead of text() because of multiply text nodes
     is_empty = get_element("//a[. = 'Publish (0)']")

@@ -27,6 +27,13 @@ def refresh():
     cdriver().refresh()
     time.sleep(2)
 
+def refreshForXpathAppear(xpath, times=3):
+    for count in range(times):
+        elem = get_element(xpath)
+        if elem: return elem
+        refresh()
+    return None
+
 def get_current_url():
     return cdriver().current_url
 
