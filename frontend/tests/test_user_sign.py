@@ -123,3 +123,13 @@ def test_sign_up_error_reg():
     waitForXpath("//form//button[text() = 'Submit']").click()
     #verify error
     waitForXpath("//div[contains(text(), 'The user with this login is already registered')]")
+
+def test_agreement():
+    # https://github.com/ispras/lingvodoc-react/issues/917
+    open_initial_page()
+    bar_xpath = "//div[text() = 'For grantees and commercial use.']"
+    waitForXpath(bar_xpath).click()
+    link_xpath = "/../..//div[contains(@class, 'lingvo-comm-bar__desc-inner')]/a[text() = 'register']"
+    href = waitForXpath(bar_xpath + link_xpath, before=1).get_attribute('href')
+    config.driver.get(href)
+    waitForXpath("//div[contains(text(), 'необходимо подписаться соглашение с ИСП РАН')]", 10)

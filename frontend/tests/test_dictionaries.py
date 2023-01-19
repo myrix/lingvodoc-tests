@@ -122,12 +122,10 @@ def test_dic_not_empty():
     waitForXpath("(//div[@class='ui input']//input)[1]").send_keys(dictionary_name)
     # open tasks
     click_tasks_button()
-    time.sleep(1)  # do not remove
     # submit task and verify success
     waitForXpath("//button[contains(@class, 'fluid button') and text() = 'Submit']").click()
     waitForXpath("(//div[text() = 'Starling dictionary conversion'])[1]/..//div[text() = '(10/10) Finished']", 25)
     waitForXpath("//button[not(contains(@class, 'disabled')) and text() = 'Clear completed']").click()
-    time.sleep(2)  # don't remove
 
     # Check if the dictionary is not empty
     xpath_to_view = \
