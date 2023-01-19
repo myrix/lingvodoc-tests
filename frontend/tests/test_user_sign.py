@@ -126,10 +126,15 @@ def test_sign_up_error_reg():
 
 def test_agreement():
     # https://github.com/ispras/lingvodoc-react/issues/917
+    # https://github.com/ispras/lingvodoc-react/issues/910
     open_initial_page()
-    bar_xpath = "//div[text() = 'For grantees and commercial use.']"
+    bar_xpath = "//div[text() = 'For grantees and commercial use.']/.."
     waitForXpath(bar_xpath).click()
-    link_xpath = "/../../div[contains(@class, 'visible')]/div[contains(@class, 'lingvo-comm-bar__desc-inner')]/a[text() = 'register']"
+    link_xpath = "/../div[contains(@class, 'visible')]/div[contains(@class, 'lingvo-comm-bar__desc-inner')]/a[text() = 'register']"
     href = waitForXpath(bar_xpath + link_xpath, before=1).get_attribute('href')
+    # test the bar disappearing
+    waitForXpath(bar_xpath).click()
+    waitForXpathDisappear(bar_xpath + link_xpath)
+    # check href
     config.driver.get(href)
-    waitForXpath("//div[contains(text(), 'необходимо подписаться соглашение с ИСП РАН')]", 10)
+    waitForXpath("//div[contains(text(), 'необходимо подписаться соглашение с ИСП РАН')]", 10, before=1)
