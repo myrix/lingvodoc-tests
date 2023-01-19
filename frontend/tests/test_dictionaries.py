@@ -108,9 +108,9 @@ def test_dic_not_empty():
     # select Keep
     waitForXpath("//div[contains(@class, 'flowing popup')]//*[text() = 'Keep']").click()
     # click Next Step
-    waitForXpath("//button[contains(@class, 'fluid button') and text() = 'Next Step']").click()
+    waitForXpath("//button[contains(@class, 'fluid button') and text() = 'Next Step']", before=3).click()
     # set Field 'type' to Word
-    waitForXpath("//button[text()='Field Type']").click()
+    waitForXpath("//button[contains(@class, 'button') and text() = 'Field Type']", before=3).click()
     waitForXpath(
         "//div[contains(@class, 'content popup-field-type')]//button[contains(@class, 'button') and text() = 'Word (Text)']").click()
     # click Next Step
@@ -120,15 +120,12 @@ def test_dic_not_empty():
     waitForXpath("(//button[text()='Select'])[1]", 25).click()
     # type name translation
     waitForXpath("(//div[@class='ui input']//input)[1]").send_keys(dictionary_name)
-    # open tasks and clear completed
+    # open tasks
     click_tasks_button()
     time.sleep(1)  # do not remove
-    clear_button = get_element("//button[not(contains(@class, 'disabled')) and text() = 'Clear completed']")
-    if clear_button:
-        clear_button.click()
     # submit task and verify success
     waitForXpath("//button[contains(@class, 'fluid button') and text() = 'Submit']").click()
-    waitForXpath("//div[text() = 'Starling dictionary conversion']/..//div[text() = '(10/10) Finished']", 25)
+    waitForXpath("(//div[text() = 'Starling dictionary conversion'])[1]/..//div[text() = '(10/10) Finished']", 25)
     waitForXpath("//button[not(contains(@class, 'disabled')) and text() = 'Clear completed']").click()
     time.sleep(2)  # don't remove
 

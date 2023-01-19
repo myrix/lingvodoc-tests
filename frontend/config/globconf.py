@@ -29,11 +29,10 @@ def refresh():
 
 def refreshForXpathAppear(xpath, times=3):
     for count in range(times):
-        elem = get_element(xpath)
-        if elem:
-            return elem
+        if get_element(xpath):
+            break
         refresh()
-    return None
+    return get_element(xpath)
 
 def get_current_url():
     return cdriver().current_url
@@ -81,9 +80,9 @@ def waitForXpathDisappear(xpath, timeout=5,) :
         safe_print("Failed to wait dissapearing xpath: `" + safe_str(xpath) + "`")
         raise
 
-def waitForXpath(xpath, timeout=5) :
+def waitForXpath(xpath, timeout=5, before=0.05):
     try:
-        time.sleep(0.05)
+        time.sleep(before)
         return WebDriverWait(cdriver(), timeout).until(EC.visibility_of_element_located((By.XPATH, xpath)))
     except TimeoutException:
         create_screenshot(3)
