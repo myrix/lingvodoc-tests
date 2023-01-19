@@ -129,7 +129,7 @@ def test_agreement():
     open_initial_page()
     bar_xpath = "//div[text() = 'For grantees and commercial use.']"
     waitForXpath(bar_xpath).click()
-    link_xpath = "/../..//div[contains(@class, 'lingvo-comm-bar__desc-inner')]/a[text() = 'register']"
+Check    link_xpath = "/../../div[contains(@class, 'visible')]/div[contains(@class, 'lingvo-comm-bar__desc-inner')]/a[text() = 'register']"
     href = waitForXpath(bar_xpath + link_xpath, before=1).get_attribute('href')
     config.driver.get(href)
     waitForXpath("//div[contains(text(), 'необходимо подписаться соглашение с ИСП РАН')]", 10)
