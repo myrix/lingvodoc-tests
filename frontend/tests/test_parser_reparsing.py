@@ -114,19 +114,17 @@ def upload_and_apply_parser(corpus_url, parser_file, parser_name):
     waitForXpath(f"({cell}//button/i[contains(@class, 'lingvo-icon_delete2')])[last()]", before=1).click()
     click_button_in_dialog("OK")
 
-def test_upload_and_apply_parser():
-    # https://github.com/ispras/lingvodoc-react/issues/930
+def test_upload_and_apply_parser_yakut():
     # https://github.com/ispras/lingvodoc-react/issues/901
-    logout()
-    login(admin)
     # test Yakut parser
-    '''
     upload_and_apply_parser(
         corpus_url="/dictionary/4416/4/perspective/4416/8/edit",
         parser_file="кэпсээн, 2 угуу.odt",
         parser_name="Парсер якутского языка Apertium (моноязыковой)",
     )
-    '''
+
+def test_upload_and_apply_parser_komi():
+    # https://github.com/ispras/lingvodoc-react/issues/930
     # test Komi parser
     upload_and_apply_parser(
         corpus_url="/dictionary/3428/6/perspective/3428/9/edit",
