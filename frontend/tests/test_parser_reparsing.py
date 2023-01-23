@@ -118,15 +118,34 @@ def test_upload_and_apply_parser():
     # https://github.com/ispras/lingvodoc-react/issues/901
     logout()
     login(admin)
+    # test Yakut parser
     '''
     upload_and_apply_parser(
-        corpus_url = "/dictionary/4416/4/perspective/4416/8/edit",
-        parser_file = "кэпсээн, 2 угуу.odt",
-        parser_name = "Парсер якутского языка Apertium (моноязыковой)",
+        corpus_url="/dictionary/4416/4/perspective/4416/8/edit",
+        parser_file="кэпсээн, 2 угуу.odt",
+        parser_name="Парсер якутского языка Apertium (моноязыковой)",
     )
     '''
+    # test Komi parser
     upload_and_apply_parser(
-        corpus_url = "/dictionary/3428/6/perspective/3428/9/edit",
-        parser_file = "Данилов Г. Гурт пумын.odt",
-        parser_name = "Парсер коми-зырянского языка Т.Архангельского",
+        corpus_url="/dictionary/3428/6/perspective/3428/9/edit",
+        parser_file="Данилов Г. Гурт пумын.odt",
+        parser_name="Парсер коми-зырянского языка Т.Архангельского",
     )
+
+def test_update_valency_data():
+    # https://github.com/ispras/lingvodoc-react/issues/904
+    # the test before (test_upload_and_apply_parser) gives new changes for refresh
+    # it should be run first
+    input_text = "Uralic › Komi › Komi-Zyryan › Corpus of Standard Komi › Литературный коми"
+    persp_block = "//div[text() = 'Perspective']/.."
+    input_field = "/div[@role = 'combobox']/input[@class = 'search']"
+    update_button = "//button[text() = 'Update valency data']"
+
+    open_initial_page()
+    submenu('Tools', 'Verb valency')
+    waitForXpath(persp_block + input_field, before=2).send_keys(input_text, Keys.ENTER)
+    waitForXpath(persp_block + update_button, before=2).click()
+    waitForXpathDisappear(persp_block + "//span[text() = 'Updating valency data...']", timeout=15)
+    # check that there is no error
+    assert_xpath_found("//div[starts-with(@class,'ui red message')]", timeout=5)
