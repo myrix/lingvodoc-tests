@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-import sys, time
+import sys, os, time
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
@@ -79,3 +79,54 @@ def test_verify_redo():
     waitForXpath("//li//a[contains(@href, '" + href_01 + "')]/../../ul//button[text() = '" + parser_name + "']/..//button//i[contains(@class, 'lingvo-icon_table2')]").click()
     #verify initial state
     waitForXpath("//div[@id = 'markup-content']//p//span[@class = 'verified' and text() = '" + word_02 + "']")
+
+def upload_and_apply_parser(corpus_url, parser_file, parser_name):
+    table_xpath = "//table[contains(@class, 'lingvo-perspective-table')]"
+    thead_xpath = "/thead/tr/th"
+    tcell_xpath = "/tbody/tr/td"
+    cell = ""
+
+    # open the corpus
+    config.driver.get(server_url + corpus_url)
+    waitForXpath(table_xpath, 10, before=1)
+
+    # in table get the needed cell with '+' icon
+    num_cols = len(get_elements(table_xpath + thead_xpath))
+    for i in range(num_cols):
+        if get_element(f"{table_xpath}{thead_xpath}[{i+1}]//label[text() = 'Markup']"):
+            cell = f"{table_xpath}{tcell_xpath}[{i+1}]"
+            break
+
+    waitForXpath(f"{cell}//button/i[contains(@class, 'lingvo-icon_plus')]").click()
+    waitForXpath(f"{cell}//input[@type = 'file']", before=1).send_keys(os.getcwd() + "/files/" + parser_file)
+    waitForXpath(f"({cell}//button/i[contains(@class, 'lingvo-icon_power')])[last()]", before=1).click()
+    modal = "//div[contains(@class, 'lingvo-modal2')]"
+    waitForXpath(f"{modal}//div[text() = 'Select parser']").click()
+    waitForXpath(f"{modal}//span[text() = '{parser_name}']").click()
+    waitForXpath(f"{modal}//button[text() = 'Execute']").click()
+    waitForXpath(f"{modal}//button[text() = 'Close']").click()
+    # wait for the task successfully finished
+    click_tasks_button()
+    waitForXpath("(//div[@class = 'lingvo-task'])[1]//div[contains(@class, 'lingvo-task__label_success')]", 30, before=1)
+    waitForXpath("//button[not(contains(@class, 'disabled')) and text() = 'Clear completed']", before=1).click()
+    # delete the uploaded parser
+    waitForXpath(f"({cell}//button/i[contains(@class, 'lingvo-icon_delete2')])[last()]", before=1).click()
+    click_button_in_dialog("OK")
+
+def test_upload_and_apply_parser():
+    # https://github.com/ispras/lingvodoc-react/issues/930
+    # https://github.com/ispras/lingvodoc-react/issues/901
+    logout()
+    login(admin)
+    '''
+    upload_and_apply_parser(
+        corpus_url = "/dictionary/4416/4/perspective/4416/8/edit",
+        parser_file = "кэпсээн, 2 угуу.odt",
+        parser_name = "Парсер якутского языка Apertium (моноязыковой)",
+    )
+    '''
+    upload_and_apply_parser(
+        corpus_url = "/dictionary/3428/6/perspective/3428/9/edit",
+        parser_file = "Данилов Г. Гурт пумын.odt",
+        parser_name = "Парсер коми-зырянского языка Т.Архангельского",
+    )

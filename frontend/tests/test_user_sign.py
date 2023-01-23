@@ -138,3 +138,4 @@ def test_agreement():
     # check href
     config.driver.get(href)
     waitForXpath("//div[contains(text(), 'необходимо подписаться соглашение с ИСП РАН')]", 10, before=1)
+    config.driver.get(server_url)
