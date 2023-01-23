@@ -109,7 +109,6 @@ def test_sign_up_error_alerts():
     close_dialog_x()
 
 def test_sign_up_error_reg():
-    logout()
     waitForXpath("//div[text() = 'Sign Up']", 15).click()
     time.sleep(1) #do not remove
     waitForXpath("//form//button[contains(@class, 'disabled') and text() = 'Submit']")
