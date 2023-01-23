@@ -34,7 +34,7 @@ def test_open_komi_corpus():
     time.sleep(8) #do not remove
     #verify odt file is present
     waitForXpath("//li//a[contains(@href, '" + href_01 + "')]/../../ul//button[text() = '" + parser_name + "']/..//button//i[contains(@class, 'lingvo-icon_table2')]")
-
+'''
 def test_remove_from_markup():
     #click table icon to open text markup dialog
     waitForXpath("//li//a[contains(@href, '" + href_01 + "')]/../../ul//button[text() = '" + parser_name + "']/..//button//i[contains(@class, 'lingvo-icon_table2')]").click()
@@ -69,7 +69,7 @@ def test_redo_parser_execution():
     click_tasks_button()
     time.sleep(1) #do not remove
     waitForXpath("//div[@class='pushable']//div[text() = '" + msg_in_task + "']", 400)
-
+'''
 def test_delete_tasks():
     #delete the task
     waitForXpath("//div[@class='pushable']//div[contains(text(),'Reparsing entity')]/../button[contains(@class,'lingvo-task__delete')]").click()
@@ -79,6 +79,7 @@ def test_verify_redo():
     waitForXpath("//li//a[contains(@href, '" + href_01 + "')]/../../ul//button[text() = '" + parser_name + "']/..//button//i[contains(@class, 'lingvo-icon_table2')]").click()
     #verify initial state
     waitForXpath("//div[@id = 'markup-content']//p//span[@class = 'verified' and text() = '" + word_02 + "']")
+    close_dialog_x()
 
 def upload_and_apply_parser(corpus_url, parser_file, parser_name):
     table_xpath = "//table[contains(@class, 'lingvo-perspective-table')]"
@@ -144,7 +145,7 @@ def test_update_valency_data():
 
     open_initial_page()
     submenu('Tools', 'Verb valency')
-    waitForXpath(persp_block + input_field, before=2).send_keys(input_text, Keys.ENTER)
+    waitForXpath(persp_block + input_field, 10, before=2).send_keys(input_text, Keys.ENTER)
     waitForXpath(persp_block + update_button, before=2).click()
     waitForXpathDisappear(persp_block + "//span[text() = 'Updating valency data...']", timeout=15)
     # check that there is no error

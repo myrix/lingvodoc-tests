@@ -121,7 +121,7 @@ def login(user, pwd = password):
     waitForXpath("//h1[text() = 'Please sign in']", 15)
     enter_credentials(user, pwd)
     #waitForXpathDisappear("//form//button[text() = 'Submit' and contains(@class, 'disabled')]", 15)
-    waitForXpath("//form//button[@id = 'login-button' and not(contains(@class, 'disabled'))]", before=1).click()
+    waitForXpath("//form//button[@id = 'login-button' and not(contains(@class, 'disabled'))]").click()
     if user == 'julianor':
         user_name_to_verify = 'Норманская Юлия Викторовна' 
         waitForXpath("//span[@class='top_menu__signed-user' and text()='" + user_name_to_verify +"']", 50)
@@ -145,7 +145,7 @@ def click_submenu_command(user_name, command):
     waitForXpath("//div[contains(@class, 'top_menu')]//*[text() = '" + command + "']", 10).click()
 
 def click_menu(menu_name):
-    waitForXpath("//a/label[text() = '" + menu_name + "']/..", 10).click()
+    waitForXpath("//a/label[text() = '" + menu_name + "']/..", 10, before=1).click()
 
 def open_lexical_view(dictionary, table_is_empty=False):
     #open Language databases
@@ -221,8 +221,8 @@ def click_button_in_dialog(button_name):
 
 def submenu(main_menu, sub_menu):
     click_menu(main_menu)
-    waitForXpath("//a/label[text() = '" + sub_menu + "']/..", 8).click()
-    time.sleep(1)
+    waitForXpath("//a/label[text() = '" + sub_menu + "']/..", 8, before=2).click()
+    #time.sleep(1)
 
 def open_dictionaries():
     submenu('Dashboard', 'Dictionaries')

@@ -41,8 +41,8 @@ def test_sign_up():
     set_text("//input[@placeholder='Confirm Password']", user_confirm_pw_01)
 
     #verify Submit button becomes available
-    waitForXpathDisappear("//form//button[text() = 'Submit' and contains(@class, 'disabled')]")
-    waitForXpath("//form//button[text() = 'Submit']").click()
+    #waitForXpathDisappear("//form//button[text() = 'Submit' and contains(@class, 'disabled')]")
+    waitForXpath("//form//button[text() = 'Submit' and not(contains(@class, 'disabled'))]").click()
     #verify user logged in
     waitForXpath("//span[@class='top_menu__signed-user' and text()='" + user_fio_01 +"']", 30)
     #TBD: more verification points
@@ -119,8 +119,8 @@ def test_sign_up_error_reg():
     set_text("//input[@placeholder='Password']", user_pw_01)
     set_text("//input[@placeholder='Confirm Password']", user_confirm_pw_01)
     #verify Submit button becomes available
-    waitForXpathDisappear("//form//button[text() = 'Submit' and contains(@class, 'disabled')]")
-    waitForXpath("//form//button[text() = 'Submit']").click()
+    #waitForXpathDisappear("//form//button[text() = 'Submit' and contains(@class, 'disabled')]")
+    waitForXpath("//form//button[text() = 'Submit' and not(contains(@class, 'disabled'))]").click()
     #verify error
     waitForXpath("//div[contains(text(), 'The user with this login is already registered')]")
     close_dialog_x()
