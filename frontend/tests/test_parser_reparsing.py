@@ -141,8 +141,7 @@ def test_update_valency_data():
     input_field = "/div[@role = 'combobox']/input[@class = 'search']"
     update_button = "//button[text() = 'Update valency data']"
 
-    open_initial_page()
-    submenu('Tools', 'Verb valency')
+    config.driver.get(server_url + "/valency")
     waitForXpath(persp_block + input_field, 10, before=2).send_keys(input_text, Keys.ENTER)
     waitForXpath(persp_block + update_button, before=2).click()
     waitForXpathDisappear(persp_block + "//span[text() = 'Updating valency data...']", timeout=15)

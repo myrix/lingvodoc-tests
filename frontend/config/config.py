@@ -145,7 +145,7 @@ def click_submenu_command(user_name, command):
     waitForXpath("//div[contains(@class, 'top_menu')]//*[text() = '" + command + "']", 10).click()
 
 def click_menu(menu_name):
-    waitForXpath("//a/label[text() = '" + menu_name + "']/..", 10, before=1).click()
+    waitForXpath(f"//a/label[text() = '{menu_name}']", 10, before=1).click()
 
 def open_lexical_view(dictionary, table_is_empty=False):
     #open Language databases
@@ -221,7 +221,7 @@ def click_button_in_dialog(button_name):
 
 def submenu(main_menu, sub_menu):
     click_menu(main_menu)
-    waitForXpath("//a/label[text() = '" + sub_menu + "']/..", 8, before=2).click()
+    waitForXpath(f"//a/label[text() = '{sub_menu}']", 8, before=1).click()
     #time.sleep(1)
 
 def open_dictionaries():
@@ -307,7 +307,6 @@ def get_auth_header(plogin, ppassword = password):
                                                          auth_tkt=auth_tkt,
                                                          client_id=client_id)
 
-
 def get_admin_header():
     return get_auth_header(admin, password)
 
@@ -318,7 +317,6 @@ def my_file_search(search_string):
     search_input.send_keys(search_string)
     waitForXpath("//table/tbody/tr/td/a[text() = '" + search_string + "']")
     time.sleep(1)
-
 
 def waiting_for_table_to_appear():
     waitForXpath("//th//li/label[contains(text(), 'Word')]", 15)
