@@ -34,7 +34,7 @@ def test_open_komi_corpus():
     time.sleep(8) #do not remove
     #verify odt file is present
     waitForXpath("//li//a[contains(@href, '" + href_01 + "')]/../../ul//button[text() = '" + parser_name + "']/..//button//i[contains(@class, 'lingvo-icon_table2')]")
-'''
+
 def test_remove_from_markup():
     #click table icon to open text markup dialog
     waitForXpath("//li//a[contains(@href, '" + href_01 + "')]/../../ul//button[text() = '" + parser_name + "']/..//button//i[contains(@class, 'lingvo-icon_table2')]").click()
@@ -69,7 +69,7 @@ def test_redo_parser_execution():
     click_tasks_button()
     time.sleep(1) #do not remove
     waitForXpath("//div[@class='pushable']//div[text() = '" + msg_in_task + "']", 400)
-'''
+
 def test_delete_tasks():
     #delete the task
     waitForXpath("//div[@class='pushable']//div[contains(text(),'Reparsing entity')]/../button[contains(@class,'lingvo-task__delete')]").click()
