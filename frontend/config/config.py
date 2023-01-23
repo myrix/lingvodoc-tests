@@ -120,8 +120,8 @@ def login(user, pwd = password):
     time.sleep(1) #do not remove
     waitForXpath("//h1[text() = 'Please sign in']", 15)
     enter_credentials(user, pwd)
-    waitForXpathDisappear("//form//button[text() = 'Submit' and contains(@class, 'disabled')]", 15)
-    waitForXpath("//form//button[text() = 'Submit']").click()
+    #waitForXpathDisappear("//form//button[text() = 'Submit' and contains(@class, 'disabled')]", 15)
+    waitForXpath("//form//button[@id = 'login-button' and not(contains(@class, 'disabled'))]", before=1).click()
     if user == 'julianor':
         user_name_to_verify = 'Норманская Юлия Викторовна' 
         waitForXpath("//span[@class='top_menu__signed-user' and text()='" + user_name_to_verify +"']", 50)
