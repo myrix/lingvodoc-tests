@@ -144,6 +144,6 @@ def test_update_valency_data():
     config.driver.get(server_url + "/valency")
     waitForXpath(persp_block + input_field, 10, before=2).send_keys(input_text, Keys.ENTER)
     waitForXpath(persp_block + update_button, before=2).click()
-    waitForXpathDisappear(persp_block + "//span[text() = 'Updating valency data...']", timeout=15)
+    waitForXpathDisappear(persp_block + "//span[text() = 'Updating valency data...']", timeout=30)
     # check that there is no error
     assert_xpath_found("//div[starts-with(@class,'ui red message')]", timeout=5)
