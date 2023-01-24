@@ -125,6 +125,18 @@ def test_xlsx_exported_search_results():
     url = waitForXpath("//a[text() = 'XLSX-exported search results']", 20).get_attribute('href')
     assert_equal(requests.head(url).status_code, 200)
 
+def test_not_mapped_results():
+    # https://github.com/ispras/lingvodoc-react/issues/892
+    text_to_search = 'сабельник'
+    config.driver.get(server_url + '/map_search')
+    time.sleep(1)
+    assert_is_none(get_element("//div[contains(@class, 'positive message')]"), "Some search results before search")
+    waitForXpath("//div/input[@placeholder = 'Search string...']", before=2).send_keys(text_to_search)
+    waitForClickableXpath("//div/button[text() = 'Search']").click()
+    waitForXpath("//div[contains(@class, 'positive message')]", 10, before=2)
+    assert_xpath_found("//div[contains(@class, 'positive message')]/div[text() = 'Found 0 results, 0 on ']", 0,
+                       "The result should not be empty")
+
 #TBD:
 #add more verification points
 #click point on the map - no files
