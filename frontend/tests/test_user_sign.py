@@ -9,7 +9,7 @@ from nose.tools import *
 sys.path.append('./config')
 import config
 from config import *
-
+from random import randint
 
 date_stamp = str(datetime.datetime.now())[-4:]
 user_login_01 = "autotest_user" + date_stamp
@@ -27,19 +27,27 @@ def select_user(search_string):
     time.sleep(1)
     waitForXpath("//div[contains(@class, 'search selection dropdown')]//span[contains(text(),'" + user_login_01 + "')]").click()
 
-
-def test_sign_up():
+def enter_bio(login, full_name, email, pwd, confirm_pwd):
     logout()
     waitForXpath("//div[text() = 'Sign Up']", 15).click()
     time.sleep(1) #do not remove
     waitForXpath("//form//button[contains(@class, 'disabled') and text() = 'Submit']")
     #enter data
-    set_text("//input[@placeholder='Login']", user_login_01)
-    set_text("//input[@placeholder='Full name']", user_fio_01)
-    set_text("//input[@placeholder='Email']", user_email_01)
-    set_text("//input[@placeholder='Password']", user_pw_01)
-    set_text("//input[@placeholder='Confirm Password']", user_confirm_pw_01)
+    set_text("//input[@placeholder='Full name']", full_name)
+    set_text("//input[@placeholder='Email']", email)
+    set_text("//input[@placeholder='Password']", pwd)
+    set_text("//input[@placeholder='Confirm Password']", confirm_pwd)
+    # set login here to test incorrect confirm pwd
+    set_text("//input[@placeholder='Login']", login)
 
+def test_sign_up():
+    enter_bio(
+        login=user_login_01,
+        full_name=user_fio_01,
+        email=user_email_01,
+        pwd=user_pw_01,
+        confirm_pwd=user_confirm_pw_01,
+    )
     #verify Submit button becomes available
     #waitForXpathDisappear("//form//button[text() = 'Submit' and contains(@class, 'disabled')]")
     waitForXpath("//form//button[text() = 'Submit' and not(contains(@class, 'disabled'))]").click()
@@ -91,16 +99,13 @@ def test_actions_for_inactive_user():
     assert_equal(len(get_elements("//button[text() = 'Remove']")), 0, "Inactive user should be disallowed to remove files")
 
 def test_sign_up_error_alerts():
-    logout()
-    waitForXpath("//div[text() = 'Sign Up']", 15).click()
-    time.sleep(1) #do not remove
-    waitForXpath("//form//button[contains(@class, 'disabled') and text() = 'Submit']")
-    #enter data
-    set_text("//input[@placeholder='Full name']", user_fio_01)
-    set_text("//input[@placeholder='Email']", user_email_01_incorrect)
-    set_text("//input[@placeholder='Password']", user_pw_01)
-    set_text("//input[@placeholder='Confirm Password']", user_confirm_pw_01_incorrect)
-    set_text("//input[@placeholder='Login']", user_login_01)
+    enter_bio(
+        login=user_login_01,
+        full_name=user_fio_01,
+        email=user_email_01_incorrect,
+        pwd=user_pw_01,
+        confirm_pwd=user_confirm_pw_01_incorrect,
+    )
     #verify alert messages
     waitForXpath("//div[text() = 'Invalid email address' and contains(@class,'ui pointing')]")
     waitForXpath("//div[text() = 'Passwords do not match' and contains(@class,'ui pointing')]") #708
@@ -109,15 +114,13 @@ def test_sign_up_error_alerts():
     close_dialog_x()
 
 def test_sign_up_error_reg():
-    waitForXpath("//div[text() = 'Sign Up']", 15).click()
-    time.sleep(1) #do not remove
-    waitForXpath("//form//button[contains(@class, 'disabled') and text() = 'Submit']")
-    #enter data
-    set_text("//input[@placeholder='Login']", user_login_01)
-    set_text("//input[@placeholder='Full name']", user_fio_01)
-    set_text("//input[@placeholder='Email']", user_email_01)
-    set_text("//input[@placeholder='Password']", user_pw_01)
-    set_text("//input[@placeholder='Confirm Password']", user_confirm_pw_01)
+    enter_bio(
+        login=user_login_01,
+        full_name=user_fio_01,
+        email=user_email_01,
+        pwd=user_pw_01,
+        confirm_pwd=user_confirm_pw_01,
+    )
     #verify Submit button becomes available
     #waitForXpathDisappear("//form//button[text() = 'Submit' and contains(@class, 'disabled')]")
     waitForXpath("//form//button[text() = 'Submit' and not(contains(@class, 'disabled'))]").click()
@@ -140,3 +143,29 @@ def test_agreement():
     config.driver.get(href)
     waitForXpath("//div[contains(text(), 'необходимо подписаться соглашение с ИСП РАН')]", 10, before=1)
     config.driver.get(server_url)
+
+def test_right_login():
+    # https://github.com/ispras/lingvodoc-react/issues/888
+    date_stamp = str(datetime.datetime.now())[-4:]
+    user_login = f"autotest_user_{date_stamp}_"
+    fio = f"autotest_user_fio_{date_stamp}_"
+    pwd = "test"
+
+    #sign up several users
+    for num in range(3):
+        enter_bio(
+            login=f"{user_login}{num}",
+            full_name=f"{fio}{num}",
+            email=f"{user_login}{num}@ispras.ru",
+            pwd=pwd,
+            confirm_pwd=pwd,
+        )
+        waitForXpath("//form//button[text() = 'Submit' and not(contains(@class, 'disabled'))]").click()
+
+    #login and verify fio
+    for i in range(10):
+        num = randint(0, 2)
+        logout()
+        login(f"{user_login}{num}", pwd)
+        # verify user logged in
+        waitForXpath(f"//span[@class='top_menu__signed-user' and text()='{fio}{num}']", 30)

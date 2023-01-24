@@ -130,6 +130,8 @@ def login(user, pwd = password):
     time.sleep(1) #do not remove
 
 def logout():
+    if not get_element("//span[@class='top_menu__signed-user']"):
+        return
     element = waitForXpath("//div[@class = 'right menu']/div", 10)
     element.click()
     waitForXpath("//a[text() = 'Sign out']", 15).click()
