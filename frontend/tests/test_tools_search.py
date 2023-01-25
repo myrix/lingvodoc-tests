@@ -30,6 +30,8 @@ def test_view_lexical_entry():
     waitForXpath("//span[text() = 'Uralic']")
     #expand
     waitForXpath("//div/button[@aria-label='Expand'][1]").click()
+    waitForXpath("//span[text() = 'Permian']")
+    waitForXpath("//div/button[@aria-label='Expand'][1]").click()
     waitForXpath("//span[text() = 'Udmurt']")
     waitForXpath("//div/button[@aria-label='Expand'][1]").click()
     waitForXpath("//span[text() = 'Middle']")
