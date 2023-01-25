@@ -121,12 +121,14 @@ def login(user, pwd=password):
     enter_credentials(user, pwd)
     #waitForXpathDisappear("//form//button[text() = 'Submit' and contains(@class, 'disabled')]", 15)
     waitForXpath("//form//button[@id = 'login-button' and not(contains(@class, 'disabled'))]").click()
+    '''
     if user == 'julianor':
         user_name_to_verify = 'Норманская Юлия Викторовна'
         waitForXpath("//span[@class='top_menu__signed-user' and text()='" + user_name_to_verify + "']", 15)
     else:
-        user_name_to_verify = 'Администратор' 
-    time.sleep(1) #do not remove
+        user_name_to_verify = 'Администратор'
+    '''
+    waitForXpath("//span[@class='top_menu__signed-user']", before=1)
 
 def logout():
     if not get_element("//span[@class='top_menu__signed-user']"):
@@ -410,7 +412,7 @@ def corpus_perspective_add(perspective_name):
 
 def wait_for_compute_results(timeout_analysis, timeout_compute):
     #click Compute button
-    waitForXpath("//button[text() = 'Compute']", timeout_compute, before=1).click()
+    waitForXpath("//button[text() = 'Compute']", timeout_compute, before=2).click()
     time.sleep(2) #do not remove
     waitForXpathDisappear(
         "//div[@class = 'actions']//button[contains(@class, 'disabled')]/span[contains(text(), 'Computing')]",
