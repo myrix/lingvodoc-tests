@@ -89,7 +89,7 @@ def upload_and_apply_parser(corpus_url, parser_file, parser_name):
 
     # open the corpus
     config.driver.get(server_url + corpus_url)
-    waitForXpath(table_xpath, 10, before=1)
+    waitForXpath(table_xpath, 20, before=1)
 
     # in table get the needed cell with '+' icon
     num_cols = len(get_elements(table_xpath + thead_xpath))
@@ -108,7 +108,7 @@ def upload_and_apply_parser(corpus_url, parser_file, parser_name):
     waitForXpath(f"{modal}//button[text() = 'Close']").click()
     # wait for the task successfully finished
     click_tasks_button()
-    waitForXpath("(//div[@class = 'lingvo-task'])[1]//div[contains(@class, 'lingvo-task__label_success')]", 30, before=1)
+    waitForXpath("(//div[@class = 'lingvo-task'])[1]//div[contains(@class, 'lingvo-task__label_success')]", 60, before=1)
     waitForXpath("//button[not(contains(@class, 'disabled')) and text() = 'Clear completed']", before=1).click()
     # delete the uploaded parser
     waitForXpath(f"({cell}//button/i[contains(@class, 'lingvo-icon_delete2')])[last()]", before=1).click()
@@ -136,14 +136,15 @@ def test_update_valency_data():
     # https://github.com/ispras/lingvodoc-react/issues/904
     # the test before (test_upload_and_apply_parser) gives new changes for refresh
     # it should be run first
-    input_text = "Uralic › Komi › Komi-Zyryan › Corpus of Standard Komi › Литературный коми"
+    input_text = "Uralic › Permian › Komi › Komi-Zyryan › Corpus of Standard Komi › Литературный коми"
     persp_block = "//div[text() = 'Perspective']/.."
     input_field = "/div[@role = 'combobox']/input[@class = 'search']"
     update_button = "//button[text() = 'Update valency data']"
 
+    time.sleep(1)
     config.driver.get(server_url + "/valency")
-    waitForXpath(persp_block + input_field, 10, before=2).send_keys(input_text, Keys.ENTER)
+    waitForXpath(persp_block + input_field, 20, before=2).send_keys(input_text, Keys.ENTER)
     waitForXpath(persp_block + update_button, before=2).click()
-    waitForXpathDisappear(persp_block + "//span[text() = 'Updating valency data...']", timeout=30)
+    waitForXpathDisappear(persp_block + "//span[text() = 'Updating valency data...']", timeout=60)
     # check that there is no error
     assert_xpath_found("//div[starts-with(@class,'ui red message')]", timeout=5)

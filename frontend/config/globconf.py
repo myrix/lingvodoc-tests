@@ -80,7 +80,7 @@ def waitForXpathDisappear(xpath, timeout=5,) :
         safe_print("Failed to wait dissapearing xpath: `" + safe_str(xpath) + "`")
         raise
 
-def waitForXpath(xpath, timeout=5, before=0.1):
+def waitForXpath(xpath, timeout=5, before=0.3):
     try:
         time.sleep(before)
         return WebDriverWait(cdriver(), timeout).until(EC.visibility_of_element_located((By.XPATH, xpath)))

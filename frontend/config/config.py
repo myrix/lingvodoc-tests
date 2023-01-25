@@ -113,18 +113,17 @@ def enter_credentials(user, pwd, attempt = 0):
     if field_login_value == '' or field_pw_value == '':
         enter_credentials(user, pwd, attempt + 1)
 
-def login(user, pwd = password):
+def login(user, pwd=password):
     pwd = password_dict.get(user, pwd)
     #TBD: improve code
     waitForXpath("//div[text() = 'Sign In']", 15).click()
-    time.sleep(1) #do not remove
     waitForXpath("//h1[text() = 'Please sign in']", 15)
     enter_credentials(user, pwd)
     #waitForXpathDisappear("//form//button[text() = 'Submit' and contains(@class, 'disabled')]", 15)
     waitForXpath("//form//button[@id = 'login-button' and not(contains(@class, 'disabled'))]").click()
     if user == 'julianor':
-        user_name_to_verify = 'Норманская Юлия Викторовна' 
-        waitForXpath("//span[@class='top_menu__signed-user' and text()='" + user_name_to_verify +"']", 50)
+        user_name_to_verify = 'Норманская Юлия Викторовна'
+        waitForXpath("//span[@class='top_menu__signed-user' and text()='" + user_name_to_verify + "']", 15)
     else:
         user_name_to_verify = 'Администратор' 
     time.sleep(1) #do not remove
@@ -139,7 +138,7 @@ def logout():
     waitForXpath("//div[text() = 'Sign In']", 10)
 
 def click_signed_user_in_top_menu(user_name):
-    waitForXpath("//span[@class='top_menu__signed-user' and text()='" + user_name +"']", 10).click()
+    waitForXpath("//span[@class='top_menu__signed-user' and text()='" + user_name + "']", 10).click()
 
 def click_submenu_command(user_name, command):
     #click user_name in top menu and from dropdown menu select command
@@ -155,7 +154,8 @@ def open_lexical_view(dictionary, table_is_empty=False):
     waitForXpath("//div/a[contains(@class, 'item') and contains(text(), 'Dictionaries')]", 10).click()
 
     waitForXpath("//li/div/span[contains(text(),'" + dictionary + "')]", 60).click()
-    waitForXpath("//li/div/span[contains(text(),'" + dictionary + "')]/..//div//a[text() = 'Lexical Entries']", 10).click()
+    waitForXpath("//li/div/span[contains(text(),'" + dictionary + "')]/..//div//a[text() = 'Lexical Entries']",
+                 10).click()
     waitForXpath("//a[starts-with(text(), 'View published')]", 10)
     #wait for a table appearance
     if not table_is_empty:
@@ -211,7 +211,7 @@ def open_tools(command):
     waitForXpath("//div[contains(text(), 'Tools')]/../i", 10).click()
     time.sleep(1) #do not remove
     # Disambiguation with a parent div in case there's another div with command's text on the page.
-    waitForXpath("//div[contains(@class, 'menu')]/div[contains(text(), '"+ command +"')]", 10).click()    
+    waitForXpath("//div[contains(@class, 'menu')]/div[contains(text(), '" + command + "')]", 10).click()
     time.sleep(1) #do not remove
 
 def close_dialog_x():
@@ -229,7 +229,9 @@ def submenu(main_menu, sub_menu):
 def open_dictionaries():
     submenu('Dashboard', 'Dictionaries')
     # waiting for the page to load
-    waitForXpath("//div[contains(@class, 'active tab lingvo-tab__pane')]/div/div/div[@role = 'list' and count(./div[@role = 'listitem']) > 0]", 10)
+    waitForXpath(
+        "//div[contains(@class, 'active tab lingvo-tab__pane')]/div/div/div[@role = 'list' and count(./div[@role = 'listitem']) > 0]",
+        10)
 
 def delete_dictionary(dictionary_name):
     xpath_to_dic = f"//div[@class = 'divider text' and text() = '{dictionary_name}']"
@@ -252,7 +254,9 @@ def delete_dictionary(dictionary_name):
 def open_corpora():
     submenu('Dashboard', 'Corpora')
     # waiting for the page to load
-    waitForXpath("//div[contains(@class, 'active tab lingvo-tab__pane')]/div/div/div[@role = 'list' and count(./div[@role = 'listitem']) > 0]", 10)
+    waitForXpath(
+        "//div[contains(@class, 'active tab lingvo-tab__pane')]/div/div/div[@role = 'list' and count(./div[@role = 'listitem']) > 0]",
+        10)
 
 def delete_corpus(corpus_name):
     open_initial_page()
@@ -380,7 +384,8 @@ def dictionary_markup_perspective_add(perspective_name):
     #add new column
     waitForXpath("//button[text() = 'Add new column']").click()
     #select markup
-    waitForXpath("//div[text() = 'Fields']/following-sibling::div//div[contains(@class, 'ui search selection dropdown')]").click()
+    waitForXpath(
+        "//div[text() = 'Fields']/following-sibling::div//div[contains(@class, 'ui search selection dropdown')]").click()
     time.sleep(1)
     waitForXpath("//div[@class = 'visible menu transition']//span[text() = 'Markup (Markup)']").click()
     #verify Create appeared
@@ -405,14 +410,15 @@ def corpus_perspective_add(perspective_name):
 
 def wait_for_compute_results(timeout_analysis, timeout_compute):
     #click Compute button
-    waitForXpath("//button[text() = 'Compute']", timeout_compute)
-    time.sleep(1)
-    waitForXpath( "//button[text() = 'Compute']", timeout_compute).click()
+    waitForXpath("//button[text() = 'Compute']", timeout_compute, before=1).click()
     time.sleep(2) #do not remove
-    waitForXpathDisappear("//div[@class = 'actions']//button[contains(@class, 'disabled')]/span[contains(text(), 'Computing')]", timeout_analysis)
-    time.sleep(1)
-    waitForXpath("//div[@class = 'actions']//button[contains(@class, 'ui button lingvo-button-violet') and text() = 'Compute']", 50)
-    time.sleep(3) #do not remove
+    waitForXpathDisappear(
+        "//div[@class = 'actions']//button[contains(@class, 'disabled')]/span[contains(text(), 'Computing')]",
+        timeout_analysis)
+    waitForXpath(
+        "//div[@class = 'actions']//button[contains(@class, 'ui button lingvo-button-violet') and text() = 'Compute']",
+        10, before=1)
+    time.sleep(2) #do not remove
 
 def create_valency_data(perspective_name):
     waitForXpath("//div[text() = 'Please select perspective.']").click()
@@ -436,7 +442,8 @@ def upload_file_in_my_file(file_name, file_type):
     input_element.send_keys(os.getcwd() + text_to_enter)
     #select file type
     waitForXpath("//table//div[contains(@class, 'basic button dropdown')]").click()
-    waitForXpath("//table//div[contains(@class, 'visible menu transition')]//span[text() = '" + file_type + "']").click()
+    waitForXpath(
+        "//table//div[contains(@class, 'visible menu transition')]//span[text() = '" + file_type + "']").click()
     #click Upload
     waitForClickableXpath("//table/thead/tr[1]/th/button[text() = 'Upload']", 10).click()
 
