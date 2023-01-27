@@ -12,7 +12,7 @@ sys.path.append('./config')
 import config
 from config import *
 
-perspective_01 = 'Uralic › Erzya › Glossed text by A. Doronin › Glossed text by A. Doronin'
+perspective_01 = 'Uralic › Mordovian › Erzya › Glossed text (based on the works of A. Doronin) › Glossed text by A. Doronin'
 word_01 = 'эскелямс'
 
 #https://github.com/ispras/lingvodoc-react/issues/692 #688 (all options on)

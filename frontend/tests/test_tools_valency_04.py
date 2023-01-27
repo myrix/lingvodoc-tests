@@ -16,7 +16,7 @@ perspective_01 = 'Altaic languages › Turkic languages › Bashkir › Southern
 perspective_02 = 'Altaic languages › Turkic languages › Yakut › Glossed corpus "Tubelteler" on Sakha language  › Khalandaar tubeltelere (calendar of events)'
 perspective_03 = 'Uralic › Mari › Meadow Mari › Corpus of Mari literary language (M. A. Klyucheva) › Марийский корпус (М. А. Ключева)'
 perspective_04 = 'Altaic languages › Turkic languages › Yakut › Glossed corpus "Tubelteler" on Sakha language  › Khalandaar tubeltelere (calendar of events)'
-perspective_05 = 'Uralic › Udmurt › Букварь для вотяцких детей Сарапульского уезда (1882) › Глоссированный текст'
+perspective_05 = 'Uralic › Permian › Udmurt › Букварь для вотяцких детей Сарапульского уезда (1882) › Глоссированный текст'
 
 #https://github.com/ispras/lingvodoc-react/issues/664
 
