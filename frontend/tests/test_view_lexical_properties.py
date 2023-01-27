@@ -12,7 +12,7 @@ import config
 from config import *
 
 dictionary_01 = 'Dictionary of Kildin Saami language (village Voronino)'
-dictionary_02 = 'Corpus of Udmurt texts'
+dictionary_02 = 'Corpus of Udmurt texts (2021)'
 
 def add_lexical_property_column(column_name):
     num_of_columns = len(get_elements("//div[text() = 'Fields']/../div[5]/div/div[*]"))

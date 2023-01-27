@@ -16,7 +16,7 @@ perspective_name_01 = 'Test_new_perspective' + date_stamp
 def test_create_new_perspective():
     logout()
     login(admin, password)
-    config.driver.get(server_url + "/dictionary/4995/1/perspective/4995/2/edit")
+    config.driver.get(server_url + "/dictionary/6022/1/perspective/6022/2/edit")
     time.sleep(5)
     waitForXpath("//button[contains(text(), 'Add lexical entry')]", 15)
     waitForXpath("//h2//div[text() = '" + dictionary_name_01 + "']", 15).click()
@@ -33,8 +33,8 @@ def test_create_new_perspective():
     click_button_in_dialog('Save')
 
     #verify that a new perspective was created
-    waitForXpath("//h2//div[contains(text(),'starling_source')]", 15).click()
-    waitForXpath("//h2//div[contains(text(),'starling_source')]/..//div[contains(@class,'menu transition visible')]")
+    waitForXpath("//h2//div[contains(text(),'CSV (Excel) data')]", 15).click()
+    waitForXpath("//h2//div[contains(text(),'CSV (Excel) data')]/..//div[contains(@class,'menu transition visible')]")
     element = waitForXpath("//h2//div[contains(@class,'menu transition visible')]//span[text()='" + perspective_name_01 + "']")
     element.click()
     #verfiy perspective is opened
