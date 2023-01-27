@@ -82,6 +82,7 @@ def test_verify_no_toc():
     #verify a new language disappears from TOC
     open_initial_page()
     submenu(Language_databases, 'Dictionaries')
+    refresh()
     assert_equal(len(get_elements("//li/button[contains(text(), '" + language_name_01 + "')]")), 0, "Language should not be in the TOC")
 
 def test_delete_language():
