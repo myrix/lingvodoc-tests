@@ -80,7 +80,7 @@ def test_export_to_xlsx_02():
     open_initial_page()
     submenu('Tools', 'Search and map’s creating')
     waitForXpath("//button[text() = 'Select languages']", 15).click()
-    waitForXpath("//button[text() = 'Uncheck all']", 10).click()
+    waitForXpath("//button[text() = 'Uncheck all']", 15).click()
     #expand Uralic and select Khanty
     waitForXpath("//div[@class = 'search-language-tree__items']//div[text() = 'Uralic']/../button[contains(@class, 'search-language-tree__button_collapse')]", 10).click()
     waitForXpath("//div[text() = 'Khanty']/../div[1]", 10).click()
