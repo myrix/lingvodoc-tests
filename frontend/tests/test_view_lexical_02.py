@@ -11,7 +11,7 @@ from config import *
 def test_cognates_add_connection_default_search_01():
     # https://github.com/ispras/lingvodoc-react/issues/248
     open_initial_page()
-    dictionary = 'Dictionary of the Written Record “God’s Law: Picture Book for Young Children. In the Votyak Language of the Glazov Dialect”, (1912)'
+    dictionary = 'Dictionary of the Written Record “God’s Law: Picture Book for Young Children. In the Votyak Language of the Glazov Dialect” (1912)'
     open_lexical_view(dictionary)
     waitForXpath("//div[contains(@class,'ui tabular')]/a[contains(text(),'Edit')]", 15).click()
     search_for('январь')

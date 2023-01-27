@@ -213,7 +213,7 @@ def open_tools(command):
     waitForXpath("//div[contains(text(), 'Tools')]/../i", 10).click()
     time.sleep(1) #do not remove
     # Disambiguation with a parent div in case there's another div with command's text on the page.
-    waitForXpath("//div[contains(@class, 'menu')]/div[contains(text(), '" + command + "')]", 10).click()
+    waitForXpath("//div[contains(@class, 'menu')]/div[contains(text(), '" + command + "')]", 30).click()
     time.sleep(1) #do not remove
 
 def close_dialog_x():
@@ -412,15 +412,14 @@ def corpus_perspective_add(perspective_name):
 
 def wait_for_compute_results(timeout_analysis, timeout_compute):
     #click Compute button
-    waitForXpath("//button[text() = 'Compute']", timeout_compute, before=2).click()
-    time.sleep(2) #do not remove
-    waitForXpathDisappear(
+    waitForClickableXpath("//button[text() = 'Compute']", timeout_compute).click()
+    waitForXpath(
         "//div[@class = 'actions']//button[contains(@class, 'disabled')]/span[contains(text(), 'Computing')]",
-        timeout_analysis)
+        10, before=2)
     waitForXpath(
         "//div[@class = 'actions']//button[contains(@class, 'ui button lingvo-button-violet') and text() = 'Compute']",
-        10, before=1)
-    time.sleep(2) #do not remove
+        timeout_analysis, before=2)
+    time.sleep(1) #do not remove
 
 def create_valency_data(perspective_name):
     waitForXpath("//div[text() = 'Please select perspective.']").click()
