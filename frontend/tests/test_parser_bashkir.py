@@ -22,7 +22,8 @@ word_01 = 'Сәғит'
 lex_variant_01 = 'сәғит'
 lex_variant_01_updated = lex_variant_01 + '_updated'
 parts_variant_01 = 'parts_entered'
-gr_variant_01 = 'NP,ant,m,nom'
+#gr_variant_01 = 'NP,ant,m,nom'
+gr_variant_01 = 'NP,top,nom'
 gr_variant_01_updated = gr_variant_01 + '_updated1'
 gross_variant_01 = 'gross_entered'
 trans_ru_variant_01 = 'trans_ru_entered'
@@ -86,7 +87,7 @@ def test_text_markup_word_01():
     config.driver.refresh()
     time.sleep(1) #do not remove
     #click table icon to open text markup dialog
-    waitForXpath("//button[text() = '" + parser_name + "']/following-sibling::button//i[contains(@class, 'lingvo-icon_table2')]").click()
+    waitForXpath("//button[text() = '" + parser_name + "']/following-sibling::button//i[contains(@class, 'lingvo-icon_table2')]",).click()
     #click word_01
     waitForXpath("(//div[@id = 'markup-content']//p//span[@class = 'unverified' and text() = '" + word_01 + "'])[1]").click()
     #verify word becomes selected
