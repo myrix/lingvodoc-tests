@@ -33,15 +33,15 @@ def test_to_rus():
 
     #verify Start typing language name
     submenu('Языковые базы данных', 'Словари')
-    waitForXpath("//input[@placeholder = '" + 'Начните вводить название языка' + "']", 30)
+    waitForXpath("//div[contains(@class, 'langs-search-field')]/div[text() = 'Начните вводить название языка']", 30)
 
     #verify list of languages
     verify_rus_lang = 'Финский [1]'
-    waitForXpath("//li/button[text() = '" + verify_rus_lang + "']", 30)
+    waitForXpath("//li/button[text() = '" + verify_rus_lang + "']", 30).click()
 
     #verify dictionaries
     verify_rus_dict = 'Словарь восточного диалекта финского языка (г. Йоэнсуу)'
-    waitForXpath("//span[@class = 'dict-name' and text() = '" + verify_rus_dict + "']", 30)
+    waitForXpath("//span[contains(@class, 'dict-name') and text() = '" + verify_rus_dict + "']", 30)
 
 #TBD: switch to English
 
