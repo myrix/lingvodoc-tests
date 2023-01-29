@@ -18,7 +18,7 @@ def distance_map_select_dictionary(dictionary):
     #click Select dictionary
     waitForXpath("//li/span[contains(text(),'" + dictionary + "')]/..//a//button", 3).click()
     time.sleep(1)
-    waitForXpath("//h1[text() = '" + dictionary + "']", 30)
+    waitForXpath("//h2[text() = '" + dictionary + "']", 30)
 
 def expand_node_in_dictionary_tree(node_to_expand):
     scroll_to(waitForXpath("//div[@class = 'search-language-tree']//div[text() = '" + node_to_expand + "']", 3))
@@ -40,8 +40,11 @@ def test_select_1_dictionary_map_admin():
     waitForXpath("//h1[text() = 'Select a dictionary for analysis']", 150)
     distance_map_select_dictionary(dictionary)
     #TBD: verify list, search etc
-    #uncheck all button
-    waitForXpath("//button[text() = 'Uncheck all']", 10).click()
+    waitForXpath("//div[contains(@class, 'checkbox')]/label[. = 'Check all']").click()
+    uncheck_all = get_element("//div[contains(@class, 'checked')]/label[. = 'Check all']")
+    # uncheck_all if the checkbox is checked now
+    if uncheck_all:
+        uncheck_all.click()
     time.sleep(1)
     #expand the tree Uralic - Mansi - Western dialect
     expand_node_in_dictionary_tree('Uralic')
