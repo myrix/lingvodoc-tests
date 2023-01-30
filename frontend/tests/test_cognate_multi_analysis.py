@@ -15,6 +15,7 @@ COMPUTE_TIMEOUT = 50
 
 
 def test_cognate_multi_analysis_compute():
+    # https://github.com/ispras/lingvodoc-react/issues/933
     logout()
     login(admin,password)
     dictionary = 'Dictionary of ABC for Moksha language (1892)'
