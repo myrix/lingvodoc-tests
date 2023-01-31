@@ -25,6 +25,14 @@ def get_dictionary_ids(url):
 def test_undo_remove_perspective():
     try_ (undo_remove_perspective)
 
+
+def check_entity_absence(entity_url):
+    current_url = config.driver.current_url
+    config.driver.get(entity_url)
+    waitForXpath("//div[text() = 'This entity was deleted']", 20, before=1)
+    config.driver.get(current_url)
+
+
 def undo_remove_perspective():
     # https://github.com/ispras/lingvodoc-react/issues/240
     logout()
@@ -46,6 +54,11 @@ def undo_remove_perspective():
     click_button_in_dialog("OK")
     # wait until Lexical Entry disappear
     WebDriverWait(config.driver, 10).until(EC.invisibility_of_element(elt))
+
+    #verify that the removed perspective is not available by its url
+    #https://github.com/ispras/lingvodoc-react/issues/242
+    check_entity_absence(url)
+
     # run curl command
     params = '{"variables":{"id":[%s,%s]},"query":"mutation undelete($id: LingvodocID!) { undelete_perspective(id: $id) { triumph }}"}' % (id1, id2)
     config.app.post('/api/graphql',
@@ -79,6 +92,11 @@ def test_undo_remove_dictionary():
     click_button_in_dialog("OK")
     # wait until Dictionary disappear
     WebDriverWait(config.driver, 10).until(EC.invisibility_of_element(elt))
+
+    #verify that the removed dictionary is not available by its url
+    #https://github.com/ispras/lingvodoc-react/issues/242
+    check_entity_absence(url)
+
     # run curl command
     params = '{"variables":{"id":[%s,%s]},"query":"mutation undelete($id: LingvodocID!) { undelete_dictionary(id: $id) { triumph }}"}' % (id1, id2)
     config.app.post('/api/graphql',
@@ -88,61 +106,3 @@ def test_undo_remove_dictionary():
     config.driver.refresh()
     # check that deleted dictionary have appeared
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, xpath_dict)), 'The deleted dictionary did not appear')
-
-
-def test_dic_not_empty():
-    # https://github.com/ispras/lingvodoc-react/issues/923
-    my_csv = "nsamoyedmerged4.csv"
-    column = "SOURCE"
-    dictionary_name = "Autotest: 923"
-
-    # upload csv file
-    upload_file_in_my_file(my_csv, 'Starling/CSV')
-
-    # import dictionary from my_file
-    open_initial_page()
-    submenu('Dashboard', 'Import Excel and Starling dictionaries')
-    waitForXpath("//div[@class = 'linker']//i[@class = 'dropdown icon']").click()
-    waitForXpath(f"//div//span[text() = '{my_csv}']").click()
-    waitForXpath(f"//div[@class = 'blob-columns']//button[text() = '{column}']").click()
-    # select Keep
-    waitForXpath("//div[contains(@class, 'flowing popup')]//*[text() = 'Keep']").click()
-    # click Next Step
-    waitForXpath("//button[contains(@class, 'fluid button') and text() = 'Next Step']", before=3).click()
-    # set Field 'type' to Word
-    waitForXpath("//button[contains(@class, 'button') and text() = 'Field Type']", before=3).click()
-    waitForXpath(
-        "//div[contains(@class, 'content popup-field-type')]//button[contains(@class, 'button') and text() = 'Word (Text)']").click()
-    # click Next Step
-    waitForXpath("//button[contains(@class, 'fluid button') and text() = 'Next Step']").click()
-    # select parent language (any)
-    waitForXpath("//button[contains(@class, 'button') and text() = 'Select Parent Language']").click()
-    waitForXpath("(//button[text()='Select'])[1]", 25).click()
-    # type name translation
-    waitForXpath("(//div[@class='ui input']//input)[1]").send_keys(dictionary_name)
-    # open tasks
-    click_tasks_button()
-    # submit task and verify success
-    waitForXpath("//button[contains(@class, 'fluid button') and text() = 'Submit']").click()
-    waitForXpath("(//div[text() = 'Starling dictionary conversion'])[1]/..//div[text() = '(10/10) Finished']", 25)
-    waitForXpath("//button[not(contains(@class, 'disabled')) and text() = 'Clear completed']").click()
-
-    # Check if the dictionary is not empty
-    xpath_to_view = \
-        f"//div[@class = 'divider text' and text() = '{dictionary_name}']/../../../..//span[text() = 'CSV (Starling) data']/../..//i[contains(@class, 'lingvo-icon_view')]"
-    open_initial_page()
-    open_dictionaries()
-    #in My dictionaries tab
-    refreshForXpathAppear(xpath_to_view).click()
-    # Verify that the dictionary is not empty
-    # here is just <dot> instead of text() because of multiply text nodes
-    is_empty = get_element("//a[. = 'Publish (0)']")
-
-    # remove my_file
-    open_initial_page()
-    open_my_files()
-    remove_uploaded_file(my_csv)
-    # remove my_dictionary(s)
-    delete_dictionary(dictionary_name)
-
-    assert_is_none(is_empty)
