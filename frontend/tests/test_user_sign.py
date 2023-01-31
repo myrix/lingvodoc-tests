@@ -56,8 +56,11 @@ def test_sign_up():
     #TBD: more verification points
 
 def test_sign_in():
+    #https://github.com/ispras/lingvodoc-react/issues/732
     logout()
+    refresh()
     login(user_login_01, user_pw_01)
+    assert_xpath_found("//div[starts-with(@class,'ui red message')]", timeout=5)
     #verify user logged in
     waitForXpath("//span[@class='top_menu__signed-user' and text()='" + user_fio_01 +"']", 30)
     #open my files and upload a file #702

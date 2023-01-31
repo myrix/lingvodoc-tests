@@ -69,9 +69,15 @@ def test_redo_parser_execution():
     click_tasks_button()
     time.sleep(1) #do not remove
     waitForXpath("//div[@class='pushable']//div[text() = '" + msg_in_task + "']", 400)
+    #https://github.com/ispras/lingvodoc-react/issues/670
+    waitForXpath("//button[not(contains(@class, 'disabled')) and text() = 'Clear completed']", before=1)
 
 def test_delete_tasks():
-    #delete the task
+    #reparsing
+    waitForXpath("//li//a[contains(@href, '" + href_01 + "')]/../../ul//button[text() = '" + parser_name + "']/..//button//i[contains(@class, 'lingvo-icon_refresh')]").click()
+    click_button_in_dialog("OK")
+    #delete the task before it finished
+    #https://github.com/ispras/lingvodoc-react/issues/652
     waitForXpath("//div[@class='pushable']//div[contains(text(),'Reparsing entity')]/../button[contains(@class,'lingvo-task__delete')]").click()
     time.sleep(2) #do not remove
 

@@ -24,6 +24,7 @@ def test_select_parent_language():
     waitForXpath("//div[text() = 'Fill metadata information']")
 
 def test_corpus_name_and_metadata():
+    #https://github.com/ispras/lingvodoc-react/issues/817
     #add more translation click Add button
     waitForXpath("//button[text() = 'Add']").click()
     #enter translation field
