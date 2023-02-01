@@ -76,7 +76,7 @@ def setup_module():
             language_timeout = language_timeout -1
         waitForXpath(language_xpath, 60)
         """
-        login(admin)
+        login(username)
     except: # pylint: disable=bare-except
         teardown_module()
     app = webtest.TestApp(server_url)
