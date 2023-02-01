@@ -112,6 +112,22 @@ def test_corpus_open_created():
 def test_delete_created_corpus():
     delete_corpus(corpus_name_01)
 
+def test_linked_fields():
+    #https://github.com/ispras/lingvodoc-react/issues/831
+    open_initial_page()
+    dashboard_create_corpus_open()
+    select_parent_language('Uralic')
+    dictionary_name_and_metadata(corpus_name_01)
+    corpus_perspective_add(corpus_perspective_name_01, True)
+    #store fields values
+    field_xpath = "//div[text() = 'Fields']/..//div[@class = 'divider text']"
+    field_value_1 = [field.text for field in get_elements(field_xpath)]
+    #click the first 'has linked field' checkbox
+    waitForXpath("//div[text() = 'Fields']/..//label[text() = 'has linked field']").click()
+    field_value_2 = [field.text for field in get_elements(field_xpath)]
+    print(field_value_1)
+    print(field_value_2)
+    assert_equal(field_value_1.sort(), field_value_2.sort(), 'Field has disappeared after unlinking')
 
 #TBD: 
 # add more verification points

@@ -76,7 +76,7 @@ def setup_module():
             language_timeout = language_timeout -1
         waitForXpath(language_xpath, 60)
         """
-        login(username)
+        login(admin)
     except: # pylint: disable=bare-except
         teardown_module()
     app = webtest.TestApp(server_url)
@@ -250,7 +250,7 @@ def delete_dictionary(dictionary_name):
         click_button_in_dialog("OK")
         time.sleep(1)
     #verify dictionary has been deleted
-    waitForXpathDisappear(xpath_to_dic, 10)
+    waitForXpathDisappear(xpath_to_dic, 5)
     assert_equal(len(get_elements(xpath_to_dic)), 0, "there should be no dictionary in the list")
 
 def open_corpora():
@@ -396,7 +396,7 @@ def dictionary_markup_perspective_add(perspective_name):
     #verify that dictionary created
     waitForXpath("//div[text() = 'Dictionary created']")
 
-def corpus_perspective_add(perspective_name):
+def corpus_perspective_add(perspective_name, dont_create=None):
     #add perspective
     waitForXpath("//button[text() = 'Add perspective']").click()
     waitForXpath("//button[text() = 'Add']").click()
@@ -405,6 +405,7 @@ def corpus_perspective_add(perspective_name):
     input_field = waitForXpath("//div[contains(@class,'ui action')]//input[1]")
     input_field.clear()
     input_field.send_keys(perspective_name)
+    if dont_create: return
     #verify Create appeared
     waitForXpath("//button[contains(@class, 'ui fluid button') and text() = 'Create']").click()
     #verify that corpus created
