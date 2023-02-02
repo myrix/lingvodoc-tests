@@ -37,6 +37,28 @@ def test_corpus_convert():
     waitForXpath("//label[text()='Only entries of paradigmatic annotated forms.']", 15).click()
     waitForXpath("//label[text()='Only to entries lacking words and transcriptions.']", 15).click()
     waitForXpath("//label[text()='Convert additional markup.']", 15).click()
+
+    ###
+    # https://github.com/ispras/lingvodoc-react/issues/792
+    only_entries = \
+        "//label[text() = 'Merge lexical entries by meaning.']/../..//label[text() = 'Only entries of paradigmatic annotated forms.']"
+    all_entries = \
+        "//label[text() = 'Merge lexical entries by meaning.']/../..//label[text() = 'All entries.']"
+    checked = \
+        "/../../div[contains(@class, 'checked')]"
+
+    if get_element(all_entries + checked):
+        get_element(only_entries).click()
+        waitForXpath(only_entries + checked, before=1)
+        get_element(all_entries).click()
+        waitForXpath(all_entries + checked, before=1)
+    else:
+        get_element(all_entries).click()
+        waitForXpath(all_entries + checked, before=1)
+        get_element(only_entries).click()
+        waitForXpath(only_entries + checked, before=1)
+    ###
+
     #verify
     waitForXpath("//label[text()='Ӱгет (стр. 3-9).eaf...']", 5)
     waitForXpath("//label[text()='Ӱгет (стр. 9-15).eaf...']", 5)
