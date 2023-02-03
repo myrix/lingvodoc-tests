@@ -17,6 +17,8 @@ translation_ru_01 = 'AutoTest перевод' + date_stamp
 updated = '_updated'
 translation_gist_01 = 'abc'
 translation_gist_01_uppercase = 'ABC'
+narym = 'Narym dialect. Dictionary of the Selkup monument  "Материалы для ознакомления с наречием ' \
+        'остяков Нарымского края" by St. Macarius (Nevsky) (1884).'
 regexpr_01_invalid = '*invalid_search_string'
 regexpr_02 = '^' + translation_en_01 + updated + '$'
 
@@ -108,6 +110,13 @@ def test_translation_all():
     search_translation(translation_gist_01) #727
     #verify gists found
     waitForXpath("//h4[contains(text(), '" + translation_gist_01_uppercase + "')]", 20)
+
+    ### https://github.com/ispras/lingvodoc-react/issues/756
+    search_translation(narym)
+    # verify gists found
+    waitForXpath("//h4[contains(text(), '" + narym + "')]", 20)
+    ###
+
     #search with case-sensitive option OFF
     search_translation(translation_gist_01, True) #727
     #verify gists found
