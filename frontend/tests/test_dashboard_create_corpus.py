@@ -35,7 +35,7 @@ def test_corpus_name_and_metadata():
     #verify that Expedition is ON by default
     class_attr = waitForXpath("//label[text() = 'Expedition']/..").get_attribute("class")
     assert_in("ui checked radio checkbox", class_attr)
-    #verify that Expedition is OFF by default
+    #verify that Archive is OFF by default
     class_attr = waitForXpath("//label[text() = 'Archive']/..").get_attribute("class")
     assert_in("ui radio checkbox", class_attr)
     #enter Authors
@@ -43,6 +43,12 @@ def test_corpus_name_and_metadata():
     input_field.clear()
     input_field.send_keys("Test_corpus_Authors")
     input_field.send_keys(Keys.RETURN)
+
+    ### https://github.com/ispras/lingvodoc-react/issues/748
+    waitForXpath("//div[text() = 'Parent language']", before=1).click()
+    waitForXpath("//div[text() = 'Corpus names and metadata']", before=1).click()
+    ###
+
     #workaround to get out of expanded menu
     waitForXpath("//label[text() = 'Authors']").click()
     

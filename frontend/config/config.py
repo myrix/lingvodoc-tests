@@ -422,8 +422,8 @@ def wait_for_compute_results(timeout_analysis, timeout_compute):
         timeout_analysis, before=2)
     time.sleep(1) #do not remove
 
-def create_valency_data(perspective_name):
-    waitForXpath("//div[text() = 'Please select perspective.']").click()
+def create_valency_data(perspective_name, init_text='Please select perspective.'):
+    waitForXpath(f"//div[text() = '{init_text}']").click()
     time.sleep(1)
     search = waitForXpath("//input[@class = 'search']")
     search.send_keys(perspective_name, Keys.ENTER)
