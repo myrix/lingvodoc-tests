@@ -14,8 +14,9 @@ from config import *
 
 perspective_01 = 'Uralic › Permian › Udmurt › Corpus of Udmurt texts (2021) › Texts'
 word_01 = '1'
+word_02 = 'абдраны'
 perspective_02 = 'Altaic languages › Turkic languages › Kazakh › Corpus of Kazakh text parser › Корпус казахский тест'
-word_02 = 'аралас'
+
 
 #https://github.com/ispras/lingvodoc-react/issues/762 (non-existent verb prefix filter)
 
@@ -38,7 +39,7 @@ def test_non_existing_verb_prefix():
     assert_in('Instances (1-25', text_to_verify)
 
 # https://github.com/ispras/lingvodoc-react/issues/686
-def test_sort_by_verbs():
+def test_sort_by_verbs_01():
     open_initial_page()
     open_tools_valency()
     create_valency_data(perspective_01)
@@ -56,3 +57,23 @@ def test_sort_by_verbs():
     waitForXpath("//label[text()='Sort by verbs']").click()
     # verify that input is not filled
     waitForXpath("//input[@placeholder = 'Verb prefix filter...' and @value= '']")
+
+# https://github.com/ispras/lingvodoc-react/issues/678
+def test_sort_by_verbs_02():
+    open_initial_page()
+    open_tools_valency()
+    create_valency_data(perspective_01)
+    instances1 = waitForXpath("//p[starts-with(., 'Instances (1-')]").text
+    waitForXpath("//label[text()='Sort by verbs']").click()
+    time.sleep(1)
+    # type 'абдраны' in No verbs field
+    set_text("//input[@placeholder = 'Verb prefix filter...']", word_02)
+    waitForXpath(f"//button[text() = 'Apply filter (prefix \"{word_02}\")']").click()
+    instances2 = waitForXpath("//p[starts-with(., 'Instances (1-')]", before=1).text
+    waitForXpath("//label[text()='Sort by verbs']").click()
+    instances3 = waitForXpath("//p[starts-with(., 'Instances (1-')]", before=1).text
+    print(instances1)
+    print(instances2)
+    print(instances3)
+    assert_not_equal(instances2, instances3, "The same elements are listed regardless the filter")
+    assert_equal(instances1, instances3, "List of instances must be the same before filtering and after the filter is disabled")
