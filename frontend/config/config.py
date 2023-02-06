@@ -430,6 +430,7 @@ def create_valency_data(perspective_name, init_text='Please select perspective.'
     #click Create valency button if it is avaiable
     if len(get_elements("//*[contains(text(), 'Create valency data')]")) > 0:
         waitForXpath("//*[contains(text(), 'Create valency data')]").click()
+        assert_xpath_found("//div[starts-with(@class,'ui red message')]", timeout=5)
 
 def open_my_files():
     element = waitForXpath("//div[@class = 'right menu']/div", 10)

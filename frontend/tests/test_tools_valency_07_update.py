@@ -15,7 +15,7 @@ from config import *
 perspective_01 = 'Altaic languages › Turkic languages › Yakut › The corpus is glossed "Tolko" ("Fate") in the Yakut language › The corpus is glossed "Tolko" ("Fate") in the Yakut language'
 
 #https://github.com/ispras/lingvodoc-react/issues/767
-
+#https://github.com/ispras/lingvodoc-react/issues/663
 def test_update_valency():
     open_tools_valency()
     create_valency_data(perspective_01)
