@@ -137,5 +137,3 @@ def test_linked_fields():
 
 #TBD: 
 # add more verification points
-
-

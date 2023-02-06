@@ -77,3 +77,14 @@ def test_sort_by_verbs_02():
     print(instances3)
     assert_not_equal(instances2, instances3, "The same elements are listed regardless the filter")
     assert_equal(instances1, instances3, "List of instances must be the same before filtering and after the filter is disabled")
+
+# https://github.com/ispras/lingvodoc-react/issues/674
+def test_selected_by_default():
+    open_initial_page()
+    open_tools_valency()
+    create_valency_data(perspective_01)
+    waitForXpath("//div[not(contains(@class, 'checked'))]/label[contains(., 'Selected by default:')]", before=1).click()
+    waitForXpath("//button[text() = 'Accept all selected']", before=1).click()
+    assert_xpath_found("//div[starts-with(@class,'ui red message')]", timeout=5)
+    waitForXpath("//button[text() = 'Reject all selected']", before=1).click()
+    assert_xpath_found("//div[starts-with(@class,'ui red message')]", timeout=5)
