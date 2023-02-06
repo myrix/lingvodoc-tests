@@ -19,7 +19,7 @@ perspective_02 = 'Altaic languages › Turkic languages › Kazakh › Corpus of
 
 
 #https://github.com/ispras/lingvodoc-react/issues/762 (non-existent verb prefix filter)
-
+#https://github.com/ispras/lingvodoc-react/issues/672
 def test_non_existing_verb_prefix():
     open_tools_valency()
     create_valency_data(perspective_01)
