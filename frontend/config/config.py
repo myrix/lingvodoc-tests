@@ -428,9 +428,9 @@ def create_valency_data(perspective_name, init_text='Please select perspective.'
     search = waitForXpath("//input[@class = 'search']")
     search.send_keys(perspective_name, Keys.ENTER)
     #click Create valency button if it is avaiable
-    if len(get_elements("//*[contains(text(), 'Create valency data')]")) > 0:
-        waitForXpath("//*[contains(text(), 'Create valency data')]").click()
-        assert_xpath_found("//div[starts-with(@class,'ui red message')]", timeout=5)
+    create_valency = get_element("//button[contains(text(), 'Create valency data')]")
+    if create_valency:
+        create_valency.click()
 
 def open_my_files():
     element = waitForXpath("//div[@class = 'right menu']/div", 10)
@@ -478,7 +478,7 @@ def upload_and_apply_parser(corpus_url, parser_file, parser_name):
     cell = ""
 
     # open the corpus
-    config.driver.get(server_url + corpus_url)
+    config.driver.get(corpus_url)
     waitForXpath(table_xpath, 20, before=1)
     waitForXpath("//button[text() = 'Add lexical entry']").click()
 

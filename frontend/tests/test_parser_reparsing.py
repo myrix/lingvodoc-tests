@@ -91,7 +91,7 @@ def test_upload_and_apply_parser_yakut():
     # https://github.com/ispras/lingvodoc-react/issues/901
     # test Yakut parser
     upload_and_apply_parser(
-        corpus_url="/dictionary/4416/4/perspective/4416/8/edit",
+        corpus_url=f"{server_url}/dictionary/4416/4/perspective/4416/8/edit",
         parser_file="кэпсээн, 2 угуу.odt",
         parser_name="Парсер якутского языка Apertium (моноязыковой)",
     )
@@ -100,7 +100,7 @@ def test_upload_and_apply_parser_komi():
     # https://github.com/ispras/lingvodoc-react/issues/930
     # test Komi parser
     upload_and_apply_parser(
-        corpus_url="/dictionary/3428/6/perspective/3428/9/edit",
+        corpus_url=f"{server_url}/dictionary/3428/6/perspective/3428/9/edit",
         parser_file="Данилов Г. Гурт пумын.odt",
         parser_name="Парсер коми-зырянского языка Т.Архангельского",
     )
@@ -113,11 +113,11 @@ def test_update_valency_data():
     persp_block = "//div[text() = 'Perspective']/.."
     input_field = "/div[@role = 'combobox']/input[@class = 'search']"
     update_button = "//button[text() = 'Update valency data']"
-
     time.sleep(1)
     config.driver.get(server_url + "/valency")
     waitForXpath(persp_block + input_field, 20, before=2).send_keys(input_text, Keys.ENTER)
     waitForXpath(persp_block + update_button, before=2).click()
     waitForXpathDisappear(persp_block + "//span[text() = 'Updating valency data...']", timeout=60)
     # check that there is no error
+    waitForXpath("//div[contains(@class,'ui green') and text()='Updated valency data.']", 60)
     assert_xpath_found("//div[starts-with(@class,'ui red message')]", timeout=5)
