@@ -470,3 +470,39 @@ def open_tools_valency():
     submenu('Tools', 'Verb valency')
     time.sleep(2) #do not remove
     waitForXpath("//div[text() = 'Please select perspective.']", 60)
+
+def upload_and_apply_parser(corpus_url, parser_file, parser_name):
+    table_xpath = "//table[contains(@class, 'lingvo-perspective-table')]"
+    thead_xpath = "/thead/tr[1]/th"
+    tcell_xpath = "/tbody/tr[1]/td"
+    cell = ""
+
+    # open the corpus
+    config.driver.get(server_url + corpus_url)
+    waitForXpath(table_xpath, 20, before=1)
+    waitForXpath("//button[text() = 'Add lexical entry']").click()
+
+    # in table get the needed cell with '+' icon
+    num_cols = len(get_elements(table_xpath + thead_xpath))
+    for i in range(num_cols):
+        if get_element(f"{table_xpath}{thead_xpath}[{i+1}]//label[text() = 'Markup']"):
+            cell = f"{table_xpath}{tcell_xpath}[{i+1}]"
+            break
+
+    waitForXpath(f"{cell}//button/i[contains(@class, 'lingvo-icon_plus')]").click()
+    waitForXpath(f"{cell}//input[@type = 'file']", before=1).send_keys(os.getcwd() + "/files/" + parser_file)
+    waitForXpath(f"{cell}//button/i[contains(@class, 'lingvo-icon_power')][last()]", before=1).click()
+    modal = "//div[contains(@class, 'lingvo-modal2')]"
+    waitForXpath(f"{modal}//div[text() = 'Select parser']").click()
+    waitForXpath(f"{modal}//span[text() = '{parser_name}']").click()
+    waitForXpath(f"{modal}//button[text() = 'Execute']").click()
+    waitForXpath(f"{modal}//button[text() = 'Close']").click()
+    # wait for the task successfully finished
+    click_tasks_button()
+    waitForXpath("//div[@class = 'lingvo-task'][1]//div[contains(@class, 'lingvo-task__label_success')]", 60, before=1)
+    waitForXpath("//button[not(contains(@class, 'disabled')) and text() = 'Clear completed']", before=1).click()
+    # verify new parser
+    parser_xpath = f"{cell}//div[contains(@class, 'lingvo-parser-buttons-group')][last()]/button[text() = '{parser_name}']"
+    refresh()
+    waitForXpath(parser_xpath)
+    return parser_xpath
