@@ -21,6 +21,7 @@ driver = None
 browser = os.getenv("SELENIUM_BROWSER", "")   #  no default browser
 admin = "modis"
 username = "julianor"
+init_login = os.getenv("SELENIUM_LOGIN", username)
 # e.g. PASSWORD_DICT="{'julianor': '<...>', 'modis': '<...>'}"
 password_dict = ast.literal_eval(os.getenv("PASSWORD_DICT", "{}"))
 password = "G59TVXu2unvbtg"
@@ -76,7 +77,7 @@ def setup_module():
             language_timeout = language_timeout -1
         waitForXpath(language_xpath, 60)
         """
-        login(username)
+        login(init_login)
     except: # pylint: disable=bare-except
         teardown_module()
     app = webtest.TestApp(server_url)
@@ -491,7 +492,7 @@ def upload_and_apply_parser(corpus_url, parser_file, parser_name):
 
     waitForXpath(f"{cell}//button/i[contains(@class, 'lingvo-icon_plus')]").click()
     waitForXpath(f"{cell}//input[@type = 'file']", before=1).send_keys(os.getcwd() + "/files/" + parser_file)
-    waitForXpath(f"{cell}//button/i[contains(@class, 'lingvo-icon_power')][last()]", before=1).click()
+    waitForXpath(f"{cell}//button/i[contains(@class, 'lingvo-icon_power')]", before=1).click()
     modal = "//div[contains(@class, 'lingvo-modal2')]"
     waitForXpath(f"{modal}//div[text() = 'Select parser']").click()
     waitForXpath(f"{modal}//span[text() = '{parser_name}']").click()
@@ -499,10 +500,10 @@ def upload_and_apply_parser(corpus_url, parser_file, parser_name):
     waitForXpath(f"{modal}//button[text() = 'Close']").click()
     # wait for the task successfully finished
     click_tasks_button()
-    waitForXpath("//div[@class = 'lingvo-task'][1]//div[contains(@class, 'lingvo-task__label_success')]", 60, before=1)
+    waitForXpath("(//div[@class = 'lingvo-task'])[1]//div[contains(@class, 'lingvo-task__label_success')]", 60, before=1)
     waitForXpath("//button[not(contains(@class, 'disabled')) and text() = 'Clear completed']", before=1).click()
     # verify new parser
-    parser_xpath = f"{cell}//div[contains(@class, 'lingvo-parser-buttons-group')][last()]/button[text() = '{parser_name}']"
+    parser_xpath = f"{cell}//div[contains(@class, 'lingvo-parser-buttons-group')]/button[text() = '{parser_name}']"
     refresh()
     waitForXpath(parser_xpath)
     return parser_xpath
