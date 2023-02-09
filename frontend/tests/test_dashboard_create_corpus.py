@@ -121,7 +121,7 @@ def test_delete_created_corpus():
 def test_linked_fields():
     #https://github.com/ispras/lingvodoc-react/issues/831
     config.driver.get(server_url + '/create_corpus')
-    refresh()
+    #refresh()
     select_parent_language('Uralic')
     dictionary_name_and_metadata(corpus_name_01)
     corpus_perspective_add(corpus_perspective_name_01, True)

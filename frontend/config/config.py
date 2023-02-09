@@ -118,7 +118,11 @@ def login(user, pwd=password):
     pwd = password_dict.get(user, pwd)
     #TBD: improve code
     waitForXpath("//div[text() = 'Sign In']", 15).click()
-    waitForXpath("//h1[text() = 'Please sign in']", 15)
+    please_sign = "//h1[text() = 'Please sign in']"
+    waitForXpath(please_sign, 15)
+    ##476
+    assert_equal(len(get_elements(please_sign)), 1, "Sign-in dialog must be the only one")
+    ##
     enter_credentials(user, pwd)
     #waitForXpathDisappear("//form//button[text() = 'Submit' and contains(@class, 'disabled')]", 15)
     waitForXpath("//form//button[@id = 'login-button' and not(contains(@class, 'disabled'))]").click()

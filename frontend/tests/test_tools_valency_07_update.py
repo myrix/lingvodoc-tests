@@ -37,7 +37,7 @@ def test_create_valency_data():
     logout()
     login(admin)
     config.driver.get(server_url + '/create_corpus')
-    refresh()
+    #refresh()
     select_parent_language('Uralic')
     dictionary_name_and_metadata(corpus_name_01)
     corpus_perspective_add(corpus_perspective_name_01)
