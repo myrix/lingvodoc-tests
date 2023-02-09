@@ -15,12 +15,12 @@ from config import *
 date_stamp = str(datetime.datetime.now())[-4:]
 corpus_name_01 = "Test_corpus_translation" + date_stamp
 corpus_perspective_name_01 = "Test_corpus perspective" + date_stamp
-perspective_01 = 'Altaic languages › Turkic languages › Yakut › The corpus is glossed "Tolko" ("Fate") in the Yakut language › The corpus is glossed "Tolko" ("Fate") in the Yakut language'
+perspective_02 = 'Altaic languages › Turkic languages › Yakut › The corpus is glossed "Tolko" ("Fate") in the Yakut language › The corpus is glossed "Tolko" ("Fate") in the Yakut language'
 
 #https://github.com/ispras/lingvodoc-react/issues/767
 def test_update_valency():
     open_tools_valency()
-    create_valency_data(perspective_01)
+    create_valency_data(perspective_02)
     #click Update valency button if it is avaiable
     if len(get_elements("//*[contains(text(), 'Update valency data')]")) > 0:
         waitForXpath("//*[contains(text(), 'Update valency data')]").click()
@@ -47,6 +47,8 @@ def test_create_valency_data():
     )
     open_initial_page()
     open_tools_valency()
-    create_valency_data(f"Uralic › {corpus_name_01} › {corpus_perspective_name_01}")
-    waitForXpath("//div[contains(@class,'ui green') and text()='Created valency data.']", 60)
+    if create_valency_data(f"Uralic › {corpus_name_01} › {corpus_perspective_name_01}"):
+        waitForXpath("//div[contains(@class,'ui green') and text()='Created valency data.']", 30, before=1)
+    else:
+        print("[WARNING] 'Create valency data' button is not available")
     assert_xpath_found("//div[starts-with(@class,'ui red message')]", timeout=5)

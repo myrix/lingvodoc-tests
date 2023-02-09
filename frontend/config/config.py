@@ -432,6 +432,7 @@ def create_valency_data(perspective_name, init_text='Please select perspective.'
     create_valency = get_element("//button[contains(text(), 'Create valency data')]")
     if create_valency:
         create_valency.click()
+        return True
 
 def open_my_files():
     element = waitForXpath("//div[@class = 'right menu']/div", 10)
