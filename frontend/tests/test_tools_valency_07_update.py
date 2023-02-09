@@ -34,8 +34,10 @@ def test_update_valency():
 
 #https://github.com/ispras/lingvodoc-react/issues/663
 def test_create_valency_data():
-    open_initial_page()
-    dashboard_create_corpus_open()
+    logout()
+    login(admin)
+    config.driver.get(server_url + '/create_corpus')
+    refresh()
     select_parent_language('Uralic')
     dictionary_name_and_metadata(corpus_name_01)
     corpus_perspective_add(corpus_perspective_name_01)
@@ -47,8 +49,6 @@ def test_create_valency_data():
     )
     open_initial_page()
     open_tools_valency()
-    if create_valency_data(f"Uralic › {corpus_name_01} › {corpus_perspective_name_01}"):
-        waitForXpath("//div[contains(@class,'ui green') and text()='Created valency data.']", 30, before=1)
-    else:
-        print("[WARNING] 'Create valency data' button is not available")
-    assert_xpath_found("//div[starts-with(@class,'ui red message')]", timeout=5)
+    create_valency_data(f"Uralic › {corpus_name_01} › {corpus_perspective_name_01}")
+    waitForXpath("//div[contains(@class,'ui green') and text()='Created valency data.']", 30, before=1)
+    assert_xpath_found("//div[starts-with(@class,'ui red message')]", timeout=2)
