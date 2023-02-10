@@ -135,5 +135,16 @@ def test_linked_fields():
     print(field_value_2)
     assert_equal(field_value_1.sort(), field_value_2.sort(), 'Field has disappeared after unlinking')
 
+def test_add_entity():
+    #https://github.com/ispras/lingvodoc-react/issues/446
+    input_text = date_stamp
+    pers_url = "/dictionary/3619/96801/perspective/3619/96802/edit"
+    cell_xpath = "//table/tbody/tr[1]/td[2]"
+    config.driver.get(server_url + pers_url)
+    waitForXpath(f"{cell_xpath}//i[contains(@class, 'lingvo-icon_plus')]", 20, before=2).click()
+    waitForXpath(f"{cell_xpath}//input[@type = 'text']").send_keys(input_text)
+    waitForXpath(f"{cell_xpath}//i[contains(@class, 'lingvo-icon_save2')]", before=2).click()
+    waitForXpath(f"{cell_xpath}//span[text() = '{input_text}']", 20, before=2)
+
 #TBD: 
 # add more verification points
