@@ -30,11 +30,21 @@ def test_import_starling_dict():
     submenu('Dashboard', 'Import Excel and Starling dictionaries')
     waitForXpath("//div[@class = 'linker']//i[@class = 'dropdown icon']").click()
     waitForXpath("//div//span[text() = '" + file_01 + "']").click()
+
+    ##397
+    waitForXpath("//div[text() = 'Please use at least one Starling column.']")
+    ##
+
     waitForXpath("//div[@class = 'blob-columns']//button[text() = '" + text_to_click + "']").click()
     #select Keep
     waitForXpath("//div[contains(@class, 'flowing popup')]//*[text() = 'Keep']").click()
     #click Next Step
     waitForXpath("//button[contains(@class, 'fluid button') and text() = 'Next Step']").click()
+
+    ##397
+    waitForXpath("//div[text() = 'Please map all Starling columns to Lingvodoc types.']")
+    ##
+
     #set Field type to Word
     waitForXpath("//button[text()='Field Type']").click()
     waitForXpath("//div[contains(@class, 'content popup-field-type')]//button[contains(@class, 'button') and text() = 'Word (Text)']").click()
