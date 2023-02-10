@@ -79,6 +79,8 @@ def test_map_markers():
     waitForXpath("//button[text() = 'Get link to search results']").click()
     waitForXpath("//div[text() = 'Link to search results:']/a").click()
 
+    waitForXpath("//h3[text() = 'Search']", 15)
+
     #count markers on the map
     markers = get_elements("//div[contains(@class, 'leaflet-marker-icon')]/span")
     assert_equal(len(markers), int(map1) + int(map2), "Search results do not match with markers on the map")
