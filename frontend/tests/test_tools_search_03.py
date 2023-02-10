@@ -9,6 +9,7 @@ from nose.tools import *
 sys.path.append('./config')
 import config
 from config import *
+import re
 
 search_string_01 = 'ам'
 search_string_02 = ['моч', 'два', 'тян', 'свет']
@@ -55,3 +56,29 @@ def test_complex_search():
 
     waitForXpath("//button[text() = 'Search']", 8, before=1).click()
     waitForXpath("//div[contains(text(),'Found')]", 60)
+
+#https://github.com/ispras/lingvodoc-react/issues/395
+def test_map_markers():
+    config.driver.get(server_url + '/map_search')
+    waitForXpath("//h3[text() = 'Search']", 15)
+
+    #get first mapped results
+    set_text("(//input[@placeholder = 'Search string...'])", '123')
+    waitForXpath("//button[text() = 'Search']", 8, before=1).click()
+    search1 = waitForXpath("//div[contains(text(),'Found')]", 60).text
+    map1 = re.findall(r'\d+', search1)[1]
+
+    #get second mapped results
+    waitForXpath("//div[contains(@class, 'stackable')]/button[text() = '+']").click()
+    set_text("(//input[@placeholder = 'Search string...'])", '321')
+    waitForXpath("//button[text() = 'Search']", 8, before=1).click()
+    search2 = waitForXpath("//div[contains(text(),'Found')]", 60).text
+    map2 = re.findall(r'\d+', search2)[1]
+
+    #generate link and click it
+    waitForXpath("//button[text() = 'Get link to search results']").click()
+    waitForXpath("//div[text() = 'Link to search results:']/a").click()
+
+    #count markers on the map
+    markers = get_elements("//div[contains(@class, 'leaflet-marker-icon')]/span")
+    assert_equal(len(markers), int(map1) + int(map2), "Search results do not match with markers on the map")
