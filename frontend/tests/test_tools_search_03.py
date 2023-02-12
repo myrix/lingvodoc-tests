@@ -78,7 +78,6 @@ def test_map_markers():
     #generate link and click it
     waitForXpath("//button[text() = 'Get link to search results']").click()
     waitForXpath("//div[text() = 'Link to search results:']/a").click()
-
     waitForXpath("//h3[text() = 'Search']", 15)
 
     #count markers on the map
