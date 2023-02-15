@@ -83,3 +83,28 @@ def test_map_markers():
     #count markers on the map
     markers = get_elements("//div[contains(@class, 'leaflet-marker-icon')]/span")
     assert_equal(len(markers), int(map1) + int(map2), "Search results do not match with markers on the map")
+
+#https://github.com/ispras/lingvodoc-react/issues/392
+def test_disable_map_markers():
+    config.driver.get(server_url + '/map_search')
+    waitForXpath("//h3[text() = 'Search']", 15)
+
+    #set text for search
+    set_text("(//input[@placeholder = 'Search string...'])", 'abc')
+    #select 'Word' and 'Sub string'
+    waitForXpath("//div[text() = 'Field...']").click()
+    waitForXpath("//div[@class = 'visible menu transition']//span[text() = 'Word']", before=1).click()
+    waitForXpath("//div[text() = 'Full string']").click()
+    waitForXpath("//div[@class = 'visible menu transition']//span[text() = 'Sub string']", before=1).click()
+    #click Search
+    waitForXpath("//button[text() = 'Search']", 8, before=1).click()
+    waitForXpath("//div[contains(text(),'Found')]", 60)
+
+    #get markers on the map and try to disable one
+    markers1 = get_elements("//div[contains(@class, 'leaflet-marker-icon')]/span")
+    assert(len(markers1) > 0)
+    markers1[0].click() #move focus to the marker
+    ActionChains(config.driver).context_click(markers1[0]).perform()
+    waitForXpath("//a[contains(@class, 'leaflet-contextmenu-item') and text() = 'Disable marker']").click()
+    markers2 = get_elements("//div[contains(@class, 'leaflet-marker-icon')]/span")
+    assert_equal(len(markers1) - 1, len(markers2), "Marker has not disappeared after it was disabled")
