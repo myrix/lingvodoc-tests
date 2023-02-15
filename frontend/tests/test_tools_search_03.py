@@ -105,6 +105,9 @@ def test_disable_map_markers():
     assert(len(markers1) > 0)
     markers1[0].click() #move focus to the marker
     ActionChains(config.driver).context_click(markers1[0]).perform()
-    waitForXpath("//a[contains(@class, 'leaflet-contextmenu-item') and text() = 'Disable marker']").click()
+    to_disable = get_elements("//a[contains(@class, 'leaflet-contextmenu-item') and text() = 'Disable marker']")
+    assert_equal(len(to_disable), 1) #check that the menu does not repeat
+    to_disable[0].click()
+    time.sleep(5) #wait whether the marker will appear again
     markers2 = get_elements("//div[contains(@class, 'leaflet-marker-icon')]/span")
     assert_equal(len(markers1) - 1, len(markers2), "Marker has not disappeared after it was disabled")
