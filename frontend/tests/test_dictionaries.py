@@ -109,14 +109,14 @@ def test_undo_remove_dictionary():
 
 #https://github.com/ispras/lingvodoc-react/issues/262
 def test_sort_dictionary():
-    dict_url = "http://localhost/dictionary/657/3/perspective/657/4/edit"
+    dict_url = "/dictionary/657/3/perspective/657/4/edit"
     th_mask = "//table/thead/tr[1]/th"
     head_xpath = "//label[text() = 'Paradigm and contexts ']/.."
     sort_up = "//i[contains(@class, 'lingvo-icon lingvo-icon_sort_up')]"
     sort_down = "//i[contains(@class, 'lingvo-icon lingvo-icon_sort_down')]"
 
     #get number of sorting column
-    config.driver.get(dict_url)
+    config.driver.get(server_url + dict_url)
     waitForXpath("//div[contains(text(), 'Total items:')]", 30) #wait for table
 
     col_sum = len(get_elements(th_mask))
