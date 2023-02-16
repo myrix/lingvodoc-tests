@@ -106,3 +106,34 @@ def test_undo_remove_dictionary():
     config.driver.refresh()
     # check that deleted dictionary have appeared
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, xpath_dict)), 'The deleted dictionary did not appear')
+
+#https://github.com/ispras/lingvodoc-react/issues/262
+def test_sort_dictionary():
+    dict_url = "http://localhost/dictionary/657/3/perspective/657/4/edit"
+    th_mask = "//table/thead/tr[1]/th"
+    head_xpath = "//label[text() = 'Paradigm and contexts ']/.."
+    sort_up = "//i[contains(@class, 'lingvo-icon lingvo-icon_sort_up')]"
+    sort_down = "//i[contains(@class, 'lingvo-icon lingvo-icon_sort_down')]"
+
+    #get number of sorting column
+    config.driver.get(dict_url)
+    waitForXpath("//div[contains(text(), 'Total items:')]", 30) #wait for table
+
+    col_sum = len(get_elements(th_mask))
+    col_num = [i+1 for i in range(col_sum) if get_element(f"{th_mask}[{i+1}]{head_xpath}")][0]
+    col_btn = f"//table/tbody/tr/td[{col_num}]//button[contains(@class, 'lingvo-labeled-button')]"
+
+    #sort_up
+    waitForXpath(head_xpath + sort_up).click()
+    time.sleep(2)
+    waitForXpath("//a[@type = 'lastItem']").click()
+    waitForXpath("//a[@type = 'prevItem']").click()
+    time.sleep(2)
+    col_txt = [button.text for button in get_elements(col_btn)]
+    assert_equal(col_txt, sorted(col_txt), "Ascending sorting is not correct")
+
+    #sort_down
+    waitForXpath(head_xpath + sort_down).click()
+    time.sleep(2)
+    col_txt = [button.text for button in get_elements(col_btn)]
+    assert_equal(col_txt, sorted(col_txt, reverse=True), "Descending sorting is not correct")
