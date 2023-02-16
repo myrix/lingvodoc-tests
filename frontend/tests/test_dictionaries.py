@@ -128,12 +128,21 @@ def test_sort_dictionary():
     time.sleep(2)
     waitForXpath("//a[@type = 'lastItem']").click()
     waitForXpath("//a[@type = 'prevItem']").click()
-    time.sleep(2)
+    time.sleep(1)
     col_txt = [button.text for button in get_elements(col_btn)]
     assert_equal(col_txt, sorted(col_txt), "Ascending sorting is not correct")
 
     #sort_down
     waitForXpath(head_xpath + sort_down).click()
     time.sleep(2)
+    waitForXpath("//a[@type = 'firstItem']").click()
+    time.sleep(1)
     col_txt = [button.text for button in get_elements(col_btn)]
     assert_equal(col_txt, sorted(col_txt, reverse=True), "Descending sorting is not correct")
+
+#https://github.com/ispras/lingvodoc-react/issues/257
+def click_paradigm_link():
+    #after descending sorting
+    waitForXpath("//button[contains(@class, 'lingvo-labeled-button') and starts-with(text(), 'Paradigm and contexts  (')]").click()
+    waitForXpath("//a[starts-with(text(), 'Paradigms:')]", 20, before=2).click()
+    waitForXpath("//div[@class = 'header' and text() = 'Paradigms']")
