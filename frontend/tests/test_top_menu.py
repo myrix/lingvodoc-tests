@@ -25,6 +25,33 @@ def test_top_menu():
     waitForXpath("//div[text() = ' Eng']")
     #TBD: add more verification points and position, verify that we do not have Dashboard
 
+#https://github.com/ispras/lingvodoc-react/issues/200
+#https://github.com/ispras/lingvodoc-react/issues/117
+def test_elements_overlapping():
+    open_initial_page()
+    # get elements to check
+    banner = get_element("//div[contains(@class, 'fixed top_menu')]")
+    page = get_element("//div[contains(@class, 'sc-ieecCq ')]")
+    # get locations
+    banner_bottom = banner.location['y'] + banner.size['height']
+    page_top = page.location['y']
+
+    assert banner_bottom <= page_top, "Seems like elements overlap each other"
+
+    #open dict
+    dict_url = "/dictionary/657/3/perspective/657/4/edit"
+    config.driver.get(server_url + dict_url)
+    waitForXpath("//div[contains(text(), 'Total items:')]", 30)  #wait for table
+    #get elements to check
+    path = get_element("//div[contains(@class, 'breadcrumb lingvo-breadcrumbs')]")
+    table = get_element("//div[contains(@class, 'lingvo-perspective-menu')]")
+    #get locations
+    path_top = path.location['y']
+    path_bottom = path.location['y'] + path.size['height']
+    table_top = table.location['y']
+
+    assert banner_bottom <= path_top < path_bottom <= table_top, "Seems like elements overlap each other"
+
 #TBD: add more tests for
 # user_submenu
 # tasks_submenu
