@@ -141,8 +141,26 @@ def test_sort_dictionary():
     assert_equal(col_txt, sorted(col_txt, reverse=True), "Descending sorting is not correct")
 
 #https://github.com/ispras/lingvodoc-react/issues/257
-def click_paradigm_link():
+def test_click_paradigm_link():
     #after descending sorting
     waitForXpath("//button[contains(@class, 'lingvo-labeled-button') and starts-with(text(), 'Paradigm and contexts  (')]").click()
     waitForXpath("//a[starts-with(text(), 'Paradigms:')]", 20, before=2).click()
     waitForXpath("//div[@class = 'header' and text() = 'Paradigms']")
+
+#https://github.com/ispras/lingvodoc-react/issues/200
+def test_check_location():
+    #open dict
+    dict_url = "/dictionary/657/3/perspective/657/4/edit"
+    config.driver.get(server_url + dict_url)
+    waitForXpath("//div[contains(text(), 'Total items:')]", 30)  #wait for table
+    #get elements to check
+    banner = get_element("//div[contains(@class, 'fixed top_menu')]")
+    path = get_element("//div[contains(@class, 'breadcrumb lingvo-breadcrumbs')]")
+    table = get_element("//div[contains(@class, 'lingvo-perspective-menu')]")
+    #get locations
+    banner_bottom = banner.location['y'] + banner.size['height']
+    path_top = path.location['y']
+    path_bottom = path.location['y'] + path.size['height']
+    table_top = table.location['y']
+
+    assert(banner_bottom < path_top < path_bottom < table_top, "Seems like elements overlap each other")
