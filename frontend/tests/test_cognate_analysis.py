@@ -55,7 +55,7 @@ def test_select_all_dictionaries_option():
     waitForXpath("//button[@class = 'ui button lingvo-button-violet' and text() = 'Compute']")
 
 #https://github.com/ispras/lingvodoc-react/issues/239
-def test_elements_overlapping():
+def test_elements_overlapping_1():
     dict_path = '/dictionary/2059/5674/perspective/2059/5675/view'
     config.driver.get(server_url + dict_path)
     waiting_for_table_to_appear()
@@ -66,5 +66,17 @@ def test_elements_overlapping():
     plot2 = waitForXpath("//div[@id='scene']")
     legend1 = waitForXpath("(//*[local-name()='g' and @class='legend'])[1]")
     legend2 = waitForXpath("(//*[local-name()='g' and @class='legend'])[2]")
-    assert plot1.location['y'] + plot1.size['height'] <= legend1.location['y'], "The legend overlaps the plot"
-    assert plot2.location['y'] + plot2.size['height'] <= legend2.location['y'], "The legend overlaps the plot"
+    assert plot1.location['y'] + plot1.size['height'] <= legend1.location['y'], "The legend overlaps the 2d plot"
+    assert plot2.location['y'] + plot2.size['height'] <= legend2.location['y'], "The legend overlaps the 3d plot"
+
+#https://github.com/ispras/lingvodoc-react/issues/444
+def test_elements_overlapping_2():
+    dict_path = '/dictionary/3688/1/perspective/3688/2/view'
+    config.driver.get(server_url + dict_path)
+    waitForXpath("//div[starts-with(text(), 'Total items:')]", 15)
+    open_tools(Cognate_analysis)
+    waitForXpath("//button[contains(@class, 'lingvo-button-violet') and text() = 'Compute']", 25).click()
+    waitForXpath("//h3[text() = 'Analysis results']", 1200)
+    plot1, legend1, plot2, legend2 = tuple(get_elements("//div[@class='js-plotly-plot']"))
+    assert plot1.location['y'] + plot1.size['height'] <= legend1.location['y'], "The legend overlaps the 2d plot"
+    assert plot2.location['y'] + plot2.size['height'] <= legend2.location['y'], "The legend overlaps the 3d plot"
