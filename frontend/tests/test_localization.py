@@ -30,7 +30,9 @@ def test_create_corpus_loc():
 
 #https://github.com/ispras/lingvodoc-react/issues/120
 def test_create_corpus_loc():
-    config.driver.get(server_url + '/dictionaries')
-    check_localization(to_exclude=["//div[contains(@class, 'lingvo-dashboard-elem_main')]/div[1]"])
     config.driver.get(server_url + '/dictionaries_all')
     check_localization()
+    config.driver.get(server_url + '/dictionaries')
+    check_localization(to_exclude=["//div[contains(@class, 'lingvo-dashboard-elem_main')]/div[1]"])
+    config.driver.get(server_url + '/dictionary/6327/2/perspective/6327/3/publish')
+    check_localization(to_exclude=["//span[@class = 'lingvo-entry-content']"])

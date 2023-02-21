@@ -52,7 +52,7 @@ def test_elements_overlapping():
 
 def test_localization():
     open_initial_page()
-    check_localization(True)
+    check_localization()
 
 #TBD: add more tests for
 # user_submenu
