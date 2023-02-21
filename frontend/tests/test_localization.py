@@ -37,9 +37,13 @@ def test_create_corpus_loc():
     config.driver.get(server_url + '/dictionary/6327/2/perspective/6327/3/publish')
     check_localization(to_exclude=["//span[@class = 'lingvo-entry-content']"])
 
-def test_sign_up_loc():
+def test_user_sign_loc():
     logout()
     check_localization(
         click_before=["//div[@class = 'sign_up']"],
+        click_after=["//i[@class = 'close icon']"],
+    )
+    check_localization(
+        click_before=["//div[@class = 'sign_in']"],
         click_after=["//i[@class = 'close icon']"],
     )
