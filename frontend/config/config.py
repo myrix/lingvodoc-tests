@@ -532,6 +532,10 @@ def check_localization(to_exclude=[], click_before=[], click_after=[]):
         for xpath in to_exclude:
             each_elem -= set(get_elements(xpath))
         each_text = [elem.text for elem in each_elem]
+
+        inputs = get_elements("//input")
+        each_text += [elem.get_attribute('placeholder') for elem in inputs]
+
         #exclude only-digits, empty strings, web-paths and some special values
         pure_text[lang] = set([text for text in each_text
                                if any(ch.isalpha() for ch in text)
