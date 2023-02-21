@@ -514,7 +514,6 @@ def upload_and_apply_parser(corpus_url, parser_file, parser_name):
     return parser_xpath
 
 def check_localization(to_exclude=[], click_before=[], click_after=[]):
-    exclude_exps = ['^Lingvodoc 3\.0$', '^http[^ ]+$']
     pure_text = {}
     for lang in 'gb', 'ru':
         #switch localization
@@ -526,20 +525,20 @@ def check_localization(to_exclude=[], click_before=[], click_after=[]):
             time.sleep(1)
             get_element(xpath).click()
         time.sleep(2)
-        each_elem = set(get_elements("//div" and "//label" and "//button" and
-                                     "//h1" and "//h2" and "//h3" and "//a"))
-        each_elem |= set(get_elements("//span[@class != 'top_menu__signed-user']"))
+        each_elem = set(get_elements("//div | //label | //button | //span | \
+                                      //h1 | //h2 | //h3 | //a"))
+        each_elem -= set(get_elements("//div[@class = 'top-wrapper']//*"))
         for xpath in to_exclude:
             each_elem -= set(get_elements(xpath))
-        each_text = [elem.text for elem in each_elem]
-
+        #get even invisible text
+        each_text = [elem.get_attribute('innerText') for elem in each_elem]
+        #get placeholders
         inputs = get_elements("//input")
         each_text += [elem.get_attribute('placeholder') for elem in inputs]
-
-        #exclude only-digits, empty strings, web-paths and some special values
+        #exclude only-digits, empty strings or web-paths
         pure_text[lang] = set([text for text in each_text
                                if any(ch.isalpha() for ch in text)
-                               and not any(re.match(pattern, text) for pattern in exclude_exps)])
+                               and not re.match('^http[^ ]+$', text)])
         pure_text['gb'] &= pure_text[lang]
         #close modal window if needed
         for xpath in click_after:
