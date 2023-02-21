@@ -513,12 +513,17 @@ def upload_and_apply_parser(corpus_url, parser_file, parser_name):
     waitForXpath(parser_xpath)
     return parser_xpath
 
-def check_localization(spans=None):
+def check_localization(spans=None, click_before=[], click_after=[]):
     excludes = ['Lingvodoc 3.0', '^http[^ ]+$']
     pure_text = {}
     for lang in 'gb', 'ru':
+        #switch localization
         waitForXpath("//div[contains(@class, 'top_menu__item_locale')]", 15).click()
         waitForXpath(f"//i[@class = '{lang} flag']").click()
+        #open modal window if needed
+        for xpath in click_before:
+            time.sleep(1)
+            get_element(xpath).click()
         time.sleep(1)
         each_elem = get_elements("//div" and "//label" and "//button" and
                                  "//h1" and "//h2" and "//h3" and "//a")
@@ -529,6 +534,10 @@ def check_localization(spans=None):
                                if any(ch.isalpha() for ch in text)
                                and not any(re.match(pattern, text) for pattern in excludes)])
         pure_text['gb'] &= pure_text[lang]
+        #close modal window if needed
+        for xpath in click_after:
+            time.sleep(1)
+            get_element(xpath).click()
 
     assert not(pure_text['gb']), f"These phrases are not translated: {pure_text['gb']}"
     waitForXpath("//div[contains(@class, 'top_menu__item_locale')]", 15).click()
