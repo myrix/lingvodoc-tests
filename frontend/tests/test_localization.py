@@ -18,3 +18,13 @@ def test_edit_profile_loc():
          "(//div[contains(@class, 'top_menu__item_user')]//a)[1]"],
         ["//i[@class = 'close icon']"],
     )
+
+#https://github.com/ispras/lingvodoc-react/issues/173
+def test_map_search_loc():
+    config.driver.get(server_url + '/map_search')
+    check_localization(True)
+
+#https://github.com/ispras/lingvodoc-react/issues/173
+def test_create_corpus_loc():
+    config.driver.get(server_url + '/create_corpus')
+    check_localization(True)

@@ -514,7 +514,7 @@ def upload_and_apply_parser(corpus_url, parser_file, parser_name):
     return parser_xpath
 
 def check_localization(spans=None, click_before=[], click_after=[]):
-    excludes = ['Lingvodoc 3.0', '^http[^ ]+$']
+    excludes = ['^Lingvodoc 3\.0$', '^http[^ ]+$']
     pure_text = {}
     for lang in 'gb', 'ru':
         #switch localization
@@ -524,7 +524,7 @@ def check_localization(spans=None, click_before=[], click_after=[]):
         for xpath in click_before:
             time.sleep(1)
             get_element(xpath).click()
-        time.sleep(1)
+        time.sleep(2)
         each_elem = get_elements("//div" and "//label" and "//button" and
                                  "//h1" and "//h2" and "//h3" and "//a")
         if spans: each_elem += get_elements("//span[@class != 'top_menu__signed-user']")
