@@ -13,18 +13,24 @@ from config import *
 #https://github.com/ispras/lingvodoc-react/issues/173
 def test_edit_profile_loc():
     check_localization(
-        True,
-        ["//span[@class = 'top_menu__signed-user']",
-         "(//div[contains(@class, 'top_menu__item_user')]//a)[1]"],
-        ["//i[@class = 'close icon']"],
+        click_before=["//span[@class = 'top_menu__signed-user']",
+                      "(//div[contains(@class, 'top_menu__item_user')]//a)[1]"],
+        click_after=["//i[@class = 'close icon']"],
     )
 
 #https://github.com/ispras/lingvodoc-react/issues/173
 def test_map_search_loc():
     config.driver.get(server_url + '/map_search')
-    check_localization(True)
+    check_localization()
 
 #https://github.com/ispras/lingvodoc-react/issues/173
 def test_create_corpus_loc():
     config.driver.get(server_url + '/create_corpus')
-    check_localization(True)
+    check_localization()
+
+#https://github.com/ispras/lingvodoc-react/issues/120
+def test_create_corpus_loc():
+    config.driver.get(server_url + '/dictionaries')
+    check_localization(to_exclude=["//div[contains(@class, 'lingvo-dashboard-elem_main')]/div[1]"])
+    config.driver.get(server_url + '/dictionaries_all')
+    check_localization()

@@ -513,26 +513,29 @@ def upload_and_apply_parser(corpus_url, parser_file, parser_name):
     waitForXpath(parser_xpath)
     return parser_xpath
 
-def check_localization(spans=None, click_before=[], click_after=[]):
-    excludes = ['^Lingvodoc 3\.0$', '^http[^ ]+$']
+def check_localization(to_exclude=[], click_before=[], click_after=[]):
+    exclude_exps = ['^Lingvodoc 3\.0$', '^http[^ ]+$']
     pure_text = {}
     for lang in 'gb', 'ru':
         #switch localization
         waitForXpath("//div[contains(@class, 'top_menu__item_locale')]", 15).click()
         waitForXpath(f"//i[@class = '{lang} flag']").click()
+        refresh()
         #open modal window if needed
         for xpath in click_before:
             time.sleep(1)
             get_element(xpath).click()
         time.sleep(2)
-        each_elem = get_elements("//div" and "//label" and "//button" and
-                                 "//h1" and "//h2" and "//h3" and "//a")
-        if spans: each_elem += get_elements("//span[@class != 'top_menu__signed-user']")
+        each_elem = set(get_elements("//div" and "//label" and "//button" and
+                                     "//h1" and "//h2" and "//h3" and "//a"))
+        each_elem |= set(get_elements("//span[@class != 'top_menu__signed-user']"))
+        for xpath in to_exclude:
+            each_elem -= set(get_elements(xpath))
         each_text = [elem.text for elem in each_elem]
         #exclude only-digits, empty strings, web-paths and some special values
         pure_text[lang] = set([text for text in each_text
                                if any(ch.isalpha() for ch in text)
-                               and not any(re.match(pattern, text) for pattern in excludes)])
+                               and not any(re.match(pattern, text) for pattern in exclude_exps)])
         pure_text['gb'] &= pure_text[lang]
         #close modal window if needed
         for xpath in click_after:
