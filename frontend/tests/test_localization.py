@@ -10,6 +10,11 @@ sys.path.append('./config')
 import config
 from config import *
 
+def test_user_context_loc():
+    logout()
+    login(admin)
+    check_localization(root_xpath="//div[contains(@class, 'top_menu__item_admin')]/div")
+
 #https://github.com/ispras/lingvodoc-react/issues/173
 def test_edit_profile_loc():
     check_localization(
