@@ -552,5 +552,5 @@ def check_localization(root_xpath="//div[contains(@class, 'sc-ieecCq')]",
         #print([text for text in pure_text[lang]])
         pure_text['gb'] &= pure_text[lang]
         click(click_after)
-    assert not(pure_text['gb']), f"These phrases are not translated: {pure_text['gb']}"
     switch_lang()
+    assert not(pure_text['gb']), f"These phrases are not translated: {pure_text['gb']}"
