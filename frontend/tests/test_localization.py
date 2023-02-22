@@ -13,6 +13,7 @@ from config import *
 #https://github.com/ispras/lingvodoc-react/issues/173
 def test_edit_profile_loc():
     check_localization(
+        root_xpath="//div[contains(@class, 'lingvo-modal-content')]",
         click_before=["//span[@class = 'top_menu__signed-user']",
                       "(//div[contains(@class, 'top_menu__item_user')]//a)[1]"],
         click_after=["//i[@class = 'close icon']"],
@@ -40,10 +41,12 @@ def test_create_corpus_loc():
 def test_user_sign_loc():
     logout()
     check_localization(
+        root_xpath="//div[contains(@class, 'lingvo-modal-content')]",
         click_before=["//div[@class = 'sign_up']"],
         click_after=["//i[@class = 'close icon']"],
     )
     check_localization(
+        root_xpath="//div[contains(@class, 'lingvo-modal-content')]",
         click_before=["//div[@class = 'sign_in']"],
         click_after=["//i[@class = 'close icon']"],
     )

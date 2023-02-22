@@ -513,38 +513,45 @@ def upload_and_apply_parser(corpus_url, parser_file, parser_name):
     waitForXpath(parser_xpath)
     return parser_xpath
 
-def check_localization(to_exclude=[], click_before=[], click_after=[]):
+
+def check_localization(root_xpath="//div[contains(@class, 'sc-ieecCq')]",
+                       to_exclude=[], click_before=[], click_after=[]):
+
+    #to do smth before and after the main process
+    def click(to_click=[]):
+        for xpath in to_click:
+            get_element(xpath).click()
+            time.sleep(1)
+        time.sleep(1)
+
+    #switch localization
+    def switch_lang(lang='gb'):
+        waitForXpath("//div[contains(@class, 'top_menu__item_locale')]", 15).click()
+        waitForXpath(f"//i[@class = '{lang} flag']", before=1).click()
+        refresh()
+
+    #main
     pure_text = {}
     for lang in 'gb', 'ru':
-        #switch localization
-        waitForXpath("//div[contains(@class, 'top_menu__item_locale')]", 15).click()
-        waitForXpath(f"//i[@class = '{lang} flag']").click()
-        refresh()
-        #open modal window if needed
-        for xpath in click_before:
-            time.sleep(1)
-            get_element(xpath).click()
-        time.sleep(2)
-        each_elem = set(get_elements("//div | //label | //button | //span | \
-                                      //h1 | //h2 | //h3 | //a"))
-        each_elem -= set(get_elements("//div[@class = 'top-wrapper']//*"))
-        for xpath in to_exclude:
-            each_elem -= set(get_elements(xpath))
-        #get even invisible text
-        each_text = [elem.get_attribute('innerText') for elem in each_elem]
-        #get placeholders
-        inputs = get_elements("//input")
-        each_text += [elem.get_attribute('placeholder') for elem in inputs]
-        #exclude only-digits, empty strings or web-paths
-        pure_text[lang] = set([text for text in each_text
-                               if any(ch.isalpha() for ch in text)
-                               and not re.match('^http[^ ]+$', text)])
-        pure_text['gb'] &= pure_text[lang]
-        #close modal window if needed
-        for xpath in click_after:
-            time.sleep(1)
-            get_element(xpath).click()
+        switch_lang(lang)
+        click(click_before)
 
+        elem_pool = set(get_elements(root_xpath + '//*'))
+        for xpath in to_exclude:
+            elem_pool -= set(get_elements(root_xpath + xpath))
+
+        text_pool = []
+        for elem in elem_pool:
+            text_pool.append(elem.get_attribute('innerText'))
+            text_pool.append(elem.get_attribute('placeholder'))
+
+        # exclude None, only-digits, empty strings and web-paths
+        pure_text[lang] = set([text for text in text_pool if text
+                               and any(ch.isalpha() for ch in text)
+                               and not re.match('^http[^ ]+$', text)])
+
+        #print([text for text in pure_text[lang]])
+        pure_text['gb'] &= pure_text[lang]
+        click(click_after)
     assert not(pure_text['gb']), f"These phrases are not translated: {pure_text['gb']}"
-    waitForXpath("//div[contains(@class, 'top_menu__item_locale')]", 15).click()
-    waitForXpath(f"//i[@class = 'gb flag']").click()
+    switch_lang()
