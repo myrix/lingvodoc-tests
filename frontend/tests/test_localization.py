@@ -10,6 +10,7 @@ sys.path.append('./config')
 import config
 from config import *
 
+#https://github.com/ispras/lingvodoc-react/issues/496
 def test_user_context_loc():
     logout()
     login(admin)
@@ -43,6 +44,7 @@ def test_view_dict_loc():
     config.driver.get(server_url + '/dictionary/6327/2/perspective/6327/3/publish')
     check_localization(to_exclude=["//span[@class = 'lingvo-entry-content']"])
 
+#https://github.com/ispras/lingvodoc-react/issues/119
 def test_user_sign_loc():
     logout()
     check_localization(
