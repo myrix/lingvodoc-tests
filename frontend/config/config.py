@@ -516,7 +516,6 @@ def upload_and_apply_parser(corpus_url, parser_file, parser_name):
 
 def check_localization(root_xpath="//div[contains(@class, 'sc-ieecCq')]",
                        to_exclude=[], click_before=[], click_after=[]):
-
     #to do smth before and after the main process
     def click(to_click=[]):
         for xpath in to_click:

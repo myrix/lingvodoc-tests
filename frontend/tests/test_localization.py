@@ -35,7 +35,7 @@ def test_create_corpus_loc():
     check_localization()
 
 #https://github.com/ispras/lingvodoc-react/issues/120
-def test_create_corpus_loc():
+def test_view_dict_loc():
     config.driver.get(server_url + '/dictionaries_all')
     check_localization()
     config.driver.get(server_url + '/dictionaries')
