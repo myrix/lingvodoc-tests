@@ -535,22 +535,30 @@ def check_localization(root_xpath="//div[contains(@class, 'sc-ieecCq')]",
         switch_lang(lang)
         click(click_before)
 
-        elem_pool = set(get_elements(root_xpath + '//*'))
-        for xpath in to_exclude:
-            elem_pool -= set(get_elements(root_xpath + xpath))
+        visual_elem = get_element(root_xpath)
+        input_elem = get_elements(f"{root_xpath}//input")
+        hidden_elem = get_elements(
+            f"{root_xpath}//div[contains(@class, 'menu transition')]//a | \
+              {root_xpath}//div[contains(@class, 'menu transition')]//span"
+        )
 
-        text_pool = []
-        for elem in elem_pool:
-            text_pool.append(elem.get_attribute('innerText'))
-            text_pool.append(elem.get_attribute('placeholder'))
+        visual_text = re.split('\n|, ', visual_elem.get_attribute('innerText'))
+        input_plhd = [elem.get_attribute('placeholder') for elem in input_elem]
+        hidden_text = [elem.get_attribute('innerText') for elem in hidden_elem]
+        text_pool = visual_text + input_plhd + hidden_text
+
+        exclude_text = []
+        for xpath in to_exclude:
+            exclude_elem = get_elements(root_xpath + xpath)
+            for elem in exclude_elem:
+                exclude_text += re.split('\n|, ', str(elem.get_attribute('innerText')))
 
         # exclude None, only-digits, empty strings and web-paths
         pure_text[lang] = set([text for text in text_pool if text
                                and any(ch.isalpha() for ch in text)
                                and not re.match('^http[^ ]+$', text)])
 
-        #print([text for text in pure_text[lang]])
-        pure_text['gb'] &= pure_text[lang]
+        pure_text['gb'] &= pure_text[lang] - set(exclude_text)
         click(click_after)
     switch_lang()
     assert not(pure_text['gb']), f"These phrases are not translated: {pure_text['gb']}"

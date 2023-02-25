@@ -28,7 +28,7 @@ def test_edit_profile_loc():
 #https://github.com/ispras/lingvodoc-react/issues/173
 def test_map_search_loc():
     config.driver.get(server_url + '/map_search')
-    check_localization(to_exclude=["//div[@class = 'leaflet']//*"])
+    check_localization(to_exclude=["//div[@class = 'leaflet']"])
 
 #https://github.com/ispras/lingvodoc-react/issues/173
 def test_create_corpus_loc():
