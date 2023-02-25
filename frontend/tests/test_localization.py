@@ -14,7 +14,10 @@ from config import *
 def test_user_context_loc():
     logout()
     login(admin)
-    check_localization(root_xpath="//div[contains(@class, 'top_menu__item_admin')]/div")
+    check_localization(
+        root_xpath="//div[contains(@class, 'top_menu__item_admin')]",
+        to_exclude=["//span[@class = 'top_menu__signed-user']"]
+    )
 
 #https://github.com/ispras/lingvodoc-react/issues/173
 def test_edit_profile_loc():
@@ -33,7 +36,7 @@ def test_map_search_loc():
 #https://github.com/ispras/lingvodoc-react/issues/173
 def test_create_corpus_loc():
     config.driver.get(server_url + '/create_corpus')
-    check_localization()
+    check_localization(click_before=["//a[contains(@class, 'link step')][2]"])
 
 #https://github.com/ispras/lingvodoc-react/issues/120
 def test_view_dict_loc():

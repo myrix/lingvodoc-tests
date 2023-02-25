@@ -538,8 +538,8 @@ def check_localization(root_xpath="//div[contains(@class, 'sc-ieecCq')]",
         visual_elem = get_element(root_xpath)
         input_elem = get_elements(f"{root_xpath}//input")
         hidden_elem = get_elements(
-            f"{root_xpath}//div[contains(@class, 'menu transition')]//a | \
-              {root_xpath}//div[contains(@class, 'menu transition')]//span"
+            f"{root_xpath}//div[contains(@class, 'menu transition')]/a | \
+              {root_xpath}//div[contains(@class, 'menu transition')]/div"
         )
 
         visual_text = re.split('\n|, ', visual_elem.get_attribute('innerText'))
@@ -552,6 +552,10 @@ def check_localization(root_xpath="//div[contains(@class, 'sc-ieecCq')]",
             exclude_elem = get_elements(root_xpath + xpath)
             for elem in exclude_elem:
                 exclude_text += re.split('\n|, ', str(elem.get_attribute('innerText')))
+
+        with open('out.txt', 'w', encoding='utf-8') as f:
+            print(text_pool, file=f)
+            print(exclude_text, file=f)
 
         # exclude None, only-digits, empty strings and web-paths
         pure_text[lang] = set([text for text in text_pool if text
