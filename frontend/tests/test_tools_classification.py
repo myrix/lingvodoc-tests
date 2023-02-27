@@ -34,8 +34,8 @@ def test_create_language():
     time.sleep(1) #do not remove
     waitForXpath("//div[text() = '" + language_01 + "']/../../..//button[text() = 'Create']", 20).click()
     #Add translation in Create language dialog
+    set_text("//div[contains(@class,'lingvo-gist-elem')]/input", language_name_01)
     waitForXpath("//div[contains(@class, 'visible active lingvo-modal2')]//button[text()='Add']").click()
-    set_text("//div[contains(@class,'ui action')]//input", language_name_01)
     click_button_in_dialog('Save')
     time.sleep(1)
     #verify language is created
