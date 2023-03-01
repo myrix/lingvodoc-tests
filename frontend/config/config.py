@@ -51,6 +51,7 @@ def setup_module():
         chrome_options.add_argument("--disable-gpu")
         chrome_options.add_argument("--disable-notifications")
         chrome_options.add_argument("--window-size=1920x1080")
+        chrome_options.add_argument("--enable-precise-memory-info")
         chrome_options.add_argument("--no-sandbox")
         if os.environ.get("HEADLESS", ""):
             chrome_options.add_argument("--headless")

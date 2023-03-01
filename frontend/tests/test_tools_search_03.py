@@ -111,3 +111,39 @@ def test_disable_map_markers():
     time.sleep(5) #wait whether the marker will appear again
     markers2 = get_elements("//div[contains(@class, 'leaflet-marker-icon')]/span")
     assert_equal(len(markers1) - 1, len(markers2), "Marker has not disappeared after it was disabled")
+
+def test_memory_heapsize():
+    import matplotlib.pyplot as plt
+
+    config.driver.get(server_url + '/map_search')
+    waitForXpath("//h3[text() = 'Search']", 15)
+    # set text for search
+    set_text("(//input[@placeholder = 'Search string...'])", 'мать')
+    # select 'Sub string'
+    waitForXpath("//div[text() = 'Full string']").click()
+    waitForXpath("//div[@class = 'visible menu transition']//span[text() = 'Sub string']", before=1).click()
+    waitForXpath("//label[text() =  'Export to XLSX']").click()
+
+    mem = []
+    mem.append(0)
+    count = 100
+    for i in range(count):
+        # click Search
+        waitForXpath("//button[text() = 'Search']", 10, before=1).click()
+        waitForXpath("//div[contains(@class, 'positive message')]/div[contains(text(),'Found')]", 60, before=1)
+        heap_size = config.driver.execute_script("return window.performance.memory.usedJSHeapSize") / (1024 * 1024)
+        mem.append(heap_size)
+        print(f"{i+1}. Used JS heap size in MB: {heap_size :.2f}")
+        # change field for search
+        waitForXpath("//div[contains(@class, 'search selection')]", before=1).click()
+        waitForXpath(f"//div[@class = 'visible menu transition']/div[{(i % 5) + 1}]", before=1).click()
+
+        #stage just after GC
+        if (mem[i] - mem[i+1] > 150):
+            print('>>> Invoked GC <<<') #set breakpoint here on debug
+
+    plt.plot(range(count+1), mem)
+    plt.xticks(range(0, count+1, 5))
+    plt.ylabel("MB")
+    plt.savefig('js_mem_timeline.png')
+    plt.close()
