@@ -134,13 +134,14 @@ def test_memory_heapsize():
         heap_size = config.driver.execute_script("return window.performance.memory.usedJSHeapSize") / (1024 * 1024)
         mem.append(heap_size)
         print(f"{i+1}. Used JS heap size in MB: {heap_size :.2f}")
-        # change field for search
-        waitForXpath("//div[contains(@class, 'search selection')]", before=1).click()
-        waitForXpath(f"//div[@class = 'visible menu transition']/div[{(i % 5) + 1}]", before=1).click()
 
         #stage just after GC
         if (mem[i] - mem[i+1] > 150):
             print('>>> Invoked GC <<<') #set breakpoint here on debug
+
+        # change field for next search
+        waitForXpath("//div[contains(@class, 'search selection')]", before=1).click()
+        waitForXpath(f"//div[@class = 'visible menu transition']/div[{(i % 5) + 1}]", before=1).click()
 
     plt.plot(range(count+1), mem)
     plt.xticks(range(0, count+1, 5))

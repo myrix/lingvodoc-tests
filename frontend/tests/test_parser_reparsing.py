@@ -119,5 +119,5 @@ def test_update_valency_data():
     waitForXpath(persp_block + update_button, before=2).click()
     waitForXpathDisappear(persp_block + "//span[text() = 'Updating valency data...']", timeout=60)
     # check that there is no error
-    waitForXpath("//div[contains(@class,'ui green') and contains(text(), 'Updated valency data.')]", 60)
+    waitForXpath("//div[contains(@class,'green message') and contains(text(), 'Updated valency data.')]", 60)
     assert_xpath_found("//div[starts-with(@class,'ui red message')]", timeout=5)
