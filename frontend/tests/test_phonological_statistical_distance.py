@@ -30,7 +30,7 @@ def test_phonological_delete_task():
     time.sleep(1) #do not remove
     waitForXpath("//div[text() = 'Phonological statistical distance computation']/..//div[text() = '(1/1) Finished']", 25)
     # Check that there was no error message in the operation
-    assert_xpath_found("//div[text() = 'Phonological statistical distance computation']/..//div[contains(text(), '(1/1) Finished (ERROR)')]",
+    assert_xpath_absent("//div[text() = 'Phonological statistical distance computation']/..//div[contains(text(), '(1/1) Finished (ERROR)')]",
                        timeout=5,
                        assert_msg="Error message <(1/1) Finished (ERROR)> found!")
     #delete task

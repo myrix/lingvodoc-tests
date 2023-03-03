@@ -85,7 +85,7 @@ def test_remove_dictionary():
     click_button_in_dialog("OK")
     waitForXpathDisappear("//div[contains(@class, 'dropdown')]/div[text() = '" + new_dictionary + "']", 20)
     # check that there is no error
-    assert_xpath_found("//div[starts-with(@class,'ui red message')]", timeout=5)
+    assert_xpath_absent("//div[starts-with(@class,'ui red message')]", timeout=5)
 
 def delete_task():
     click_tasks_button()

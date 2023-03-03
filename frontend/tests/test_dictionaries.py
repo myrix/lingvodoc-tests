@@ -146,3 +146,17 @@ def test_click_paradigm_link():
     waitForXpath("//button[contains(@class, 'lingvo-labeled-button') and starts-with(text(), 'Paradigm and contexts  (')]").click()
     waitForXpath("//a[starts-with(text(), 'Paradigms:')]", 20, before=2).click()
     waitForXpath("//div[@class = 'header' and text() = 'Paradigms']")
+
+#https://github.com/ispras/lingvodoc-react/issues/146
+def test_set_dict_years():
+    cdriver().get(server_url + '/create_dictionary')
+    waitForXpath("//div[text() = 'Dictionary names and metadata']", before=3).click()
+    years_field = "//label[text() = 'Years']/.."
+    years_value = generate_unique_name()
+    waitForXpath(years_field + '//input').send_keys(years_value)
+    waitForXpath(f"{years_field}//span[. = 'Add {years_value}']")
+    waitForXpath(years_field + '//input').send_keys(Keys.ENTER)
+    new_item = f"{years_field}//a[@value = '{years_value}' and text() = '{years_value}']"
+    waitForXpath(new_item, before=1)
+    waitForXpath(new_item + "/i[@class = 'delete icon']", before=1).click()
+    assert_xpath_absent(new_item, 'Deleted years are still exist')

@@ -85,6 +85,6 @@ def test_selected_by_default():
     create_valency_data(perspective_01)
     waitForXpath("//div[not(contains(@class, 'checked'))]/label[contains(., 'Selected by default:')]", before=1).click()
     waitForXpath("//button[text() = 'Accept all selected']", before=1).click()
-    assert_xpath_found("//div[starts-with(@class,'ui red message')]", timeout=5)
+    assert_xpath_absent("//div[starts-with(@class,'ui red message')]", timeout=5)
     waitForXpath("//button[text() = 'Reject all selected']", before=1).click()
-    assert_xpath_found("//div[starts-with(@class,'ui red message')]", timeout=5)
+    assert_xpath_absent("//div[starts-with(@class,'ui red message')]", timeout=5)

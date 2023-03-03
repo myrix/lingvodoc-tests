@@ -30,7 +30,7 @@ def test_acoustic_delete_task():
     waitForXpath("//div[text() = '" + Cognate_acoustic_analysis + "']/..//div[text() = '(5/5) Finished']", 2000)
     waitForXpath("//div[@class = 'lingvo-task__link']/a[contains(text(), '.xlsx')]")
     # Check that there was no error message in the operation
-    assert_xpath_found("//div[text() = 'Cognate acoustic analysis']/..//div[contains(text(), '(1/1) Finished (ERROR)')]",
+    assert_xpath_absent("//div[text() = 'Cognate acoustic analysis']/..//div[contains(text(), '(1/1) Finished (ERROR)')]",
                        timeout=5,
                        assert_msg="Error message <(1/1) Finished (ERROR)> found!")
 

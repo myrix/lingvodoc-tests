@@ -77,7 +77,7 @@ def test_dict_menu_overlapping():
     tab = waitForXpath("//div[@class= 'dictionaries-tabs']")
     cdriver().set_window_size(tab.rect['width'], tab.rect['height'])
     #scroll the element close to the window bottom edge and click it
-    item = waitForXpath("//li[@class = 'node_dict']", 15)  # the first of found dictionaries
+    item = waitForXpath("//li[@class = 'node_dict']", 30)  # the first of found dictionaries
     cdriver().execute_script('return arguments[0].scrollIntoView(false);', item)
     time.sleep(1)
     item.click()

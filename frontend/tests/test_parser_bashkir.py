@@ -163,7 +163,7 @@ def test_save_markup():
     #click Save in markup dialog
     click_button_in_dialog("Save")
     #check that there is no error
-    assert_xpath_found("//div[starts-with(@class,'ui red')]", timeout=5)
+    assert_xpath_absent("//div[starts-with(@class,'ui red')]", timeout=5)
     click_button_in_dialog("Close")
     #dialog should disapear
     assert_equal(len(get_elements("//div[contains(@class,'header') and contains(text(), 'Text markup')]")), 0, "Text markup dialog should disappear")
