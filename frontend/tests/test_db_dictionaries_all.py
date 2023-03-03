@@ -68,6 +68,25 @@ def test_filter_language():
     #verify navigation
     waitForXpath("//li[contains(@class, 'highlighted')]/span[text() = 'Udeghe']")
 
+#https://github.com/ispras/lingvodoc-react/issues/123
+def test_dict_menu_overlapping():
+    cdriver().get(server_url + '/dictionaries_all')
+    waitForXpath("//a[text() = 'Table of contents']", 15)
+    waitForXpath("//input[@class = 'search']").send_keys('Ket', Keys.ENTER)
+    #reduce window size
+    tab = waitForXpath("//div[@class= 'dictionaries-tabs']")
+    cdriver().set_window_size(tab.rect['width'], tab.rect['height'])
+    #scroll the element close to the window bottom edge and click it
+    item = waitForXpath("//li[@class = 'node_dict']", 15)  # the first of found dictionaries
+    cdriver().execute_script('return arguments[0].scrollIntoView(false);', item)
+    time.sleep(1)
+    item.click()
+    #check the menu position
+    menu = waitForXpath("//div[@class = 'menu transition visible']")
+    menu_bottom = menu.rect['y'] + menu.rect['height']
+    cdriver().maximize_window()
+    assert menu_bottom < tab.rect['height'], "Menu is overlapped by the window edge"
+
 #TBD: add more tests 
 # click Lingvodoc 3.0  
 #logout and test filter_language
