@@ -153,10 +153,12 @@ def test_set_dict_years():
     waitForXpath("//div[text() = 'Dictionary names and metadata']", before=3).click()
     years_field = "//label[text() = 'Years']/.."
     years_value = generate_unique_name()
+    #enter unique value
     waitForXpath(years_field + '//input').send_keys(years_value)
     waitForXpath(f"{years_field}//span[. = 'Add {years_value}']")
     waitForXpath(years_field + '//input').send_keys(Keys.ENTER)
     new_item = f"{years_field}//a[@value = '{years_value}' and text() = '{years_value}']"
     waitForXpath(new_item, before=1)
-    waitForXpath(new_item + "/i[@class = 'delete icon']", before=1).click()
-    assert_xpath_absent(new_item, 'Deleted years are still exist')
+    #delete the new item and check that the new value is still in the list
+    waitForXpath(new_item + "/i[@class = 'delete icon']").click()
+    waitForXpath(f"{years_field}//span[@class = 'text' and text() = '{years_value}']", before=1)
