@@ -11,7 +11,7 @@ dictionary_name_01 = 'Dictionary of Kalmyk language'
 date_stamp = str(datetime.datetime.now())[-4:]
 perspective_name_01 = 'Test_new_perspective' + date_stamp
 
-
+#https://github.com/ispras/lingvodoc-react/issues/456
 #https://github.com/ispras/lingvodoc-react/issues/782
 def test_create_new_perspective():
     logout()
