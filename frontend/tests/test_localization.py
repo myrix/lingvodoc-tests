@@ -61,3 +61,12 @@ def test_user_sign_loc():
         click_before=["//div[@class = 'sign_in']"],
         click_after=["//i[@class = 'close icon']"],
     )
+
+#https://github.com/ispras/lingvodoc-react/issues/723
+def test_localization_lag():
+    waitForXpath("//div[contains(@class, 'top_menu__item_locale')]", 15).click()
+    waitForXpath("//i[@class = 'ru flag']", before=1).click()
+    waitForXpath("//label[text() = 'Языковые базы данных']", 0.1, before=0)
+    waitForXpath("//div[contains(@class, 'top_menu__item_locale')]", 15).click()
+    waitForXpath("//i[@class = 'gb flag']", before=1).click()
+    waitForXpath("//label[text() = 'Language databases']", 0.1, before=0)
