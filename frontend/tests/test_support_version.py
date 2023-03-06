@@ -26,6 +26,11 @@ def test_frontend_version():
     element_text = waitForXpath("//span[text() = 'Frontend:']/following-sibling::span").text
     assert_true(element_text)
 
+# https://github.com/ispras/lingvodoc-react/issues/453
+def test_uniparser_versions():
+    element_text = waitForXpath("//span[starts-with(text(), 'uniparser-')]/following-sibling::span").text
+    assert_true(element_text)
+
 def test_back():
     config.driver.back()
     time.sleep(1)
