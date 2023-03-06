@@ -70,3 +70,8 @@ def test_localization_lag():
     waitForXpath("//div[contains(@class, 'top_menu__item_locale')]", 15).click()
     waitForXpath("//i[@class = 'gb flag']", before=1).click()
     waitForXpath("//label[text() = 'Language databases']", 0.1, before=0)
+
+#https://github.com/ispras/lingvodoc-react/issues/626
+def test_creators_loc():
+    cdriver().get(server_url + '/authors')
+    check_localization()
