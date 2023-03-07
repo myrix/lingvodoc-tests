@@ -514,9 +514,9 @@ def upload_and_apply_parser(corpus_url, parser_file, parser_name):
     waitForXpath(parser_xpath)
     return parser_xpath
 
-
 def check_localization(root_xpath="//div[contains(@class, 'sc-ieecCq')]",
-                       to_exclude=[], click_before=[], click_after=[]):
+                       to_exclude=[], click_before=[], click_after=[],
+                       comment=""):
     #to do smth before and after the main process
     def click(to_click=[]):
         for xpath in to_click:
@@ -528,7 +528,8 @@ def check_localization(root_xpath="//div[contains(@class, 'sc-ieecCq')]",
     def switch_lang(lang='gb'):
         waitForXpath("//div[contains(@class, 'top_menu__item_locale')]", 15).click()
         waitForXpath(f"//i[@class = '{lang} flag']", before=1).click()
-        refresh()
+        time.sleep(1)
+        #refresh()
 
     #main
     pure_text = {}
@@ -536,7 +537,7 @@ def check_localization(root_xpath="//div[contains(@class, 'sc-ieecCq')]",
         switch_lang(lang)
         click(click_before)
 
-        visual_elem = get_element(root_xpath)
+        visual_elem = waitForXpath(root_xpath, 30)
         input_elem = get_elements(f"{root_xpath}//input")
         hidden_elem = get_elements(
             f"{root_xpath}//div[contains(@class, 'menu transition')]/a | \
@@ -566,4 +567,4 @@ def check_localization(root_xpath="//div[contains(@class, 'sc-ieecCq')]",
         pure_text['gb'] &= pure_text[lang] - set(exclude_text)
         click(click_after)
     switch_lang()
-    assert not(pure_text['gb']), f"These phrases are not translated: {pure_text['gb']}"
+    assert not(pure_text['gb']), f"[{comment}] These phrases are not translated: {pure_text['gb']}"

@@ -75,3 +75,22 @@ def test_localization_lag():
 def test_creators_loc():
     cdriver().get(server_url + '/authors')
     check_localization()
+
+#https://github.com/ispras/lingvodoc-react/issues/871
+def test_cognate_loc():
+    cdriver().get(server_url + '/dictionary/657/3/perspective/657/4/view')
+    tools = "//div[contains(@class, 'lingvo-dropdown-item_tools')]"
+    cognates = ["Cognate acoustic analysis",
+                "Cognate analysis",
+                "Cognate multi-language analysis",
+                "Cognate multi-language reconstruction",
+                "Cognate multi-language suggestions",
+                "Cognate reconstruction",
+                "Cognate suggestions"]
+    for num, comment in enumerate(cognates):
+        check_localization(
+            root_xpath="//div[contains(@class, 'lingvo-modal2')]",
+            click_before=[tools, f"{tools}//div[@class = 'item'][{num+1}]"],
+            click_after=["//i[@class = 'close icon']"],
+            comment=comment
+        )
