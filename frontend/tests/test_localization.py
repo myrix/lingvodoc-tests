@@ -37,7 +37,8 @@ def test_map_search_loc():
 def test_create_corpus_loc():
     config.driver.get(server_url + '/create_corpus')
     check_localization(click_before=["//a[contains(@class, 'link step')][3]",
-                                     "//button[contains(@class, 'positive')]"])
+                                     "//button[contains(@class, 'positive')]"],
+                                     comment="Add perspectives")
 
 #https://github.com/ispras/lingvodoc-react/issues/120
 def test_view_dict_loc():

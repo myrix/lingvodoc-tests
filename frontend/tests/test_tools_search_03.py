@@ -145,6 +145,7 @@ def test_memory_heapsize():
 
     plt.plot(range(count+1), mem)
     plt.xticks(range(0, count+1, 5))
+    plt.xlabel("Search iterations")
     plt.ylabel("MB")
     plt.savefig('js_mem_timeline.png')
     plt.close()
