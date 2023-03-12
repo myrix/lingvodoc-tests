@@ -136,7 +136,7 @@ def test_memory_heapsize():
         print(f"{i+1}. Used JS heap size in MB: {heap_size :.2f}")
 
         #stage just after GC
-        if (mem[i] - mem[i+1] > 150):
+        if (mem[i] - mem[i+1] > 100):
             print('>>> Invoked GC <<<') #set breakpoint here on debug
 
         # change field for next search

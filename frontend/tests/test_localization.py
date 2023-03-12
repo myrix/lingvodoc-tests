@@ -68,6 +68,15 @@ def test_cognate_loc():
             comment=comment
         )
 
+#https://github.com/ispras/lingvodoc-react/issues/231
+def test_merge_suggestions_loc():
+    cdriver().get(server_url + '/dictionary/1733/13474/perspective/1733/13475/merge')
+    waitForXpath("//a[text() = 'Merge suggestions']", 15, before=2)
+    waitForXpath("//button[text() = 'View suggestions']", 10).click()
+    waitForXpath("//div[contains(text(), 'Group #0')]", 10, before=2)
+    check_localization(to_exclude=["//span[@class = 'lingvo-entry-content']"],
+                       comment='Merge suggestions')
+
 #https://github.com/ispras/lingvodoc-react/issues/119
 def test_user_sign_loc():
     logout()

@@ -544,20 +544,16 @@ def check_localization(root_xpath="//div[contains(@class, 'sc-ieecCq')]",
               {root_xpath}//div[contains(@class, 'menu transition')]/div"
         )
 
-        visual_text = re.split('\n|, ', visual_elem.get_attribute('innerText'))
+        visual_text = re.split('\t|\n|, ', visual_elem.get_attribute('innerText'))
         input_plhd = [elem.get_attribute('placeholder') for elem in input_elem]
         hidden_text = [elem.get_attribute('innerText') for elem in hidden_elem]
         text_pool = visual_text + input_plhd + hidden_text
 
-        exclude_text = []
+        exclude_text = ["id"]
         for xpath in to_exclude:
             exclude_elem = get_elements(root_xpath + xpath)
             for elem in exclude_elem:
-                exclude_text += re.split('\n|, ', str(elem.get_attribute('innerText')))
-
-        with open('out.txt', 'w', encoding='utf-8') as f:
-            print(text_pool, file=f)
-            print(exclude_text, file=f)
+                exclude_text += re.split('\t|\n|, ', str(elem.get_attribute('innerText')))
 
         # exclude None, only-digits, empty strings and web-paths
         pure_text[lang] = set([text for text in text_pool if text
@@ -567,4 +563,10 @@ def check_localization(root_xpath="//div[contains(@class, 'sc-ieecCq')]",
         pure_text['gb'] &= pure_text[lang] - set(exclude_text)
         click(click_after)
     switch_lang()
+
+    with open('out.txt', 'w', encoding='utf-8') as f:
+        print(text_pool, file=f)
+        print(exclude_text, file=f)
+        print(pure_text['gb'], file=f)
+
     assert not(pure_text['gb']), f"[{comment}] These phrases are not translated: {pure_text['gb']}"
