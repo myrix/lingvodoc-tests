@@ -162,3 +162,47 @@ def test_set_dict_years():
     #delete the new item and check that the new value is still in the list
     waitForXpath(new_item + "/i[@class = 'delete icon']").click()
     waitForXpath(f"{years_field}//span[@class = 'text' and text() = '{years_value}']", before=1)
+
+#https://github.com/ispras/lingvodoc-react/issues/436
+def test_dict_create_date():
+    dict = "/dictionary/657/3/perspective/657/4/view"
+    corp = "/dictionary/738/12392/perspective/738/12395/view"
+    dd = "(//div[contains(@class, 'lingvo-dropdown-inline_perspective')])"
+    pp = "//span[text() = 'Properties']"
+
+    for item in dict, corp:
+        cdriver().get(server_url + item)
+        time.sleep(3)
+        for sub in 1,2:
+            waitForXpath(f'{dd}[{sub}]', before=1).click()
+            waitForXpath(f'{dd}[{sub}]{pp}').click()
+            waitForXpath("//div[contains(@class, 'lingvo-modal2')]"
+                         "//p[contains(text(), 'Created by')]"
+                         "/following-sibling::p[contains(text(), 'Created at')]"
+                         "/following-sibling::p[contains(text(), 'Last modified at')]")
+            close_dialog_x()
+
+#https://github.com/ispras/lingvodoc-react/issues/431
+def test_dicts_ordering():
+    from datetime import datetime
+
+    tree = "/dictionaries_all?language=1632%2C6", "/corpora_all?language=1105%2C28"
+    dict = "(//li[@class = 'node_lang'][1]/ul/li[@class = 'node_dict']/div)"
+    dd = "//div[contains(@class, 'lingvo-dropdown-inline_perspective')]"
+    pp = "//span[text() = 'Properties']"
+
+    for tr in tree:
+        cdriver().get(server_url + tr)
+        num = len(get_elements(dict))
+
+        dates = []
+        for i in range(1, num+1, num//5):
+            cdriver().get(server_url + tr)
+            waitForXpath(f"{dict}[{i}]").click()
+            waitForXpath(f"{dict}[{i}]//a").click()
+            waitForXpath(dd, before=2).click()
+            waitForXpath(dd+pp).click()
+            created = waitForXpath("//div[contains(@class, 'lingvo-modal2')]//p[contains(text(), 'Created at')]").text
+            dates.append(datetime.strptime(created, "Created at: %m/%d/%Y, %I:%M:%S %p"))
+
+        assert sorted(dates, reverse=False  ) == dates, "Dictionaries order is not from newest to older"
