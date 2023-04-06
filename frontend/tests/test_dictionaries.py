@@ -205,4 +205,4 @@ def test_dicts_ordering():
             created = waitForXpath("//div[contains(@class, 'lingvo-modal2')]//p[contains(text(), 'Created at')]").text
             dates.append(datetime.strptime(created, "Created at: %m/%d/%Y, %I:%M:%S %p"))
 
-        assert sorted(dates, reverse=False  ) == dates, "Dictionaries order is not from newest to older"
+        assert sorted(dates, reverse=True) == dates, "Dictionaries order is not from newest to older"
