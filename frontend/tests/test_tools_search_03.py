@@ -112,6 +112,7 @@ def test_disable_map_markers():
     markers2 = get_elements("//div[contains(@class, 'leaflet-marker-icon')]/span")
     assert_equal(len(markers1) - 1, len(markers2), "Marker has not disappeared after it was disabled")
 
+#https://github.com/ispras/lingvodoc-react/issues/950
 def test_memory_heapsize():
     import matplotlib.pyplot as plt
 
@@ -149,3 +150,16 @@ def test_memory_heapsize():
     plt.ylabel("MB")
     plt.savefig('js_mem_timeline.png')
     plt.close()
+
+#https://github.com/ispras/lingvodoc-react/issues/384
+def test_map_search_colors():
+    colors=[]
+    for i in range(2):
+        cdriver().get(server_url + '/map_search')
+        plus = waitForXpath("//button[text() = '+']", before=2)
+        for _ in range(5):
+            plus.click()
+            time.sleep(1)
+        labels = get_elements("//div[contains(@class, 'searches-lables')]/a")
+        colors.append([lbl.value_of_css_property('background-color') for lbl in labels])
+        assert colors[i] == colors[i-1], "Map search colors order is not constant"
