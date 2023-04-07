@@ -54,6 +54,22 @@ def test_localization():
     open_initial_page()
     check_localization()
 
+#https://github.com/ispras/lingvodoc-react/issues/156
+def test_low_resolution():
+    open_initial_page()
+    cdriver().set_window_size(512, 512)
+    logo = get_element("//span[@class='lingvodoc-logo']")
+    username = get_element("//span[@class = 'top_menu__signed-user']")
+    usericon = get_element("//img[contains(@class, 'top_menu__signed-icon')]")
+    eng = get_element("//div[contains(@class, 'top_menu__item_locale')]/div[text() = ' Eng']")
+    flag = get_element("//div[contains(@class, 'top_menu__item_locale')]/i[@class = 'gb flag']")
+
+    assert (not username.is_displayed()
+            and usericon.is_displayed()
+            and not eng.is_displayed()
+            and flag.is_displayed()
+            and logo.is_displayed())
+
 #TBD: add more tests for
 # user_submenu
 # tasks_submenu
