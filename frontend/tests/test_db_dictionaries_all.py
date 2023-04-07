@@ -74,13 +74,13 @@ def test_dict_menu_overlapping():
     waitForXpath("//a[text() = 'Table of contents']", 15)
     waitForXpath("//input[@class = 'search']").send_keys('Ket', Keys.ENTER)
     #reduce window size
-    tab = waitForXpath("//div[@class= 'dictionaries-tabs']")
+    tab = waitForXpath("//div[@class = 'dictionaries-tabs']")
     cdriver().set_window_size(tab.rect['width'], tab.rect['height'])
     #scroll the element close to the window bottom edge and click it
     item = waitForXpath("//li[@class = 'node_dict']", 30)  # the first of found dictionaries
     cdriver().execute_script('return arguments[0].scrollIntoView(false);', item)
     time.sleep(1)
-    item.click()
+    item.find_element(By.XPATH, "//div[contains(@class, 'lingvo-dropdown-inline_perspectives')]").click()
     #check the menu position
     menu = waitForXpath("//div[@class = 'menu transition visible']")
     menu_bottom = menu.rect['y'] + menu.rect['height']
