@@ -163,3 +163,23 @@ def test_map_search_colors():
         labels = get_elements("//div[contains(@class, 'searches-lables')]/a")
         colors.append([lbl.value_of_css_property('background-color') for lbl in labels])
         assert colors[i] == colors[i-1], "Map search colors order is not constant"
+
+#https://github.com/ispras/lingvodoc-react/issues/122
+def test_languages_searcg():
+    pages = ['/languages',
+             '/create_dictionary',
+             '/create_corpus']
+
+    for page in pages:
+        cdriver().get(server_url + page)
+        search = waitForXpath("//input[@placeholder = 'Search']", before=2)
+        search.send_keys("uralic")
+        left = search.find_element_by_xpath("../../button/i[contains(@class, 'left')]")
+        right = search.find_element_by_xpath("../../button/i[contains(@class, 'right')]")
+        one_from = search.find_element_by_xpath("../../span[starts-with(text(), '1 / ')]")
+        focus1 = search.find_element_by_xpath("../../..//div[contains(@class, 'rst__rowSearchFocus')]//span").text
+        right.click()
+        two_from = search.find_element_by_xpath("../../span[starts-with(text(), '2 / ')]")
+        focus2 = search.find_element_by_xpath("../../..//div[contains(@class, 'rst__rowSearchFocus')]//span").text
+        assert left and right and one_from and two_from and focus1 != focus2, \
+            f'[{page}] Something wrong with language search functionality'
