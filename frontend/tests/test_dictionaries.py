@@ -206,3 +206,17 @@ def test_dicts_ordering():
             dates.append(datetime.strptime(created, "Created at: %m/%d/%Y, %I:%M:%S %p"))
 
         assert sorted(dates, reverse=True) == dates, "Dictionaries order is not from newest to older"
+
+#https://github.com/ispras/lingvodoc-react/issues/127
+def test_header_on_scrolling():
+    cdriver().get(server_url + '/dictionary/2639/4263/perspective/2639/4267/edit')
+    table = "//table[contains(@class, 'lingvo-perspective-table')]"
+    btns = waitForXpath("//div[@class = 'lingvo-perspective-buttons']")
+    head = waitForXpath(table + '/thead')
+    row_20 = waitForXpath(table + '/tbody/tr[20]')
+    top_y = btns.rect['y'], head.rect['y']
+    scroll_to(row_20)
+    print(top_y, (btns.rect['y'], head.rect['y']))
+    # TODO: get current coordinates of sticky header
+    # actually head.rect['y'] == -1780 now
+    assert top_y[0] == btns.rect['y'], 'Top buttons and/or table head are moved on scrolling'
