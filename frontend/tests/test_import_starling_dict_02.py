@@ -41,6 +41,10 @@ def set_field_type(column_name, field_type):
 
 # Testing https://github.com/ispras/lingvodoc-react/issues/700, #699
 def test_import_starling_dict():
+    def check_disabled_button(text_msg, text_btn='Next Step'):
+        assert (get_element(f"//div[text() = '{text_msg}']") and
+                not get_element(f"//button[text() = '{text_btn}']"))
+
     upload_file_in_my_file(file_01, 'Starling/CSV')
     #verify that file is uploaded
     my_file_search(file_01)
@@ -49,8 +53,10 @@ def test_import_starling_dict():
     assert_equal(len(get_elements("//table/tbody/tr")), 1, "we should have only 1 match in the table")
     open_initial_page()
     submenu('Dashboard', 'Import Excel and Starling dictionaries')
+    check_disabled_button('Please use at least one Starling column.')  #384
     waitForXpath("//div[@class = 'linker']//i[@class = 'dropdown icon']").click()
     waitForXpath("//div//span[text() = '" + file_01 + "']").click()
+    check_disabled_button('Please use at least one Starling column.')  #384
     #keep all (5 elements) +verify the order #776
     waitForXpath("//div[@class = 'blob-columns']//button[1][text() = '" + word_01 + "']").click()
     waitForXpath("//div[contains(@class, 'flowing popup')]//*[text() = 'Keep']").click()
@@ -64,6 +70,7 @@ def test_import_starling_dict():
     waitForXpath("//div[contains(@class, 'flowing popup')]//*[text() = 'Keep']").click()
     #click Next Step
     waitForXpath("//button[contains(@class, 'fluid button') and text() = 'Next Step']").click()
+    check_disabled_button('Please map all Starling columns to Lingvodoc types.')  #384
     #verify the order of buttons #776
     waitForXpath("//div[@class = 'blob-columns']/div[1]//button[text() = '" + word_01 + "']")
     waitForXpath("//div[@class = 'blob-columns']/div[2]//button[text() = '" + word_02 + "']")
@@ -80,9 +87,19 @@ def test_import_starling_dict():
     waitForXpath("//button[text() = '" + word_01 + "']").click()
     #click Next Step
     waitForXpath("//button[contains(@class, 'fluid button') and text() = 'Next Step']").click()
+    # 384
+    check_disabled_button(
+        'Please select parent language and specify at least one translation for each Starling dictionary.',
+        'Submit')
+    ###
     #select parent language
     waitForXpath("//button[contains(@class, 'button') and text() = 'Select Parent Language']").click()
     waitForXpath("//span[text() = '" + parent_language + "']/../..//button[text() = 'Select']", 20).click()
+    # 384
+    check_disabled_button(
+        'Please select parent language and specify at least one translation for each Starling dictionary.',
+        'Submit')
+    ###
     #fill in Translation for English  field
     set_text("(//div[@class='ui input']//input)[2]", dictionary_name_en)
     #submit

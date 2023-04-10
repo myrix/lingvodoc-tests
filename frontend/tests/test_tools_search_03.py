@@ -151,7 +151,7 @@ def test_memory_heapsize():
     plt.savefig('js_mem_timeline.png')
     plt.close()
 
-#https://github.com/ispras/lingvodoc-react/issues/384
+#https://github.com/ispras/lingvodoc-react/issues/394
 def test_map_search_colors():
     colors=[]
     for i in range(2):
