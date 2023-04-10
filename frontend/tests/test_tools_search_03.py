@@ -165,7 +165,7 @@ def test_map_search_colors():
         assert colors[i] == colors[i-1], "Map search colors order is not constant"
 
 #https://github.com/ispras/lingvodoc-react/issues/122
-def test_languages_searcg():
+def test_languages_search():
     pages = ['/languages',
              '/create_dictionary',
              '/create_corpus']
@@ -182,4 +182,4 @@ def test_languages_searcg():
         two_from = search.find_element_by_xpath("../../span[starts-with(text(), '2 / ')]")
         focus2 = search.find_element_by_xpath("../../..//div[contains(@class, 'rst__rowSearchFocus')]//span").text
         assert left and right and one_from and two_from and focus1 != focus2, \
-            f'[{page}] Something wrong with language search functionality'
+            f'[{page}] Something wrong with languages search functionality'
