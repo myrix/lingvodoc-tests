@@ -161,6 +161,13 @@ def test_hidden_perspective_access():
     waitForXpath("//div[contains(text(),'Tools')]")
     waitForXpath("//a[contains(text(),'View published')]")
 
+#https://github.com/ispras/lingvodoc-react/issues/733
+def test_perspective_info_loading():
+    open_initial_page()
+    cdriver().get(server_url + '/dictionary/4830/23/perspective/4830/27/edit')
+    # Minimal time
+    waitForXpath("//button[text() = 'Add lexical entry']", 0, before=0)
+
 def test_hidden_perspective_no_access():
     #https://github.com/ispras/lingvodoc-react/issues/389
     logout()
@@ -172,10 +179,3 @@ def test_hidden_perspective_no_access():
     text_to_verify_02 = 't have permissions to access it.'
     waitForXpath("//div[contains(text(),'" + text_to_verify_01 + "')]")
     waitForXpath("//div[contains(text(),'" + text_to_verify_02 + "')]", 2)
-
-#https://github.com/ispras/lingvodoc-react/issues/733
-def test_perspective_info_loading():
-    open_initial_page()
-    cdriver().get(server_url + '/dictionary/4830/23/perspective/4830/27/edit')
-    # Minimal time
-    waitForXpath("//button[text() = 'Add lexical entry']", 0, before=0)
