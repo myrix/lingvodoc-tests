@@ -212,11 +212,9 @@ def test_header_on_scrolling():
     cdriver().get(server_url + '/dictionary/2639/4263/perspective/2639/4267/edit')
     table = "//table[contains(@class, 'lingvo-perspective-table')]"
     btns = waitForXpath("//div[@class = 'lingvo-perspective-buttons']")
-    head = waitForXpath(table + '/thead')
+    head = waitForXpath(table + '/thead/tr/th')
     row_20 = waitForXpath(table + '/tbody/tr[20]')
     top_y = btns.rect['y'], head.rect['y']
     scroll_to(row_20)
     print(top_y, (btns.rect['y'], head.rect['y']))
-    # TODO: get current coordinates of sticky header
-    # actually head.rect['y'] == -1780 now
-    assert top_y[0] == btns.rect['y'], 'Top buttons and/or table head are moved on scrolling'
+    assert top_y == (btns.rect['y'], head.rect['y']), 'Top buttons and/or table head are moved on scrolling'

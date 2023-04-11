@@ -166,20 +166,31 @@ def test_map_search_colors():
 
 #https://github.com/ispras/lingvodoc-react/issues/122
 def test_languages_search():
+    word = "uralic"
+    focus = "../../..//div[contains(@class, 'rst__rowSearchFocus')]//span"
     pages = ['/languages',
              '/create_dictionary',
              '/create_corpus']
 
     for page in pages:
+        err_msg = f'[{page}] Something wrong with languages search functionality'
+
         cdriver().get(server_url + page)
         search = waitForXpath("//input[@placeholder = 'Search']", before=2)
-        search.send_keys("uralic")
+        search.send_keys(word)
+
         left = search.find_element_by_xpath("../../button/i[contains(@class, 'left')]")
         right = search.find_element_by_xpath("../../button/i[contains(@class, 'right')]")
-        one_from = search.find_element_by_xpath("../../span[starts-with(text(), '1 / ')]")
-        focus1 = search.find_element_by_xpath("../../..//div[contains(@class, 'rst__rowSearchFocus')]//span").text
-        right.click()
-        two_from = search.find_element_by_xpath("../../span[starts-with(text(), '2 / ')]")
-        focus2 = search.find_element_by_xpath("../../..//div[contains(@class, 'rst__rowSearchFocus')]//span").text
-        assert left and right and one_from and two_from and focus1 != focus2, \
-            f'[{page}] Something wrong with languages search functionality'
+        nth_from = search.find_element_by_xpath("../../span[starts-with(text(), '1 / ')]")
+        focus1 = search.find_element_by_xpath(focus).text
+        assert left and right and nth_from and re.search(word, focus1, re.IGNORECASE), err_msg
+
+        right.click(); time.sleep(1)
+        nth_from = search.find_element_by_xpath("../../span[starts-with(text(), '2 / ')]")
+        focus2 = search.find_element_by_xpath(focus).text
+        assert nth_from and focus1 != focus2 and re.search(word, focus2, re.IGNORECASE), err_msg
+
+        left.click(); time.sleep(1)
+        nth_from = search.find_element_by_xpath("../../span[starts-with(text(), '1 / ')]")
+        focus3 = search.find_element_by_xpath(focus).text
+        assert nth_from and focus1 == focus3, err_msg
