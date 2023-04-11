@@ -111,6 +111,12 @@ def test_corpus_perspective_add():
 
 def test_corpus_open_created():
     waitForXpath("//a[text() = 'here']").click()
+    ### 233
+    table = "//table[contains(@class, 'lingvo-perspective-table')]"
+    waitForXpath(table + "/thead//label[text() = 'Sound']")
+    waitForXpath(table + "/thead//label[text() = 'Markup']")
+    waitForXpath(table + "/thead//label[text() = 'Comment']")
+    ###
     #verify that page with Edit, Add lexical entry button opens
     waitForXpath("//button[text() = 'Add lexical entry']", 10)
     #TBD: add more verification points (names etc) Uralic - Test_translation - Test_perspective translation
