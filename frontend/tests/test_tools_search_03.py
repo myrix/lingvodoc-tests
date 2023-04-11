@@ -194,3 +194,61 @@ def test_languages_search():
         nth_from = search.find_element_by_xpath("../../span[starts-with(text(), '1 / ')]")
         focus3 = search.find_element_by_xpath(focus).text
         assert nth_from and focus1 == focus3, err_msg
+
+#https://github.com/ispras/lingvodoc-react/issues/940
+def test_empty_search():
+    def refresh_mode(mode):
+        refresh()
+        waitForXpath(f"//div[text() = 'OR/AND mode']/..//label[text() = '{mode}']", 10).click()
+        time.sleep(1)
+
+    srch_btn = "//button[text() = 'Search']"
+    is_found = "//div[@class = 'ui positive message']/div[starts-with(text(), 'Found ')]"
+
+    cdriver().get(server_url + '/map_search')
+
+    for mode in 'OR', 'AND':
+
+        # Empty field kind and search string
+        refresh_mode(mode)
+        waitForXpath(srch_btn).click()
+        waitForXpath(is_found, 20, before=1)
+
+        # Empty field kind
+        waitForXpath("//input[@placeholder = 'Search string...']").send_keys("мать")
+        waitForXpath(srch_btn).click()
+        waitForXpath(is_found, 20, before=1)
+
+        # Empty search string
+        refresh_mode(mode)
+        waitForXpath("//div[@class = 'ui search selection dropdown']/input").send_keys("Word", Keys.ENTER)
+        waitForXpath(srch_btn).click()
+        waitForXpath(is_found, 20, before=1)
+
+        # Choose 'Sub string' or 'Regexp'
+        for case in 'Sub string', 'Regexp':
+            refresh_mode(mode)
+            waitForXpath("//div[@class = 'ui compact selection dropdown']").click()
+            waitForXpath(f"//span[text() = '{case}']").click()
+            time.sleep(1)
+            search = get_element(srch_btn)
+            assert not search, f"[{mode} mode] Empty {case} must be the cause to hide 'Search' button"
+
+        # No blocks
+        refresh_mode(mode)
+        waitForXpath("//button[contains(@class, 'delete-and')]").click()
+        waitForXpath(srch_btn).click()
+        waitForXpath(is_found, 20, before=1)
+
+        # Empty single block
+        refresh_mode(mode)
+        waitForXpath("//div[contains(@class, 'group-fields-adaptive')]//i[@class = 'delete icon']").click()
+        time.sleep(1)
+        search = get_element(srch_btn)
+        assert not search, f"[{mode} mode] Empty single main block must be the cause to hide 'Search' button"
+
+        # Empty second block
+        waitForXpath(f"//button[text() = 'Add {mode} block']").click()
+        time.sleep(1)
+        search = get_element(srch_btn)
+        assert not search, f"[{mode} mode] Empty second main block must be the cause to hide 'Search' button"
