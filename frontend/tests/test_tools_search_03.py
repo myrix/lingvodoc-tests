@@ -214,14 +214,14 @@ def test_empty_search():
         waitForXpath(srch_btn).click()
         waitForXpath(is_found, 20, before=1)
 
-        # Empty field kind
-        waitForXpath("//input[@placeholder = 'Search string...']").send_keys("мать")
+        # Empty search string
+        waitForXpath("//div[@class = 'ui search selection dropdown']/input").send_keys("Word", Keys.ENTER)
         waitForXpath(srch_btn).click()
         waitForXpath(is_found, 20, before=1)
 
-        # Empty search string
-        refresh_mode(mode)
-        waitForXpath("//div[@class = 'ui search selection dropdown']/input").send_keys("Word", Keys.ENTER)
+        # Empty field kind
+        waitForXpath("//div[@class = 'ui search selection dropdown']/i[contains(@class, 'icon clear')]").click()
+        waitForXpath("//input[@placeholder = 'Search string...']").send_keys("мать")
         waitForXpath(srch_btn).click()
         waitForXpath(is_found, 20, before=1)
 
