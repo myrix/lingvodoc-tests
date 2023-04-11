@@ -226,16 +226,15 @@ def test_empty_search():
         waitForXpath(is_found, 20, before=1)
 
         # Choose 'Sub string' or 'Regexp'
+        refresh_mode(mode)
         for case in 'Sub string', 'Regexp':
-            refresh_mode(mode)
-            waitForXpath("//div[@class = 'ui compact selection dropdown']").click()
+            waitForXpath("//div[contains(@class, 'ui compact selection')]").click()
             waitForXpath(f"//span[text() = '{case}']").click()
             time.sleep(1)
             search = get_element(srch_btn)
             assert not search, f"[{mode} mode] Empty {case} must be the cause to hide 'Search' button"
 
         # No blocks
-        refresh_mode(mode)
         waitForXpath("//button[contains(@class, 'delete-and')]").click()
         waitForXpath(srch_btn).click()
         waitForXpath(is_found, 20, before=1)
