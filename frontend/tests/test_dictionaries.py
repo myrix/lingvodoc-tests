@@ -253,17 +253,20 @@ def test_field_types():
     waitForXpath(right_item)
 
 #https://github.com/ispras/lingvodoc-react/issues/457
+#https://github.com/ispras/lingvodoc-react/issues/823
 def test_delete_results():
     dict1 = "/dictionary/334/3/perspective/334/4/edit"
     dict2 = "/dictionary/3648/5/perspective/3648/8/edit"
+    dict3 = "/dictionary/5329/1/perspective/5329/2/edit"
     sound = "//i[contains(@class, 'lingvo-icon_play')]"
+    image = "//i[contains(@class, 'lingvo-icon_image')]"
     markup = "//i[contains(@class, 'lingvo-icon_table2')]"
     del_btn = "../following-sibling::button/i[contains(@class, 'lingvo-icon_delete2')]"
 
     logout()
     login(admin)
 
-    for (dict, data) in (dict1, sound), (dict1, markup), (dict2, markup):
+    for (dict, data) in (dict1, sound), (dict1, markup), (dict2, markup), (dict3, image):
         cdriver().get(server_url + dict)
         waitForXpath("//div[starts-with(text(), 'Total items:')]", 30)
 
@@ -273,10 +276,10 @@ def test_delete_results():
 
         to_del.click()
         click_button_in_dialog("Cancel")
-        time.sleep(5)
+        time.sleep(7)
         assert len(get_elements(data)) == old_num, "Element must stay put after 'Cancel' press"
 
         to_del.click()
         click_button_in_dialog("OK")
-        time.sleep(5)
+        time.sleep(7)
         assert len(get_elements(data)) == old_num - 1, "Element must disappear after 'OK' press"
