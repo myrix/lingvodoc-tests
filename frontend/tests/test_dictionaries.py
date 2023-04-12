@@ -218,3 +218,36 @@ def test_header_on_scrolling():
     scroll_to(row_20)
     print(top_y, (btns.rect['y'], head.rect['y']))
     assert top_y == (btns.rect['y'], head.rect['y']), 'Top buttons and/or table head are moved on scrolling'
+
+#https://github.com/ispras/lingvodoc-react/issues/905
+def test_field_types():
+
+    dd = "(//div[contains(@class, 'lingvo-dropdown-inline_perspective')])[2]"
+    pp = "//span[text() = 'Properties']"
+    menu = "//input[@class = 'search']/following-sibling::div"
+    right_item = "//span[text() = 'Word (Text)']"
+
+    # in import_csv
+    cdriver().get(server_url + '/import_csv')
+    waitForXpath(menu, before=1).click()
+    waitForXpath(menu + '/..//span').click()  # click the first item
+    waitForXpath("//div[@class = 'blob-columns']/button", before=1).click()
+    waitForXpath("//button[text() = 'Keep']").click()
+    waitForXpath("//button[text() = 'Next Step']").click()
+    waitForXpath("//button[text() = 'Field Type']").click()
+    waitForXpath("//button[text() = 'Word (Text)']")
+
+    # in perspective's properties
+    cdriver().get(server_url + '/dictionary/3648/5/perspective/3648/8/view')
+    waitForXpath(dd, before=1).click()
+    waitForXpath(dd + pp).click()
+    waitForXpath(menu, before=1).click()
+    waitForXpath(right_item)
+
+    # add perspective for dictionary
+    cdriver().get(server_url + '/create_dictionary')
+    waitForXpath("//div[@class = 'ui four steps']//div[text() = 'Perspectives']", before=1).click()
+    waitForXpath("//button[text() = 'Add perspective']").click()
+    waitForXpath("//button[text() = 'Add new column']").click()
+    waitForXpath(menu, before=1).click()
+    waitForXpath(right_item)
