@@ -251,3 +251,32 @@ def test_field_types():
     waitForXpath("//button[text() = 'Add new column']").click()
     waitForXpath(menu, before=1).click()
     waitForXpath(right_item)
+
+#https://github.com/ispras/lingvodoc-react/issues/457
+def test_delete_results():
+    dict1 = "/dictionary/334/3/perspective/334/4/edit"
+    dict2 = "/dictionary/3648/5/perspective/3648/8/edit"
+    sound = "//i[contains(@class, 'lingvo-icon_play')]"
+    markup = "//i[contains(@class, 'lingvo-icon_table2')]"
+    del_btn = "../following-sibling::button/i[contains(@class, 'lingvo-icon_delete2')]"
+
+    logout()
+    login(admin)
+
+    for (dict, data) in (dict1, sound), (dict1, markup), (dict2, markup):
+        cdriver().get(server_url + dict)
+        waitForXpath("//div[starts-with(text(), 'Total items:')]", 30)
+
+        items = get_elements(data)
+        old_num = len(items)
+        to_del = items[0].find_element_by_xpath(del_btn)
+
+        to_del.click()
+        click_button_in_dialog("Cancel")
+        time.sleep(5)
+        assert len(get_elements(data)) == old_num, "Element must stay put after 'Cancel' press"
+
+        to_del.click()
+        click_button_in_dialog("OK")
+        time.sleep(5)
+        assert len(get_elements(data)) == old_num - 1, "Element must disappear after 'OK' press"
