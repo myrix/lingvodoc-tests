@@ -95,4 +95,15 @@ def test_delete_org():
     # Wait for organization to disappear from the table
     waitForXpathDisappear("//tr/td/div[text() = '" + org_name_en + "']", 30)
 
+#https://github.com/ispras/lingvodoc-react/issues/442
+def test_delete_org_nonadmin():
+    del_btn = "//button[contains(@class, 'lingvo-button-org-delete')]"
+    waitForXpath(del_btn)  # check it for admin
+    logout()
+    login(username)
+    cdriver().get(server_url + '/organizations')
+    time.sleep(2)
+    can_del = get_element(del_btn)
+    assert not can_del, "'Delete organization' button is accessible for non-admin user"
+
 #TBD: switch to Rus and verify Russian localization for organization (name and about)
