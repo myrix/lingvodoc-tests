@@ -29,6 +29,10 @@ def test_open_tools_translations():
     #login as admin
     submenu('Tools', 'Edit translations')
     time.sleep(1) #do not remove
+    ### 563
+    waitForXpath("//div/a[text() = 'All']").click()
+    waitForXpath("//div[starts-with(text(), 'Total items:')]", 2)
+    ###
     #verify menu
     waitForXpath("//div/a[text() = 'Perspective']")
 
