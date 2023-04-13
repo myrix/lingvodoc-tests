@@ -251,3 +251,27 @@ def test_empty_search():
         time.sleep(1)
         search = get_element(srch_btn)
         assert not search, f"[{mode} mode] Empty second main block must be the cause to hide 'Search' button"
+
+#https://github.com/ispras/lingvodoc-react/issues/415
+def test_ignore_diacritics():
+    srch_btn = "//button[text() = 'Search']"
+    fnd_xpth = "//div[@class = 'ui positive message']/div[starts-with(text(), 'Found ')]"
+
+    cdriver().get(server_url + '/map_search')
+    waitForXpath("//div[contains(@class, 'ui search selection')]/input").send_keys("Word", Keys.ENTER)
+    waitForXpath("//input[@placeholder = 'Search string...']").send_keys("cek")
+    waitForXpath("//div[contains(@class, 'ui compact selection')]").click()
+    waitForXpath("//span[text() = 'Sub string']").click()
+
+    ign_dcr = get_element("//label[text() = 'Ignore diacritics']/preceding-sibling::input")
+    ign_dcr_chbx = get_element("//label[text() = 'Ignore diacritics']/..")
+
+    for mode in 'OR', 'AND':
+        waitForXpath(f"//div[text() = 'OR/AND mode']/..//label[text() = '{mode}']", 10).click()
+        for (is_ign_dcr, is_found) in (False, False), (True, True):
+            if not is_ign_dcr and ign_dcr.is_selected(): ign_dcr_chbx.click()
+            if is_ign_dcr and not ign_dcr.is_selected(): ign_dcr_chbx.click()
+            waitForXpath(srch_btn, before=1).click()
+            fnd_text = waitForXpath(fnd_xpth, 20).text
+            assert bool(re.search('[1-9]', fnd_text)) is is_found,\
+                f"[{mode} mode] Found some entries but would not or vice versa"
