@@ -34,7 +34,7 @@ def test_open_tools_translations():
     waitForXpath("//div[starts-with(text(), 'Total items:')]", 2)
     ###
     #verify menu
-    waitForXpath("//div/a[text() = 'Perspective']")
+    waitForXpath("//div/a[text() = 'Perspective']").click()
 
 def test_add_new_translation_gist():
     waitForXpath("//button[text() = 'Add new translation gist']").click() #659
