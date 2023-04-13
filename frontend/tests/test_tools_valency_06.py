@@ -12,10 +12,11 @@ sys.path.append('./config')
 import config
 from config import *
 
-perspective_01 = 'Uralic › Permian › Udmurt › Corpus of Udmurt texts (2021) › Texts'
+#perspective_01 = 'Uralic › Permian › Udmurt › Corpus of Udmurt texts (2021) › Texts'
+perspective_01 = 'Uralic › Permian › Komi › Komi-Zyryan › Corpus of Standard Komi › Литературный коми'
 word_01 = '1'
 word_02 = 'абдраны'
-perspective_02 = 'Altaic languages › Turkic languages › Kazakh › Corpus of Kazakh text parser › Корпус казахский тест'
+perspective_02 = 'Uralic › Permian › Udmurt › Corpus test › Test'
 
 
 #https://github.com/ispras/lingvodoc-react/issues/762 (non-existent verb prefix filter)
@@ -78,13 +79,22 @@ def test_sort_by_verbs_02():
     assert_not_equal(instances2, instances3, "The same elements are listed regardless the filter")
     assert_equal(instances1, instances3, "List of instances must be the same before filtering and after the filter is disabled")
 
-# https://github.com/ispras/lingvodoc-react/issues/674
+#https://github.com/ispras/lingvodoc-react/issues/654
+#https://github.com/ispras/lingvodoc-react/issues/674
 def test_selected_by_default():
     open_initial_page()
     open_tools_valency()
+
     create_valency_data(perspective_01)
     waitForXpath("//div[not(contains(@class, 'checked'))]/label[contains(., 'Selected by default:')]", before=1).click()
-    waitForXpath("//button[text() = 'Accept all selected']", before=1).click()
+    waitForXpath("//button[text() = 'Accept all selected' and not(contains(@class, 'disabled'))]").click()
     assert_xpath_absent("//div[starts-with(@class,'ui red message')]", timeout=5)
-    waitForXpath("//button[text() = 'Reject all selected']", before=1).click()
+    waitForXpath("//button[text() = 'Reject all selected' and not(contains(@class, 'disabled'))]").click()
+    assert_xpath_absent("//div[starts-with(@class,'ui red message')]", timeout=5)
+
+    create_valency_data(perspective_02, init_text=perspective_01)
+    waitForXpath("//div[contains(@class, 'checked')]/label[contains(., 'Selected by default:')]", before=1)
+    waitForXpath("//button[text() = 'Accept all selected' and not(contains(@class, 'disabled'))]").click()
+    assert_xpath_absent("//div[starts-with(@class,'ui red message')]", timeout=5)
+    waitForXpath("//button[text() = 'Reject all selected' and not(contains(@class, 'disabled'))]").click()
     assert_xpath_absent("//div[starts-with(@class,'ui red message')]", timeout=5)
