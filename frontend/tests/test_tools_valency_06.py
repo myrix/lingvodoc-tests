@@ -15,7 +15,8 @@ from config import *
 #perspective_01 = 'Uralic › Permian › Udmurt › Corpus of Udmurt texts (2021) › Texts'
 perspective_01 = 'Uralic › Permian › Komi › Komi-Zyryan › Corpus of Standard Komi › Литературный коми'
 word_01 = '1'
-word_02 = 'абдраны'
+#word_02 = 'абдраны'
+word_02 = 'гижны'
 perspective_02 = 'Uralic › Permian › Udmurt › Corpus test › Test'
 
 
@@ -98,3 +99,42 @@ def test_selected_by_default():
     assert_xpath_absent("//div[starts-with(@class,'ui red message')]", timeout=5)
     waitForXpath("//button[text() = 'Reject all selected' and not(contains(@class, 'disabled'))]").click()
     assert_xpath_absent("//div[starts-with(@class,'ui red message')]", timeout=5)
+
+    waitForXpath("//div[contains(@class, 'checked')]/label[contains(., 'Selected by default:')]").click()
+    waitForXpath("//button[text() = 'Accept all selected' and contains(@class, 'disabled')]")
+    waitForXpath("//button[text() = 'Reject all selected' and contains(@class, 'disabled')]")
+
+#https://github.com/ispras/lingvodoc-react/issues/655
+def test_pagination():
+    pgn = "//div[contains(@class, 'pagination')]"
+    assert len(get_elements(pgn)) == 2, "Two pagination panels are expected"
+
+    first = "//a[text() = '«']"
+    prev = "//a[text() = '⟨']"
+    next = "//a[text() = '⟩']"
+    last = "//a[text() = '»']"
+    curr = "//a[contains(@class, 'active')]"
+    goto_p = "//span[text() = 'Go to page:']/following-sibling::div/input"
+    go_btn = "//span[text() = 'Go to page:']/following-sibling::div[text() = 'Go']"
+    itm_pp = "//span[text() = 'Items per page:']/following-sibling::div/div"
+
+    for (button, result) in (next, '2'), (next, '3'), (prev, '2'), (first, '1'):
+        get_element(pgn + button).click()
+        assert get_element(pgn + curr).text == result, "Not expected page after navigation buttons press"
+
+    get_element(pgn + last).click()
+    last_pg = get_element(pgn + curr).text
+
+    for (page, result) in ('0', '1'), ('50', '50'), (str(int(last_pg) + 1), last_pg):
+        set_text(goto_p, page)
+        get_element(go_btn).click()
+        #print(get_element(pgn + curr).text)
+        assert get_element(pgn + curr).text == result, "Not expected page after goto"
+
+    set_text(goto_p, '51', enter=True)  #676
+    assert get_element(pgn + curr).text == '51', "Not expected page after goto"
+    # +/-2 pages can be navigated
+    for pg_num in range(49, 54):
+        waitForXpath(f"{pgn}//a[text() = '{pg_num}']")
+
+    #TBD: test items per page here

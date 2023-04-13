@@ -121,12 +121,15 @@ def safe_try_(test_function, *args):
         None            #pylint: disable=pointless-statement
     return None
 
-def set_text(xpath, text, ctrl_a=False):
+def set_text(xpath, text, ctrl_a=False, enter=False):
     field = waitForXpath(xpath, 8)
     field.clear()
-    if ctrl_a :
+    if ctrl_a:
         field.send_keys(Keys.CONTROL + 'a')
     field.send_keys(text)
+    if enter:
+        field.send_keys(Keys.ENTER)
+
 
 def assert_xpath_absent(xpath, timeout, assert_msg=""):
     # asserts if element found
