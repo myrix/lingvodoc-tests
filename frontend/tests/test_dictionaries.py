@@ -283,3 +283,13 @@ def test_delete_results():
         click_button_in_dialog("OK")
         time.sleep(7)
         assert len(get_elements(data)) == old_num - 1, "Element must disappear after 'OK' press"
+
+#https://github.com/ispras/lingvodoc-react/issues/433
+def test_dictionary_perspective_mismatch():
+    right_url = server_url + '/dictionary/3782/1/perspective/3782/2/view'
+
+    cdriver().get(server_url + '/dictionary/3781/1/perspective/3782/2/view')
+    cdriver().current_url == right_url
+
+    cdriver().get(server_url + '/dictionary/3783/1/perspective/3782/2/view')
+    cdriver().current_url == right_url
