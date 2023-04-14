@@ -31,6 +31,19 @@ def test_select_perspective():
     waitForXpath("//button[contains(@class, 'disabled') and text()='Accept all selected']")
     waitForXpath("//button[contains(@class, 'disabled') and text()='Reject all selected']")
 
+#https://github.com/ispras/lingvodoc-react/issues/671
+def test_select_sort_by():
+    sort = "(//label[starts-with(text(), 'Sort by')])"
+    input = "/preceding-sibling::input"
+
+    for n in 1, 2, 3:
+        get_element(f"{sort}[{n}]").click()
+        assert get_element(f"{sort}[{n}]{input}").is_selected()
+
+    for n in 3, 2, 1:
+        get_element(f"{sort}[{n}]").click()
+        assert not get_element(f"{sort}[{n}]{input}").is_selected()
+
 def test_hover_over():
     assert_equal(len(get_elements("//span[text() = '" + word_01 + "']")), 1, "there should be 1 item")
     #hover over the word and verify that parser data is displayed
