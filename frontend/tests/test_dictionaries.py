@@ -289,7 +289,9 @@ def test_dictionary_perspective_mismatch():
     right_url = server_url + '/dictionary/3782/1/perspective/3782/2/view'
 
     cdriver().get(server_url + '/dictionary/3781/1/perspective/3782/2/view')
-    cdriver().current_url == right_url
+    time.sleep(3)
+    assert cdriver().current_url == right_url, 'Redirect is incorrect'
 
     cdriver().get(server_url + '/dictionary/3783/1/perspective/3782/2/view')
-    cdriver().current_url == right_url
+    time.sleep(3)
+    assert cdriver().current_url == right_url, 'Redirect is incorrect'
