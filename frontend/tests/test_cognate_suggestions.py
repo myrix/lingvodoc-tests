@@ -61,6 +61,16 @@ def test_lex_cognate_sugg_connect():
     assert_in('connect', element.text) #connecting, then connected
     #TBD: add more points for verification
 
+#https://github.com/ispras/lingvodoc-react/issues/544
+def test_selection_lags():
+    segment = "//div[@class='lingvo-cognate-result-segment'][2]"
+    waitForXpath(segment + "//button[text() = 'Connect' and not(contains(@class, 'disabled'))]")
+    ch_bxs = get_elements(segment + "//div[contains(@class, 'checked checkbox')]")
+    for ch in ch_bxs[:-1]:
+        ch.click()
+    # checking for lags
+    waitForXpath(segment + "//button[text() = 'Connect' and contains(@class, 'disabled')]", 0, before=0)
+
 def test_lex_cognate_sugg_connect_closedialog():    
     #close dialog by clicking on [x]
     waitForXpath("//i[contains(@class, 'close icon')]").click()  
