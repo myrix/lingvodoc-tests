@@ -293,34 +293,3 @@ def test_dictionary_perspective_mismatch():
 
     cdriver().get(server_url + '/dictionary/3783/1/perspective/3782/2/view')
     cdriver().current_url == right_url
-
-#https://github.com/ispras/lingvodoc-react/issues/379
-#https://github.com/ispras/lingvodoc-react/issues/825
-def test_renaming():
-    date_stamp = str(datetime.datetime.now())[-4:]
-    dict_new_name = 'Dictionary_' + date_stamp
-    pers_new_name = 'Perspective_' + date_stamp
-
-    dict_url = "/dictionary/3648/5/perspective/3648/8/edit"
-    dd = "(//div[contains(@class, 'lingvo-dropdown-inline_perspective')])"
-    pp = "//span[text() = 'Properties']"
-    eng_inpt = "//div[text() = 'English']/../preceding-sibling::input"
-    eng_updt = "//div[text() = 'English']/../following-sibling::button"
-
-    cdriver().get(server_url + dict_url)
-    waitForXpath("//div[starts-with(text(), 'Total items:')]", 30)
-
-    waitForXpath(f"{dd}[1]").click()
-    waitForXpath(f"{dd}[1]{pp}").click()
-    set_text(eng_inpt, dict_new_name)
-    waitForXpath(eng_updt).click()
-    close_dialog_x()
-
-    waitForXpath(f"{dd}[2]").click()
-    waitForXpath(f"{dd}[2]{pp}").click()
-    set_text(eng_inpt, pers_new_name)
-    waitForXpath(eng_updt).click()
-    close_dialog_x()
-
-    waitForXpath(f"//div[contains(@class, 'lingvo-dropdown-inline_perspective')]/div[text() = '{dict_new_name}']")
-    waitForXpath(f"//div[contains(@class, 'lingvo-dropdown-inline_perspective')]/div[text() = '{pers_new_name}']")

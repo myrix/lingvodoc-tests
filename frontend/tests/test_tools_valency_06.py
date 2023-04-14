@@ -12,11 +12,9 @@ sys.path.append('./config')
 import config
 from config import *
 
-#perspective_01 = 'Uralic › Permian › Udmurt › Corpus of Udmurt texts (2021) › Texts'
-perspective_01 = 'Uralic › Permian › Komi › Komi-Zyryan › Corpus of Standard Komi › Литературный коми'
+perspective_01 = 'Uralic › Permian › Udmurt › Corpus of Udmurt texts (2021) › Texts'
 word_01 = '1'
-#word_02 = 'абдраны'
-word_02 = 'гижны'
+word_02 = 'абдраны'
 perspective_02 = 'Uralic › Permian › Udmurt › Corpus test › Test'
 
 

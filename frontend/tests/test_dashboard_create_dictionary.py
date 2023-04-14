@@ -16,6 +16,9 @@ date_stamp = str(datetime.datetime.now())[-4:]
 dict_name_01 = "Test_dictionary_name" + date_stamp
 dict_perspective_name_01 = "Test_perspective_name" + date_stamp
 
+dict_01_renamed = dict_name_01 + '_renamed'
+pers_01_renamed = dict_perspective_name_01 + '_renamed'
+
 def test_dictionary_name_and_metadata():
     dashboard_create_dictionary_open()
     select_parent_language(parent_language)
@@ -114,11 +117,33 @@ def test_dictionary_open_created():
     waitForXpath("//button[text() = 'Add lexical entry']")
     #TBD: add more verification points (names etc) Uralic - Test_translation - Test_perspective translation
 
-def test_delete_created_dictionary():
-    delete_dictionary(dict_name_01)
+#https://github.com/ispras/lingvodoc-react/issues/379
+#https://github.com/ispras/lingvodoc-react/issues/825
+def test_renaming():
+    dd = "(//div[contains(@class, 'lingvo-dropdown-inline_perspective')])"
+    pp = "//span[text() = 'Properties']"
+    #input = "//div[text() = 'Russian (Русский)']/../preceding-sibling::input"
+    #update = "//div[text() = 'Russian (Русский)']/../following-sibling::button"
+    input = "//div[contains(@class, 'label-input-adaptive')]/input"
+    update = "//div[contains(@class, 'label-input-adaptive')]/button"
 
+    waitForXpath(f"{dd}[1]").click()
+    waitForXpath(f"{dd}[1]{pp}").click()
+    set_text(input, dict_01_renamed)
+    waitForXpath(update).click()
+    close_dialog_x()
+
+    waitForXpath(f"{dd}[2]").click()
+    waitForXpath(f"{dd}[2]{pp}").click()
+    set_text(input, pers_01_renamed)
+    waitForXpath(update).click()
+    close_dialog_x()
+
+    waitForXpath(f"//div[contains(@class, 'lingvo-dropdown-inline_perspective')]/div[text() = '{dict_01_renamed}']")
+    waitForXpath(f"//div[contains(@class, 'lingvo-dropdown-inline_perspective')]/div[text() = '{pers_01_renamed}']")
+
+def test_delete_created_dictionary():
+    delete_dictionary(dict_01_renamed)
 
 #TBD: 
 # add more verification points
-
-
