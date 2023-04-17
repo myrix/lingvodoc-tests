@@ -180,12 +180,15 @@ def test_dict_create_date():
                          "//p[contains(text(), 'Created by')]"
                          "/following-sibling::p[contains(text(), 'Created at')]"
                          "/following-sibling::p[contains(text(), 'Last modified at')]")
+            ### 822
+            created = waitForXpath("//div[contains(@class, 'lingvo-modal2')]//p[contains(text(), 'Created at')]").text
+            date = datetime.datetime.strptime(created, "Created at: %m/%d/%Y, %I:%M:%S %p")
+            assert int(date.year) > 2015, f"{created} -- the date is not correct"
+            ###
             close_dialog_x()
 
 #https://github.com/ispras/lingvodoc-react/issues/431
 def test_dicts_ordering():
-    from datetime import datetime
-
     tree = "/dictionaries_all?language=1632%2C6", "/corpora_all?language=1105%2C28"
     dict = "(//li[@class = 'node_lang'][1]/ul/li[@class = 'node_dict']/div)"
     dd = "//div[contains(@class, 'lingvo-dropdown-inline_perspective')]"
@@ -203,7 +206,7 @@ def test_dicts_ordering():
             waitForXpath(dd, before=2).click()
             waitForXpath(dd+pp).click()
             created = waitForXpath("//div[contains(@class, 'lingvo-modal2')]//p[contains(text(), 'Created at')]").text
-            dates.append(datetime.strptime(created, "Created at: %m/%d/%Y, %I:%M:%S %p"))
+            dates.append(datetime.datetime.strptime(created, "Created at: %m/%d/%Y, %I:%M:%S %p"))
 
         assert sorted(dates, reverse=True) == dates, "Dictionaries order is not from newest to older"
 
