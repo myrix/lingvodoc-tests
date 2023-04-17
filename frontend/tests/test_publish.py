@@ -89,7 +89,7 @@ def test_delete_created_dictionary():
 
 #https://github.com/ispras/lingvodoc-react/issues/150
 def test_unauthorized_open_dictionary():
-    dictnary = "/dictionary/2774/31/perspective/2774/35/publish"
+    dictionary = "/dictionary/2774/31/perspective/2774/35/publish"
     total = "//div[starts-with(text(), 'Total items:')]"
     cdriver().get(server_url + dictionary)
     waitForXpath(total, 15)
