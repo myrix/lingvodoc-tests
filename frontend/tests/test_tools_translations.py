@@ -146,4 +146,10 @@ def test_regular_expr_02():
     search_translation(regexpr_02) #737
     #verify gists found
     assert_equal(len(get_elements("//h4[text() = '" + translation_en_01 + updated + "']/..//textarea[text() = '" + translation_en_01 + updated + "']")), 1)
-    
+
+#https://github.com/ispras/lingvodoc-react/issues/473
+def test_overlapping():
+    cdriver().get(server_url + "/edit_translations")
+    top_menu = waitForXpath("//div[contains(@class, 'top_menu')]")
+    translat = waitForXpath("//div[contains(@class, 'lingvo-translations-menu')]")
+    assert translat.rect['y'] > top_menu.rect['y'] + top_menu.rect['height']
