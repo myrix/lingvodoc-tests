@@ -295,3 +295,11 @@ def test_dictionary_perspective_mismatch():
     cdriver().get(server_url + '/dictionary/3783/1/perspective/3782/2/view')
     time.sleep(3)
     assert cdriver().current_url == right_url, 'Redirect is incorrect'
+
+#https://github.com/ispras/lingvodoc-react/issues/816
+def test_dictionary_context():
+    cdriver().get(server_url + '/dictionaries_all?all=&language=1574%2C272298')
+    waitForXpath("//span[contains(text(), '110-словный список Сводеша для нурлатского говора')]", before=2).click()
+    time.sleep(1)
+    items = get_elements("//div[@class = 'menu transition visible']/a")
+    assert len(items) == 2, "Two items are expected in the context menu"
