@@ -86,3 +86,14 @@ def test_unpublish_entry():
 def test_delete_created_dictionary():
     # just to clean up
     delete_dictionary(dictionary_name)
+
+#https://github.com/ispras/lingvodoc-react/issues/150
+def test_unauthorized_open_dictionary():
+    dictnary = "/dictionary/2774/31/perspective/2774/35/publish"
+    total = "//div[starts-with(text(), 'Total items:')]"
+    cdriver().get(server_url + dictionary)
+    waitForXpath(total, 15)
+    logout()
+    cdriver().get(server_url + dictionary)
+    time.sleep(2)
+    assert_xpath_absent(total, "The content must not be shown for unauthorized users")
