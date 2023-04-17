@@ -23,6 +23,11 @@ def test_save_dictionary_dialog():
     element.click()
     text_value = waitForXpath("//div[contains(@class,'visible active')]/div/div[contains(@class,'header') and contains(text(), 'Save')]", 10).text
     assert_in(dictionary, text_value)
+    ### 277
+    total_size = cdriver().get_window_size()
+    modal_size = waitForXpath("//div[contains(@class, 'lingvo-modal2')]").rect
+    assert abs(modal_size['x'] + modal_size['width'] / 2 - total_size['width'] / 2) < 10
+    ###
 
 def test_murkup_saving_task_zip():
     #set save_markup option ON
