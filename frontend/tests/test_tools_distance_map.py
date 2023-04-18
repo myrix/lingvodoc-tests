@@ -67,10 +67,10 @@ def test_dictionaries_by_default():
     waitForXpath(
         "//span[text() = 'Dictionary of Komi-Yazva language']/following-sibling::a/button[text() = 'Select']", 20
     ).click()
-    time.sleep(3)
+    time.sleep(2)
     ch_bxs = get_elements("//div[contains(@class, 'search-language-tree__checkbox')]/input")
     assert ch_bxs and not any(ch_bx.is_selected() for ch_bx in ch_bxs)
-    pass
+
 #TBD: add more scenario
 
 
