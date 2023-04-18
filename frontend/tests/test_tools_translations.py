@@ -153,3 +153,21 @@ def test_overlapping():
     top_menu = waitForXpath("//div[contains(@class, 'top_menu')]")
     translat = waitForXpath("//div[contains(@class, 'lingvo-translations-menu')]")
     assert translat.rect['y'] > top_menu.rect['y'] + top_menu.rect['height']
+
+#https://github.com/ispras/lingvodoc-react/issues/744
+#https://github.com/ispras/lingvodoc-react/issues/746
+def test_change_language_translation():
+    language = 'Dolgan'
+    language_renamed = language + date_stamp
+    for _ in 1,2:
+        cdriver().get(server_url + '/edit_translations')
+        waitForXpath(
+            "//div[@class = 'lingvo-translations-menu']//a[text() = 'Language']").click()
+        time.sleep(1)
+        set_text("//input[@placeholder = 'Search']", language, enter=True)
+        set_text(f"//textarea[text() = '{language}']", language_renamed)
+        waitForXpath("//button[text() = 'Save']").click()
+        cdriver().get(server_url + '/dictionaries_all')
+        time.sleep(1)
+        waitForXpath(f"//button[contains(text(), '{language_renamed}')]")
+        (language,language_renamed) = (language_renamed,language)
