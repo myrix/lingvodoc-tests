@@ -14,10 +14,21 @@ from config import *
 
 
 def test_phonology():
-    # https://github.com/ispras/lingvodoc-react/issues/451
     logout()
     login(admin, password)
-    config.driver.get(server_url + "/dictionary/2088/4/perspective/2088/7/view")
+
+    #https://github.com/ispras/lingvodoc-react/issues/451
+    phonology("/dictionary/2088/4/perspective/2088/7/view")
+    phonology_verify_results()
+    phonology_delete_task()
+
+    #https://github.com/ispras/lingvodoc-react/issues/796
+    phonology("/dictionary/296/4/perspective/296/5/view")
+    phonology_verify_results()
+    phonology_delete_task()
+
+def phonology(dictionary):
+    config.driver.get(server_url + dictionary)
     time.sleep(5)
     open_tools(Phonology)
     time.sleep(1) #do not remove
@@ -27,7 +38,7 @@ def test_phonology():
     # Check that there was a message about the successful completion of the operation
     waitForXpath("//div[text() = 'Phonology is being compiled. Please check out tasks for details.']", 15)
 
-def test_phonology_verify_results():
+def phonology_verify_results():
     click_tasks_button()
     time.sleep(1) #do not remove
     waitForXpath("//div[text() = 'Phonology compilation']/..//div[text() = '(4/4) Finished']", 500)
@@ -38,10 +49,11 @@ def test_phonology_verify_results():
                        timeout=5,
                        assert_msg="Error message <(4/4) Finished, no result produced> found!")
     
-def test_phonology_delete_task():
+def phonology_delete_task():
     #delete task
     waitForXpath("//div[text() = 'Phonology compilation']/..//button[contains(@class, 'lingvo-task__delete')]", 15).click()
     time.sleep(1)
+    click_tasks_button()
 
 #TBD:
 #523 set threshold to 1 and verify the generated png 
