@@ -61,7 +61,16 @@ def test_select_1_dictionary_map_admin():
     dot2 = waitForXpath("//div/img[2][contains(@class,'leaflet-marker-icon leaflet-zoom-animated leaflet-interactive')]")
     assert_in(dictionary, dot2.get_attribute("title"), "dots should contains title")
 
-
+#https://github.com/ispras/lingvodoc-react/issues/362
+def test_dictionaries_by_default():
+    cdriver().get(server_url + '/distance_map')
+    waitForXpath(
+        "//span[text() = 'Dictionary of Komi-Yazva language']/following-sibling::a/button[text() = 'Select']", 20
+    ).click()
+    time.sleep(3)
+    ch_bxs = get_elements("//div[contains(@class, 'search-language-tree__checkbox')]/input")
+    assert ch_bxs and not any(ch_bx.is_selected() for ch_bx in ch_bxs)
+    pass
 #TBD: add more scenario
 
 
