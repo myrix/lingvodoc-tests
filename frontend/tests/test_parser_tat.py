@@ -1,0 +1,107 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+import sys, time
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.common.keys import Keys
+from nose.tools import *
+sys.path.append('./config')
+import config
+from config import *
+
+date_stamp = str(datetime.datetime.now())[-4:]
+perspective_name = 'Test_tat_parser perspective' + date_stamp
+dictionary_name = 'Test_tat_parser' + date_stamp
+file_to_upload = 'tat.docx'
+parser_name = 'Парсер татарского языка Apertium'
+msg_in_task = '(2/2) Parsing of file tat.docx finished'
+parent_language = 'Altaic languages'
+
+#https://github.com/ispras/lingvodoc-react/issues/506
+def test_create_dictionary():
+    dashboard_create_dictionary_open()
+    select_parent_language(parent_language)
+    dictionary_name_and_metadata(dictionary_name)
+    dictionary_markup_perspective_add(perspective_name)
+
+def test_dictionary_open_created():
+    waitForXpath("//a[text() = 'here']").click()
+    time.sleep(1)
+    #verify that page with Edit, Add lexical entry button opens
+    waitForXpath("//button[text() = 'Add lexical entry']").click()
+    # click '+'
+    waitForXpath("//ul//i[contains(@class, 'lingvo-icon_plus')]/..").click()
+    # and browse for a file 
+    text_to_enter = '/files/' + file_to_upload
+    input_element = config.driver.find_element_by_xpath("//ul//input") 
+    config.driver.execute_script("arguments[0];", input_element)
+    input_element.send_keys(os.getcwd() + text_to_enter)
+    #verify that file is loaded
+    waitForXpath("//ul//button[contains(text(), '" + file_to_upload + "')]")
+    #open Parser execution dialog
+    waitForXpath("//ul//i[contains(@class, 'lingvo-icon_power')]/..").click()
+    time.sleep(1)
+    waitForXpath("//div[@class = 'header' and text() = 'Parser execution']")
+
+    #select parser from dropdown menu
+    waitForXpath("//div[text() = 'Select parser']").click()
+    time.sleep(1)
+    waitForXpath("//div[@class = 'visible menu transition']//span[text() = '" + parser_name + "']").click()
+    #click Execute
+    click_button_in_dialog('Execute')
+    #verify
+    waitForXpath("//div[@class = 'content' and text() = 'Parser task has been started']")
+    #close dialog
+    click_button_in_dialog('Close')
+    #verify task view
+    click_tasks_button()
+    time.sleep(1) #do not remove
+    #verify file parsed TBD: modify text after 528 is fixed
+    waitForXpath("//div[text() = 'Parsing entity']/..//div[contains(text(), '" + msg_in_task + "')]", 60) #528
+    #delete task
+    waitForXpath("//div[text() = 'Parsing entity']/..//button[contains(@class, 'lingvo-task__delete')]", 15).click()
+    time.sleep(1)
+    #close tasks
+    close_tasks_by_x()
+
+word_01 = 'Галимҗан'
+def test_text_markup_navigation():
+    #refresh to see the table icon
+    time.sleep(5) # do not remove
+    config.driver.refresh()
+    wait_for_successful_click("//button[text() = '" + parser_name + "']/following-sibling::button//i[contains(@class, 'lingvo-icon_table2')]", 20)
+    #click table icon to open text markup dialog
+    #waitForXpath("//button[text() = '" + parser_name + "']/following-sibling::button//i[contains(@class, 'lingvo-icon_table2')]").click()
+    #click the first word unverified
+    waitForXpath("//div[@id = 'markup-content']//p//span[@id = '3' and @class = 'unverified' and text() = '" + word_01 + "']").click()
+    #verify word becomes selected
+    waitForXpath("//div[@id = 'markup-content']//p//span[@id = '3' and @class = 'unverified selected' and text() = '" + word_01 + "']")
+    #Press Enter (Note: we are using Add variant interactive element)
+    element = waitForXpath("//button[text()='Add variant']")
+    element.send_keys(Keys.RETURN)
+    #verify word is verified
+    waitForXpath("//div[@id = 'markup-content']//p//span[@id = '3' and @class = 'verified' and text() = '" + word_01 + "']")
+    #navigate back to the first word by arrow left button
+    element.send_keys(Keys.ARROW_LEFT)
+    #verify option is active for the first word
+    waitForXpath("//span[text()='галимҗан']/preceding-sibling::div[contains(@class, 'checked fitted checkbox')]")
+    element.send_keys(Keys.ARROW_RIGHT)
+    element.send_keys(Keys.ARROW_RIGHT)
+    element.send_keys("2")
+    element.send_keys(Keys.ARROW_LEFT)
+    #verify the second option is active for the third word
+    waitForXpath("(//span[text()='яз'])[2]/preceding-sibling::div[contains(@class, 'checked fitted checkbox')]")
+
+def test_close_markup_dialog():
+    #click Close in markup dialog
+    click_button_in_dialog("Close")
+    #Click Ok in Confirmation dialog
+    click_button_in_dialog("OK")
+
+def test_delete_created_dictionary():
+    # just to clean up
+    delete_dictionary(dictionary_name)
+
+
