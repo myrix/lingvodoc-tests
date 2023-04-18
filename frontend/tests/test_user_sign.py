@@ -113,7 +113,12 @@ def test_sign_up_error_alerts():
     waitForXpath("//div[text() = 'Invalid email address' and contains(@class,'ui pointing')]")
     waitForXpath("//div[text() = 'Passwords do not match' and contains(@class,'ui pointing')]") #708
     #verify Submit button unavailable
-    waitForXpath("//form//button[text() = 'Submit' and contains(@class, 'disabled')]")
+    modal = waitForXpath("//div[contains(@class, 'lingvo-modal')]")
+    submit = waitForXpath("//form//button[text() = 'Submit' and contains(@class, 'disabled')]")
+    ### 719
+    assert (submit.rect['y'] + submit.rect['height'] < modal.rect['y'] + modal.rect['height'],
+            "Seems like 'Submit' button is cut")
+    ###
     close_dialog_x()
 
 def test_sign_up_error_reg():
