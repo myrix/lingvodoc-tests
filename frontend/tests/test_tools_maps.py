@@ -18,6 +18,18 @@ def test_open_tools_maps():
     #verify marker
     waitForXpath("//div[contains(@class, 'leaflet-marker-icon marker-cluster')]//div//span[text() = '4']", 10)
 
+#https://github.com/ispras/lingvodoc-react/issues/175
+def test_map_parts_loaded():
+    import requests
+    headers = {'User-Agent': 'BigMap/2.0'}
+    images = get_elements("//div[contains(@class, 'leaflet-tile-container')]/img")
+    assert images, "No any image is on the map"
+    for img in images:
+        src = img.get_attribute('src')
+        resp = requests.get(src, headers=headers).status_code
+        #print(src, resp)
+        assert resp == 200, "Some places on the map are gray"
+
 #TBD: add more scenario 
 # hover over the marker
 # click the dictionary 
