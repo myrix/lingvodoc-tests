@@ -171,3 +171,25 @@ def test_change_language_translation():
         time.sleep(1)
         waitForXpath(f"//button[contains(text(), '{language_renamed}')]")
         (language,language_renamed) = (language_renamed,language)
+
+#https://github.com/ispras/lingvodoc-react/issues/557
+def test_languages_order():
+    right_order = {
+        'English': 0,
+        'Russian (Русский)': 1,
+        'Finnish (Suomi)': 2,
+        'French (Français)': 3,
+        'German (Deutsch)': 4,
+    }
+    cdriver().get(server_url + '/edit_translations')
+    time.sleep(1)
+    buttons = get_elements("//div[@class = 'lingvo-translations-menu']//a")
+    for btn in buttons:
+        btn.click()
+        time.sleep(1)
+        segments = get_elements("//div[@class = 'lingvo-gist']")
+        for seg in segments:
+            langs = seg.find_elements_by_xpath(".//div[contains(@class, 'lingvo-gist-elem_language')]/div[1]")
+            #print([f"{lan.text} ({right_order[lan.text]})" for lan in langs])
+            real_order=[right_order[lan.text] for lan in langs]
+            assert sorted(real_order) == real_order, "Order of languages in translation gists is not correct"

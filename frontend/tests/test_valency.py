@@ -34,5 +34,6 @@ def test_valency_verify_results():
 
 def test_clear_completed():
     waitForXpath("//button[text() = 'Clear completed']").click() #517
-    assert_equal(len(get_elements("//div[text() = 'Valency']/..//div[text() = '(1/1) Finished']")), 0, "there should be no finished tasks")
-
+    assert_equal(
+        len(get_elements("//div[text() = 'Valency']/..//div[text() = '(1/1) Finished']")), 0,
+        "there should be no finished tasks")
