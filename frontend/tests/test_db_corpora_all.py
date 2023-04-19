@@ -51,4 +51,12 @@ def test_filter_language():
     #verify navigation
     waitForXpath("//li[contains(@class, 'highlighted')]/span[text() = 'Udeghe']")
 
-
+#https://github.com/ispras/lingvodoc-react/issues/621
+def test_column_width():
+    cdriver().get(server_url + '/dictionary/3428/6/perspective/3428/9/edit')
+    waitForXpath("//button[text() = 'Add lexical entry']", 10)
+    most_right_btns = get_elements("//div[contains(@class, 'lingvo-parser-buttons-group')]/button[last()]")
+    right_end = get_element("//table/tbody/tr/td[4]").rect['x']
+    for btn in most_right_btns:
+        #print(btn.rect['x'] + btn.rect['width'], right_end)
+        assert btn.rect['x'] + btn.rect['width'] < right_end, "Button is cut by the next column edge"
