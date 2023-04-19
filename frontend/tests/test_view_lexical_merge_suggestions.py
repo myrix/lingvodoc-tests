@@ -86,6 +86,6 @@ def test_merge_on_several_pages():
 #https://github.com/ispras/lingvodoc-react/issues/811
 def test_unauthorized_view():
     logout()
-    cdriver().get(server_url + '/dictionary/2969/4/perspective/2969/5/merge')
+    cdriver().get(server_url + '/dictionary/4977/1/perspective/4977/2/merge')
     waitForXpath("//button[text() = 'View suggestions']").click()
     waitForXpath("//div[text() = 'Group #0, confidence: 1']", 20)
