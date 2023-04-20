@@ -193,3 +193,61 @@ def test_languages_order():
             #print([f"{lan.text} ({right_order[lan.text]})" for lan in langs])
             real_order=[right_order[lan.text] for lan in langs]
             assert sorted(real_order) == real_order, "Order of languages in translation gists is not correct"
+
+def test_languages_after_deletion():
+    new_translation = 'New translation'
+    rus_translation = 'Rus translation'
+    svc_btn = "//div[@class = 'lingvo-translations-menu']//a[text() = 'Service']"
+    first_gist = "(//div[@class = 'lingvo-gist'])[1]"
+    save = first_gist + "//button[text() = 'Save']"
+    del_rus = first_gist + \
+        "//div[text() = 'Russian (Русский)']/../../following-sibling::div[@class = 'lingvo-atom-grid__delete']"
+
+    def add_translation(translation):
+        waitForXpath(first_gist + "//button[text() = 'Add Translation']").click()
+        time.sleep(1)
+        set_text(first_gist + "//textarea[not(text())]", translation)
+        time.sleep(1)
+
+    def del_translation(translation):
+        waitForXpath(
+            first_gist +
+            f"//textarea[text() = '{translation}']/../following-sibling::div[@class = 'lingvo-atom-grid__delete']"
+        ).click()
+        time.sleep(1)
+
+    # https://github.com/ispras/lingvodoc-react/issues/560
+    cdriver().get(server_url + '/edit_translations')
+    waitForXpath(svc_btn, before=1).click()
+    time.sleep(1)
+    #add new translation, delete russian translation and save
+    add_translation(new_translation)
+    waitForXpath(del_rus).click()
+    waitForXpath(save, before=1).click()
+    time.sleep(1)
+    #check for amount of new translations
+    refresh()
+    waitForXpath(svc_btn, before=1).click()
+    time.sleep(1)
+    rus_fld = get_elements(first_gist + f"//textarea[text() = '{rus_translation}']")
+    new_fld = get_elements(first_gist + f"//textarea[text() = '{new_translation}']")
+    assert len(rus_fld) == 0, "Russian translation is not expected now"
+    assert len(new_fld) == 1, "Not expected number of new translations"
+    del_translation(new_translation)
+
+    # https://github.com/ispras/lingvodoc-react/issues/658
+    #add russian translation
+    #save and delete russian translation
+    add_translation(rus_translation)
+    waitForXpath(save).click()
+    del_translation(rus_translation)
+    waitForXpath(save).click()
+    time.sleep(1)
+    #check and try to add russian translation again
+    rus_fld = get_elements(first_gist + f"//textarea[text() = '{rus_translation}']")
+    assert len(rus_fld) == 0, "Russian translation is not expected now"
+    add_translation(rus_translation)
+    waitForXpath(save).click()
+    time.sleep(1)
+    rus_fld = get_elements(first_gist + f"//textarea[text() = '{rus_translation}']")
+    assert len(rus_fld) == 1, "Russian translation is expected now"
