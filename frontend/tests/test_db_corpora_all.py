@@ -53,6 +53,8 @@ def test_filter_language():
 
 #https://github.com/ispras/lingvodoc-react/issues/621
 def test_column_width():
+    logout()
+    login(admin)
     cdriver().get(server_url + '/dictionary/3428/6/perspective/3428/9/edit')
     waitForXpath("//button[text() = 'Add lexical entry']", 10)
     most_right_btns = get_elements("//div[contains(@class, 'lingvo-parser-buttons-group')]/button[last()]")
