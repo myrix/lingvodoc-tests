@@ -93,6 +93,19 @@ def test_text_markup_navigation():
     #verify the second option is active for the second word
     waitForXpath("(//span[text()='қонақ үй'])[2]/preceding-sibling::div[contains(@class, 'checked fitted checkbox')]")
 
+#https://github.com/ispras/lingvodoc-react/issues/531
+def test_bottom_buttons():
+    fixed_button = waitForXpath("//button[starts-with(text(), 'Remove from markup ')]")
+    scroll_to_button = waitForXpath("//button[text() = 'Add variant']")
+    modal = waitForXpath("//div[contains(@class, 'lingvo-modal2')]")
+    waitForXpath("//span[text() = 'ойлайды']").click()
+    bottom = modal.rect['y'] + modal.rect['height']
+    assert fixed_button.rect['y'] + fixed_button.rect['height'] < bottom, "The buttons get out of the window edge"
+    y1 = fixed_button.rect['y']
+    scroll_to(scroll_to_button)
+    y2 = fixed_button.rect['y']
+    assert y1 == y2, 'Markup buttons must be fixed'
+
 def test_close_markup_dialog():
     #click Close in markup dialog
     click_button_in_dialog("Close")
