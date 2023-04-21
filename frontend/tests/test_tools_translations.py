@@ -194,7 +194,7 @@ def test_languages_order():
             real_order=[right_order[lan.text] for lan in langs]
             assert sorted(real_order) == real_order, "Order of languages in translation gists is not correct"
 
-def test_languages_after_deletion():
+def test_translations_after_deletion():
     new_translation = 'New translation'
     rus_translation = 'Rus translation'
     svc_btn = "//div[@class = 'lingvo-translations-menu']//a[text() = 'Service']"

@@ -275,3 +275,15 @@ def test_ignore_diacritics():
             fnd_text = waitForXpath(fnd_xpth, 20).text
             assert bool(re.search('[1-9]', fnd_text)) is is_found,\
                 f"[{mode} mode] Found some entries but would not or vice versa"
+
+#https://github.com/ispras/lingvodoc-react/issues/972
+def test_tabs_multistring():
+    cdriver().get(server_url + '/map_search')
+    plus = waitForXpath("//button[text() = '+']", before=2)
+    frame = get_element("//div[contains(@class, 'lingvo-map-search-menu')]")
+    frame_end = frame.rect['x'] + frame.rect['width']
+    for num in range(1,26):
+        plus.click()
+        new_tab = frame.find_element_by_xpath(f"./a[{num}]")
+        print(new_tab.rect['x'] + new_tab.rect['width'], frame_end)
+        assert new_tab.rect['x'] + new_tab.rect['width'] < frame_end, "Search tab gets out of bounds"
