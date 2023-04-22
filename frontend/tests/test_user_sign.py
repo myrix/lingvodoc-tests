@@ -116,8 +116,8 @@ def test_sign_up_error_alerts():
     modal = waitForXpath("//div[contains(@class, 'lingvo-modal')]")
     submit = waitForXpath("//form//button[text() = 'Submit' and contains(@class, 'disabled')]")
     ### 719
-    assert (submit.rect['y'] + submit.rect['height'] < modal.rect['y'] + modal.rect['height'],
-            "Seems like 'Submit' button is cut")
+    assert submit.rect['y'] + submit.rect['height'] < modal.rect['y'] + modal.rect['height'], \
+           "Seems like 'Submit' button is cut"
     ###
     close_dialog_x()
 
