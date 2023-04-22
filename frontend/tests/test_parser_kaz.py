@@ -106,6 +106,11 @@ def test_bottom_buttons():
     y2 = fixed_button.rect['y']
     assert y1 == y2, 'Markup buttons must be fixed'
 
+#https://github.com/ispras/lingvodoc-react/issues/511
+def test_close_buttons():
+    close_btns = get_elements("//i[@class = 'close icon']")
+    assert len(close_btns) == 1, "Not one close button is on the page"
+
 def test_close_markup_dialog():
     #click Close in markup dialog
     click_button_in_dialog("Close")
