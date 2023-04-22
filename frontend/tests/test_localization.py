@@ -16,7 +16,8 @@ def test_user_context_loc():
     login(admin)
     check_localization(
         root_xpath="//div[contains(@class, 'top_menu__item_admin')]",
-        to_exclude=["//span[@class = 'top_menu__signed-user']"]
+        to_exclude=["//span[@class = 'top_menu__signed-user']"],
+        comment="User context menu"
     )
 
 #https://github.com/ispras/lingvodoc-react/issues/173
@@ -26,12 +27,14 @@ def test_edit_profile_loc():
         click_before=["//span[@class = 'top_menu__signed-user']",
                       "(//div[contains(@class, 'top_menu__item_user')]//a)[1]"],
         click_after=["//i[@class = 'close icon']"],
+        comment="User profile"
     )
 
 #https://github.com/ispras/lingvodoc-react/issues/173
 def test_map_search_loc():
     config.driver.get(server_url + '/map_search')
-    check_localization(to_exclude=["//div[@class = 'leaflet']"])
+    check_localization(to_exclude=["//div[@class = 'leaflet']"],
+                       comment="Map search")
 
 #https://github.com/ispras/lingvodoc-react/issues/173
 def test_create_corpus_loc():
@@ -43,11 +46,13 @@ def test_create_corpus_loc():
 #https://github.com/ispras/lingvodoc-react/issues/120
 def test_view_dict_loc():
     config.driver.get(server_url + '/dictionaries_all')
-    check_localization()
+    check_localization(comment="/dictionaries_all")
     config.driver.get(server_url + '/dictionaries')
-    check_localization(to_exclude=["//div[contains(@class, 'lingvo-dashboard-elem_main')]/div[1]"])
-    config.driver.get(server_url + '/dictionary/6327/2/perspective/6327/3/publish')
-    check_localization(to_exclude=["//span[@class = 'lingvo-entry-content']"])
+    check_localization(to_exclude=["//div[contains(@class, 'lingvo-dashboard-elem_main')]/div[1]"],
+                       comment="/dictionaries")
+    config.driver.get(server_url + '/dictionary/657/3/perspective/657/4/view')
+    check_localization(to_exclude=["//span[@class = 'lingvo-entry-content']"],
+                       comment="Lexical view")
 
 #https://github.com/ispras/lingvodoc-react/issues/871
 def test_cognate_loc():
@@ -84,11 +89,13 @@ def test_user_sign_loc():
         root_xpath="//div[contains(@class, 'lingvo-modal-content')]",
         click_before=["//div[@class = 'sign_up']"],
         click_after=["//i[@class = 'close icon']"],
+        comment="User sign up"
     )
     check_localization(
         root_xpath="//div[contains(@class, 'lingvo-modal-content')]",
         click_before=["//div[@class = 'sign_in']"],
         click_after=["//i[@class = 'close icon']"],
+        comment="User sign in"
     )
 
 #https://github.com/ispras/lingvodoc-react/issues/723
@@ -103,4 +110,4 @@ def test_localization_lag():
 #https://github.com/ispras/lingvodoc-react/issues/626
 def test_creators_loc():
     cdriver().get(server_url + '/authors')
-    check_localization()
+    check_localization(comment="Lingvodoc creators")
