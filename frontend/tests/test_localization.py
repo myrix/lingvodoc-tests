@@ -44,9 +44,12 @@ def test_create_corpus_loc():
                                      comment="Add perspectives")
 
 #https://github.com/ispras/lingvodoc-react/issues/120
+#https://github.com/ispras/lingvodoc-react/issues/482
 def test_view_dict_loc():
     config.driver.get(server_url + '/dictionaries_all')
     check_localization(comment="/dictionaries_all")
+    config.driver.get(server_url + '/dictionaries_all?grant')
+    check_localization(comment="/dictionaries_all?grant")
     config.driver.get(server_url + '/dictionaries')
     check_localization(to_exclude=["//div[contains(@class, 'lingvo-dashboard-elem_main')]/div[1]"],
                        comment="/dictionaries")
