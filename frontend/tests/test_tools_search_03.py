@@ -285,5 +285,5 @@ def test_tabs_multistring():
     for num in range(1,26):
         plus.click()
         new_tab = frame.find_element_by_xpath(f"./a[{num}]")
-        print(new_tab.rect['x'] + new_tab.rect['width'], frame_end)
+        #print(new_tab.rect['x'] + new_tab.rect['width'], frame_end)
         assert new_tab.rect['x'] + new_tab.rect['width'] < frame_end, "Search tab gets out of bounds"
