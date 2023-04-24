@@ -70,6 +70,23 @@ def test_corpus_convert():
     time.sleep(1) #do not remove
     click_button_in_dialog('Close')
 
+#https://github.com/ispras/lingvodoc-react/issues/232
+def tests_convert_sound_markup():
+    config.driver.get(server_url + "/dictionary/3021/71/perspective/3021/75/edit")
+    # wait for a table appearance
+    waitForXpath("//th[contains(@class, 'entityHeader')]", 50, before=5)
+    waitForXpath("//i[contains(@class, 'lingvo-icon_table2')]").click()
+    waitForXpath("//div[text() = 'literary translation']", 15)
+    waitForXpath("//button[text() = 'Convert to dictionary...']", 15).click()
+    waitForXpath("//button[@class = 'rst__collapseButton']", 15)
+    elt = waitForXpath("//div/input[@type = 'text']", 15)
+    elt.clear()
+    elt.send_keys(new_dictionary)
+    waitForXpath("//button[text() = 'Select']", 15).click()
+    waitForXpath("//button[text() = 'Convert']", 15).click()
+    time.sleep(5)
+    click_button_in_dialog('Close')
+
 def test_verify_task():
     #verify task view
     click_tasks_button()
