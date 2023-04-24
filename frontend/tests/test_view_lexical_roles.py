@@ -34,6 +34,13 @@ def test_remove_user():
     time.sleep(3) #do not remove
     assert_equal(len(get_elements("//div[contains(@class,'visible active')]//button[@title = 'Remove user']")), 0, "Remove user button should not be found")
     assert_equal(len(get_elements("//div[contains(@class,'visible active')]//div/table//th[2][text() = '" + user + "']")), 0, "This column should not be in the table")
+    ### 207
+    select_user = waitForXpath("//div[contains(@class, 'default text') and text() = 'Select user']/preceding-sibling::input")
+    assert select_user, "'Select user' text field looks wrong"
+    select_user.click()
+    select_user.send_keys(Keys.TAB)
+    waitForXpath("//div[contains(@class, 'default text') and text() = 'Select user']")
+    ###
 
 def test_add_user():
     user_to_add = 'Норманская Юлия Викторовна'
