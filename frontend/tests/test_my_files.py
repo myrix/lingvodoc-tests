@@ -67,7 +67,11 @@ def test_remove_uploaded_file():
     #verify 0 
     assert_equal(len(get_elements("//table/tbody/tr")), 0, "we should have nothing in the table")
 
-
+#https://github.com/ispras/lingvodoc-react/issues/195
+def test_open_uploaded_file():
+    upload_file_in_my_file('english_txt.txt', 'PDF')
+    waitForXpath("//a[text() = 'english_txt.txt']", before=10).click()
+    waitForXpath("//pre[text() = 'This is txt file.']")
 
 #TBD: verify content of the table, 
 # Ordering
