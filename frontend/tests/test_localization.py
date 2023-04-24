@@ -114,3 +114,10 @@ def test_localization_lag():
 def test_creators_loc():
     cdriver().get(server_url + '/authors')
     check_localization(comment="Lingvodoc creators")
+
+#https://github.com/ispras/lingvodoc-react/issues/343
+def test_grants_info_loc():
+    cdriver().get(server_url + '/grants_info')
+    check_localization(to_exclude=["//div[contains(@class, 'lingvo-container_margin-auto')]",
+                                   "//div[contains(@class, 'lingvodoc-page__footer')]"],
+                       comment='/grants_info')
