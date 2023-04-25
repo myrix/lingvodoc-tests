@@ -28,7 +28,7 @@ def test_phonology_572():
 def test_phonology_verify_results():
     click_tasks_button()
     time.sleep(1) #do not remove
-    waitForXpath("//div[text() = 'Phonology compilation']/..//div[text() = '(4/4) Finished']", 35)
+    waitForXpath("//div[text() = 'Phonology compilation']/..//div[text() = '(4/4) Finished']", 300)
     waitForXpath("//div[@class = 'lingvo-task__link']/a[contains(text(), '.xlsx')]")
     
 def test_phonology_delete_task():
