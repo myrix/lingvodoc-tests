@@ -30,6 +30,12 @@ def test_map_parts_loaded():
         #print(src, resp)
         assert resp == 200, "Some places on the map are gray"
 
+#https://github.com/ispras/lingvodoc-react/issues/321
+def test_map_height():
+    map_height = waitForXpath("//div[contains(@class, 'leaflet-container')]").rect['height']
+    win_height = waitForXpath("//div[contains(@class, 'page-content')]").rect['height']
+    assert map_height > win_height * 0.85, "The map is not expanded to the bottom"
+
 #TBD: add more scenario 
 # hover over the marker
 # click the dictionary 
