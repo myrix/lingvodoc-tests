@@ -71,6 +71,20 @@ def test_dictionaries_by_default():
     ch_bxs = get_elements("//div[contains(@class, 'search-language-tree__checkbox')]/input")
     assert ch_bxs and not any(ch_bx.is_selected() for ch_bx in ch_bxs)
 
+#https://github.com/ispras/lingvodoc-react/issues/290
+def test_select_dictionary():
+    cdriver().get(server_url + '/distance_map')
+    waitForXpath("//h1[text() = 'Select a dictionary for analysis']", 15)
+    dicts = get_elements("//span[@class = 'dict-name']")
+    select_en = get_elements("//button[text() = 'Select']")
+    waitForXpath("//div[contains(@class, 'top_menu__item_locale')]").click()
+    waitForXpath(f"//i[@class = 'ru flag']").click()
+    select_ru = get_elements("//button[text() = 'Выбрать']")
+    waitForXpath("//div[contains(@class, 'top_menu__item_locale')]").click()
+    waitForXpath(f"//i[@class = 'gb flag']").click()
+    assert len(dicts) == len(select_en) == len(select_ru), "Not every dictionary has 'Select' button"
+
+
 #TBD: add more scenario
 
 
