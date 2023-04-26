@@ -28,6 +28,9 @@ def test_phonology_572():
 def test_phonology_verify_results():
     click_tasks_button()
     time.sleep(1) #do not remove
+    # The huge timeout in the next command is because it takes much time alone,
+    # but the test before goes with 'Cognate acoustic analysis' command.
+    # So the needed data is cached beforehand and the command below takes much less time.
     waitForXpath("//div[text() = 'Phonology compilation']/..//div[text() = '(4/4) Finished']", 300)
     waitForXpath("//div[@class = 'lingvo-task__link']/a[contains(text(), '.xlsx')]")
     
