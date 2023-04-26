@@ -87,6 +87,22 @@ def test_delete_created_dictionary():
     # just to clean up
     delete_dictionary(dictionary_name)
 
+#https://github.com/ispras/lingvodoc-react/issues/689
+def test_cell_checkboxes():
+    dictionary = "/dictionary/4839/1/perspective/4839/2/publish"
+    total = "//div[starts-with(text(), 'Total items:')]"
+    cdriver().get(server_url + dictionary)
+    waitForXpath(total, 15)
+    waitForXpath(
+        "//thead/tr/th[2]//div[contains(@class, 'checkbox')]").click()
+    waitForXpath(
+        "//thead/tr/th[3]//i[contains(@class, 'lingvo-icon_sort_up')]",
+        before=2).click()
+    checked = get_element(
+        "//thead/tr/th[3]//input[@type = 'checkbox']"
+        ).is_selected()
+    assert not checked, "Checkbox(es) are checked spontaneously"
+
 #https://github.com/ispras/lingvodoc-react/issues/150
 def test_unauthorized_open_dictionary():
     dictionary = "/dictionary/2774/31/perspective/2774/35/publish"
