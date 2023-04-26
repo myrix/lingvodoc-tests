@@ -92,6 +92,19 @@ def test_text_markup_navigation():
     element.send_keys(Keys.ARROW_LEFT)
     #verify the second option is active for the second word
     waitForXpath("(//span[text()='қонақ үй'])[2]/preceding-sibling::div[contains(@class, 'checked fitted checkbox')]")
+    ### 530
+    waitForXpath("//button[text() = 'Add variant']").click()
+    inputs = get_elements("//div[contains(@class, 'lingvo-modal2')]//input")
+    for input in inputs:
+        input.send_keys("1")
+    waitForXpath("//button[text() = 'Create']").click()
+    for _ in range(len(inputs)):
+        element.send_keys(Keys.ARROW_RIGHT)
+        first = get_element(
+            "(//div[@class = 'item']//input[@type = 'checkbox'])[1]"
+            ).is_selected()
+        assert not first, "Navigation by words works not correct"
+    ###
 
 #https://github.com/ispras/lingvodoc-react/issues/531
 def test_bottom_buttons():
