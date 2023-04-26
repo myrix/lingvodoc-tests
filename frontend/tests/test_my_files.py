@@ -70,7 +70,8 @@ def test_remove_uploaded_file():
 #https://github.com/ispras/lingvodoc-react/issues/195
 def test_open_uploaded_file():
     upload_file_in_my_file('english_txt.txt', 'PDF')
-    waitForXpath("//a[text() = 'english_txt.txt']", before=10).click()
+    refresh()
+    waitForXpath("//a[text() = 'english_txt.txt']").click()
     waitForXpath("//pre[text() = 'This is txt file.']")
 
 #TBD: verify content of the table, 
