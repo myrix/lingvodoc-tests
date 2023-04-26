@@ -287,3 +287,15 @@ def test_tabs_multistring():
         new_tab = frame.find_element_by_xpath(f"./a[{num}]")
         #print(new_tab.rect['x'] + new_tab.rect['width'], frame_end)
         assert new_tab.rect['x'] + new_tab.rect['width'] < frame_end, "Search tab gets out of bounds"
+
+#https://github.com/ispras/lingvodoc-react/issues/931
+def test_result_updating():
+    cdriver().get(server_url + '/map_search')
+    for word,is_found in [('ромашка',True),
+                          ('ромашки',False),
+                          ('ромашка',True)]:
+        maps_search(word)
+        result = waitForXpath("//div[starts-with(text(), 'Found')]", 15)
+        tree = get_elements("//span[@class = 'rst__rowTitle']")
+        assert bool(re.search('[1-9]', result.text)) is is_found and \
+               bool(tree) is is_found, "Search result is not updated immediately"
