@@ -36,6 +36,12 @@ def test_grants_submenu_open():
     waitForXpath("//table/tbody/tr[2]/td[position() = 6 and text() = '2015.01.01']")
     waitForXpath("//table/tbody/tr[2]/td[position() = 7 and text() = '2017.01.31']")
 
+#https://github.com/ispras/lingvodoc-react/issues/487
+def test_table_width():
+    table_width = waitForXpath("//table").rect['width']
+    space_width = waitForXpath("//div[@class = 'background-content']").rect['width']
+    assert space_width > table_width, "The table is not fit in the window"
+
 def test_off_grants_submenu_open():
     open_initial_page()
     submenu('Grants', 'Off-grant projects')
