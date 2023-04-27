@@ -21,7 +21,7 @@ def test_search_01():
     #search for: Категориальое ударение
     search_string = 'Категориальое ударение'
     maps_search(search_string)
-    element = waitForXpath("//div[contains(text(),'Found')]", 15)
+    element = waitForXpath("//div[starts-with(text(), 'Found')]", 3)  #391
     assert_equal('Found 1 results, 1 on map', element.text)
     waitForXpath("//button[contains(text(),'Only registered users can create new search links')]") #393
 

@@ -40,7 +40,7 @@ def test_grants_submenu_open():
 def test_table_width():
     table_width = waitForXpath("//table").rect['width']
     space_width = waitForXpath("//div[@class = 'background-content']").rect['width']
-    assert space_width > table_width, "The table is not fit in the window"
+    assert space_width > table_width, "The table does not fit in the window"
 
 def test_off_grants_submenu_open():
     open_initial_page()
