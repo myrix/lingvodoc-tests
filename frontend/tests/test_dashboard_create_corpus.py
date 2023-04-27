@@ -124,6 +124,18 @@ def test_corpus_open_created():
     waitForXpath("//button[text() = 'Add lexical entry']", 10)
     #TBD: add more verification points (names etc) Uralic - Test_translation - Test_perspective translation
 
+#https://github.com/ispras/lingvodoc-react/issues/315
+def test_check_metadata():
+    dd = "//div[contains(@class, 'lingvo-dropdown-inline_perspective')]"
+    pp = "//span[text() = 'Properties']"
+    waitForXpath(dd).click()
+    waitForXpath(dd+pp).click()
+    time.sleep(3)
+    inputs = get_elements("//div[@class = 'ui segment']//input")
+    not_empty = sum(bool(input.get_attribute('value')) for input in inputs)
+    close_dialog_x()
+    assert not_empty >= 8, "Some fields of metadata have lost values"
+
 def test_delete_created_corpus():
     delete_corpus(corpus_name_01)
 
