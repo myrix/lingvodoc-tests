@@ -151,7 +151,16 @@ def test_cognates_add_connection_search_performance():
     element.send_keys("per")
     waitForXpath("//input[@placeholder = 'Type to search']/../button[*]", 15).click()
     waitForXpath("//div[contains(@class, 'rst__tree')]", timeout)
-    waitForXpath("//button[text()='Cancel']", 15).click()
+    ### 434
+    waitForXpath("(//a[contains(text(), 'result(s)')])[1]").click()
+    waitForXpath("(//button[text() = 'Connect'])[1]", before=1).click()
+    waitForXpath("(//button[text() = 'Cancel'])[2]", before=1).click()
+    waitForXpath("//a[@class = 'item' and text() = 'View']", before=1).click()
+    waitForXpath("//a[starts-with(text(), 'starling_source:')]").click()
+    waitForXpath("//tbody//span[contains(text(), 'per')]")
+    waitForXpath("(//button[text()='Cancel'])[2]").click()
+    ###
+    waitForXpath("//button[text()='Cancel']").click()
 
 def test_hidden_perspective_access():
     #https://github.com/ispras/lingvodoc-react/issues/389
