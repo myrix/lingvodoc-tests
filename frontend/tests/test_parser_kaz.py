@@ -97,7 +97,9 @@ def test_text_markup_navigation():
     inputs = get_elements("//div[contains(@class, 'lingvo-modal2')]//input")
     for input in inputs:
         input.send_keys("1")
+        input.send_keys(Keys.ARROW_RIGHT)  # 602
     waitForXpath("//button[text() = 'Create']").click()
+    waitForXpath("//span[contains(@class, 'selected') and text() = 'қонақ үйге']")  # 602
     for _ in range(len(inputs)):
         element.send_keys(Keys.ARROW_RIGHT)
         first = get_element(
