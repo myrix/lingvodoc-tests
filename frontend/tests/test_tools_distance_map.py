@@ -71,6 +71,22 @@ def test_dictionaries_by_default():
     ch_bxs = get_elements("//div[contains(@class, 'search-language-tree__checkbox')]/input")
     assert ch_bxs and not any(ch_bx.is_selected() for ch_bx in ch_bxs)
 
+#https://github.com/ispras/lingvodoc-react/issues/293
+def test_back_button():
+    cdriver().get(server_url + '/distance_map')
+    waitForXpath(
+        "//span[text() = 'Dictionary of Komi-Yazva language']/following-sibling::a/button[text() = 'Select']", 20
+    ).click()
+    waitForXpath("//button[text() = 'Next']").click()
+    waitForXpath("//button[text() = 'Back']", before=10).click() #TBD: remove 'before' value
+    waitForXpath("//button[text() = 'Back']").click()
+    waitForXpath(
+        "//span[text() = 'Dictionary of Komi-Yazva language']/following-sibling::a/button[text() = 'Select']", 20
+    ).click()
+    waitForXpath("//button[text() = 'Next']").click()
+    waitForXpath("//button[text() = 'Return to tree']", before=10).click() #TBD: remove 'before' value
+    waitForXpath("//h1[text() = 'Select a dictionary for analysis']")
+
 #https://github.com/ispras/lingvodoc-react/issues/290
 def test_select_dictionary():
     cdriver().get(server_url + '/distance_map')
@@ -83,7 +99,6 @@ def test_select_dictionary():
     waitForXpath("//div[contains(@class, 'top_menu__item_locale')]").click()
     waitForXpath(f"//i[@class = 'gb flag']").click()
     assert len(dicts) == len(select_en) == len(select_ru), "Not every dictionary has 'Select' button"
-
 
 #TBD: add more scenario
 
