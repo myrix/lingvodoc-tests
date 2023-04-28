@@ -35,7 +35,7 @@ def test_result_verification():
     waitForXpath("//div[text() = 'Phonological statistical distance computation']/..//div[text() = '(1/1) Finished']", 1000)
     waitForXpath("//div[@class = 'lingvo-task__link']/a[contains(text(), 'Phonological statistical distance (2 perspectives).xlsx')]")
     # Check that there was no error message in the operation
-    assert_xpath_absent("//div[text() = 'Phonological statistical distance computation']/..//div[contains(text(), 'Finished. no results produced')]",
+    assert_xpath_absents("//div[text() = 'Phonological statistical distance computation']/..//div[contains(text(), 'Finished. no results produced')]",
                        timeout=5,
                        assert_msg="Error message <no results produced> found!")
     

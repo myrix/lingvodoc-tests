@@ -51,4 +51,4 @@ def test_create_valency_data():
     open_tools_valency()
     create_valency_data(f"Uralic › {corpus_name_01} › {corpus_perspective_name_01}")
     waitForXpath("//div[contains(@class,'ui green') and text()='Created valency data.']", 30, before=1)
-    assert_xpath_absent("//div[starts-with(@class,'ui red message')]", timeout=2)
+    assert_xpath_absents("//div[starts-with(@class,'ui red message')]", timeout=2)

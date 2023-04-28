@@ -58,7 +58,7 @@ def test_sign_up():
 #https://github.com/ispras/lingvodoc-react/issues/439
 def test_forbid_create_organization():
     cdriver().get(server_url + '/organizations')
-    assert_xpath_absent("//button[text() = 'Add organization']",
+    assert_xpath_absents("//button[text() = 'Add organization']",
                         "Non-administrator users should not be able to create organizations")
 
 def test_sign_in():
@@ -66,7 +66,7 @@ def test_sign_in():
     logout()
     refresh()
     login(user_login_01, user_pw_01)
-    assert_xpath_absent("//div[starts-with(@class,'ui red message')]", timeout=5)
+    assert_xpath_absents("//div[starts-with(@class,'ui red message')]", timeout=5)
     #verify user logged in
     waitForXpath("//span[@class='top_menu__signed-user' and text()='" + user_fio_01 +"']", 30)
     #open my files and upload a file #702

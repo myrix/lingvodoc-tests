@@ -68,9 +68,9 @@ def test_merge_on_several_pages():
     waitForXpath("//button[text() = 'View suggestions']", 15).click()
     waitForXpath("//div[starts-with(text(), 'Group #0, confidence: ')]", 15)
     merge_first_unmerged_group()
-    assert_xpath_absent("//div[starts-with(@class,'ui red message')]", timeout=10)
+    assert_xpath_absents("//div[starts-with(@class,'ui red message')]", timeout=10)
     merge_first_unmerged_group()
-    assert_xpath_absent("//div[starts-with(@class,'ui red message')]", timeout=10)
+    assert_xpath_absents("//div[starts-with(@class,'ui red message')]", timeout=10)
     xpath = "//a[text() = '2']"
     elt = waitForXpath(xpath, 15)
     action = ActionChains(config.driver)
@@ -79,9 +79,9 @@ def test_merge_on_several_pages():
     # check that we have successfully switched to the second page
     waitForXpath("//div[starts-with(text(), 'Group #10')]", 15)
     merge_first_unmerged_group()
-    assert_xpath_absent("//div[starts-with(@class,'ui red message')]", timeout=10)
+    assert_xpath_absents("//div[starts-with(@class,'ui red message')]", timeout=10)
     merge_first_unmerged_group()
-    assert_xpath_absent("//div[starts-with(@class,'ui red message')]", timeout=10)
+    assert_xpath_absents("//div[starts-with(@class,'ui red message')]", timeout=10)
 
 #https://github.com/ispras/lingvodoc-react/issues/811
 def test_unauthorized_view():

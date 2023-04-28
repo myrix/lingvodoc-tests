@@ -121,7 +121,7 @@ def test_perspective_properties_has_linked_field_error():
             waitForXpath("//div[starts-with(@class, 'ui active visible selection ')]")
             element.click()
             # check that no errors appear
-            assert_xpath_absent("//div[starts-with(@class,'ui red message')]", timeout=5, assert_msg="Error message found!")
+            assert_xpath_absents("//div[starts-with(@class,'ui red message')]", timeout=5, assert_msg="Error message found!")
         # Restore to the original state
         delete_last_lexical_property_column()
         delete_last_lexical_property_column()

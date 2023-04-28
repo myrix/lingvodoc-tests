@@ -71,7 +71,7 @@ def test_corpus_name_and_metadata():
     input_field.send_keys("Test_corpus_Title of the work")
     input_field.send_keys(Keys.RETURN)
     ### 351
-    assert_xpath_absent("//div[contains(@class, 'modal')]/div[text() = 'Select settlement']", 3)
+    assert_xpath_absents("//div[contains(@class, 'modal')]/div[text() = 'Select settlement']", 3)
     ###
     #enter Genre
     input_field = waitForXpath("//label[text() = 'Genre']/../div/input")

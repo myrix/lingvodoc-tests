@@ -73,7 +73,7 @@ def test_tools_search_export_to_xlsx_01():
     elt.send_keys("кожа")
     waitForXpathDisappear("//*[contains(text(), 'Loading additional filter data...')]", 20)
     waitForXpath("//label[text() =  'Export to XLSX']", 10).click()
-    assert_xpath_absent("//div[starts-with(@class,'ui red message')]", timeout=10)
+    assert_xpath_absents("//div[starts-with(@class,'ui red message')]", timeout=10)
 
 def test_export_to_xlsx_02():
     #  https://github.com/ispras/lingvodoc-react/issues/224
@@ -94,7 +94,7 @@ def test_export_to_xlsx_02():
     elt.clear()
     elt.send_keys("кожа")
     waitForXpath("//label[text() =  'Export to XLSX']", 10).click()
-    assert_xpath_absent("//div[starts-with(@class,'ui red message')]", timeout=10)
+    assert_xpath_absents("//div[starts-with(@class,'ui red message')]", timeout=10)
 
 def test_get_link_to_search_results():
     #393
@@ -141,7 +141,7 @@ def test_not_mapped_results():
     waitForXpath("//div/input[@placeholder = 'Search string...']", before=2).send_keys(text_to_search)
     waitForClickableXpath("//div/button[text() = 'Search']").click()
     waitForXpath("//div[contains(@class, 'positive message')]", 10, before=2)
-    assert_xpath_absent("//div[contains(@class, 'positive message')]/div[text() = 'Found 0 results, 0 on ']", 0,
+    assert_xpath_absents("//div[contains(@class, 'positive message')]/div[text() = 'Found 0 results, 0 on ']", 0,
                        "The result should not be empty")
 
 #TBD:

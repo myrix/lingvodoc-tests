@@ -36,7 +36,7 @@ def test_phonology_verify_results():
     waitForXpath("//div[@class = 'lingvo-task__link']/a[contains(text(), '.png')]") #523
     
     # Check that there was no error message in the operation
-    assert_xpath_absent("//div[text() = 'Phonology compilation']/..//div[contains(text(), '(4/4) Finished, no result produced')]",
+    assert_xpath_absents("//div[text() = 'Phonology compilation']/..//div[contains(text(), '(4/4) Finished, no result produced')]",
                        timeout=5,
                        assert_msg="Error message <(4/4) Finished, no result produced> found!")
     

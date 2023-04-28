@@ -131,7 +131,7 @@ def set_text(xpath, text, ctrl_a=False, enter=False):
         field.send_keys(Keys.ENTER)
 
 
-def assert_xpath_absent(xpath, timeout, assert_msg=""):
+def assert_xpath_absents(xpath, timeout, assert_msg=""):
     # asserts if element found
     # please note that presence_of_element_located() is used here instead of visibility_of_element_located()
     found = True

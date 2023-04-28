@@ -112,4 +112,4 @@ def test_unauthorized_open_dictionary():
     logout()
     cdriver().get(server_url + dictionary)
     time.sleep(2)
-    assert_xpath_absent(total, "The content must not be shown for unauthorized users")
+    assert_xpath_absents(total, "The content must not be shown for unauthorized users")
