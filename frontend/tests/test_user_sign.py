@@ -55,6 +55,12 @@ def test_sign_up():
     waitForXpath("//span[@class='top_menu__signed-user' and text()='" + user_fio_01 +"']", 30)
     #TBD: more verification points
 
+#https://github.com/ispras/lingvodoc-react/issues/439
+def test_forbid_create_organization():
+    cdriver().get(server_url + '/organizations')
+    assert_xpath_absent("//button[text() = 'Add organization']",
+                        "Non-administrator users should not be able to create organizations")
+
 def test_sign_in():
     #https://github.com/ispras/lingvodoc-react/issues/732
     logout()
