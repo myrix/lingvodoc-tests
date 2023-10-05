@@ -173,7 +173,7 @@ def test_dict_create_date():
     for item in dict, corp:
         cdriver().get(server_url + item)
         time.sleep(3)
-        for sub in 1,2:
+        for sub in 'position() = (last() - 1)', 'position() = last()':
             waitForXpath(f'{dd}[{sub}]', before=1).click()
             waitForXpath(f'{dd}[{sub}]{pp}').click()
             waitForXpath("//div[contains(@class, 'lingvo-modal2')]"
@@ -191,7 +191,7 @@ def test_dict_create_date():
 def test_dicts_ordering():
     tree = "/dictionaries_all?language=1632%2C6", "/corpora_all?language=1105%2C28"
     dict = "(//li[@class = 'node_lang'][1]/ul/li[@class = 'node_dict']/div)"
-    dd = "//div[contains(@class, 'lingvo-dropdown-inline_perspective')]"
+    dd = "(//div[contains(@class, 'lingvo-dropdown-inline_perspective')])[position() = (last() - 1)]"
     pp = "//span[text() = 'Properties']"
 
     for tr in tree:
@@ -204,7 +204,7 @@ def test_dicts_ordering():
             waitForXpath(f"{dict}[{i}]").click()
             waitForXpath(f"{dict}[{i}]//a").click()
             waitForXpath(dd, before=2).click()
-            waitForXpath(dd+pp).click()
+            waitForXpath(dd + pp).click()
             created = waitForXpath("//div[contains(@class, 'lingvo-modal2')]//p[contains(text(), 'Created at')]").text
             dates.append(datetime.datetime.strptime(created, "Created at: %m/%d/%Y, %I:%M:%S %p"))
 
@@ -225,7 +225,7 @@ def test_header_on_scrolling():
 #https://github.com/ispras/lingvodoc-react/issues/905
 def test_field_types():
 
-    dd = "(//div[contains(@class, 'lingvo-dropdown-inline_perspective')])[2]"
+    dd = "(//div[contains(@class, 'lingvo-dropdown-inline_perspective')])[position() = last()]"
     pp = "//span[text() = 'Properties']"
     menu = "//input[@class = 'search']/following-sibling::div"
     right_item = "//span[text() = 'Word (Text)']"

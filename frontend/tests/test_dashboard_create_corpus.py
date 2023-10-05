@@ -126,7 +126,7 @@ def test_corpus_open_created():
 
 #https://github.com/ispras/lingvodoc-react/issues/315
 def test_check_metadata():
-    dd = "//div[contains(@class, 'lingvo-dropdown-inline_perspective')]"
+    dd = "(//div[contains(@class, 'lingvo-dropdown-inline_perspective')])[position() = (last() - 1)]"
     pp = "//span[text() = 'Properties']"
     waitForXpath(dd).click()
     waitForXpath(dd+pp).click()
