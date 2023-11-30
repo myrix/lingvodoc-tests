@@ -27,10 +27,23 @@ def expand_node_in_dictionary_tree(node_to_expand):
 
 def test_distance_map_unavailable_for_nonadmin():
     logout()
-    login(username)
     click_menu('Tools')
     #verify that distance map is not available for non-admin user #388
-    assert_equal(len(get_elements("//a/label[text() = 'Language genetic proximity map']")), 0, "Distance map should not be available for non-admin user")
+    assert_equal(get_element("//a/label[text() = 'Language genetic proximity map']"), None,
+                 "Distance map should not be available for non-registered user")
+
+    for url in '/distance_map', '/distance_map/selected_languages':
+        cdriver().get(server_url + url)
+        waitForXpath("//div[@class = 'header' and text() = 'Please sign in']", 20, before=3)
+
+    login(username)
+    open_initial_page()
+    click_menu('Tools')
+    waitForXpath("//a/label[text() = 'Language genetic proximity map']").click()
+    waitForXpath("//div[@class = 'background-header']//h1[text() = 'Select a dictionary for analysis']", 20, before=3)
+    cdriver().get(server_url + '/distance_map/selected_languages')
+    waitForXpath("//div[@class = 'background-header']//h1[text() = 'Select a dictionary for analysis']", 20, before=3)
+
 
 def test_select_1_dictionary_map_admin():
     logout()
