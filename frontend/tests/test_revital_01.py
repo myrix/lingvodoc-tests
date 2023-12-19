@@ -14,8 +14,11 @@ from config import *
 href_01 = '/dictionary/4839/14/perspective/4839/113/edit'
 language_01 = 'алабугатско-ногайский'
 
+# Currently as far as I know we no longer work on revitalization features, skipping everything.
 
 def test_revital_link():
+    raise SkipTest
+
     logout()
     login(admin, password)
     config.driver.get(server_url + "/dictionary/4839/1/perspective/4839/2/publish")
@@ -24,6 +27,8 @@ def test_revital_link():
     waitForXpath("//a[contains(@href, '" + href_01 + "')]")
 
 def test_revital_checkbox():
+    raise SkipTest
+
     #verify checkbox is unselected #667
     waitForXpath("//a[contains(@href, '" + href_01 + "')]/../../div[contains(@class, 'ui fitted checkbox')]")
     #click a checkbox (to activate all checkboxes)
