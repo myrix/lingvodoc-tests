@@ -32,10 +32,10 @@ def test_elements_overlapping():
     open_initial_page()
     # get elements to check
     banner = get_element("//div[contains(@class, 'fixed top_menu')]")
-    page = get_element("//div[contains(@class, 'sc-ieecCq ')]")
+    page = get_element("//div[contains(@class, 'sc-ieecCq test_top_menu.py')]")
     # get locations
     banner_bottom = banner.location['y'] + banner.size['height']
-    page_top = page.location['y']
+    page_top = page.location['y'] + int(page.value_of_css_property('padding-top')[:-2])
     assert banner_bottom <= page_top, "Seems like elements overlap each other"
     #open dict
     dict_url = "/dictionary/657/3/perspective/657/4/edit"
