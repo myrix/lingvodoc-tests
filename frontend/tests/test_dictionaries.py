@@ -271,7 +271,7 @@ def test_delete_results():
 
     for (dict, data) in (dict1, sound), (dict1, markup), (dict2, markup), (dict3, image):
         cdriver().get(server_url + dict)
-        waitForXpath("//div[starts-with(text(), 'Total items:')]", 30)
+        waitForClickableXpath("//div[starts-with(text(), 'Total items:')]", 30)
 
         items = get_elements(data)
         old_num = len(items)
