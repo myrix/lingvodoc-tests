@@ -32,7 +32,7 @@ def test_elements_overlapping():
     open_initial_page()
     # get elements to check
     banner = get_element("//div[contains(@class, 'fixed top_menu')]")
-    page = get_element("//div[contains(@class, 'sc-ieecCq test_top_menu.py')]")
+    page = get_element("//div[contains(@class, 'sc-ieecCq ')]")
     # get locations
     banner_bottom = banner.location['y'] + banner.size['height']
     page_top = page.location['y'] + int(page.value_of_css_property('padding-top')[:-2])
