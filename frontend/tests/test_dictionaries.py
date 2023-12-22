@@ -43,11 +43,11 @@ def undo_remove_perspective():
     # for the curl command we need dictionary IDs. They can be taken from the 'Lexical Entries' url
     xpath = "//div[text() = \"" + dictionary + "\"]/../../../..//span[text() = 'Lexical Entries']"
     # find URL of 'Lexical View' for this dictionary
-    elt = config.driver.find_element_by_xpath(xpath + "/../following-sibling::div/a[1]")
+    elt = config.driver.find_element(By.XPATH, xpath + "/../following-sibling::div/a[1]")
     url = elt.get_attribute('href')
     id1, _, id2 = get_dictionary_ids(url)
     # removing Lexical Entry
-    elt = config.driver.find_element_by_xpath(xpath)
+    elt = config.driver.find_element(By.XPATH, xpath)
     elt.click()
     waitForXpath("//div[@class = 'menu transition visible']//div[text() = 'Remove perspective']").click()
     #confirm deletion by clicking OK in Confirmation dialog
@@ -271,13 +271,14 @@ def test_delete_results():
 
     for (dict, data) in (dict1, sound), (dict1, markup), (dict2, markup), (dict3, image):
         cdriver().get(server_url + dict)
-        waitForClickableXpath("//div[starts-with(text(), 'Total items:')]", 30)
+        waitForClickableXpath("//div[starts-with(text(), 'Total items:')]", 60)
 
         items = get_elements(data)
         old_num = len(items)
-        to_del = items[0].find_element_by_xpath(del_btn)
 
-        to_del.click()
+        to_del = items[0].find_element(By.XPATH, del_btn)
+        waitForClickable(to_del).click()
+
         click_button_in_dialog("Cancel")
         time.sleep(7)
         assert len(get_elements(data)) == old_num, "Element must stay put after 'Cancel' press"

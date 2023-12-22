@@ -50,7 +50,7 @@ def create_screenshot(levFunction=2):
         print ("Failed on URL", get_current_url())
 
 def get_elements(xpath):
-    return cdriver().find_elements_by_xpath(xpath)
+    return cdriver().find_elements(By.XPATH, xpath)
 
 def get_element(xpath):
     try:
@@ -100,6 +100,9 @@ def waitForUnclickableXpath(xpath, timeout=5,) :
 
 def waitForClickableXpath(xpath, timeout=5) :
     return WebDriverWait(cdriver(), timeout).until(EC.element_to_be_clickable((By.XPATH, xpath)))
+
+def waitForClickable(element, timeout=5) :
+    return WebDriverWait(cdriver(), timeout).until(EC.element_to_be_clickable(element))
 
 def safe_print(text):
     try: 

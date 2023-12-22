@@ -447,7 +447,7 @@ def open_my_files():
 def upload_file_in_my_file(file_name, file_type):
     open_my_files()
     text_to_enter = '/files/' + file_name
-    input_element = config.driver.find_element_by_xpath("//input[@id='file-select']") 
+    input_element = config.driver.find_element(By.XPATH, "//input[@id='file-select']") 
     config.driver.execute_script("arguments[0];", input_element)
     input_element.send_keys(os.getcwd() + text_to_enter)
     #select file type
