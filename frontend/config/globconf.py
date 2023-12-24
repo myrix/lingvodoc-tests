@@ -82,11 +82,10 @@ def waitForXpathDisappear(xpath, timeout=5,) :
 
 def waitForXpath(xpath, timeout=5, before=0.3):
     try:
-        time.sleep(before)
         return WebDriverWait(cdriver(), timeout).until(EC.visibility_of_element_located((By.XPATH, xpath)))
     except TimeoutException:
         create_screenshot(3)
-        safe_print("Failed to find xpath: `" + safe_str(xpath) + "`")
+        safe_print("Failed to find visible xpath: `" + safe_str(xpath) + "`")
         raise
 
 def click(element):

@@ -130,7 +130,15 @@ def test_xlsx_exported_search_results():
     waitForXpath("//label[text() = 'Export to XLSX']", 5).click()
     waitForXpath("//button[@class = 'ui basic primary button' and text() = 'Search']", 5).click()
     url = waitForXpath("//a[text() = 'XLSX-exported search results']", 20).get_attribute('href')
-    assert_equal(requests.head(url).status_code, 200)
+
+    response = (
+
+        requests.head(
+            url,
+            allow_redirects = True,
+            verify = False))
+
+    assert_equal(response.status_code, 200)
 
 def test_not_mapped_results():
     # https://github.com/ispras/lingvodoc-react/issues/892

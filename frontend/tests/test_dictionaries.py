@@ -290,15 +290,37 @@ def test_delete_results():
 
 #https://github.com/ispras/lingvodoc-react/issues/433
 def test_dictionary_perspective_mismatch():
+
     right_url = server_url + '/dictionary/3782/1/perspective/3782/2/view'
+    right_path = re.sub('^https?:', '', right_url)
 
-    cdriver().get(server_url + '/dictionary/3781/1/perspective/3782/2/view')
-    time.sleep(3)
-    assert cdriver().current_url == right_url, 'Redirect is incorrect'
+    current_url = cdriver().current_url
+    target_url = server_url + '/dictionary/3781/1/perspective/3782/2/view'
 
-    cdriver().get(server_url + '/dictionary/3783/1/perspective/3782/2/view')
-    time.sleep(3)
-    assert cdriver().current_url == right_url, 'Redirect is incorrect'
+    cdriver().get(target_url)
+
+    WebDriverWait(cdriver(), 5).until(
+        lambda driver:
+            driver.current_url != current_url and
+            driver.current_url != target_url)
+
+    current_path = re.sub('^https?:', '', cdriver().current_url)
+
+    assert current_path == right_path, 'Redirect is incorrect'
+
+    current_url = cdriver().current_url
+    target_url = server_url + '/dictionary/3783/1/perspective/3782/2/view'
+
+    cdriver().get(target_url)
+
+    WebDriverWait(cdriver(), 5).until(
+        lambda driver:
+            driver.current_url != current_url and
+            driver.current_url != target_url)
+
+    current_path = re.sub('^https?:', '', cdriver().current_url)
+
+    assert current_path == right_path, 'Redirect is incorrect'
 
 #https://github.com/ispras/lingvodoc-react/issues/816
 def test_dictionary_context():

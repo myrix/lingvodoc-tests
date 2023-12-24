@@ -1,5 +1,6 @@
 ﻿# -*- coding: utf-8 -*-
 import ast
+import requests
 import webtest
 from globconf import *
 from locale_config import *
@@ -61,7 +62,6 @@ def setup_module():
         driver = webdriver.Chrome(desired_capabilities=capabilities, chrome_options=chrome_options)
 
     try:
-        driver.implicitly_wait(8)
         driver.set_page_load_timeout(16)
         driver.maximize_window()
         driver.set_window_size(1920, 1080)
@@ -309,11 +309,24 @@ def generate_unique_name(length=7):
 
 
 def get_auth_header(plogin, ppassword = password):
+
     ppassword = password_dict.get(plogin, ppassword)
+
     res = app.post('/api/signin',
                    params='{"login":"%s","password":"%s"}' % (plogin, ppassword),
                    content_type='application/json')
+
+    if res.status_code == 301:
+
+        res = (
+
+            requests.post(
+                res.headers['Location'],
+                json = {'login': plogin, 'password': ppassword},
+                verify = False))
+
     headers = str(res.headers)
+
     auth_tkt  = re.match('.*(auth_tkt[^;]*).*', headers).group(1)
     client_id = re.match('.*(client_id=\d+).*', headers).group(1)
     locale_id = re.match('.*(locale_id=\d+).*', headers).group(1)
@@ -514,7 +527,7 @@ def upload_and_apply_parser(corpus_url, parser_file, parser_name):
     waitForXpath(parser_xpath)
     return parser_xpath
 
-def check_localization(root_xpath="//div[contains(@class, 'sc-ieecCq')]",
+def check_localization(root_xpath="//div[contains(@class, 'sc-ieecCq ')]/..",
                        to_exclude=[], click_before=[], click_after=[],
                        comment=""):
     #to do smth before and after the main process
