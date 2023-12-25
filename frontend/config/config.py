@@ -54,12 +54,13 @@ def setup_module():
         chrome_options.add_argument("--window-size=1920x1080")
         chrome_options.add_argument("--enable-precise-memory-info")
         chrome_options.add_argument("--no-sandbox")
+        chrome_options.add_argument('--ignore-certificate-errors')
         if os.environ.get("HEADLESS", ""):
             chrome_options.add_argument("--headless")
         chrome_options.add_argument(locale_option)
-        capabilities = webdriver.DesiredCapabilities().CHROME
-        capabilities['acceptSslCerts'] = True
-        driver = webdriver.Chrome(desired_capabilities=capabilities, chrome_options=chrome_options)
+        #capabilities = webdriver.DesiredCapabilities().CHROME
+        #capabilities['acceptSslCerts'] = True
+        driver = webdriver.Chrome(options=chrome_options)
 
     try:
         driver.set_page_load_timeout(16)
