@@ -45,7 +45,7 @@ def test_add_csv_file():
     
     file_to_upload = 'ненецкий 1.csv'
     text_to_enter = '/files/' + file_to_upload
-    input_element = config.driver.find_element_by_xpath("//input[@id='file-select']") 
+    input_element = config.driver.find_element(By.xpath("//input[@id='file-select']"))
     config.driver.execute_script("arguments[0];", input_element)
     input_element.send_keys(os.getcwd() + text_to_enter)
     #select Starling option

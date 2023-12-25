@@ -38,7 +38,7 @@ def test_dictionary_open_created():
     waitForXpath("//ul//i[contains(@class, 'lingvo-icon_plus')]/..").click()
     # and browse for a file 
     text_to_enter = '/files/' + file_to_upload
-    input_element = config.driver.find_element_by_xpath("//ul//input") 
+    input_element = config.driver.find_element(By.xpath("//ul//input"))
     config.driver.execute_script("arguments[0];", input_element)
     input_element.send_keys(os.getcwd() + text_to_enter)
     #verify that file is loaded

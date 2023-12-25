@@ -25,19 +25,19 @@ def test_properties_set():
                                                                                        "div[text()='Fields']")))
                                                                                        
     #modify options (set option has linked field, select Sound)
-    config.driver.find_element_by_xpath("(//div[contains(@class,'ui checkbox')]//label)[1]").click()
+    config.driver.find_element(By.xpath("(//div[contains(@class,'ui checkbox')]//label)[1]")).click()
     time.sleep(1)
-    config.driver.find_element_by_xpath("(//div[contains(@class,'ui checked')]//label)[1]")
-    config.driver.find_element_by_xpath("(//div[contains(@class,'ui checked')]/following-sibling::div)[1]").click()
-    config.driver.find_element_by_xpath("(//span[text()='Sound (Sound)'])[2]").click()
-    config.driver.find_element_by_xpath("//div[text()='Sound (Sound)']")
+    config.driver.find_element(By.xpath("(//div[contains(@class,'ui checked')]//label)[1]"))
+    config.driver.find_element(By.xpath("(//div[contains(@class,'ui checked')]/following-sibling::div)[1]")).click()
+    config.driver.find_element(By.xpath("(//span[text()='Sound (Sound)'])[2]")).click()
+    config.driver.find_element(By.xpath("//div[text()='Sound (Sound)']"))
     click_button_in_dialog('Close')
     #reopen
     click_lexical_properties()
     # verify that modified options are still there
     time.sleep(2) #do not remove
-    config.driver.find_element_by_xpath("(//div[contains(@class,'ui checked')]//label)[1]")
-    config.driver.find_element_by_xpath("//div[text()='Sound (Sound)']")
+    config.driver.find_element(By.xpath("(//div[contains(@class,'ui checked')]//label)[1]"))
+    config.driver.find_element(By.xpath("//div[text()='Sound (Sound)']"))
 
 def test_properties_unset_option():
     config.driver.get(server_url + "/dictionary/4003/17/perspective/4003/21/edit")
@@ -48,7 +48,7 @@ def test_properties_unset_option():
                                                                                        "div[text()='Fields']")))
                                                                                        
     #modify options (unset option has linked field)
-    config.driver.find_element_by_xpath("(//div[contains(@class,'ui checked')]//label)[1]").click()
+    config.driver.find_element(By.xpath("(//div[contains(@class,'ui checked')]//label)[1]")).click()
     click_button_in_dialog('Close')
     #reopen
     click_lexical_properties()

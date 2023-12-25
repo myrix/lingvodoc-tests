@@ -118,7 +118,7 @@ def test_cognates_add_connection_default_search_02():
     open_initial_page()
     dictionary = 'Dictionary of the Middle-Cheptsa Dialect of the Northern Dialect of the Udmurt Language (Village Kabakovo, Glazov District)'
     open_lexical_view(dictionary)
-    config.driver.find_element_by_xpath("//a[starts-with(., 'Edit (')]").click()
+    config.driver.find_element(By.xpath("//a[starts-with(., 'Edit (')]")).click()
     waitForXpath("//button[text()='Cognates']", 15)
     element = waitForXpath("//input[contains(@class,'white')]", 15)
     element.clear()
@@ -130,7 +130,7 @@ def test_cognates_add_connection_default_search_02():
     assert_equal(element.get_attribute('value'), "*perV")
 
     # close window
-    config.driver.find_element_by_xpath("//button[text()='Cancel']").click()
+    config.driver.find_element(By.xpath("//button[text()='Cancel']")).click()
     # clear search
     element = waitForXpath("//input[contains(@class,'white')]", 15)
     element.clear()

@@ -22,7 +22,7 @@ def merge_first_unmerged_group():
     # search first available group with "Merge group" button
     for i in range(2, MAX_GROUPS_ON_PAGE + 2):
         try:
-            config.driver.find_element_by_xpath("//div[@class='lingvo-segment']/div[" + str(i) +"]/div[3]/div/button[text()='Merge group']")
+            config.driver.find_element(By.xpath("//div[@class='lingvo-segment']/div[" + str(i) +"]/div[3]/div/button[text()='Merge group']"))
         except Exception as exc:
             pass
         else:

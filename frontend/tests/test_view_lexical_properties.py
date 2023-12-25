@@ -76,7 +76,7 @@ def test_properties_location():
     #click on map to set any Location
     waitForXpath("//div[contains(@class,'leaflet leaflet-container')]").click()
     time.sleep(1) # do not remove
-    location_01 = config.driver.find_element_by_xpath("//div[text() = 'Location']/following-sibling::div//input").get_attribute("value")
+    location_01 = config.driver.find_element(By.xpath("//div[text() = 'Location']/following-sibling::div//input")).get_attribute("value")
     assert_in("lat", location_01)
     assert_in("lng", location_01)
     #save location
@@ -90,7 +90,7 @@ def test_properties_location():
     waitForXpath("//div[contains(@class, 'menu transition visible')]//span[text() = 'Properties']", 15).click()
     time.sleep(2) #do not remove
     #verify location is still set
-    location_02 = config.driver.find_element_by_xpath("//div[text() = 'Location']/following-sibling::div//input").get_attribute("value")
+    location_02 = config.driver.find_element(By.xpath("//div[text() = 'Location']/following-sibling::div//input")).get_attribute("value")
     assert_equal(location_01, location_02)
 
 def test_perspective_properties_has_linked_field_error():

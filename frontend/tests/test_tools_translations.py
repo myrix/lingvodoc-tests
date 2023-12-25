@@ -192,7 +192,7 @@ def test_languages_order():
         time.sleep(1)
         segments = get_elements("//div[@class = 'lingvo-gist']")
         for seg in segments:
-            langs = seg.find_elements_by_xpath(".//div[contains(@class, 'lingvo-gist-elem_language')]/div[1]")
+            langs = seg.find_elements(By.xpath(".//div[contains(@class, 'lingvo-gist-elem_language')]/div[1]"))
             #print([f"{lan.text} ({right_order[lan.text]})" for lan in langs])
             real_order=[right_order[lan.text] for lan in langs]
             assert sorted(real_order) == real_order, "Order of languages in translation gists is not correct"

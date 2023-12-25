@@ -179,20 +179,20 @@ def test_languages_search():
         search = waitForXpath("//input[@placeholder = 'Search']", before=2)
         search.send_keys(word)
 
-        left = search.find_element_by_xpath("../../button/i[contains(@class, 'left')]")
-        right = search.find_element_by_xpath("../../button/i[contains(@class, 'right')]")
-        nth_from = search.find_element_by_xpath("../../span[starts-with(text(), '1 / ')]")
-        focus1 = search.find_element_by_xpath(focus).text
+        left = search.find_element(By.xpath("../../button/i[contains(@class, 'left')]"))
+        right = search.find_element(By.xpath("../../button/i[contains(@class, 'right')]"))
+        nth_from = search.find_element(By.xpath("../../span[starts-with(text(), '1 / ')]"))
+        focus1 = search.find_element(By.xpath(focus)).text
         assert left and right and nth_from and re.search(word, focus1, re.IGNORECASE), err_msg
 
         right.click(); time.sleep(1)
-        nth_from = search.find_element_by_xpath("../../span[starts-with(text(), '2 / ')]")
-        focus2 = search.find_element_by_xpath(focus).text
+        nth_from = search.find_element(By.xpath("../../span[starts-with(text(), '2 / ')]"))
+        focus2 = search.find_element(By.xpath(focus)).text
         assert nth_from and focus1 != focus2 and re.search(word, focus2, re.IGNORECASE), err_msg
 
         left.click(); time.sleep(1)
-        nth_from = search.find_element_by_xpath("../../span[starts-with(text(), '1 / ')]")
-        focus3 = search.find_element_by_xpath(focus).text
+        nth_from = search.find_element(By.xpath("../../span[starts-with(text(), '1 / ')]"))
+        focus3 = search.find_element(By.xpath(focus)).text
         assert nth_from and focus1 == focus3, err_msg
 
 #https://github.com/ispras/lingvodoc-react/issues/940
@@ -284,7 +284,7 @@ def test_tabs_multistring():
     frame_end = frame.rect['x'] + frame.rect['width']
     for num in range(1,26):
         plus.click()
-        new_tab = frame.find_element_by_xpath(f"./a[{num}]")
+        new_tab = frame.find_element(By.xpath(f"./a[{num}]"))
         #print(new_tab.rect['x'] + new_tab.rect['width'], frame_end)
         assert new_tab.rect['x'] + new_tab.rect['width'] < frame_end, "Search tab gets out of bounds"
 
