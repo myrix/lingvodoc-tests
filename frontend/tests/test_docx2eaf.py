@@ -13,7 +13,7 @@ import config
 from config import *
 
 def file_to_upload_with_browse(file_to_upload):
-    input_element = config.driver.find_element(By.xpath("//input[@id='file-select']"))
+    input_element = config.driver.find_element(By.XPATH, "//input[@id='file-select']")
     config.driver.execute_script("arguments[0];", input_element)
     input_element.send_keys(os.getcwd() + file_to_upload)
 

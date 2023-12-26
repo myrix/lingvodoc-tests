@@ -179,19 +179,19 @@ def test_languages_search():
         search = waitForXpath("//input[@placeholder = 'Search']", before=2)
         search.send_keys(word)
 
-        left = search.find_element(By.xpath("../../button/i[contains(@class, 'left')]"))
-        right = search.find_element(By.xpath("../../button/i[contains(@class, 'right')]"))
-        nth_from = search.find_element(By.xpath("../../span[starts-with(text(), '1 / ')]"))
+        left = search.find_element(By.XPATH, "../../button/i[contains(@class, 'left')]")
+        right = search.find_element(By.XPATH, "../../button/i[contains(@class, 'right')]")
+        nth_from = search.find_element(By.XPATH, "../../span[starts-with(text(), '1 / ')]")
         focus1 = search.find_element(By.xpath(focus)).text
         assert left and right and nth_from and re.search(word, focus1, re.IGNORECASE), err_msg
 
         right.click(); time.sleep(1)
-        nth_from = search.find_element(By.xpath("../../span[starts-with(text(), '2 / ')]"))
+        nth_from = search.find_element(By.XPATH, "../../span[starts-with(text(), '2 / ')]")
         focus2 = search.find_element(By.xpath(focus)).text
         assert nth_from and focus1 != focus2 and re.search(word, focus2, re.IGNORECASE), err_msg
 
         left.click(); time.sleep(1)
-        nth_from = search.find_element(By.xpath("../../span[starts-with(text(), '1 / ')]"))
+        nth_from = search.find_element(By.XPATH, "../../span[starts-with(text(), '1 / ')]")
         focus3 = search.find_element(By.xpath(focus)).text
         assert nth_from and focus1 == focus3, err_msg
 
