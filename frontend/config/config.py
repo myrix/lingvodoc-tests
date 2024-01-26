@@ -4,8 +4,14 @@ import requests
 import webtest
 from globconf import *
 from locale_config import *
+from screen_recorder import ScreenRecord
+from tempfile import gettempdir
+
+record = os.getenv("test_video", "").lower() == "true"
+output_file = os.path.join(os.getenv("WORKSPACE", gettempdir()), "test_video.mp4")
 
 portal_server_url = os.environ.get("PORTAL_SERVER_URL")
+
 if portal_server_url is not None:
     server_url = portal_server_url
 else:
@@ -19,6 +25,7 @@ else:
 
 platfrom = "windows"
 driver = None
+screen_recorder = None
 browser = os.getenv("SELENIUM_BROWSER", "")   #  no default browser
 admin = "modis"
 username = "julianor"
@@ -27,12 +34,13 @@ init_login = os.getenv("SELENIUM_LOGIN", username)
 password_dict = ast.literal_eval(os.getenv("PASSWORD_DICT", "{}"))
 password = "G59TVXu2unvbtg"
 admin_name = 'Администратор'
-normanskaya = 'Норманская Юлия Викторовна' 
+normanskaya = 'Норманская Юлия Викторовна'
 # required for curl commands
 app = None
 
 def setup_module():
     global driver
+    global screen_recorder
     global browser
     global app
     browser = os.getenv("SELENIUM_BROWSER", "")   #  no default browser
@@ -61,6 +69,9 @@ def setup_module():
         #capabilities = webdriver.DesiredCapabilities().CHROME
         #capabilities['acceptSslCerts'] = True
         driver = webdriver.Chrome(options=chrome_options)
+        if record:
+            screen_recorder = ScreenRecord(driver=driver, file_name=output_file)
+            screen_recorder.record_screen()
 
     try:
         driver.set_page_load_timeout(16)
@@ -70,7 +81,7 @@ def setup_module():
         driver.get(server_url)
         waitForXpath("//div[@id='root']", 10)
         time.sleep(2) #do not remove
-        #wait_for_languages()    
+        #wait_for_languages()
         """
         language_xpath = "//div[text() = 'Languages (English)']"
         language_timeout = 60 # waiting 60*2 seconds
@@ -99,6 +110,8 @@ def wait_for_languages(attempt = 0):
 
 def teardown_module():
     driver.quit()
+    if record:
+        screen_recorder.stop_recording()
 
 def enter_credentials(user, pwd, attempt = 0):
     if attempt > 4:
@@ -461,7 +474,7 @@ def open_my_files():
 def upload_file_in_my_file(file_name, file_type):
     open_my_files()
     text_to_enter = '/files/' + file_name
-    input_element = config.driver.find_element(By.XPATH, "//input[@id='file-select']") 
+    input_element = config.driver.find_element(By.XPATH, "//input[@id='file-select']")
     config.driver.execute_script("arguments[0];", input_element)
     input_element.send_keys(os.getcwd() + text_to_enter)
     #select file type
