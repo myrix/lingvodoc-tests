@@ -4,14 +4,8 @@ import requests
 import webtest
 from globconf import *
 from locale_config import *
-from screen_recorder import ScreenRecord
-from tempfile import gettempdir
-
-record = os.getenv("test_video", "").lower() == "true"
-output_file = os.path.join(os.getenv("WORKSPACE", gettempdir()), "test_video.mp4")
 
 portal_server_url = os.environ.get("PORTAL_SERVER_URL")
-
 if portal_server_url is not None:
     server_url = portal_server_url
 else:
@@ -69,7 +63,10 @@ def setup_module():
         #capabilities = webdriver.DesiredCapabilities().CHROME
         #capabilities['acceptSslCerts'] = True
         driver = webdriver.Chrome(options=chrome_options)
-        if record:
+        if os.getenv("test_video", "").lower() == "true":
+            from tempfile import gettempdir
+            from screen_recorder import ScreenRecord
+            output_file = os.path.join(os.getenv("WORKSPACE", gettempdir()), "test_video.mp4")
             screen_recorder = ScreenRecord(driver=driver, file_name=output_file)
             screen_recorder.record_screen()
 
@@ -109,9 +106,9 @@ def wait_for_languages(attempt = 0):
 
 
 def teardown_module():
-    driver.quit()
-    if record:
+    if screen_recorder is not None:
         screen_recorder.stop_recording()
+    driver.quit()
 
 def enter_credentials(user, pwd, attempt = 0):
     if attempt > 4:
