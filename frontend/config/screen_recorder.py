@@ -1,4 +1,4 @@
-import os, time, re
+import os, os.path, time, re
 from timeit import default_timer
 from datetime import timedelta
 import cv2
@@ -28,6 +28,9 @@ class ScreenRecord:
         self.video_format = kwargs.get("video_format", "mp4")
         self.fps = int(kwargs.get("fps", 4))
         self.record = False
+
+        self.frame_flag = False
+        self.frame_condition = threading.Condition()
 
     def stop_recording(self, cleanup=True):
         """
@@ -98,6 +101,23 @@ class ScreenRecord:
                 temp_location = str(self.file_path_root / "temp_images")
         return current_file, temp_location
 
+    def wait_frame(self):
+        """
+        Waits until another frame has been recorded.
+        """
+
+        if not self.record:
+            return False
+
+        self.frame_flag = False
+
+        with self.frame_condition:
+
+            self.frame_condition.wait_for(
+                lambda: not self.record or self.frame_flag)
+
+        return self.frame_flag
+
     def __record_function(self, imgs):
         """
             Private method triggered within an individual thread to handle screen recording seperately.
@@ -124,9 +144,11 @@ class ScreenRecord:
                     pass
             if img is not None:
                 imgs.append(img)
+                with self.frame_condition:
+                    self.frame_flag = True
+                    self.frame_condition.notify_all()
         logger.info("Stopping recording...")
         return imgs
-
 
     def imgs_to_file_list(self, imgs, temp_location):
         """
@@ -140,7 +162,7 @@ class ScreenRecord:
         width = False
         height = False
         files = []
-        for idx, img in enumerate(imgs):
+        for idx, (_, img) in enumerate(sorted(imgs)):
             img_path = self.create_image_from_bytes(img, temp_location, idx)
             img_obj = cv2.imread(img_path)
             files.append(img_obj)
@@ -181,7 +203,7 @@ class ScreenRecord:
             @return:
                 String of file path of new Image
         """
-        img_path = f"{root}\\{file_name}.{extension}"
+        img_path = os.path.join(root, f"{file_name}.{extension}")
         with open(img_path, "wb") as f:
             f.write(bytes_obj)
         return img_path

@@ -12,44 +12,51 @@ sys.path.append('./config')
 import config
 from config import *
 
+perspective_path = "/dictionary/4003/17/perspective/4003/21/edit"
 
 def test_properties_set():
     # https://github.com/ispras/lingvodoc-react/issues/460
     logout()
     login(admin, password)
-    config.driver.get(server_url + "/dictionary/4003/17/perspective/4003/21/edit")
-    time.sleep(5)
+
+    cdriver().get(server_url + perspective_path)
     click_lexical_properties()
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), \"Lexical Entries' properties\")]/../div[*]/"
-                                                                                       "div[text()='Translations']/../"
-                                                                                       "div[text()='Fields']")))
+    wait_visible(
+        "//div[contains(text(), \"Lexical Entries' properties\")]/../div[*]/"
+        "div[text()='Translations']/../"
+        "div[text()='Fields']")
                                                                                        
     #modify options (set option has linked field, select Sound)
-    config.driver.find_element(By.XPATH, "(//div[contains(@class,'ui checkbox')]//label)[1]").click()
-    time.sleep(1)
-    config.driver.find_element(By.XPATH, "(//div[contains(@class,'ui checked')]//label)[1]")
-    config.driver.find_element(By.XPATH, "(//div[contains(@class,'ui checked')]/following-sibling::div)[1]").click()
-    config.driver.find_element(By.XPATH, "(//span[text()='Sound (Sound)'])[2]").click()
-    config.driver.find_element(By.XPATH, "//div[text()='Sound (Sound)']")
-    click_button_in_dialog('Close')
+
+    wait_visible_click("(//div[contains(@class,'ui checkbox')]//label)[1]")
+    wait_visible("(//div[contains(@class,'ui checked')]//label)[1]")
+
+    wait_visible_click("(//div[contains(@class,'ui checked')]/following-sibling::div)[1]")
+    wait_visible_click("(//span[text()='Sound (Sound)'])[2]")
+    wait_visible("//div[text()='Sound (Sound)']")
+
+    click_button_in_dialog('Close', wait_to_close = True)
+
     #reopen
     click_lexical_properties()
+
     # verify that modified options are still there
-    time.sleep(2) #do not remove
-    config.driver.find_element(By.XPATH, "(//div[contains(@class,'ui checked')]//label)[1]")
-    config.driver.find_element(By.XPATH, "//div[text()='Sound (Sound)']")
+    wait_visible("(//div[contains(@class,'ui checked')]//label)[1]")
+    wait_visible("//div[text()='Sound (Sound)']")
 
 def test_properties_unset_option():
-    config.driver.get(server_url + "/dictionary/4003/17/perspective/4003/21/edit")
-    time.sleep(5) #do not remove
+    cdriver().get(server_url + perspective_path)
     click_lexical_properties()
-    WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[contains(text(), \"Lexical Entries' properties\")]/../div[*]/"
-                                                                                       "div[text()='Translations']/../"
-                                                                                       "div[text()='Fields']")))
+    wait_visible(
+        "//div[contains(text(), \"Lexical Entries' properties\")]/../div[*]/"
+        "div[text()='Translations']/../"
+        "div[text()='Fields']")
                                                                                        
     #modify options (unset option has linked field)
-    config.driver.find_element(By.XPATH, "(//div[contains(@class,'ui checked')]//label)[1]").click()
+
+    wait_visible_click("(//div[contains(@class,'ui checked')]//label)[1]")
     click_button_in_dialog('Close')
+
     #reopen
     click_lexical_properties()
 

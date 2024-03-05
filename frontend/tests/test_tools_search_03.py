@@ -21,7 +21,6 @@ def test_deselect_search_field():
     set_text("//input[@placeholder='Search string...']", search_string_01)
     #select Sub string
     waitForXpath("//div[text() = 'Full string']").click()
-    time.sleep(1)
     waitForXpath("//div[@class = 'visible menu transition']//span[text() = 'Sub string']").click()
     waitForXpath("//button[text() = 'Search']", 8).click()
     waitForXpath("//div[contains(text(),'Found')]", 60)
@@ -44,7 +43,6 @@ def test_complex_search():
         #add new OR block
         if count>0:
             waitForXpath("//button[text() = 'Add OR block']").click()
-            time.sleep(1)
         #select Word
         if count<2:
             waitForXpath("//div[text() = 'Field...']").click()
@@ -84,9 +82,10 @@ def test_map_markers():
     markers = get_elements("//div[contains(@class, 'leaflet-marker-icon')]/span")
     assert_equal(len(markers), int(map1) + int(map2), "Search results do not match with markers on the map")
 
+
 #https://github.com/ispras/lingvodoc-react/issues/392
 def test_disable_map_markers():
-    config.driver.get(server_url + '/map_search')
+    cdriver().get(server_url + '/map_search')
     waitForXpath("//h3[text() = 'Search']", 15)
 
     #set text for search
@@ -100,17 +99,40 @@ def test_disable_map_markers():
     waitForXpath("//button[text() = 'Search']", 8, before=1).click()
     waitForXpath("//div[contains(text(),'Found')]", 60)
 
-    #get markers on the map and try to disable one
+    # Get markers on the map and try to disable one.
+
     markers1 = get_elements("//div[contains(@class, 'leaflet-marker-icon')]/span")
     assert(len(markers1) > 0)
+
     markers1[0].click() #move focus to the marker
-    ActionChains(config.driver).context_click(markers1[0]).perform()
+    marker_location = markers1[0].location
+
+    ActionChains(cdriver()).context_click(markers1[0]).perform()
+
     to_disable = get_elements("//a[contains(@class, 'leaflet-contextmenu-item') and text() = 'Disable marker']")
     assert_equal(len(to_disable), 1) #check that the menu does not repeat
     to_disable[0].click()
-    time.sleep(5) #wait whether the marker will appear again
+
+    # Waiting until there is no longer marker there.
+
+    def f(driver):
+
+        for marker in get_elements("//div[contains(@class, 'leaflet-marker-icon')]/span"):
+
+            location = marker.location
+
+            if (marker_location['x'] == location['x'] and
+                marker_location['y'] == location['y']):
+
+                return False
+
+        return True
+
+    WebDriverWait(cdriver(), 5).until(f)
+
     markers2 = get_elements("//div[contains(@class, 'leaflet-marker-icon')]/span")
     assert_equal(len(markers1) - 1, len(markers2), "Marker has not disappeared after it was disabled")
+
 
 #https://github.com/ispras/lingvodoc-react/issues/950
 def test_memory_heapsize():
@@ -122,7 +144,7 @@ def test_memory_heapsize():
     set_text("(//input[@placeholder = 'Search string...'])", 'мать')
     # select 'Sub string'
     waitForXpath("//div[text() = 'Full string']").click()
-    waitForXpath("//div[@class = 'visible menu transition']//span[text() = 'Sub string']", before=1).click()
+    waitForXpath("//div[@class = 'visible menu transition']//span[text() = 'Sub string']").click()
     waitForXpath("//label[text() =  'Export to XLSX']").click()
 
     mem = []
@@ -130,8 +152,8 @@ def test_memory_heapsize():
     count = 100
     for i in range(count):
         # click Search
-        waitForXpath("//button[text() = 'Search']", 10, before=1).click()
-        waitForXpath("//div[contains(@class, 'positive message')]/div[contains(text(),'Found')]", 60, before=1)
+        waitForXpath("//button[text() = 'Search']").click()
+        waitForXpath("//div[contains(@class, 'positive message')]/div[contains(text(),'Found')]", 120)
         heap_size = config.driver.execute_script("return window.performance.memory.usedJSHeapSize") / (1024 * 1024)
         mem.append(heap_size)
         print(f"{i+1}. Used JS heap size in MB: {heap_size :.2f}")
@@ -141,8 +163,8 @@ def test_memory_heapsize():
             print('>>> Invoked GC <<<') #set breakpoint here on debug
 
         # change field for next search
-        waitForXpath("//div[contains(@class, 'search selection')]", before=1).click()
-        waitForXpath(f"//div[@class = 'visible menu transition']/div[{(i % 5) + 1}]", before=1).click()
+        waitForXpath("//div[contains(@class, 'search selection')]").click()
+        waitForXpath(f"//div[@class = 'visible menu transition']/div[{(i % 5) + 1}]").click()
 
     plt.plot(range(count+1), mem)
     plt.xticks(range(0, count+1, 5))
@@ -156,10 +178,9 @@ def test_map_search_colors():
     colors=[]
     for i in range(2):
         cdriver().get(server_url + '/map_search')
-        plus = waitForXpath("//button[text() = '+']", before=2)
+        plus = waitForXpath("//button[text() = '+']")
         for _ in range(5):
             plus.click()
-            time.sleep(1)
         labels = get_elements("//div[contains(@class, 'searches-lables')]/a")
         colors.append([lbl.value_of_css_property('background-color') for lbl in labels])
         assert colors[i] == colors[i-1], "Map search colors order is not constant"
@@ -176,23 +197,23 @@ def test_languages_search():
         err_msg = f'[{page}] Something wrong with languages search functionality'
 
         cdriver().get(server_url + page)
-        search = waitForXpath("//input[@placeholder = 'Search']", before=2)
+        search = waitForXpath("//input[@placeholder = 'Search']", 30)
         search.send_keys(word)
 
         left = search.find_element(By.XPATH, "../../button/i[contains(@class, 'left')]")
         right = search.find_element(By.XPATH, "../../button/i[contains(@class, 'right')]")
         nth_from = search.find_element(By.XPATH, "../../span[starts-with(text(), '1 / ')]")
-        focus1 = search.find_element(By.xpath(focus)).text
+        focus1 = search.find_element(By.XPATH, focus).text
         assert left and right and nth_from and re.search(word, focus1, re.IGNORECASE), err_msg
 
-        right.click(); time.sleep(1)
+        right.click()
         nth_from = search.find_element(By.XPATH, "../../span[starts-with(text(), '2 / ')]")
-        focus2 = search.find_element(By.xpath(focus)).text
+        focus2 = search.find_element(By.XPATH, focus).text
         assert nth_from and focus1 != focus2 and re.search(word, focus2, re.IGNORECASE), err_msg
 
-        left.click(); time.sleep(1)
+        left.click()
         nth_from = search.find_element(By.XPATH, "../../span[starts-with(text(), '1 / ')]")
-        focus3 = search.find_element(By.xpath(focus)).text
+        focus3 = search.find_element(By.XPATH, focus).text
         assert nth_from and focus1 == focus3, err_msg
 
 #https://github.com/ispras/lingvodoc-react/issues/940
@@ -200,7 +221,6 @@ def test_empty_search():
     def refresh_mode(mode):
         refresh()
         waitForXpath(f"//div[text() = 'OR/AND mode']/..//label[text() = '{mode}']", 10).click()
-        time.sleep(1)
 
     srch_btn = "//button[text() = 'Search']"
     is_found = "//div[@class = 'ui positive message']/div[starts-with(text(), 'Found ')]"
@@ -230,7 +250,6 @@ def test_empty_search():
         for case in 'Sub string', 'Regexp':
             waitForXpath("//div[contains(@class, 'ui compact selection')]").click()
             waitForXpath(f"//span[text() = '{case}']").click()
-            time.sleep(1)
             search = get_element(srch_btn)
             assert not search, f"[{mode} mode] Empty {case} must be the cause to hide 'Search' button"
 
@@ -242,13 +261,11 @@ def test_empty_search():
         # Empty single block
         refresh_mode(mode)
         waitForXpath("//div[contains(@class, 'group-fields-adaptive')]//i[@class = 'delete icon']").click()
-        time.sleep(1)
         search = get_element(srch_btn)
         assert not search, f"[{mode} mode] Empty single main block must be the cause to hide 'Search' button"
 
         # Empty second block
         waitForXpath(f"//button[text() = 'Add {mode} block']").click()
-        time.sleep(1)
         search = get_element(srch_btn)
         assert not search, f"[{mode} mode] Empty second main block must be the cause to hide 'Search' button"
 
@@ -284,7 +301,7 @@ def test_tabs_multistring():
     frame_end = frame.rect['x'] + frame.rect['width']
     for num in range(1,26):
         plus.click()
-        new_tab = frame.find_element(By.xpath(f"./a[{num}]"))
+        new_tab = frame.find_element(By.XPATH, f"./a[{num}]")
         #print(new_tab.rect['x'] + new_tab.rect['width'], frame_end)
         assert new_tab.rect['x'] + new_tab.rect['width'] < frame_end, "Search tab gets out of bounds"
 

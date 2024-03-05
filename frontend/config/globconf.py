@@ -10,7 +10,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.firefox.options import Options as FirefoxOptions  # pylint: disable=unused-import
 from selenium.webdriver.chrome.options import Options as ChromeOptions 
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.common.exceptions import TimeoutException
+from selenium.common.exceptions import ElementClickInterceptedException, TimeoutException
 from selenium.webdriver.common.action_chains import ActionChains # pylint: disable=unused-import
 from selenium.webdriver.common.keys import Keys  # pylint: disable=unused-import
 from nose.tools import *
@@ -49,20 +49,166 @@ def create_screenshot(levFunction=2):
     else:
         print ("Failed on URL", get_current_url())
 
+
 def get_elements(xpath):
+
     return cdriver().find_elements(By.XPATH, xpath)
 
+
 def get_element(xpath):
+
+    elements = get_elements(xpath)
+
+    if elements:
+        return elements[0]
+
+
+def wait_until(
+    condition,
+    message,
+    xpath_or_element,
+    timeout = 15,
+    wait_method = WebDriverWait.until):
+    """
+    General wait, for either xpath or an element, with a specified condition.
+    """
+
+    if isinstance(xpath_or_element, str):
+
+        locator = (By.XPATH, xpath_or_element)
+        locator_str = 'xpath'
+
+    else:
+
+        locator = xpath_or_element
+        locator_str = 'element'
+
     try:
-        elements = get_elements(xpath)
-        if elements:
-            return elements[0]
-        return None
+
+        return (
+
+            wait_method(
+
+                WebDriverWait(
+                    cdriver(), timeout),
+
+                condition(
+                    locator)))
+
     except TimeoutException:
+
         create_screenshot(3)
-        safe_print("Failed to find xpath: `" + safe_str(xpath) + "`")
+
+        safe_print(
+            message.format(locator_str = locator_str) +
+            f': {repr(xpath_or_element)}')
+
         raise
-    return None
+
+
+def wait_until_not(*args, **kwargs):
+
+    return (
+        wait_until(
+            *args,
+            **kwargs,
+            wait_method = WebDriverWait.until_not))
+
+
+def with_click(f):
+    """
+    Transforms an element getter function by adding a clicking of the result.
+    """
+
+    def f_click(*args, **kwargs):
+
+        element = f(*args, **kwargs)
+        element.click()
+
+        return element
+
+    return f_click
+
+
+def wait_clickable(*args, **kwargs):
+
+    return (
+        wait_until(
+            EC.element_to_be_clickable,
+            'Failed to find clickable {locator_str}',
+            *args,
+            **kwargs))
+
+
+wait_clickable_click = with_click(wait_clickable)
+
+
+def wait_present(*args, **kwargs):
+
+    return (
+        wait_until(
+            EC.presence_of_element_located,
+            'Failed to find present {locator_str}',
+            *args,
+            **kwargs))
+
+
+def wait_not_present(*args, **kwargs):
+
+    return (
+        wait_until_not(
+            EC.presence_of_element_located,
+            'Failed to wait for not present {locator_str}',
+            *args,
+            **kwargs))
+
+
+def waitForXpath(*args, before = 0.3, **kwargs):
+
+    return (
+        wait_until(
+            EC.visibility_of_element_located,
+            'Failed to find visible {locator_str}',
+            *args,
+            **kwargs))
+
+
+def waitForXpathDisappear(*args, **kwargs):
+
+    return (
+        wait_until_not(
+            EC.visibility_of_element_located,
+            'Failed to wait for {locator_str} to disappear',
+            *args,
+            **kwargs))
+
+
+wait_visible = waitForXpath
+wait_not_visible = waitForXpathDisappear
+
+
+wait_visible_click = with_click(wait_visible)
+
+
+def wait_visibles(*args, **kwargs):
+
+    return (
+        wait_until(
+            EC.visibility_of_all_elements_located,
+            'Failed to find visible {locator_str}',
+            *args,
+            **kwargs))
+
+
+def wait_invisible(*args, **kwargs):
+
+    return (
+        wait_until(
+            EC.invisibility_of_element_located,
+            'Failed to find invisible {locator_str}',
+            *args,
+            **kwargs))
+
 
 def try_(test_function, *args):
     try:
@@ -72,36 +218,22 @@ def try_(test_function, *args):
         safe_print(err)
         raise
 
-def waitForXpathDisappear(xpath, timeout=5,) :
-    try:
-        return WebDriverWait(cdriver(), timeout).until_not(EC.visibility_of_element_located((By.XPATH, xpath)))
-    except TimeoutException:
-        create_screenshot(3)
-        safe_print("Failed to wait dissapearing xpath: `" + safe_str(xpath) + "`")
-        raise
-
-def waitForXpath(xpath, timeout=5, before=0.3):
-    try:
-        return WebDriverWait(cdriver(), timeout).until(EC.visibility_of_element_located((By.XPATH, xpath)))
-    except TimeoutException:
-        create_screenshot(3)
-        safe_print("Failed to find visible xpath: `" + safe_str(xpath) + "`")
-        raise
 
 def click(element):
     element.click()
 
-def scroll_to(element):
+
+def scroll_to(xpath_or_element):
+
+    element = (
+        wait_visible(xpath_or_element)
+            if isinstance(xpath_or_element, str) else
+        xpath_or_element)
+
     cdriver().execute_script('return arguments[0].scrollIntoView({block: "center"});', element)
 
-def waitForUnclickableXpath(xpath, timeout=5,) :
-    return WebDriverWait(cdriver(), timeout).until_not(EC.element_to_be_clickable((By.XPATH, xpath)))
+    return element
 
-def waitForClickableXpath(xpath, timeout=5) :
-    return WebDriverWait(cdriver(), timeout).until(EC.element_to_be_clickable((By.XPATH, xpath)))
-
-def waitForClickable(element, timeout=5) :
-    return WebDriverWait(cdriver(), timeout).until(EC.element_to_be_clickable(element))
 
 def safe_print(text):
     try: 
@@ -133,15 +265,22 @@ def set_text(xpath, text, ctrl_a=False, enter=False):
         field.send_keys(Keys.ENTER)
 
 
-def assert_xpath_absents(xpath, timeout, assert_msg=""):
-    # asserts if element found
-    # please note that presence_of_element_located() is used here instead of visibility_of_element_located()
-    found = True
+def assert_xpath_absents(
+    xpath,
+    timeout = 15,
+    assert_msg = ''):
+
+    # asserts if element is still present in the specified timeout
+
+    found = False
+
     try:
-        WebDriverWait(cdriver(), timeout).until(EC.presence_of_element_located((By.XPATH, xpath)))
+        wait_not_present(xpath, timeout = timeout)
     except: # pylint: disable=bare-except
-        found = False
+        found = True
+
     assert not found, assert_msg
+
 
 def safe_check_element(xpath, exists, warnings) :
     e = len(get_elements(xpath))>0

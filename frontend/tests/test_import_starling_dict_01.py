@@ -21,7 +21,6 @@ def test_add_csv_file():
     upload_file_in_my_file(file_01, 'Starling/CSV')
     #verify that file is uploaded
     my_file_search(file_01)
-    time.sleep(2)
     #verify 1 match
     assert_equal(len(get_elements("//table/tbody/tr")), 1, "we should have only 1 match in the table")
 
@@ -29,7 +28,13 @@ def test_import_starling_dict():
     open_initial_page()
     submenu('Dashboard', 'Import Excel and Starling dictionaries')
     waitForXpath("//div[@class = 'linker']//i[@class = 'dropdown icon']").click()
-    waitForXpath("//div//span[text() = '" + file_01 + "']").click()
+
+    file_item_xpath = (
+        "(//div[contains(@class, 'visible menu transition')]"
+            "//div[@class = 'item']"
+            "//span[text() = '" + file_01 + "'])[1]")
+    scroll_to(wait_visible(file_item_xpath))
+    wait_clickable_click(file_item_xpath)
 
     ##397
     waitForXpath("//div[text() = 'Please use at least one Starling column.']")
@@ -62,8 +67,7 @@ def test_import_starling_dict():
     waitForXpath("//button[contains(@class, 'fluid button') and text() = 'Submit']").click()
     #open tasks and verify success
     click_tasks_button()
-    time.sleep(1) #do not remove
-    waitForXpath("//div[text() = 'Starling dictionary conversion']/..//div[text() = '(10/10) Finished']", 25)
+    waitForXpath("//div[text() = 'Starling dictionary conversion']/..//div[text() = '(10/10) Finished']", 60)
     
 def test_starling_delete_task():
     #delete task
@@ -120,7 +124,7 @@ def test_dic_not_empty():
     click_tasks_button()
     # submit task and verify success
     waitForXpath("//button[contains(@class, 'fluid button') and text() = 'Submit']").click()
-    waitForXpath("(//div[text() = 'Starling dictionary conversion'])[1]/..//div[text() = '(10/10) Finished']", 25)
+    waitForXpath("(//div[text() = 'Starling dictionary conversion'])[1]/..//div[text() = '(10/10) Finished']", 90)
     waitForXpath("//button[not(contains(@class, 'disabled')) and text() = 'Clear completed']").click()
 
     # Check if the dictionary is not empty
@@ -134,11 +138,13 @@ def test_dic_not_empty():
     # here is just <dot> instead of text() because of multiply text nodes
     is_empty = get_element("//a[. = 'Publish (0)']")
 
+    assert_is_none(is_empty)
+
     # remove my_file
     open_initial_page()
     open_my_files()
     remove_uploaded_file(my_csv)
+
     # remove my_dictionary(s)
     delete_dictionary(dictionary_name)
 
-    assert_is_none(is_empty)

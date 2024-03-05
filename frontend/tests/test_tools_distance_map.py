@@ -17,13 +17,11 @@ def distance_map_select_dictionary(dictionary):
     waitForXpath("//li/span[contains(text(),'" + dictionary + "')]", 20)
     #click Select dictionary
     waitForXpath("//li/span[contains(text(),'" + dictionary + "')]/..//a//button", 3).click()
-    time.sleep(1)
     waitForXpath("//h2[text() = '" + dictionary + "']", 30)
 
 def expand_node_in_dictionary_tree(node_to_expand):
     scroll_to(waitForXpath("//div[@class = 'search-language-tree']//div[text() = '" + node_to_expand + "']", 3))
     waitForXpath("//div[@class = 'search-language-tree']//div[text() = '" + node_to_expand + "']/..//button", 3).click()
-    time.sleep(1)
 
 def test_distance_map_unavailable_for_nonadmin():
     logout()
@@ -34,22 +32,21 @@ def test_distance_map_unavailable_for_nonadmin():
 
     for url in '/distance_map', '/distance_map/selected_languages':
         cdriver().get(server_url + url)
-        waitForXpath("//div[@class = 'header' and text() = 'Please sign in']", 20, before=3)
+        waitForXpath("//div[@class = 'header' and text() = 'Please sign in']", 60, before=3)
 
     login(username)
     open_initial_page()
     click_menu('Tools')
     waitForXpath("//a/label[text() = 'Language genetic proximity map']").click()
-    waitForXpath("//div[@class = 'background-header']//h1[text() = 'Select a dictionary for analysis']", 20, before=3)
+    waitForXpath("//div[@class = 'background-header']//h1[text() = 'Select a dictionary for analysis']", 60, before=3)
     cdriver().get(server_url + '/distance_map/selected_languages')
-    waitForXpath("//div[@class = 'background-header']//h1[text() = 'Select a dictionary for analysis']", 20, before=3)
+    waitForXpath("//div[@class = 'background-header']//h1[text() = 'Select a dictionary for analysis']", 60, before=3)
 
 
 def test_select_1_dictionary_map_admin():
     logout()
     login(admin, password)
     submenu('Tools', 'Language genetic proximity map')
-    time.sleep(1) #do not remove
     waitForXpath("//h1[text() = 'Select a dictionary for analysis']", 150)
     distance_map_select_dictionary(dictionary)
     #TBD: verify list, search etc
@@ -58,7 +55,6 @@ def test_select_1_dictionary_map_admin():
     # uncheck_all if the checkbox is checked now
     if uncheck_all:
         uncheck_all.click()
-    time.sleep(1)
     #expand the tree Uralic - Mansi - Western dialect
     expand_node_in_dictionary_tree('Uralic')
     expand_node_in_dictionary_tree('Mansi')
@@ -74,36 +70,60 @@ def test_select_1_dictionary_map_admin():
     dot2 = waitForXpath("//div/img[2][contains(@class,'leaflet-marker-icon leaflet-zoom-animated leaflet-interactive')]")
     assert_in(dictionary, dot2.get_attribute("title"), "dots should contains title")
 
+
 #https://github.com/ispras/lingvodoc-react/issues/362
 def test_dictionaries_by_default():
+
     cdriver().get(server_url + '/distance_map')
-    waitForXpath(
-        "//span[text() = 'Dictionary of Komi-Yazva language']/following-sibling::a/button[text() = 'Select']", 20
-    ).click()
-    time.sleep(2)
+    wait_visible_click(
+        "//span[text() = 'Dictionary of Komi-Yazva language']/"
+        "following-sibling::a/button[text() = 'Select']",
+        60)
+
+    wait_visible("//label[contains(text(), 'Check all')]")
+
     ch_bxs = get_elements("//div[contains(@class, 'search-language-tree__checkbox')]/input")
     assert ch_bxs and not any(ch_bx.is_selected() for ch_bx in ch_bxs)
 
+
 #https://github.com/ispras/lingvodoc-react/issues/293
 def test_back_button():
+
     cdriver().get(server_url + '/distance_map')
-    waitForXpath(
-        "//span[text() = 'Dictionary of Komi-Yazva language']/following-sibling::a/button[text() = 'Select']", 20
-    ).click()
-    waitForXpath("//button[text() = 'Next']").click()
-    waitForXpath("//button[text() = 'Back']", before=10).click() #TBD: remove 'before' value
-    waitForXpath("//button[text() = 'Back']").click()
-    waitForXpath(
-        "//span[text() = 'Dictionary of Komi-Yazva language']/following-sibling::a/button[text() = 'Select']", 20
-    ).click()
-    waitForXpath("//button[text() = 'Next']").click()
-    waitForXpath("//button[text() = 'Return to tree']", before=10).click() #TBD: remove 'before' value
-    waitForXpath("//h1[text() = 'Select a dictionary for analysis']")
+    wait_visible_click(
+        "//span[text() = 'Dictionary of Komi-Yazva language']/"
+        "following-sibling::a/button[text() = 'Select']",
+        60)
+
+    wait_visible("//label[contains(text(), 'Check all')]")
+
+    wait_visible_click("//button[text() = 'Next']")
+    wait_visible("//div[contains(text(), 'No data found for analysis, please select another dictionary')]")
+
+    wait_visible_click("//button[text() = 'Back']")
+    wait_visible("//label[contains(text(), 'Check all')]")
+
+    wait_visible_click("//button[text() = 'Back']")
+
+    # And again.
+
+    wait_visible_click(
+        "//span[text() = 'Dictionary of Komi-Yazva language']/"
+        "following-sibling::a/button[text() = 'Select']",
+        60)
+
+    wait_visible("//label[contains(text(), 'Check all')]")
+
+    wait_visible_click("//button[text() = 'Next']")
+    wait_visible_click("//button[text() = 'Return to tree']")
+
+    wait_visible("//h1[text() = 'Select a dictionary for analysis']", 60)
+
 
 #https://github.com/ispras/lingvodoc-react/issues/290
 def test_select_dictionary():
     cdriver().get(server_url + '/distance_map')
-    waitForXpath("//h1[text() = 'Select a dictionary for analysis']", 15)
+    waitForXpath("//h1[text() = 'Select a dictionary for analysis']", 60)
     dicts = get_elements("//span[@class = 'dict-name']")
     select_en = get_elements("//button[text() = 'Select']")
     waitForXpath("//div[contains(@class, 'top_menu__item_locale')]").click()

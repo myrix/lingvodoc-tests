@@ -44,7 +44,6 @@ def test_create_dictionary():
 def test_dictionary_open_created():
     #open the created dictionary by clicking on 'here' link
     waitForXpath("//a[text() = 'here']").click()
-    time.sleep(1)
     #verify that page with Edit, Add lexical entry button opens
     waitForXpath("//button[text() = 'Add lexical entry']").click()
     # click '+'
@@ -58,12 +57,10 @@ def test_dictionary_open_created():
     waitForXpath("//ul//a[contains(@href, '" + file_to_upload + "')]")
     #open Parser execution dialog
     waitForXpath("//ul//i[contains(@class, 'lingvo-icon_power')]/..").click()
-    time.sleep(1)
     waitForXpath("//div[@class = 'header' and text() = 'Parser execution']")
 
     #select parser from dropdown menu
     waitForXpath("//div[text() = 'Select parser']").click()
-    time.sleep(1)
     waitForXpath("//div[@class = 'visible menu transition']//span[text() = '" + parser_name + "']").click()
     #click Execute
     click_button_in_dialog('Execute')
@@ -73,19 +70,16 @@ def test_dictionary_open_created():
     click_button_in_dialog('Close')
     #verify task view
     click_tasks_button()
-    time.sleep(1) #do not remove
     #verify file parsed
     waitForXpath("//div[text() = 'Parsing entity']/..//div[contains(text(), '" + msg_in_task + "')]", 500)
     #delete task
     waitForXpath("//div[text() = 'Parsing entity']/..//button[contains(@class, 'lingvo-task__delete')]", 15).click()
-    time.sleep(1)
     #close tasks
     close_tasks_by_x()
 
 def test_text_markup_word_01():
     #refresh to see the table icon
     config.driver.refresh()
-    time.sleep(1) #do not remove
     #click table icon to open text markup dialog
     waitForXpath("//button[text() = '" + parser_name + "']/following-sibling::button//i[contains(@class, 'lingvo-icon_table2')]",).click()
     #click word_01
@@ -159,7 +153,6 @@ def test_save_markup():
     enter_data('Trans_ru', trans_ru_variant_01)
     #click Save in User defined variant dialog
     waitForXpath("//div[text() = 'User defined variant']/..//div[contains(@class,'actions')]/button[text() = 'Save']").click()
-    time.sleep(1)
     #click Save in markup dialog
     click_button_in_dialog("Save")
     #check that there is no error

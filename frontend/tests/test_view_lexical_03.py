@@ -77,6 +77,7 @@ def test_cognates_button():
 
 def test_search_and_cognates_button():
     #https://github.com/ispras/lingvodoc-react/issues/247
+
     open_initial_page()
     dictionary = 'Dictionary of the Middle-Cheptsa Dialect of the Northern Dialect of the Udmurt Language (Village Kabakovo, Glazov District)'
     open_lexical_view(dictionary)
@@ -86,15 +87,15 @@ def test_search_and_cognates_button():
     input_text = "perV"
     element.send_keys(input_text)
     waitForXpath("//button[contains(@type, 'submit')]", 50).click()
-    time.sleep(1) #do not remove
+
     waitForXpath("//button[text() = 'Cognates']", 15).click()
     waitForXpath("//a[text() = 'Add connection']", 15).click()
     element = waitForXpath("//input[@placeholder = 'Type to search']", 15)
     element.clear()
     element.send_keys(input_text)
     waitForXpath("//i[contains(@class, 'lingvo-icon_search2')]", 15).click()
-    time.sleep(2)
-    waitForClickableXpath("//a[starts-with(text(), 'starling_source')]", 15).click()
+
+    wait_clickable_click("//a[starts-with(text(), 'starling_source')]", 15).click()
     waitForXpath("//tbody[*]/tr[1]/td[*]/button[text() = 'Connect']", 15).click()
     waitForXpath("//div[text() = 'Connected']", 15)
     waitForXpathDisappear("//div[text() = 'Connected']", 15)
@@ -107,6 +108,7 @@ def test_search_and_cognates_button():
     waitForXpath("//div[text() = 'Disconnected']", 15)
     waitForXpathDisappear("//div[text() = 'Disconnected']", 15)
     waitForXpath("//button[text() = 'Cancel']", 15).click()
+
     # clear search
     element = waitForXpath("//input[contains(@class, 'white')]", 15)
     element.clear()

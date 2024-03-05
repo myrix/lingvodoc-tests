@@ -41,32 +41,31 @@ def test_view_lexical_entry():
     waitForXpath("//div/button[@aria-label='Expand'][1]").click()
     waitForXpath("//a[contains(text(),'" + Lexical_entries + "')]").click()
     #TBD: add table verification
-    time.sleep(2) #do not remove
     click_button_in_dialog('Cancel')
 
 def test_map_point():
     #zoom out and click on the mark on the map
     waitForXpath("//a[@class='leaflet-control-zoom-out']", 10).click()
-    time.sleep(1) #do not remove
     waitForXpath("//div[contains(@class,'leaflet-marker-icon')]/span", 10).click()
-    time.sleep(1) #do not remove
     #TBD: add more verification points
 
+
 def test_open_pdf():
+
     pdf_name = 'Информация о д. Вылынгурт.pdf'
-    element = waitForXpath("//div[contains(@class,'visible active') and contains(@class,'small')]//button[contains(text(),'" + pdf_name + "')]", 15)
-    element.click()
-    waitForXpath("//div[@class='header' and contains(text(),'" + pdf_name + "')]")
+    wait_clickable_click("//div[contains(@class,'visible active') and contains(@class,'small')]//button[contains(text(),'" + pdf_name + "')]")
+    wait_visible("//div[@class='header' and contains(text(),'" + pdf_name + "')]")
+
     # close window
     waitForXpath("//div[text() = '" + pdf_name + "']/../i", 10).click()
     waitForXpath("//button[text() = '" + pdf_name + "']/../../../../i", 10).click()
     #TBD: verify pdf text (iframe)
 
+
 def test_tools_search_export_to_xlsx_01():
     #  https://github.com/ispras/lingvodoc-react/issues/224
     login(admin)
     open_initial_page()
-    time.sleep(0.5)
     submenu('Tools', 'Search and map’s creating')
     elt = waitForXpath("//input[@placeholder='Search string...']", 20)
     elt.clear()
@@ -108,11 +107,9 @@ def test_get_link_to_search_results():
     assert_equal('Found 0 results, 0 on map', element.text)
     waitForXpath("//button[contains(text(),'Get link to search results')]", 15).click()
     #verify that link is created
-    time.sleep(1) #do not remove
     waitForXpath("//div[contains(text(),'Link to search results:')]", 15)
     link_text = waitForXpath("//div[contains(text(),'Link to search results:')]/a").text
     waitForXpath("//div[contains(text(),'Link to search results:')]/a", 15).click()
-    time.sleep(1) #do not remove
     element = waitForXpath("//div[contains(text(),'Found')]", 15)
     assert_equal('Found 0 results, 0 on map', element.text)
     #verify that url is changed after clicking on the link
@@ -144,10 +141,9 @@ def test_not_mapped_results():
     # https://github.com/ispras/lingvodoc-react/issues/892
     text_to_search = 'сабельник'
     config.driver.get(server_url + '/map_search')
-    time.sleep(1)
     assert_is_none(get_element("//div[contains(@class, 'positive message')]"), "Some search results before search")
     waitForXpath("//div/input[@placeholder = 'Search string...']", before=2).send_keys(text_to_search)
-    waitForClickableXpath("//div/button[text() = 'Search']").click()
+    wait_clickable_click("//div/button[text() = 'Search']")
     waitForXpath("//div[contains(@class, 'positive message')]", 10, before=2)
     assert_xpath_absents("//div[contains(@class, 'positive message')]/div[text() = 'Found 0 results, 0 on ']", 0,
                        "The result should not be empty")

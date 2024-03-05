@@ -41,14 +41,21 @@ def set_field_type(column_name, field_type):
 
 # Testing https://github.com/ispras/lingvodoc-react/issues/700, #699
 def test_import_starling_dict():
+
     def check_disabled_button(text_msg, text_btn='Next Step'):
-        assert (get_element(f"//div[text() = '{text_msg}']") and
-                not get_element(f"//button[text() = '{text_btn}']"))
+
+        msg_xpath = f"//div[text() = '{text_msg}']"
+        btn_xpath = f"//button[text() = '{text_btn}']"
+
+        wait_visible(msg_xpath)
+
+        assert (
+            get_element(msg_xpath) and
+            not get_element(btn_xpath))
 
     upload_file_in_my_file(file_01, 'Starling/CSV')
     #verify that file is uploaded
     my_file_search(file_01)
-    time.sleep(2)
     #verify 1 match
     assert_equal(len(get_elements("//table/tbody/tr")), 1, "we should have only 1 match in the table")
     open_initial_page()
@@ -106,8 +113,7 @@ def test_import_starling_dict():
     waitForXpath("//button[contains(@class, 'fluid button') and text() = 'Submit']").click()
     #open tasks and verify success
     click_tasks_button()
-    time.sleep(1) #do not remove
-    waitForXpath("//div[text() = 'Starling dictionary conversion']/..//div[text() = '(10/10) Finished']", 25)
+    waitForXpath("//div[text() = 'Starling dictionary conversion']/..//div[text() = '(10/10) Finished']", 60)
 
 def test_starling_delete_task():
     #delete task
@@ -117,10 +123,8 @@ def test_starling_delete_task():
 def test_columns_verification():
     open_initial_page()
     open_dictionaries()
-    time.sleep(1)
     #Click View for our dictionary
     waitForXpath("//div[text() = '" + dictionary_name_en + "']/../../../../div[2]//a[contains(@href, '/edit')]").click()
-    time.sleep(1)
     #verify header
     waitForXpath("//thead//th[2]//label[text() = '" + field_type_01 + "']")
     waitForXpath("//thead//th[3]//label[text() = '" + field_type_02 + "']")
@@ -140,12 +144,10 @@ def test_remove_uploaded_file():
     open_my_files()
     waitForXpath("//table/thead/tr[1]/th/button[text() = '" + Browse + "']", 10)
     my_file_search(file_01)
-    time.sleep(1)
     #click remove button
     waitForXpath("//table/tbody//a[contains(text(), '" + file_01 + "')]/../..//button[text() = 'Remove']").click()
     #confirm deletion by clicking OK in Confirmation dialog
     click_button_in_dialog("OK")
-    time.sleep(1) #do not remove
     waitForXpath("//div[contains(@class,'ui green') and text()='Remove successful']")
     #verify 0 
     waitForXpathDisappear("//table/tbody//a[contains(text(), '" + file_01 + "')]")

@@ -14,7 +14,6 @@ from config import *
 
 def file_to_upload_with_browse(file_to_upload):
     input_element = config.driver.find_element(By.XPATH, "//input[@id='file-select']")
-    config.driver.execute_script("arguments[0];", input_element)
     input_element.send_keys(os.getcwd() + file_to_upload)
 
 def click_convert_button():
@@ -24,7 +23,6 @@ def click_convert_button():
 # https://github.com/ispras/lingvodoc-react/issues/545
 def test_docx2eaf_01():
     config.driver.get(server_url + "/docx2eaf")
-    time.sleep(5) #do not remove
     #verify Browse button
     waitForXpath("//button[text() = 'Browse...']")
     #verify that Convert button is disabled
@@ -43,7 +41,6 @@ def test_docx2eaf_01():
 
 def test_docx2eaf_02():
     config.driver.get(server_url + "/docx2eaf")
-    time.sleep(5) #do not remove
     #verify Browse button
     waitForXpath("//button[text() = 'Browse...']")
     #select file and then set options
@@ -59,7 +56,6 @@ def test_docx2eaf_02():
 
 def test_docx2eaf_03():
     config.driver.get(server_url + "/docx2eaf")
-    time.sleep(5) #do not remove
     #verify Browse button
     waitForXpath("//button[text() = 'Browse...']")
     #set option Separate by paragraphs option and then select file
@@ -74,7 +70,6 @@ def test_docx2eaf_03():
 
 def test_docx2eaf_04():
     config.driver.get(server_url + "/docx2eaf")
-    time.sleep(5) #do not remove
     #verify Browse button
     waitForXpath("//button[text() = 'Browse...']")
     #set options (All tables, Separate by paragraphs, No header, No parsing) #632

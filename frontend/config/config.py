@@ -1,7 +1,9 @@
 ﻿# -*- coding: utf-8 -*-
+
 import ast
 import requests
 import webtest
+
 from globconf import *
 from locale_config import *
 
@@ -60,8 +62,6 @@ def setup_module():
         if os.environ.get("HEADLESS", ""):
             chrome_options.add_argument("--headless")
         chrome_options.add_argument(locale_option)
-        #capabilities = webdriver.DesiredCapabilities().CHROME
-        #capabilities['acceptSslCerts'] = True
         driver = webdriver.Chrome(options=chrome_options)
         if os.getenv("test_video", "").lower() == "true":
             from tempfile import gettempdir
@@ -76,20 +76,13 @@ def setup_module():
         driver.set_window_size(1920, 1080)
         driver.delete_all_cookies()
         driver.get(server_url)
+
         waitForXpath("//div[@id='root']", 10)
-        time.sleep(2) #do not remove
-        #wait_for_languages()
-        """
-        language_xpath = "//div[text() = 'Languages (English)']"
-        language_timeout = 60 # waiting 60*2 seconds
-        while len(get_elements(language_xpath))==0 and language_timeout > 0:
-            time.sleep(2) #do not remove
-            language_timeout = language_timeout -1
-        waitForXpath(language_xpath, 60)
-        """
         login(init_login)
+
     except: # pylint: disable=bare-except
         teardown_module()
+
     app = webtest.TestApp(server_url)
 
 def wait_for_languages(attempt = 0):
@@ -147,14 +140,17 @@ def login(user, pwd=password):
     '''
     waitForXpath("//span[@class='top_menu__signed-user']", before=1)
 
+
 def logout():
+
     if not get_element("//span[@class='top_menu__signed-user']"):
         return
-    element = waitForXpath("//div[@class = 'right menu']/div", 10)
-    element.click()
-    waitForXpath("//a[text() = 'Sign out']", 15).click()
-    time.sleep(2) #do not remove
-    waitForXpath("//div[text() = 'Sign In']", 10)
+
+    wait_visible_click("//div[@class = 'right menu']/div")
+    wait_visible_click("//a[text() = 'Sign out']")
+
+    wait_visible("//div[text() = 'Sign In']")
+
 
 def click_signed_user_in_top_menu(user_name):
     waitForXpath("//span[@class='top_menu__signed-user' and text()='" + user_name + "']", 10).click()
@@ -228,46 +224,70 @@ def open_tools(command):
     # Can't click Tools until table is loaded, dimmer is in the way.
     waitForXpath("//table[contains(@class, 'table')]/thead/tr/th[contains(@class, 'entityHeader')]", 60)
     waitForXpath("//div[contains(text(), 'Tools')]/../i", 10).click()
-    time.sleep(1) #do not remove
     # Disambiguation with a parent div in case there's another div with command's text on the page.
     waitForXpath("//div[contains(@class, 'menu')]/div[contains(text(), '" + command + "')]", 30).click()
-    time.sleep(1) #do not remove
 
-def close_dialog_x():
-    waitForXpath("//i[contains(@class, 'close icon')]").click()
-    time.sleep(1)
 
-def click_button_in_dialog(button_name):
-    waitForXpath("//div[@class='actions']//button[text() = '" + button_name + "']", 10).click()
+def close_dialog_x(wait_to_close = False):
+
+    xpath = (
+        "//i[contains(@class, 'close icon')]")
+
+    wait_visible_click(xpath)
+
+    if wait_to_close:
+        wait_not_visible(xpath)
+
+
+def click_button_in_dialog(button_name, wait_to_close = False):
+
+    xpath = (
+        "//div[@class='actions']//button[text() = '" + button_name + "']")
+
+    wait_visible_click(xpath)
+
+    if wait_to_close:
+        wait_not_visible(xpath)
+
 
 def submenu(main_menu, sub_menu):
+
     click_menu(main_menu)
-    waitForXpath(f"//a/label[text() = '{sub_menu}']", 8, before=1).click()
-    #time.sleep(1)
+    wait_visible_click(f"//a/label[text() = '{sub_menu}']")
+
 
 def open_dictionaries():
+
     submenu('Dashboard', 'Dictionaries')
+
     # waiting for the page to load
     waitForXpath(
-        "//div[contains(@class, 'active tab lingvo-tab__pane')]/div/div/div[@role = 'list' and count(./div[@role = 'listitem']) > 0]",
-        10)
+        "//div[contains(@class, 'active tab lingvo-tab__pane')]" +
+        "/div/div/div[@role = 'list' and count(./div[@role = 'listitem']) > 0]")
+
 
 def delete_dictionary(dictionary_name):
     xpath_to_dic = f"//div[@class = 'divider text' and text() = '{dictionary_name}']"
     open_initial_page()
     open_dictionaries()
-    time.sleep(1)
     #in My dictionaries tab
     waitForXpath(xpath_to_dic, 35)
-    dics = get_elements(xpath_to_dic)
-    for dic in dics:
-        dic.click()
-        waitForXpath("//div[@class = 'menu transition visible']//div[text() = 'Remove dictionary']").click()
-        #confirm deletion by clicking OK in Confirmation dialog
-        click_button_in_dialog("OK")
-        time.sleep(1)
-    #verify dictionary has been deleted
-    waitForXpathDisappear(xpath_to_dic, 5)
+
+    while (dics := get_elements(xpath_to_dic)):
+
+        dics[0].click()
+        wait_visible_click("//div[@class = 'menu transition visible']//div[text() = 'Remove dictionary']")
+
+        # Confirm deletion by clicking OK in Confirmation dialog, wait for dialog to close.
+
+        click_button_in_dialog("OK", wait_to_close = True)
+
+        # Wait until dictionary is deleted.
+
+        WebDriverWait(cdriver(), 15).until(
+            lambda driver:
+                len(get_elements(xpath_to_dic)) < len(dics))
+
     assert_equal(len(get_elements(xpath_to_dic)), 0, "there should be no dictionary in the list")
 
 def open_corpora():
@@ -295,20 +315,75 @@ def check_text_of_element(xpath, timeout, regex, assert_msg=""):
     match = re.match(regex, element.text)
     assert_is_not_none(match, assert_msg)
 
-def wait_for_successful_click(xpath, timeout, scroll=True):
-    start = time.time()
-    exc = None
-    while time.time() - start < timeout:
+
+def wait_for_successful_click(xpath, timeout = 15, scroll = True):
+
+    start_time = time.time()
+    current_timeout = timeout
+
+    exception = None
+
+    while current_timeout > 0:
+
+        element = waitForXpath(xpath, current_timeout)
+
+        current_timeout = (
+            timeout - (time.time() - start_time))
+
+        # Waiting until in viewport and unobstructed.
+        # https://medium.com/bliblidotcom-techblog/how-to-create-custom-expectedcondition-to-check-whether-an-element-within-web-viewport-not-on-fad42bc4d0f9.
+
+        WebDriverWait(cdriver(), current_timeout).until(
+            lambda driver:
+                driver.execute_script(
+                    """
+                    var element = arguments[0];
+                    var rect = element.getBoundingClientRect();
+
+                    if (rect.top < 0 ||
+                        rect.left < 0 ||
+                        rect.bottom > (window.innerHeight || document.documentElement.clientHeight) ||
+                        rect.right > (window.innerWidth || document.documentElement.clientWidth))                    
+                    {
+                        if (arguments[1])
+                            element.scrollIntoView({behaviour: 'instant', block: 'center'});
+
+                        return false;
+                    }
+
+                    var cx = rect.left + rect.width / 2;
+                    var cy = rect.top + rect.height / 2;
+                    var el = document.elementFromPoint(cx, cy);
+
+                    for(; el; el = el.parentElement)
+                        if (el === element)
+                            return true;
+
+                    if (arguments[1])
+                        element.scrollIntoView({behaviour: 'instant', block: 'center'});
+
+                    return false;
+                    """,
+                    element,
+                    scroll))
+
+        current_timeout = (
+            timeout - (time.time() - start_time))
+
+        # Getting element anew in case the page changes under us, e.g. because of some timed transition.
+
         try:
-            elt = waitForXpath(xpath, 1)
-            if scroll:
-                scroll_to(elt)
-            elt.click()
-        except Exception as e: # pylint: disable=broad-except
-            exc = e
-        else:
+            waitForXpath(xpath, current_timeout).click()
             return
-    raise exc or TimeoutException()
+
+        except ElementClickInterceptedException as e:
+            exception = e
+
+        current_timeout = (
+            timeout - (time.time() - start_time))
+
+    if exception is not None:
+        raise exception
 
 
 def get_xpath_from_element(element):
@@ -319,13 +394,14 @@ def generate_unique_name(length=7):
     return uuid.uuid4().hex[:length]
 
 
-def get_auth_header(plogin, ppassword = password):
+def post_json_check_moved(path, params_json, **kwargs):
 
-    ppassword = password_dict.get(plogin, ppassword)
+    res = (
 
-    res = app.post('/api/signin',
-                   params='{"login":"%s","password":"%s"}' % (plogin, ppassword),
-                   content_type='application/json')
+        app.post_json(
+            path,
+            params_json,
+            **kwargs))
 
     if res.status_code == 301:
 
@@ -333,17 +409,32 @@ def get_auth_header(plogin, ppassword = password):
 
             requests.post(
                 res.headers['Location'],
-                json = {'login': plogin, 'password': ppassword},
-                verify = False))
+                json = params_json,
+                verify = False,
+                **kwargs))
 
-    headers = str(res.headers)
+    return res
+
+
+def get_auth_header(plogin, ppassword = password):
+
+    ppassword = (
+        password_dict.get(plogin, ppassword))
+
+    result = (
+
+        post_json_check_moved(
+            '/api/signin',
+            {'login': plogin, 'password': ppassword}))
+
+    headers = str(result.headers)
 
     auth_tkt  = re.match('.*(auth_tkt[^;]*).*', headers).group(1)
     client_id = re.match('.*(client_id=\d+).*', headers).group(1)
     locale_id = re.match('.*(locale_id=\d+).*', headers).group(1)
-    return '{locale_id}; {auth_tkt}; {client_id}'.format(locale_id=locale_id,
-                                                         auth_tkt=auth_tkt,
-                                                         client_id=client_id)
+
+    return f'{locale_id}; {auth_tkt}; {client_id}'
+
 
 def get_admin_header():
     return get_auth_header(admin, password)
@@ -354,7 +445,7 @@ def my_file_search(search_string):
     search_input.clear()
     search_input.send_keys(search_string)
     waitForXpath("//table/tbody/tr/td/a[text() = '" + search_string + "']")
-    time.sleep(1)
+
 
 def waiting_for_table_to_appear():
     waitForXpath("//th//li/label[contains(text(), 'Word')]", 15)
@@ -367,23 +458,22 @@ def search_for(search_string):
     ActionChains(driver).send_keys(Keys.RETURN).perform()
     time.sleep(1)
 
+
 def dashboard_create_dictionary_open():
     submenu('Dashboard', 'Create dictionary')
-    time.sleep(1) #do not remove
     waitForXpath("//div[contains(@class,'ui header') and text() = 'Please, select the parent language']", 30)
+
 
 def dashboard_create_corpus_open():
     submenu('Dashboard', 'Create corpus')
-    time.sleep(1) #do not remove
     waitForXpath("//div[contains(@class,'ui header') and text() = 'Please, select the parent language']", 40)
+
 
 def select_parent_language(parent_language):
     #verify languages loaded
-    waitForXpath("//span[text() = '" + parent_language + "']/../..//button[text() = 'Select']", 20).click()
-    time.sleep(1)
+    waitForXpath("//span[text() = '" + parent_language + "']/../..//button[text() = 'Select']", 30).click()
     #verify Next Step appeared
     waitForXpath("//button[contains(@class, 'ui fluid button') and text() = 'Next Step']").click()
-    time.sleep(1)
     #verify that dictionary name and metadata is opened
     waitForXpath("//div[text() = 'Add one or more translations']")
 
@@ -426,31 +516,46 @@ def dictionary_markup_perspective_add(perspective_name):
     #verify that dictionary created
     waitForXpath("//div[text() = 'Dictionary created']")
 
+
 def corpus_perspective_add(perspective_name, dont_create=None):
+
     #add perspective
     waitForXpath("//button[text() = 'Add perspective']").click()
     waitForXpath("//button[text() = 'Add']").click()
-    time.sleep(1)
+
     #enter perspective translation field
     input_field = waitForXpath("//div[contains(@class,'ui action')]//input[1]")
     input_field.clear()
     input_field.send_keys(perspective_name)
-    if dont_create: return
+
+    if dont_create:
+        return
+
+    # Wait for loaded field template.
+    wait_visible("//div[contains(text(), 'Sound (Sound)')]")
+
     #verify Create appeared
-    waitForXpath("//button[contains(@class, 'ui fluid button') and text() = 'Create']").click()
+    wait_clickable_click("//button[contains(text(), 'Create')]")
+
     #verify that corpus created
-    waitForXpath("//div[text() = 'Corpus created']")
+    wait_clickable("//div[text() = 'Corpus created']")
+
 
 def wait_for_compute_results(timeout_analysis, timeout_compute):
+
     #click Compute button
-    waitForClickableXpath("//button[text() = 'Compute']", timeout_compute).click()
+    wait_clickable_click("//button[text() = 'Compute']", timeout_compute)
+
     waitForXpath(
-        "//div[@class = 'actions']//button[contains(@class, 'disabled')]/span[contains(text(), 'Computing')]",
-        10, before=2)
+        "//div[@class = 'actions']" +
+        "//button[contains(@class, 'disabled')]" +
+        "/span[contains(text(), 'Computing')]")
+
     waitForXpath(
-        "//div[@class = 'actions']//button[contains(@class, 'ui button lingvo-button-violet') and text() = 'Compute']",
-        timeout_analysis, before=2)
-    time.sleep(1) #do not remove
+        "//div[@class = 'actions']" +
+        "//button[contains(@class, 'ui button lingvo-button-violet') and text() = 'Compute']",
+        timeout_analysis)
+
 
 def create_valency_data(perspective_name, init_text='Please select perspective.'):
     waitForXpath(f"//div[text() = '{init_text}']").click()
@@ -463,44 +568,80 @@ def create_valency_data(perspective_name, init_text='Please select perspective.'
         create_valency.click()
         return True
 
+
 def open_my_files():
-    element = waitForXpath("//div[@class = 'right menu']/div", 10)
-    element.click()
-    waitForXpath("//a[text() = 'My files']").click()
+
+    wait_visible_click("//div[@class = 'right menu']/div[contains(@class, 'user')]")
+    wait_visible_click("//a[text() = 'My files']")
+
 
 def upload_file_in_my_file(file_name, file_type):
+
     open_my_files()
-    text_to_enter = '/files/' + file_name
-    input_element = config.driver.find_element(By.XPATH, "//input[@id='file-select']")
-    config.driver.execute_script("arguments[0];", input_element)
-    input_element.send_keys(os.getcwd() + text_to_enter)
-    #select file type
-    waitForXpath("//table//div[contains(@class, 'basic button dropdown')]").click()
-    waitForXpath(
-        "//table//div[contains(@class, 'visible menu transition')]//span[text() = '" + file_type + "']").click()
-    #click Upload
-    waitForClickableXpath("//table/thead/tr[1]/th/button[text() = 'Upload']", 10).click()
+
+    input_element = (
+        wait_present("//input[@id='file-select']"))
+
+    input_element.send_keys(
+
+        os.path.join(
+            os.getcwd(), 'files', file_name))
+
+    # Select file type.
+
+    wait_visible_click(
+        "//table//div[contains(@class, 'basic button dropdown')]")
+
+    wait_visible_click(
+        f"//table//div[contains(@class, 'visible menu transition')]"
+        f"//span[text() = '{file_type}']")
+
+    # Click upload, wait for success message.
+
+    wait_clickable_click(
+        "//table/thead/tr[1]/th/button[text() = 'Upload']")
+
+    wait_visible(
+        "//div[contains(text(), 'Upload successful')]", 30)
+
 
 def remove_uploaded_file(file_name):
+
     my_file_search(file_name)
+
     #click remove button
     waitForXpath("//table/tbody/tr[1]//button[text() = 'Remove']").click()
     #confirm deletion by clicking OK in Confirmation dialog
     click_button_in_dialog("OK")
-    time.sleep(1) #do not remove
 
-def search_translation(gist_name, case_sensitive=False):
+    # Wait for confirmation message.
+
+    waitForXpath("//div[contains(@class,'ui green') and text() = 'Remove successful']")
+
+
+def search_translation(
+    gist_name,
+    case_sensitive = False,
+    wait_to_add_new = True):
+
     set_text("//input[@placeholder='Search']", gist_name)
-    filter_element = waitForXpath("//input[@placeholder='Search']")
-    filter_element.send_keys(Keys.ENTER)
+    filter_element = wait_visible("//input[@placeholder='Search']")
+
     if case_sensitive:
-        waitForXpath("//label[text()='Case-sensitive']").click()
-    time.sleep(1)
+        wait_visible_click("//label[text()='Case-sensitive']")
+    else:
+        filter_element.send_keys(Keys.ENTER)
+
+    # Wait for the search to load.
+
+    if wait_to_add_new:
+        wait_visible("//button[text() = 'Add new translation gist']")
+
 
 def open_tools_valency():
     submenu('Tools', 'Verb valency')
-    time.sleep(2) #do not remove
     waitForXpath("//div[text() = 'Please select perspective.']", 60)
+
 
 def upload_and_apply_parser(corpus_url, parser_file, parser_name):
     table_xpath = "//table[contains(@class, 'lingvo-perspective-table')]"
@@ -594,3 +735,22 @@ def check_localization(root_xpath="//div[contains(@class, 'sc-ieecCq ')]/..",
         print(pure_text['gb'], file=f)
 
     assert not(pure_text['gb']), f"[{comment}] These phrases are not translated: {pure_text['gb']}"
+
+
+def wait_record_frame_or_screenshot():
+    """
+    Waits until a new frame was recorded, if we have an active video recording, or creates a screenshot
+    otherwise.
+    """
+
+    if screen_recorder is not None:
+
+        # Waiting two times, for the current frame to finish, and then for a new one.
+
+        screen_recorder.wait_frame()
+        screen_recorder.wait_frame()
+
+    else:
+
+        create_screenshot()
+

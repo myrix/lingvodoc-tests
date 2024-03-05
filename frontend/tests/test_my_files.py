@@ -55,16 +55,17 @@ def test_add_csv_file():
     waitForXpath("//table/thead/tr[1]/th/button[text() = 'Upload']", 10).click()
     #verify that file is uploaded
     my_file_search(file_to_upload)
-    time.sleep(2)
     #verify 1 match
     assert_equal(len(get_elements("//table/tbody/tr")), 1, "we should have only 1 match in the table")
 
 def test_remove_uploaded_file():
     #click remove button
+    a_text = wait_visible("//table/tbody/tr[1]//a").text
     waitForXpath("//table/tbody/tr[1]//button[text() = 'Remove']").click()
     click_button_in_dialog("OK")
-    time.sleep(2) #do not remove
+    waitForXpath("//div[contains(@class,'ui green') and text()='Remove successful']")
     #verify 0 
+    waitForXpathDisappear(f"//table/tbody//a[text() = '{a_text}']")
     assert_equal(len(get_elements("//table/tbody/tr")), 0, "we should have nothing in the table")
 
 #https://github.com/ispras/lingvodoc-react/issues/195

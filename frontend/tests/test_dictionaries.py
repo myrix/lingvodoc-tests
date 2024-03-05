@@ -23,7 +23,7 @@ def get_dictionary_ids(url):
 
 
 def test_undo_remove_perspective():
-    try_ (undo_remove_perspective)
+    try_(undo_remove_perspective)
 
 
 def check_entity_absence(entity_url):
@@ -35,36 +35,63 @@ def check_entity_absence(entity_url):
 
 def undo_remove_perspective():
     # https://github.com/ispras/lingvodoc-react/issues/240
+
     logout()
     login(admin, password)
+
     open_dictionaries()
-    dictionary = "Dictionary of Central Krasnoslobodskoy dialect of the Moksha language (vil. New Sindorovo recorded from V. I. Grishun'a)"
-    els = get_elements("//div[contains(text(), 'Dictionary of')]")
+
+    #
+    # To undelete to be able to find e.g. when debugging tests:
+    #
+    # curl "https://$SERVER/api/graphql"
+    #   --insecure
+    #   -H "Content-Type: application/json"
+    #   -H "Cookie: locale_id=2; auth_tkt=$TOKEN; client_id=$ID"
+    #   --data-raw '{
+    #     "variables": {"id": [2998, 3362]},
+    #     "query":
+    #       "mutation undeletePerspective($id: LingvodocID!) {
+    #         undelete_perspective(id: $id) { triumph } }"}'
+    #
+    # Set $SERVER to the test server, $TOKEN and $ID to valid admin user authentication info.
+    #
+    # To use in a shell, join into a single line or add escaping backslashes at the end of the lines.
+    #
+
     # for the curl command we need dictionary IDs. They can be taken from the 'Lexical Entries' url
-    xpath = "//div[text() = \"" + dictionary + "\"]/../../../..//span[text() = 'Lexical Entries']"
+    dictionary = "Dictionary of Central Krasnoslobodskoy dialect of the Moksha language (vil. New Sindorovo recorded from V. I. Grishun'a)"
+    xpath = f"//div[text() = \"{dictionary}\"]/../../../..//span[text() = 'Lexical Entries']"
+
     # find URL of 'Lexical View' for this dictionary
-    elt = config.driver.find_element(By.XPATH, xpath + "/../following-sibling::div/a[1]")
+    elt = wait_visible(xpath + "/../following-sibling::div/a[1]")
     url = elt.get_attribute('href')
     id1, _, id2 = get_dictionary_ids(url)
-    # removing Lexical Entry
-    elt = config.driver.find_element(By.XPATH, xpath)
-    elt.click()
-    waitForXpath("//div[@class = 'menu transition visible']//div[text() = 'Remove perspective']").click()
+
+    # Removing Lexical Entries perspective.
+    elt = wait_visible_click(xpath)
+    wait_visible_click("//div[@class = 'menu transition visible']//div[text() = 'Remove perspective']")
+
     #confirm deletion by clicking OK in Confirmation dialog
     click_button_in_dialog("OK")
-    # wait until Lexical Entry disappear
-    WebDriverWait(config.driver, 10).until(EC.invisibility_of_element(elt))
+    # wait until Lexical Entries disappear
+    wait_invisible(elt)
 
     #verify that the removed perspective is not available by its url
     #https://github.com/ispras/lingvodoc-react/issues/242
     check_entity_absence(url)
 
     # run curl command
-    params = '{"variables":{"id":[%s,%s]},"query":"mutation undelete($id: LingvodocID!) { undelete_perspective(id: $id) { triumph }}"}' % (id1, id2)
-    config.app.post('/api/graphql',
-                    params=params,
-                    content_type='application/json',
-                    headers={'Cookie': get_admin_header()})
+    params_json = {
+        'variables': {'id': [id1, id2]},
+        'query': 'mutation undelete($id: LingvodocID!) { undelete_perspective(id: $id) { triumph }}'}
+
+    response = (
+        post_json_check_moved(
+            '/api/graphql',
+            params_json,
+            headers = {'Cookie': get_admin_header()}))
+
     config.driver.refresh()
     waitForXpath("//div[text() = \"" + dictionary + "\"]", 15)
     elts = get_elements(xpath)
@@ -74,9 +101,27 @@ def undo_remove_perspective():
 
 def test_undo_remove_dictionary():
     # https://github.com/ispras/lingvodoc-react/issues/240
-    time.sleep(1)
     open_initial_page()
     open_dictionaries()
+
+    #
+    # To undelete to be able to find e.g. when debugging tests:
+    #
+    # curl "https://$SERVER/api/graphql"
+    #   --insecure
+    #   -H "Content-Type: application/json"
+    #   -H "Cookie: locale_id=2; auth_tkt=$TOKEN; client_id=$ID"
+    #   --data-raw '{
+    #     "variables": {"id": [2998, 3361]},
+    #     "query":
+    #       "mutation undeleteDictionary($id: LingvodocID!) {
+    #         undelete_dictionary(id: $id) { triumph } }"}'
+    #
+    # Set $SERVER to the test server, $TOKEN and $ID to valid admin user authentication info.
+    #
+    # To use in a shell, join into a single line or add escaping backslashes at the end of the lines.
+    #
+
     dictionary = "Dictionary of Central Krasnoslobodskoy dialect of the Moksha language (vil. New Sindorovo recorded from V. I. Grishun'a)"
     # for the curl command we need dictionary IDs. They can be taken from the 'Lexical Entries' url
     xpath_dict = "//div[text() = \"" + dictionary + "\"]"
@@ -91,21 +136,27 @@ def test_undo_remove_dictionary():
     #confirm deletion by clicking OK in Confirmation dialog
     click_button_in_dialog("OK")
     # wait until Dictionary disappear
-    WebDriverWait(config.driver, 10).until(EC.invisibility_of_element(elt))
+    wait_invisible(elt)
 
     #verify that the removed dictionary is not available by its url
     #https://github.com/ispras/lingvodoc-react/issues/242
     check_entity_absence(url)
 
     # run curl command
-    params = '{"variables":{"id":[%s,%s]},"query":"mutation undelete($id: LingvodocID!) { undelete_dictionary(id: $id) { triumph }}"}' % (id1, id2)
-    config.app.post('/api/graphql',
-                    params=params,
-                    content_type='application/json',
-                    headers={'Cookie': get_admin_header()})
+    params_json = {
+        'variables': {'id': [id1, id2]},
+        'query': 'mutation undelete($id: LingvodocID!) { undelete_dictionary(id: $id) { triumph }}'}
+
+    response = (
+        post_json_check_moved(
+            '/api/graphql',
+            params_json,
+            headers = {'Cookie': get_admin_header()}))
+
     config.driver.refresh()
     # check that deleted dictionary have appeared
     WebDriverWait(config.driver, 15).until(EC.visibility_of_element_located((By.XPATH, xpath_dict)), 'The deleted dictionary did not appear')
+
 
 #https://github.com/ispras/lingvodoc-react/issues/262
 def test_sort_dictionary():
@@ -125,18 +176,14 @@ def test_sort_dictionary():
 
     #sort_up
     waitForXpath(head_xpath + sort_up).click()
-    time.sleep(2)
     waitForXpath("//a[@type = 'lastItem']").click()
     waitForXpath("//a[@type = 'prevItem']").click()
-    time.sleep(1)
     col_txt = [button.text for button in get_elements(col_btn)]
     assert_equal(col_txt, sorted(col_txt), "Ascending sorting is not correct")
 
     #sort_down
     waitForXpath(head_xpath + sort_down).click()
-    time.sleep(2)
     waitForXpath("//a[@type = 'firstItem']").click()
-    time.sleep(1)
     col_txt = [button.text for button in get_elements(col_btn)]
     assert_equal(col_txt, sorted(col_txt, reverse=True), "Descending sorting is not correct")
 
@@ -172,10 +219,14 @@ def test_dict_create_date():
 
     for item in dict, corp:
         cdriver().get(server_url + item)
-        time.sleep(3)
         for sub in 'position() = (last() - 1)', 'position() = last()':
-            waitForXpath(f'{dd}[{sub}]', before=1).click()
-            waitForXpath(f'{dd}[{sub}]{pp}').click()
+
+            # Can't click 'Properties' menu until table is loaded, dimmer is in the way.
+            wait_visible("//table[contains(@class, 'table')]/thead/tr/th[contains(@class, 'entityHeader')]", 60)
+
+            wait_visible_click(f'{dd}[{sub}]')
+            wait_visible_click(f'{dd}[{sub}]{pp}')
+
             waitForXpath("//div[contains(@class, 'lingvo-modal2')]"
                          "//p[contains(text(), 'Created by')]"
                          "/following-sibling::p[contains(text(), 'Created at')]"
@@ -189,22 +240,40 @@ def test_dict_create_date():
 
 #https://github.com/ispras/lingvodoc-react/issues/431
 def test_dicts_ordering():
-    tree = "/dictionaries_all?language=1632%2C6", "/corpora_all?language=1105%2C28"
-    dict = "(//li[@class = 'node_lang'][1]/ul/li[@class = 'node_dict']/div)"
+
+    tree = [
+        "/dictionaries_all?language=1632%2C6",
+        "/corpora_all?language=1105%2C28"]
+
+    lang = "(//ul[@class = 'language_tree']/li[contains(@class, 'node_lang')])[1]"
+    dict = lang + "/ul/li[@class = 'node_dict']/div[contains(@class, 'lingvo-dropdown-inline_perspective')]"
+
     dd = "(//div[contains(@class, 'lingvo-dropdown-inline_perspective')])[position() = (last() - 1)]"
     pp = "//span[text() = 'Properties']"
 
     for tr in tree:
+
         cdriver().get(server_url + tr)
-        num = len(get_elements(dict))
+        waitForXpath(lang)
+
+        num = len(wait_visibles(dict))
+        step = max(1, num // 5)
 
         dates = []
-        for i in range(1, num+1, num//5):
-            cdriver().get(server_url + tr)
-            waitForXpath(f"{dict}[{i}]").click()
-            waitForXpath(f"{dict}[{i}]//a").click()
-            waitForXpath(dd, before=2).click()
-            waitForXpath(dd + pp).click()
+
+        for i in range(1, 1 + step * 5, step):
+
+            if i > 1:
+
+                cdriver().get(server_url + tr)
+                waitForXpath(lang)
+
+            wait_for_successful_click(f"({dict})[{i}]")
+            wait_for_successful_click(f"({dict})[{i}]/div[contains(@class, 'visible')]/a")
+
+            wait_for_successful_click(dd)
+            wait_for_successful_click(dd + pp)
+
             created = waitForXpath("//div[contains(@class, 'lingvo-modal2')]//p[contains(text(), 'Created at')]").text
             dates.append(datetime.datetime.strptime(created, "Created at: %m/%d/%Y, %I:%M:%S %p"))
 
@@ -255,9 +324,11 @@ def test_field_types():
     waitForXpath(menu, before=1).click()
     waitForXpath(right_item)
 
+
 #https://github.com/ispras/lingvodoc-react/issues/457
 #https://github.com/ispras/lingvodoc-react/issues/823
 def test_delete_results():
+
     dict1 = "/dictionary/334/3/perspective/334/4/edit"
     dict2 = "/dictionary/3648/5/perspective/3648/8/edit"
     dict3 = "/dictionary/5329/1/perspective/5329/2/edit"
@@ -269,63 +340,82 @@ def test_delete_results():
     logout()
     login(admin)
 
-    for (dict, data) in (dict1, sound), (dict1, markup), (dict2, markup), (dict3, image):
+    for (dict, data) in [
+        (dict1, sound),
+        (dict1, markup),
+        (dict2, markup),
+        (dict3, image)]:
+
         cdriver().get(server_url + dict)
-        waitForClickableXpath("//div[starts-with(text(), 'Total items:')]", 60)
+        wait_visible("//div[starts-with(text(), 'Total items:')]", 60)
 
         items = get_elements(data)
         old_num = len(items)
 
         to_del = items[0].find_element(By.XPATH, del_btn)
-        waitForClickable(to_del).click()
+        wait_clickable_click(to_del)
 
-        click_button_in_dialog("Cancel")
-        time.sleep(7)
+        click_button_in_dialog("Cancel", wait_to_close = True)
+
         assert len(get_elements(data)) == old_num, "Element must stay put after 'Cancel' press"
 
-        to_del.click()
+        wait_clickable_click(to_del)
+
         click_button_in_dialog("OK")
-        time.sleep(7)
+        wait_invisible(items[0])
+
         assert len(get_elements(data)) == old_num - 1, "Element must disappear after 'OK' press"
+
 
 #https://github.com/ispras/lingvodoc-react/issues/433
 def test_dictionary_perspective_mismatch():
 
+    # HTTP / HTTPS agnostic.
+
+    def f(url):
+        return re.sub('^https?:', '', url)
+
+    current_path = f(cdriver().current_url)
+
     right_url = server_url + '/dictionary/3782/1/perspective/3782/2/view'
-    right_path = re.sub('^https?:', '', right_url)
+    right_path = f(right_url)
 
-    current_url = cdriver().current_url
     target_url = server_url + '/dictionary/3781/1/perspective/3782/2/view'
+    target_path = f(target_url)
 
     cdriver().get(target_url)
 
+    # Wait for when we are not where we started and were redirected from initial target.
+
     WebDriverWait(cdriver(), 5).until(
         lambda driver:
-            driver.current_url != current_url and
-            driver.current_url != target_url)
+            f(driver.current_url) not in (current_path, target_path))
 
-    current_path = re.sub('^https?:', '', cdriver().current_url)
+    current_path = f(cdriver().current_url)
 
     assert current_path == right_path, 'Redirect is incorrect'
 
-    current_url = cdriver().current_url
     target_url = server_url + '/dictionary/3783/1/perspective/3782/2/view'
+    target_path = f(target_url)
 
     cdriver().get(target_url)
 
-    WebDriverWait(cdriver(), 5).until(
-        lambda driver:
-            driver.current_url != current_url and
-            driver.current_url != target_url)
+    # Wait for change from current to target, then back to the redirect.
 
-    current_path = re.sub('^https?:', '', cdriver().current_url)
+    WebDriverWait(cdriver(), 5).until(
+        lambda driver: f(driver.current_url) != current_path)
+
+    WebDriverWait(cdriver(), 5).until(
+        lambda driver: f(driver.current_url) != target_path)
+
+    current_path = f(cdriver().current_url)
 
     assert current_path == right_path, 'Redirect is incorrect'
+
 
 #https://github.com/ispras/lingvodoc-react/issues/816
 def test_dictionary_context():
     cdriver().get(server_url + '/dictionaries_all?all=&language=1574%2C272298')
     waitForXpath("//span[contains(text(), '110-словный список Сводеша для нурлатского говора')]", before=2).click()
-    time.sleep(1)
     items = get_elements("//div[@class = 'menu transition visible']/a")
     assert len(items) == 2, "Two items are expected in the context menu"

@@ -109,8 +109,10 @@ def test_corpus_name_and_metadata():
     #verify that add perspective is opened
     waitForXpath("//div[text() = 'Add one or more perspectives']")
 
+
 def test_corpus_perspective_add():
     corpus_perspective_add(corpus_perspective_name_01)
+
 
 def test_corpus_open_created():
     waitForXpath("//a[text() = 'here']").click()
@@ -124,17 +126,25 @@ def test_corpus_open_created():
     waitForXpath("//button[text() = 'Add lexical entry']", 10)
     #TBD: add more verification points (names etc) Uralic - Test_translation - Test_perspective translation
 
+
 #https://github.com/ispras/lingvodoc-react/issues/315
 def test_check_metadata():
     dd = "(//div[contains(@class, 'lingvo-dropdown-inline_perspective')])[position() = (last() - 1)]"
     pp = "//span[text() = 'Properties']"
     waitForXpath(dd).click()
     waitForXpath(dd+pp).click()
-    time.sleep(3)
-    inputs = get_elements("//div[@class = 'ui segment']//input")
-    not_empty = sum(bool(input.get_attribute('value')) for input in inputs)
+
+    def f(driver):
+
+        inputs = get_elements("//div[@class = 'ui segment']//input")
+        not_empty = sum(bool(input.get_attribute('value')) for input in inputs)
+
+        return not_empty >= 8
+
+    WebDriverWait(cdriver(), 5).until(f)
+
     close_dialog_x()
-    assert not_empty >= 8, "Some fields of metadata have lost values"
+
 
 def test_delete_created_corpus():
     delete_corpus(corpus_name_01)
@@ -164,10 +174,10 @@ def test_add_entity():
     pers_url = "/dictionary/3619/96801/perspective/3619/96802/edit"
     cell_xpath = "//table/tbody/tr[1]/td[2]"
     config.driver.get(server_url + pers_url)
-    waitForXpath(f"{cell_xpath}//i[contains(@class, 'lingvo-icon_plus')]", 40, before=2).click()
-    waitForXpath(f"{cell_xpath}//input[@type = 'text']").send_keys(input_text)
-    waitForXpath(f"{cell_xpath}//i[contains(@class, 'lingvo-icon_save2')]", before=2).click()
-    waitForXpath(f"{cell_xpath}//span[text() = '{input_text}']", 20, before=2)
+    wait_visible_click(f"{cell_xpath}//i[contains(@class, 'lingvo-icon_plus')]", 60)
+    wait_visible(f"{cell_xpath}//input[@type = 'text']").send_keys(input_text)
+    wait_visible_click(f"{cell_xpath}//i[contains(@class, 'lingvo-icon_save2')]")
+    wait_visible(f"{cell_xpath}//span[text() = '{input_text}']", 30)
 
 #TBD: 
 # add more verification points
