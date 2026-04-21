@@ -177,7 +177,14 @@ def login(user, pwd=password):
     else:
         user_name_to_verify = 'Администратор'
     '''
-    waitForXpath("//span[@class='top_menu__signed-user']", before=1)
+    # Longer timeout than the default 15s here, because the login POST
+    # can queue behind heavy backend workloads (SELECT parserresult for
+    # many entities, SQL storms from corpus-conversion / Tsakorpus-style
+    # async tasks). See plans/2026_04_21_test_stability/ Chunk 3 rung 2:
+    # positions 18-19 in a long run reproducibly waited >15s for login
+    # because waitress workers were servicing a heavier request.
+    # 60s is generous; a login should take < 1s normally.
+    waitForXpath("//span[@class='top_menu__signed-user']", 60, before=1)
 
 
 def logout():
