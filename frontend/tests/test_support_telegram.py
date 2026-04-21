@@ -18,7 +18,10 @@ def test_telegram():
 
 def test_telegram_page():
     text_to_verify = 'View in Telegram'
-    title_to_verify = 'Telegram: Contact @lingvodoc_support'
+    # Telegram web preview changed its title format from "Contact @username"
+    # to "View @username" sometime between the test's last green run and 2026-04.
+    # Keeping in sync with whatever Telegram's web flow currently emits.
+    title_to_verify = 'Telegram: View @lingvodoc_support'
     waitForXpath("//div/a[text() = '" + text_to_verify + "']")
     #verify title
     assert_equal(title_to_verify, cdriver().title)
