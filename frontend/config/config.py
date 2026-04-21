@@ -67,16 +67,27 @@ def setup_module():
         # Off by default — adds significant log volume.
         if os.environ.get("DEBUG_WEBDRIVER", ""):
             from selenium.webdriver.chrome.service import Service
-            chromedriver_log = os.environ.get(
-                "CHROMEDRIVER_LOG", "/tmp/chromedriver.log")
-            chrome_log = os.environ.get("CHROME_LOG", "/tmp/chrome.log")
+            import time as _time
+            # Per-session log paths: each setup_module() creates a fresh
+            # chromedriver + Chrome process, and a fixed --log-path
+            # truncates on every new spawn. Unique paths per session are
+            # required to preserve logs across an 88-file suite run.
+            log_dir = os.environ.get("WEBDRIVER_LOG_DIR", "/tmp/webdriver-logs")
+            os.makedirs(log_dir, exist_ok=True)
+            # Millisecond timestamp is unique enough; setup_module calls are
+            # separated by seconds, not milliseconds.
+            _ts = int(_time.time() * 1000)
+            cd_log = os.path.join(log_dir, "chromedriver-%d.log" % _ts)
+            ch_log = os.path.join(log_dir, "chrome-%d.log" % _ts)
+            crash_dir = os.path.join(log_dir, "crashes-%d" % _ts)
             service = Service(service_args=[
                 "--verbose",
-                "--log-path=" + chromedriver_log,
+                "--log-path=" + cd_log,
             ])
             chrome_options.add_argument("--enable-logging")
             chrome_options.add_argument("--v=1")
-            chrome_options.add_argument("--log-file=" + chrome_log)
+            chrome_options.add_argument("--log-file=" + ch_log)
+            chrome_options.add_argument("--crash-dumps-dir=" + crash_dir)
             driver = webdriver.Chrome(options=chrome_options, service=service)
         else:
             driver = webdriver.Chrome(options=chrome_options)
@@ -98,6 +109,17 @@ def setup_module():
         login(init_login)
 
     except: # pylint: disable=bare-except
+        # For stability investigation (plans/2026_04_21_test_stability/):
+        # log the setup failure so we can correlate "MaxRetryError on all
+        # tests of file X" with the actual exception from setup_module.
+        # Otherwise the bare except silently produces a dead driver handle,
+        # and downstream failures surface as MaxRetryError with no context
+        # explaining which setup step failed.
+        import traceback as _tb
+        import sys as _sys
+        _sys.stderr.write("setup_module exception (module=%s):\n%s" % (
+            __name__, _tb.format_exc()))
+        _sys.stderr.flush()
         teardown_module()
 
     app = webtest.TestApp(server_url)
