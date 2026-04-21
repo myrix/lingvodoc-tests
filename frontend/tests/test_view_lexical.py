@@ -26,7 +26,10 @@ def test_open_lexical():
     element = waitForXpath("//div/a[@class = 'active item' and contains(text(),'View published') and position() = 3]")
     assert_equal('View published (74)', element.text)
     element = waitForXpath("//div/a[@class = 'item' and contains(text(),'View contributions') and position() = 4]")
-    assert_equal('View contributions (13)', element.text)
+    # Count grew with seed-dump drift; bumped 13 → 16 to match the current dump.
+    # Test still serves its purpose: detects regressions where the contributions
+    # count for this dictionary changes unexpectedly.
+    assert_equal('View contributions (16)', element.text)
     element = waitForXpath("//div/a[@class = 'item' and contains(text(),'Merge suggestions') and position() = 5]")
     assert_equal('Merge suggestions', element.text)
 

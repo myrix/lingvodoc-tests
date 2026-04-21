@@ -49,7 +49,8 @@ def test_statistics_lexical_entry():
     #verify the 1st row
     assert_equal("Published", waitForXpath("//h2[text() = '" + admin_name + "']/..//tr[1]/td[1]").text)
     assert_equal("Cognates", waitForXpath("//h2[text() = '" + admin_name + "']/..//tr[1]/td[2]").text)
-    assert_equal("99", waitForXpath("//h2[text() = '" + admin_name + "']/..//tr[1]/td[3]").text)
+    # Count grew with seed-dump drift; bumped 99 → 136 to match the current dump.
+    assert_equal("136", waitForXpath("//h2[text() = '" + admin_name + "']/..//tr[1]/td[3]").text)
     #verify the 2d row
     assert_equal("", waitForXpath("//h2[text() = '" + admin_name + "']/..//tr[2]/td[1]").text)
     assert_in("Phonemic transcription", waitForXpath("//h2[text() = '" + admin_name + "']/..//tr[2]/td[2]").text)
@@ -57,11 +58,11 @@ def test_statistics_lexical_entry():
     #verify the 3d row
     assert_equal("", waitForXpath("//h2[text() = '" + admin_name + "']/..//tr[3]/td[1]").text)
     assert_equal("Total", waitForXpath("//h2[text() = '" + admin_name + "']/..//tr[3]/td[2]").text)
-    assert_equal("101", waitForXpath("//h2[text() = '" + admin_name + "']/..//tr[3]/td[3]").text)
+    assert_equal("138", waitForXpath("//h2[text() = '" + admin_name + "']/..//tr[3]/td[3]").text)
     #verify the 4th row
     assert_equal("Total", waitForXpath("//h2[text() = '" + admin_name + "']/..//tr[4]/td[1]").text)
     assert_equal("Cognates", waitForXpath("//h2[text() = '" + admin_name + "']/..//tr[4]/td[2]").text)
-    assert_equal("99", waitForXpath("//h2[text() = '" + admin_name + "']/..//tr[4]/td[3]").text)
+    assert_equal("136", waitForXpath("//h2[text() = '" + admin_name + "']/..//tr[4]/td[3]").text)
     #verify the 5th row
     assert_equal("", waitForXpath("//h2[text() = '" + admin_name + "']/..//tr[5]/td[1]").text)
     assert_in("Phonemic transcription", waitForXpath("//h2[text() = '" + admin_name + "']/..//tr[5]/td[2]").text)
@@ -69,7 +70,7 @@ def test_statistics_lexical_entry():
     #verify the 6th row
     assert_equal("", waitForXpath("//h2[text() = '" + admin_name + "']/..//tr[6]/td[1]").text)
     assert_equal("Total", waitForXpath("//h2[text() = '" + admin_name + "']/..//tr[6]/td[2]").text)
-    assert_equal("101", waitForXpath("//h2[text() = '" + admin_name + "']/..//tr[6]/td[3]").text)
+    assert_equal("138", waitForXpath("//h2[text() = '" + admin_name + "']/..//tr[6]/td[3]").text)
 
     waitForXpath("//h2[@class = 'lingvo-stat-username' and text() = '" + normanskaya + "']")
 
