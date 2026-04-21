@@ -109,18 +109,30 @@ def setup_module():
         login(init_login)
 
     except: # pylint: disable=bare-except
-        # For stability investigation (plans/2026_04_21_test_stability/):
-        # log the setup failure so we can correlate "MaxRetryError on all
-        # tests of file X" with the actual exception from setup_module.
-        # Otherwise the bare except silently produces a dead driver handle,
-        # and downstream failures surface as MaxRetryError with no context
-        # explaining which setup step failed.
+        # A setup_module failure used to silently call teardown_module and
+        # continue, leaving config.driver bound to a dead handle. Every
+        # subsequent test in the file then hit urllib3 MaxRetryError in
+        # 0.001s, obscuring the real cause of the failure.
+        # Fix: emit a prominent banner + propagate the exception so nose
+        # marks each test in the file with the actual setup exception
+        # (traceback intact) rather than the downstream cascade symptom.
+        # teardown_module() is still called FIRST so the chromedriver
+        # is released cleanly; otherwise the next file's setup_module
+        # may face port collisions or a leaked process.
+        # Context: plans/2026_04_21_test_stability/ Chunk 5.
         import traceback as _tb
         import sys as _sys
-        _sys.stderr.write("setup_module exception (module=%s):\n%s" % (
-            __name__, _tb.format_exc()))
+        _sys.stderr.write(
+            "\n" + "=" * 70 + "\n"
+            "!! setup_module FAILED (module=%s)\n"
+            "!! Tests in this file will be errored with setup failure.\n"
+            % __name__
+            + "=" * 70 + "\n"
+            + _tb.format_exc()
+            + "=" * 70 + "\n")
         _sys.stderr.flush()
         teardown_module()
+        raise
 
     app = webtest.TestApp(server_url)
 
@@ -177,14 +189,7 @@ def login(user, pwd=password):
     else:
         user_name_to_verify = 'Администратор'
     '''
-    # Longer timeout than the default 15s here, because the login POST
-    # can queue behind heavy backend workloads (SELECT parserresult for
-    # many entities, SQL storms from corpus-conversion / Tsakorpus-style
-    # async tasks). See plans/2026_04_21_test_stability/ Chunk 3 rung 2:
-    # positions 18-19 in a long run reproducibly waited >15s for login
-    # because waitress workers were servicing a heavier request.
-    # 60s is generous; a login should take < 1s normally.
-    waitForXpath("//span[@class='top_menu__signed-user']", 60, before=1)
+    waitForXpath("//span[@class='top_menu__signed-user']", before=1)
 
 
 def logout():
