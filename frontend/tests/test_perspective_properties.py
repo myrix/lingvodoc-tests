@@ -28,10 +28,10 @@ def test_properties_set():
                                                                                        
     #modify options (set option has linked field, select Sound)
 
-    wait_visible_click("(//div[contains(@class,'ui checkbox')]//label)[1]")
-    wait_visible("(//div[contains(@class,'ui checked')]//label)[1]")
+    wait_visible_click("(//div[contains(@class,'ui checkbox')]//label)[2]")
+    wait_visible("(//div[contains(@class,'ui checked')]//label)[2]")
 
-    wait_visible_click("(//div[contains(@class,'ui checked')]/following-sibling::div)[1]")
+    wait_visible_click("(//div[contains(@class,'ui checked')]/following-sibling::div)[2]")
     wait_visible_click("(//span[text()='Sound (Sound)'])[2]")
     wait_visible("//div[text()='Sound (Sound)']")
 
@@ -41,7 +41,7 @@ def test_properties_set():
     click_lexical_properties()
 
     # verify that modified options are still there
-    wait_visible("(//div[contains(@class,'ui checked')]//label)[1]")
+    wait_visible("(//div[contains(@class,'ui checked')]//label)[2]")
     wait_visible("//div[text()='Sound (Sound)']")
 
 def test_properties_unset_option():
@@ -54,7 +54,7 @@ def test_properties_unset_option():
                                                                                        
     #modify options (unset option has linked field)
 
-    wait_visible_click("(//div[contains(@class,'ui checked')]//label)[1]")
+    wait_visible_click("(//div[contains(@class,'ui checked')]//label)[2]")
     click_button_in_dialog('Close')
 
     #reopen
