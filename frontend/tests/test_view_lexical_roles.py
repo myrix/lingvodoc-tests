@@ -48,7 +48,7 @@ def test_add_user():
     element.clear()
     element.send_keys(user_to_add)
     element.send_keys(Keys.RETURN)
-    waitForXpath("//div[contains(@class,'visible active')]//button[text() = 'Add']").click()
+    waitForXpath("//div[contains(@class,'visible active')]//button[text() = 'Add' and not(contains(@class, 'disabled'))]").click()
     waitForXpath("//div[contains(@class,'visible active')]//div/table//th[2][text() = '" + user_to_add + "']", 10)
     assert_equal(len(get_elements("//div[contains(@class,'visible active')]//button[@title = 'Remove user']")), 1, "Remove user button should be found")
 

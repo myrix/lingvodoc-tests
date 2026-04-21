@@ -66,7 +66,7 @@ def test_corpus_convert():
     waitForXpath("//label[text()='Ӱгет (стр. 22-28).eaf...']", 5)
     waitForXpath("//label[text()='Ӱгет (стр. 28-35).eaf...']", 5)
 
-    waitForXpath("//button[text() = 'Convert']", 15).click()
+    waitForXpath("//button[text() = 'Convert' and not(contains(@class, 'disabled'))]", 15).click()
     time.sleep(1) #do not remove
     click_button_in_dialog('Close')
 
@@ -83,7 +83,7 @@ def tests_convert_sound_markup():
     elt.clear()
     elt.send_keys(new_dictionary)
     waitForXpath("//button[text() = 'Select']", 15).click()
-    waitForXpath("//button[text() = 'Convert']", 15).click()
+    waitForXpath("//button[text() = 'Convert' and not(contains(@class, 'disabled'))]", 15).click()
     time.sleep(5)
     click_button_in_dialog('Close')
 
