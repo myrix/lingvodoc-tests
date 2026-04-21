@@ -62,7 +62,24 @@ def setup_module():
         if os.environ.get("HEADLESS", ""):
             chrome_options.add_argument("--headless")
         chrome_options.add_argument(locale_option)
-        driver = webdriver.Chrome(options=chrome_options)
+        # DEBUG_WEBDRIVER=1 enables verbose chromedriver + Chrome logs
+        # for flakiness investigation (plans/2026_04_21_test_stability/).
+        # Off by default — adds significant log volume.
+        if os.environ.get("DEBUG_WEBDRIVER", ""):
+            from selenium.webdriver.chrome.service import Service
+            chromedriver_log = os.environ.get(
+                "CHROMEDRIVER_LOG", "/tmp/chromedriver.log")
+            chrome_log = os.environ.get("CHROME_LOG", "/tmp/chrome.log")
+            service = Service(service_args=[
+                "--verbose",
+                "--log-path=" + chromedriver_log,
+            ])
+            chrome_options.add_argument("--enable-logging")
+            chrome_options.add_argument("--v=1")
+            chrome_options.add_argument("--log-file=" + chrome_log)
+            driver = webdriver.Chrome(options=chrome_options, service=service)
+        else:
+            driver = webdriver.Chrome(options=chrome_options)
         if os.getenv("test_video", "").lower() == "true":
             from tempfile import gettempdir
             from screen_recorder import ScreenRecord
