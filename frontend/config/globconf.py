@@ -118,12 +118,22 @@ def wait_until_not(*args, **kwargs):
 def with_click(f):
     """
     Transforms an element getter function by adding a clicking of the result.
+
+    On ElementClickInterceptedException (commonly from a sticky pagination
+    bar or fixed footer overlapping the target Y coordinate), scroll the
+    target to viewport center and retry once. Normal-path behavior is
+    unchanged; only intercepted clicks trigger the scroll-and-retry.
     """
 
     def f_click(*args, **kwargs):
 
         element = f(*args, **kwargs)
-        element.click()
+        try:
+            element.click()
+        except ElementClickInterceptedException:
+            cdriver().execute_script(
+                "arguments[0].scrollIntoView({block: 'center'});", element)
+            element.click()
 
         return element
 
