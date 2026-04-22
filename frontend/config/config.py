@@ -311,6 +311,14 @@ def open_dictionaries():
 
     submenu('Dashboard', 'Dictionaries')
 
+    # UI drift mitigation (2026-04-24): a "Favorite dictionaries" tab was
+    # added as the page's default active tab. Tests historically assumed
+    # "My dictionaries" was the default (see e.g. test_undo_remove_perspective,
+    # delete_dictionary). Explicitly click "My dictionaries" so all
+    # open_dictionaries() callers see the same list they did before the UI
+    # change. Semantic-ui Tab renders menuItem as <a class="item">Text</a>.
+    wait_visible_click("//a[contains(@class, 'item') and text() = 'My dictionaries']")
+
     # waiting for the page to load
     waitForXpath(
         "//div[contains(@class, 'active tab lingvo-tab__pane')]" +
